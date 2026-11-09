@@ -4,6 +4,18 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-09T18:01:00+01:00 - Source-backed Cologne booking notes, local preview only
+
+**Context:** Cologne lost search impressions and clicks in the last comparison period, but remained indexed with a correct canonical and slightly improved average position. This does not establish a content-related cause. Ali requested targeted Cologne improvements and a local preview before deployment.
+
+**Decision:** Reuse the existing local city-care component and section navigation. Add Cologne/Köln address-planning context and a sourced example for filu Rudolfplatz covering English support, booking, card payment and transport. Separately link the Kölner Tierärztenotdienst rotating calendar with call-ahead guidance, without implying a 24-hour rota or guaranteed English on an emergency shift. Keep current URLs, metadata, six practice cards and their evidence labels unchanged. An optional urgent-care source supports the Cologne-specific note without adding dependencies or changing other cities' content. Single source cards use the available width rather than an empty second column.
+
+**Sources checked:** https://www.filu.vet/en/standorte/koeln (booking and language FAQ, payment, access and opening-hours emergency scope); https://koelner-tieraerztenotdienst.de/ (call-ahead and payment instructions, service hours); https://koelner-tieraerztenotdienst.de/notdienste/ (current duty-calendar page). Do not hardcode changing opening hours or claim that all directory records were reverified.
+
+**Verification:** Two new city regression cases failed before implementation. The final focused city suite passes 33 tests and the full suite passes 558 tests in 99 files. ESLint, TypeScript and bundling pass. The initial postbuild lacked its expected downloaded Chrome; rerunning with the already installed official Chrome through PUPPETEER_EXECUTABLE_PATH completed 316 prerendered routes and the 153-URL sitemap without changing dependencies. Local browser checks at 390px, 768px and 1280px show no horizontal overflow; the local jump link clears the sticky header, six cards remain present, and the preview console has no errors or warnings. No forms or emails were submitted.
+
+**Rollback:** Revert only the feature commit's local-care data/component/tests and this entry. The deployed baseline remains `a1f932380ccc45d99f05b37abbab27e10f0faf12`. Preserve the pre-existing dirty `web-app/src/data/vets.json`. No push, deployment or indexing request is authorized in this preview step.
+
 ## 2026-11-09T17:39:00+01:00 - Attribute site access without recording query strings
 
 **Context:** Ali requested the Maps-key restriction check and dedicated access logging before a Cologne traffic investigation. Shared historical logs lacked the requested hostname, complicating attribution. A 1 November burst of 3,454 successful Git-object requests matches this repository and its compressed object sizes; the source-serving route is now blocked. A targeted scan of 1,373 downloaded text blobs found no matching server-secret patterns, not an exhaustive forensic clearance.

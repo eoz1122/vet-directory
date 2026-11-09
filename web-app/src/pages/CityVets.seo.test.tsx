@@ -80,6 +80,7 @@ describe('CityVets search and trust contract', () => {
     it.each([
         ['stuttgart', 'Stuttgart', 'Kleintierpraxis Dr. Ernst', 'https://www.kleintierpraxis-ernst.de/en/home/'],
         ['leipzig', 'Leipzig', 'Tierarztpraxis Leutzsch', 'https://tierarztpraxis-leutzsch.de/pages/team.php'],
+        ['cologne', 'Cologne', 'filu Cologne Rudolfplatz', 'https://www.filu.vet/en/standorte/koeln'],
     ])('adds sourced local booking guidance for %s without changing listing evidence', (slug, city, practice, source) => {
         renderCity(`/vets/${slug}`);
         const local = screen.getByRole('region', { name: `Local booking notes for ${city}` });
@@ -94,6 +95,26 @@ describe('CityVets search and trust contract', () => {
             .toBe(`/vets/${slug}#city-practices`);
         expect(document.getElementById('city-practices')).toBeTruthy();
         expect(local.compareDocumentPosition(document.getElementById('city-practices') as HTMLElement) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('separates Cologne booking evidence from the changing emergency rota', () => {
+        renderCity('/vets/cologne');
+        const local = screen.getByRole('region', { name: 'Local booking notes for Cologne' });
+        expect(local.textContent).toMatch(/Cologne is called Köln/);
+        expect(local.textContent).toMatch(/Pilgrimstraße 6/);
+        expect(local.textContent).toMatch(/online or by phone/);
+        expect(local.textContent).toMatch(/card-only payment/);
+        expect(within(local).getByRole('heading', { name: 'Urgent care in Cologne' })).toBeTruthy();
+        const rota = within(local).getByRole('link', { name: 'Check the official Cologne emergency rota' });
+        expect(rota.getAttribute('href')).toBe('https://koelner-tieraerztenotdienst.de/notdienste/');
+        expect(rota.getAttribute('rel')).toBe('noopener noreferrer');
+        expect(local.textContent).toMatch(/call the duty practice before travelling/i);
+        expect(local.textContent).toMatch(/not a 24-hour service/i);
+        expect(local.textContent).toMatch(/English support on an emergency shift is not guaranteed/);
+        expect(screen.getAllByText('Official Website Confirmed')).toHaveLength(1);
+        expect(screen.getAllByRole('article').filter(card =>
+            within(card).queryAllByText('Community Confirmed').length > 0,
+        )).toHaveLength(5);
     });
 
     it('uses a live listing count and leads with evidence-derived Berlin copy', async () => {

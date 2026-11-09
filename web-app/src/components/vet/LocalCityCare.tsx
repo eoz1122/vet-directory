@@ -11,7 +11,7 @@ export function LocalCityCare({ city }: { city: string }) {
             <p className="mt-2 text-sm leading-relaxed text-primary/75">{content.locationNote}</p>
             <h3 className="mt-5 font-bold text-primary">Examples with official English-language information</h3>
             <p className="mt-1 text-sm text-primary/70">These are source examples, not a ranking or a complete shortlist. Community evidence on other listings remains valid as labelled.</p>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            <ul className={`mt-4 grid gap-4 ${content.sources.length > 1 ? 'sm:grid-cols-2' : ''}`}>
                 {content.sources.map(source => (
                     <li key={source.href} className="rounded-xl border border-primary/10 p-4">
                         <h4 className="font-bold text-primary">{source.name}</h4>
@@ -22,6 +22,15 @@ export function LocalCityCare({ city }: { city: string }) {
                     </li>
                 ))}
             </ul>
+            {content.urgentCare && (
+                <div className="mt-5 border-t border-primary/10 pt-4">
+                    <h3 className="font-bold text-primary">Urgent care in {city}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-primary/75">{content.urgentCare.note}</p>
+                    <a href={content.urgentCare.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-accent-ink underline underline-offset-4">
+                        {content.urgentCare.label}
+                    </a>
+                </div>
+            )}
             <p className="mt-4 text-sm text-primary/75">For urgent care, call ahead and check the current duty pathway. English support on an emergency shift is not guaranteed by these sources.</p>
             <Link to={content.emergencyGuide} className="inline-flex min-h-11 items-center text-sm font-bold text-accent-ink underline underline-offset-4">Emergency vet help in {city}</Link>
             <p className="mt-3 text-xs text-primary/60">Sources checked 9 November 2026. Reviewed periodically; confirm details directly before travelling.</p>
