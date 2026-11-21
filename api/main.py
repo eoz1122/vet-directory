@@ -518,7 +518,10 @@ def deliver_notification(store: SubmissionStore, row: dict) -> None:
 def accept_submission(kind, key, payload, subject, body, reply_to, success_message):
     store = SubmissionStore(SUBMISSION_DB)
     try:
-        row = store.prepare(kind, key, payload, subject, body, reply_to)
+        if not CONFIRMATION_EMAILS_ENABLED:
+            store.suppress_confirmations()
+        row = store.prepare(kind, key, payload, subject, body, reply_to,
+                            notification_enabled=kind != 'confirmation' or CONFIRMATION_EMAILS_ENABLED)
         if not project_submission(store, row):
             raise OSError('Compatibility projection unavailable')
     except Exception as error:
@@ -534,6 +537,8 @@ def accept_submission(kind, key, payload, subject, body, reply_to, success_messa
 
 def drain_notifications(limit=10):
     store = SubmissionStore(SUBMISSION_DB)
+    if not CONFIRMATION_EMAILS_ENABLED:
+        store.suppress_confirmations()
     for row in store.pending(limit, confirmations_enabled=CONFIRMATION_EMAILS_ENABLED):
         try:
             if project_submission(store, row):
@@ -545,10 +550,12 @@ def drain_notifications(limit=10):
 
 @app.cli.command('retry-notifications')
 @click.option('--limit', type=click.IntRange(1, 100), default=10, show_default=True)
-def retry_notifications(limit):
+@click.option('--dry-run', is_flag=True, help='Show counts without projecting or sending anything.')
+def retry_notifications(limit, dry_run):
     """Retry a bounded batch; report counts only, never private submission data."""
     try:
-        click.echo(json.dumps(drain_notifications(limit), sort_keys=True))
+        counts = SubmissionStore(SUBMISSION_DB).counts() if dry_run else drain_notifications(limit)
+        click.echo(json.dumps(counts, sort_keys=True))
     except Exception as error:
         raise click.ClickException('Notification storage unavailable.') from error
 

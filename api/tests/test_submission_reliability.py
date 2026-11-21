@@ -103,6 +103,50 @@ def test_confirmation_kill_switch_also_blocks_retry_worker(monkeypatch):
     main.drain_notifications(limit=10)
     assert sent == []
     assert stored(main)[0]['attempts'] == 0
+    assert stored(main)[0]['status'] == 'suppressed'
+
+
+def test_disabled_confirmations_do_not_block_other_forms_at_queue_capacity(monkeypatch):
+    import submission_store
+    monkeypatch.setattr(submission_store, 'MAX_PENDING_SUBMISSIONS', 2)
+    monkeypatch.setattr(main, 'CONFIRMATION_EMAILS_ENABLED', False)
+    sent = []
+    monkeypatch.setattr(main, 'send_email', lambda *a, **kw: sent.append(a))
+    client = main.app.test_client()
+    for payload in (CONFIRMATION, {'vetId': 'Internal-4', 'vetName': 'Tierklinik Ismaning', 'vetCity': 'Ismaning'}):
+        assert client.post('/api/confirm-vet', json=payload, headers=ORIGIN).status_code == 200
+    assert client.post('/api/contact', json=OWNER).status_code == 200
+    assert len(sent) == 1
+    monkeypatch.setattr(main, 'CONFIRMATION_EMAILS_ENABLED', True)
+    main.drain_notifications(limit=10)
+    assert len(sent) == 1  # Enabling mail must not replay switch-off evidence.
+
+
+def test_switching_confirmation_mail_off_frees_an_existing_backlog(monkeypatch):
+    import submission_store
+    monkeypatch.setattr(submission_store, 'MAX_PENDING_SUBMISSIONS', 1)
+    monkeypatch.setattr(main, 'send_email', fail_mail)
+    client = main.app.test_client()
+    assert client.post('/api/confirm-vet', json=CONFIRMATION, headers=ORIGIN).status_code == 200
+    assert stored(main)[0]['status'] == 'pending'
+    monkeypatch.setattr(main, 'CONFIRMATION_EMAILS_ENABLED', False)
+    monkeypatch.setattr(main, 'send_email', lambda *a, **kw: None)
+    assert client.post('/api/contact', json=OWNER).status_code == 200
+    assert next(row for row in stored(main) if row['kind'] == 'confirmation')['status'] == 'suppressed'
+
+
+def test_disabled_confirmation_can_repair_its_projection_without_email(monkeypatch):
+    append = main.append_confirmation
+    monkeypatch.setattr(main, 'CONFIRMATION_EMAILS_ENABLED', False)
+    monkeypatch.setattr(main, 'append_confirmation', lambda *a, **kw: 'failed')
+    assert main.app.test_client().post('/api/confirm-vet', json=CONFIRMATION, headers=ORIGIN).status_code == 503
+    monkeypatch.setattr(main, 'append_confirmation', append)
+    sent = []
+    monkeypatch.setattr(main, 'send_email', lambda *a, **kw: sent.append(a))
+    main.drain_notifications(limit=10)
+    assert stored(main)[0]['projected'] == 1
+    assert stored(main)[0]['status'] == 'suppressed'
+    assert sent == []
 
 
 def test_cli_retry_is_bounded_and_does_not_print_private_payloads(monkeypatch):
@@ -115,6 +159,20 @@ def test_cli_retry_is_bounded_and_does_not_print_private_payloads(monkeypatch):
     assert 'pending' in result.output
     invalid = main.app.test_cli_runner().invoke(args=['retry-notifications', '--limit', '1001'])
     assert invalid.exit_code != 0
+
+
+def test_cli_dry_run_reports_counts_without_attempting_delivery(monkeypatch):
+    monkeypatch.setattr(main, 'send_email', fail_mail)
+    main.app.test_client().post('/api/contact', json=OWNER)
+    with sqlite3.connect(main.SUBMISSION_DB) as db:
+        db.execute('UPDATE submissions SET next_attempt_at = 0')
+    sent = []
+    monkeypatch.setattr(main, 'send_email', lambda *a, **kw: sent.append(a))
+    result = main.app.test_cli_runner().invoke(args=['retry-notifications', '--dry-run'])
+    assert result.exit_code == 0
+    assert json.loads(result.output) == {'pending': 1}
+    assert sent == []
+    assert stored(main)[0]['attempts'] == 1
 
 
 @pytest.mark.parametrize('route,payload,headers', [

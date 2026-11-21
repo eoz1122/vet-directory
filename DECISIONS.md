@@ -2221,3 +2221,13 @@ Never restore the source-root exposure as a rollback strategy.
 **Limitations:** SMTP is at-least-once, not exactly-once: a crash after remote acceptance but before persisting a receipt can cause a retry. Five exhausted attempts remain visible as failed records for human investigation. Old missed notifications are not automatically recoverable or replayed.
 
 **Rollback:** Keep the retry timer disabled (or stop it first after a future rollout), back up SQLite using its online backup API, preserve all private JSONL logs, and restore the local starting code at 31861644ad814bd7104f78d06d20202b6c7c44b6. Do not delete the database: pending contact payloads have no JSONL equivalent and must be reconciled privately. Preserve Ali's pre-existing dirty web-app/src/data/vets.json.
+
+## 2026-11-22T00:02:00+01:00 - Close notification review findings before local handoff
+
+**Context:** The independent pinned reviewer found a P1 interaction between the confirmation-email kill switch and the global pending queue cap, plus P2 unbounded retention of obsolete notification-attempt receipts, at exact head dad7b58a8f4ceb24993192eb24b92464d9f6dd80.
+
+**Decision:** Preserve switch-off confirmation evidence but mark its notification suppressed, including existing pending and expired-lease notifications. Do not steal active leases, and do not replay suppressed notifications if email is re-enabled. Permit JSONL projection repair while confirmation email remains disabled. Prune attempt receipts older than 24 hours in transactions bounded to 1,000 deletions per claim, without resetting the active hourly budget. Add a count-only CLI dry-run and make timer installation plus explicitly approved operational verification a future rollout gate.
+
+**Verification:** Observed failing tests for switch-off queue exhaustion, existing-backlog recovery, projection repair, stale-lease suppression, receipt retention and CLI dry-run before the corresponding fixes. The final backend/deployment/maintenance suite passes 134 tests. The unchanged frontend retains the prior green 558-test, lint and TypeScript evidence. A focused independent re-review of this P1 correction follows; no deployment, remote service operation or real email delivery has occurred.
+
+**Rollback:** Preserve all submission data and retain the confirmation kill switch. Restore the prior local implementation only for diagnosis, since dad7b58 contains the reviewed queue-exhaustion issue. Use the original baseline and private-data backup/reconciliation procedure above if a complete rollback is required.

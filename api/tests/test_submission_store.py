@@ -132,3 +132,34 @@ def test_queue_capacity_is_bounded_but_existing_submissions_can_still_retry(stor
         prepare(store, 'overflow')
     assert prepare(store, 'first')['id'] == first['id']
     assert store.counts() == {'pending': 2}
+
+
+def test_obsolete_attempt_receipts_are_pruned_without_resetting_current_budget(store):
+    item = prepare(store)
+    with store.connection() as db:
+        db.executemany('INSERT INTO notification_attempts VALUES (?, ?, ?)', [
+            ('old', 'public', 1), ('current', 'public', 89999),
+        ])
+    assert store.claim(item['id'], hourly_limit=1, now=90000) is None
+    with store.connection() as db:
+        assert [r['submission_id'] for r in db.execute('SELECT * FROM notification_attempts')] == ['current']
+
+
+def test_attempt_retention_cleanup_is_bounded_per_claim(store):
+    item = prepare(store)
+    with store.connection() as db:
+        db.executemany('INSERT INTO notification_attempts VALUES (?, ?, ?)',
+                       [('old', 'public', 1)] * 1005)
+    assert store.claim(item['id'], hourly_limit=1, now=90000)
+    with store.connection() as db:
+        assert db.execute('SELECT COUNT(*) FROM notification_attempts WHERE attempted_at = 1').fetchone()[0] == 5
+
+
+def test_suppression_does_not_steal_an_active_lease_but_recovers_expired_leases(store):
+    row = prepare(store, kind='confirmation')
+    store.mark_projected(row['id'])
+    store.claim(row['id'], hourly_limit=10, lease_seconds=120, now=100)
+    store.suppress_confirmations(now=101)
+    assert store.get(row['id'])['status'] == 'leased'
+    store.suppress_confirmations(now=221)
+    assert store.get(row['id'])['status'] == 'suppressed'

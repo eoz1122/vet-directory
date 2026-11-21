@@ -66,7 +66,7 @@ class SubmissionStore:
         finally:
             db.close()
 
-    def prepare(self, kind, key, payload, subject, body, reply_to):
+    def prepare(self, kind, key, payload, subject, body, reply_to, *, notification_enabled=True):
         """Commit the canonical payload and its pending notification together."""
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -78,11 +78,12 @@ class SubmissionStore:
             if pending_count >= MAX_PENDING_SUBMISSIONS:
                 raise sqlite3.OperationalError('Submission queue capacity reached')
             db.execute('''INSERT INTO submissions
-                (id, kind, dedupe_key, payload, subject, body, reply_to, created_at, projected)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                (id, kind, dedupe_key, payload, subject, body, reply_to, created_at, projected, status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(kind, dedupe_key) DO NOTHING''',
                 (uuid4().hex, kind, key, json.dumps(payload, ensure_ascii=False),
-                 subject, body, reply_to, time.time(), int(kind == 'contact')))
+                 subject, body, reply_to, time.time(), int(kind == 'contact'),
+                 'pending' if notification_enabled else 'suppressed'))
             return dict(db.execute(
                 'SELECT * FROM submissions WHERE kind = ? AND dedupe_key = ?',
                 (kind, key)).fetchone())
@@ -98,13 +99,21 @@ class SubmissionStore:
                 status = CASE WHEN ? AND status = 'pending' THEN 'suppressed' ELSE status END
                 WHERE id = ?''', (legacy_duplicate, submission_id))
 
+    def suppress_confirmations(self, *, now=None):
+        """Keep evidence, but never build or replay a switch-off mail backlog."""
+        now = time.time() if now is None else now
+        with self.connection() as db:
+            db.execute('''UPDATE submissions SET status = 'suppressed',
+                lease_token = NULL, lease_until = 0 WHERE kind = 'confirmation'
+                AND (status = 'pending' OR (status = 'leased' AND lease_until <= ?))''', (now,))
+
     def pending(self, limit, *, confirmations_enabled=True, now=None):
         now = time.time() if now is None else now
         with self.connection() as db:
             return [dict(row) for row in db.execute('''SELECT * FROM submissions
-                WHERE status IN ('pending', 'leased') AND next_attempt_at <= ?
+                WHERE (projected = 0 OR status IN ('pending', 'leased')) AND next_attempt_at <= ?
                 AND (status != 'leased' OR lease_until <= ?)
-                AND (? OR kind != 'confirmation')
+                AND (projected = 0 OR ? OR kind != 'confirmation')
                 ORDER BY created_at, id LIMIT ?''',
                 (now, now, confirmations_enabled, limit))]
 
@@ -113,6 +122,11 @@ class SubmissionStore:
         now = time.time() if now is None else now
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
+            # Only the last hour affects budgets. Keep a 24-hour safety margin,
+            # and bound cleanup work so legacy history cannot stall a request.
+            db.execute('''DELETE FROM notification_attempts WHERE rowid IN (
+                SELECT rowid FROM notification_attempts WHERE attempted_at <= ?
+                ORDER BY attempted_at LIMIT 1000)''', (now - 86400,))
             row = db.execute('SELECT * FROM submissions WHERE id = ?', (submission_id,)).fetchone()
             if (not row or not row['projected'] or row['status'] not in ('pending', 'leased')
                     or row['next_attempt_at'] > now
