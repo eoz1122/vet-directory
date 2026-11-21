@@ -270,8 +270,6 @@ def test_confirm_endpoint_rejects_invalid_id_before_side_effects(monkeypatch, ve
 
 def test_confirm_endpoint_requests_human_review_without_promotion(monkeypatch):
     sent_messages = []
-    monkeypatch.setattr(main, "append_confirmation", lambda *_args, **_kwargs: True)
-    monkeypatch.setattr(main, "reserve_confirmation_notification", lambda *_args, **_kwargs: True)
     monkeypatch.setattr(
         main,
         "send_email",
@@ -348,15 +346,6 @@ def test_append_confirmation_deduplicates_same_practice_for_the_day(tmp_path):
     assert len(path.read_text(encoding="utf-8").splitlines()) == 1
 
 
-def test_confirmation_notification_reservation_caps_burst(tmp_path, monkeypatch):
-    path = tmp_path / "confirmation-notifications.jsonl"
-    monkeypatch.setattr(main, "MAX_CONFIRMATION_EMAILS_PER_HOUR", 2)
-
-    assert main.reserve_confirmation_notification("Berlin-1", path) is True
-    assert main.reserve_confirmation_notification("Berlin-2", path) is True
-    assert main.reserve_confirmation_notification("Berlin-3", path) is False
-
-
 def test_valid_vet_id_manifest_matches_active_canonical_dataset():
     repository_root = Path(__file__).resolve().parents[2]
     vets = json.loads((repository_root / "web-app" / "src" / "data" / "vets.json").read_text(encoding="utf-8"))
@@ -411,10 +400,12 @@ def test_append_confirmation_writes_jsonl_line(tmp_path):
     assert len(rec["date"]) == 10 and rec["date"][4] == "-"  # ISO date YYYY-MM-DD
 
 
-def test_append_confirmation_never_raises_on_bad_path():
+def test_append_confirmation_never_raises_on_bad_path(tmp_path):
     from main import append_confirmation  # type: ignore
-    # Unwritable path must not raise - logging is best-effort, the request must succeed
-    append_confirmation({"vetId": "x", "vetName": "y", "vetCity": "z"}, path="/nonexistent-dir/f.jsonl")
+    parent_file = tmp_path / 'not-a-directory'
+    parent_file.write_text('fixture')
+    assert append_confirmation({"vetId": "x", "vetName": "y", "vetCity": "z"},
+                               path=parent_file / 'confirmations.jsonl') == 'failed'
 
 
 # --- Reverse proxy and outbound I/O resilience ---

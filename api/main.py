@@ -1,8 +1,8 @@
 import os
 import re
 import json
-import fcntl
 import hashlib
+import click
 from datetime import datetime, timezone
 import smtplib
 import logging
@@ -18,7 +18,8 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
 from werkzeug.middleware.proxy_fix import ProxyFix
-from submission_guard import notification_slot
+from submission_store import SubmissionStore
+from submission_logs import append_record
 
 # Load environment variables
 load_dotenv()
@@ -85,8 +86,7 @@ ALLOWED_NEWSLETTER_SOURCES = {"site_footer", "dog_food_guide"}
 VALID_VET_IDS_PATH = Path(__file__).with_name("valid_vet_ids.json")
 CANONICAL_VETS_PATH = Path(__file__).resolve().parents[1] / "web-app" / "src" / "data" / "vets.json"
 NEWSLETTER_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "newsletter_subscribers.jsonl")
-CONFIRMATION_NOTIFY_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "confirmation_notifications.jsonl")
-PUBLIC_NOTIFICATION_LOG = Path(__file__).with_name('public_notifications.jsonl')
+SUBMISSION_DB = Path(__file__).with_name('submissions.sqlite3')
 MAX_PUBLIC_EMAILS_PER_HOUR = int(os.getenv('MAX_PUBLIC_EMAILS_PER_HOUR', '10'))
 MAX_CONFIRMATION_EMAILS_PER_HOUR = int(os.getenv("MAX_CONFIRMATION_EMAILS_PER_HOUR", "5"))
 CONFIRMATION_EMAILS_ENABLED = os.getenv("CONFIRMATION_EMAILS_ENABLED", "true").strip().lower() in {
@@ -353,40 +353,35 @@ def send_email(subject: str, body: str, reply_to: str | None = None) -> None:
     msg.attach(MIMEText(body, "plain"))
 
     server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=SMTP_TIMEOUT_SECONDS)
-    server.starttls()
-    server.login(SMTP_USER, SMTP_PASS)
-    server.send_message(msg)
-    server.quit()
+    try:
+        server.starttls()
+        server.login(SMTP_USER, SMTP_PASS)
+        server.send_message(msg)
+    finally:
+        try:
+            server.quit()
+        except Exception:
+            # A failed QUIT after acceptance must not trigger duplicate delivery.
+            try:
+                server.close()
+            except Exception:
+                pass
 
 
 def append_newsletter_subscriber(sanitized: dict, path: str | Path | None = None) -> str:
     """Append a minimal, admin-managed opt-in record and avoid duplicate addresses."""
     target = Path(path or NEWSLETTER_LOG)
     try:
-        email = sanitized.get("email", "")
-        with target.open('a+', encoding='utf-8') as subscriber_file:
-            fcntl.flock(subscriber_file.fileno(), fcntl.LOCK_EX)
-            subscriber_file.seek(0)
-            for line in subscriber_file.read().splitlines():
-                try:
-                    if json.loads(line).get("email") == email:
-                        return 'duplicate'
-                except (TypeError, json.JSONDecodeError):
-                    continue
-
-            record = {
-                "date": datetime.now(timezone.utc).isoformat(),
-                "email": email,
-                "source": sanitized.get("source", ""),
-                "consent": True,
-            }
-            subscriber_file.seek(0, os.SEEK_END)
-            subscriber_file.write(json.dumps(record, ensure_ascii=False) + "\n")
-            subscriber_file.flush()
-            os.fsync(subscriber_file.fileno())
-        return 'created'
+        record = {
+            'date': sanitized.get('_date') or datetime.now(timezone.utc).isoformat(),
+            'email': sanitized.get('email', ''), 'source': sanitized.get('source', ''),
+            'consent': True,
+        }
+        if sanitized.get('submission_id'):
+            record['submission_id'] = sanitized['submission_id']
+        return append_record(target, record, ('email',))
     except Exception as error:
-        logger.error("Failed to append newsletter subscriber: %s", str(error))
+        logger.error("Failed to append newsletter subscriber: %s", type(error).__name__)
         return 'error'
 
 
@@ -422,7 +417,7 @@ def contact():
     """
 
     # Add optional vet submission details
-    if topic == "submit_vet" and sanitized.get("vetName"):
+    if topic in {"submit_vet", "vet_owner"}:
         email_body += f"""
     --- Vet Submission Details ---
     Practice: {sanitized['vetName']}
@@ -431,19 +426,11 @@ def contact():
     Website: {sanitized.get('vetWebsite', '')}
     """
 
-    try:
-        key = hashlib.sha256(json.dumps(sanitized, sort_keys=True).encode()).hexdigest()
-        with notification_slot(PUBLIC_NOTIFICATION_LOG, key, MAX_PUBLIC_EMAILS_PER_HOUR) as state:
-            if state == 'limited':
-                return jsonify({'error': 'Too many messages. Please try again later.'}), 429
-            if state == 'ready':
-                send_email(subject, email_body, reply_to=email)
-        logger.info("Contact submission accepted: topic=%s", topic)
-        return jsonify({"success": True, "message": "Email sent successfully"})
-    except Exception as e:
-        logger.error("Failed to send contact email: %s", str(e))
-        # Never leak internal error details to the client
-        return jsonify({"error": "Failed to send message. Please try again later."}), 500
+    key = hashlib.sha256(json.dumps(sanitized, sort_keys=True).encode()).hexdigest()
+    # Match the existing short-lived deduplication without suppressing future enquiries.
+    key += ':' + datetime.now(timezone.utc).strftime('%Y-%m-%dT%H')
+    return accept_submission('contact', key, sanitized, subject, email_body, email,
+                             'Message received. Thank you.')
 
 
 @app.route("/api/newsletter", methods=["POST"])
@@ -458,101 +445,112 @@ def newsletter():
 
     email = sanitized["email"]
     source = sanitized["source"]
-    logged = append_newsletter_subscriber(sanitized)
-    if logged == 'duplicate':
-        return jsonify({"success": True, "message": "Thanks for joining."})
-    email_sent = False
-    try:
-        key = hashlib.sha256(('newsletter:' + email).encode()).hexdigest()
-        with notification_slot(PUBLIC_NOTIFICATION_LOG, key, MAX_PUBLIC_EMAILS_PER_HOUR) as state:
-            if state == 'ready':
-                send_email(
-                    '[ESG] NEWSLETTER SIGNUP',
-                    f'Periodic-update opt-in\nEmail: {email}\nSource: {source}\nConsent: explicit opt-in\n',
-                    reply_to=email,
-                )
-                email_sent = True
-        logger.info("Newsletter signup received: source=%s", source)
-    except Exception as error:
-        logger.error("Failed to notify newsletter signup: %s", str(error))
-
-    if logged == 'created' or email_sent:
-        return jsonify({"success": True, "message": "Thanks for joining."})
-    return jsonify({"error": "Could not record signup. Please try again later."}), 500
+    key = hashlib.sha256(email.encode()).hexdigest()
+    return accept_submission(
+        'newsletter', key, {**sanitized, 'consent': True}, '[ESG] NEWSLETTER SIGNUP',
+        f'Periodic-update opt-in\nEmail: {email}\nSource: {source}\nConsent: explicit opt-in\n',
+        email, 'Thanks for joining.')
 
 
-# Machine-readable confirmation log: the source of truth swept weekly into
-# vets.json (the email below is only a human notification). Lives in the api/
-# directory (systemd ReadWritePaths) and is untracked, so git resets keep it.
+# Compatibility projection for manual human review. SQLite retains the canonical
+# pending evidence even if the projection is consumed by a maintenance workflow.
 CONFIRMATIONS_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "confirmations.jsonl")
 
 
-def append_confirmation(sanitized: dict, path: str | Path = CONFIRMATIONS_LOG) -> str:
+def append_confirmation(sanitized: dict, path: str | Path | None = None) -> str:
     """Append one confirmation, deduplicating the same practice for one UTC day."""
-    target = Path(path)
+    target = Path(path or CONFIRMATIONS_LOG)
     try:
         record = {
-            "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "date": sanitized.get('_date') or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
             "vetId": sanitized.get("vetId", ""),
             "vetName": sanitized.get("vetName", ""),
             "vetCity": sanitized.get("vetCity", ""),
         }
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with target.open("a+", encoding="utf-8") as f:
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
-            f.seek(0)
-            for line in f:
-                try:
-                    previous = json.loads(line)
-                except (TypeError, json.JSONDecodeError):
-                    continue
-                if previous.get("date") == record["date"] and previous.get("vetId") == record["vetId"]:
-                    return "duplicate"
-            f.seek(0, os.SEEK_END)
-            f.write(json.dumps(record, ensure_ascii=False) + "\n")
-            f.flush()
-            os.fsync(f.fileno())
-            return "created"
+        if sanitized.get('submission_id'):
+            record['submission_id'] = sanitized['submission_id']
+        return append_record(target, record, ('date', 'vetId'))
     except Exception as e:
-        logger.error("Failed to append confirmation log: %s", str(e))
+        logger.error("Failed to append confirmation log: %s", type(e).__name__)
         return "failed"
 
 
-def reserve_confirmation_notification(vet_id: str, path: str | Path = CONFIRMATION_NOTIFY_LOG) -> bool:
-    """Reserve a bounded confirmation email slot without leaking raw client data."""
-    target = Path(path)
-    now = datetime.now(timezone.utc)
-    try:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with target.open("a+", encoding="utf-8") as f:
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
-            f.seek(0)
-            recent: list[dict] = []
-            for line in f:
-                try:
-                    record = json.loads(line)
-                    timestamp = datetime.fromisoformat(record.get("timestamp", ""))
-                except (TypeError, ValueError, json.JSONDecodeError):
-                    continue
-                if (now - timestamp).total_seconds() < 86400:
-                    recent.append(record)
-            if any(record.get("vetId") == vet_id for record in recent):
-                return False
-            hourly_count = sum(
-                (now - datetime.fromisoformat(record["timestamp"])).total_seconds() < 3600
-                for record in recent
-            )
-            if hourly_count >= MAX_CONFIRMATION_EMAILS_PER_HOUR:
-                logger.warning("Confirmation email budget exhausted; suppressing vet=%s", vet_id)
-                return False
-            f.seek(0, os.SEEK_END)
-            f.write(json.dumps({"timestamp": now.isoformat(), "vetId": vet_id}) + "\n")
-            f.flush()
-            os.fsync(f.fileno())
-            return True
-    except Exception as e:
-        logger.error("Failed to reserve confirmation email notification: %s", str(e))
+def project_submission(store: SubmissionStore, row: dict) -> bool:
+    """Finish restart-safe JSONL compatibility output before notifying humans."""
+    if row['projected']:
+        return True
+    payload = json.loads(row['payload'])
+    payload['submission_id'] = row['id']
+    created = datetime.fromtimestamp(row['created_at'], timezone.utc)
+    if row['kind'] == 'newsletter':
+        payload['_date'] = created.isoformat()
+        result = append_newsletter_subscriber(payload)
+    else:
+        payload['_date'] = created.strftime('%Y-%m-%d')
+        result = append_confirmation(payload)
+    if result not in ('created', 'duplicate', 'legacy_duplicate'):
         return False
+    store.mark_projected(row['id'], legacy_duplicate=result == 'legacy_duplicate')
+    return True
+
+
+def deliver_notification(store: SubmissionStore, row: dict) -> None:
+    if row['kind'] == 'confirmation' and not CONFIRMATION_EMAILS_ENABLED:
+        return
+    limit = MAX_CONFIRMATION_EMAILS_PER_HOUR if row['kind'] == 'confirmation' else MAX_PUBLIC_EMAILS_PER_HOUR
+    claim = store.claim(row['id'], hourly_limit=limit,
+                        lease_seconds=max(120, SMTP_TIMEOUT_SECONDS * 6))
+    if claim is None:
+        return
+    try:
+        if claim['reply_to']:
+            send_email(claim['subject'], claim['body'], reply_to=claim['reply_to'])
+        else:
+            send_email(claim['subject'], claim['body'])
+    except Exception as error:
+        store.fail(claim['id'], claim['lease_token'])
+        logger.warning('Notification deferred: id=%s error=%s', claim['id'], type(error).__name__)
+        return
+    if not store.finish(claim['id'], claim['lease_token']):
+        logger.error('Notification completion lease lost: id=%s', claim['id'])
+
+
+def accept_submission(kind, key, payload, subject, body, reply_to, success_message):
+    store = SubmissionStore(SUBMISSION_DB)
+    try:
+        row = store.prepare(kind, key, payload, subject, body, reply_to)
+        if not project_submission(store, row):
+            raise OSError('Compatibility projection unavailable')
+    except Exception as error:
+        logger.error('Submission storage unavailable: kind=%s error=%s', kind, type(error).__name__)
+        return jsonify({'error': 'Could not record your submission. Please try again later.'}), 503
+    try:
+        deliver_notification(store, row)
+    except Exception as error:
+        # The canonical record is committed; a later worker can recover its lease.
+        logger.error('Notification pending recovery: id=%s error=%s', row['id'], type(error).__name__)
+    return jsonify({'success': True, 'message': success_message})
+
+
+def drain_notifications(limit=10):
+    store = SubmissionStore(SUBMISSION_DB)
+    for row in store.pending(limit, confirmations_enabled=CONFIRMATION_EMAILS_ENABLED):
+        try:
+            if project_submission(store, row):
+                deliver_notification(store, row)
+        except Exception as error:
+            logger.error('Notification retry deferred: id=%s error=%s', row['id'], type(error).__name__)
+    return store.counts()
+
+
+@app.cli.command('retry-notifications')
+@click.option('--limit', type=click.IntRange(1, 100), default=10, show_default=True)
+def retry_notifications(limit):
+    """Retry a bounded batch; report counts only, never private submission data."""
+    try:
+        click.echo(json.dumps(drain_notifications(limit), sort_keys=True))
+    except Exception as error:
+        raise click.ClickException('Notification storage unavailable.') from error
 
 
 @app.route("/api/confirm-vet", methods=["POST"])
@@ -582,24 +580,9 @@ def confirm_vet():
     Pending human review: preserve this as untrusted community evidence.
     Do not change community_status, verification status, or last_scanned automatically.
     """
-    logged = append_confirmation(sanitized)
-    recorded = logged in ("created", "duplicate", True)
-
-    email_sent = False
-    if not CONFIRMATION_EMAILS_ENABLED:
-        logger.info("Confirm-vet email kill switch active; notification suppressed for vet=%s", sanitized["vetId"])
-    elif logged in ("created", True) and reserve_confirmation_notification(sanitized["vetId"]):
-        try:
-            send_email(subject, email_body)
-            email_sent = True
-            logger.info("Confirm-vet email sent: vet=%s id=%s", sanitized["vetName"], sanitized["vetId"])
-        except Exception as e:
-            # Notification only - the JSONL log above is the record of truth.
-            logger.error("Failed to send confirm-vet email: %s", str(e))
-
-    if recorded or email_sent:
-        return jsonify({"success": True, "message": "Thanks for confirming!"})
-    return jsonify({"error": "Could not record confirmation. Please try again later."}), 500
+    key = sanitized['vetId'] + ':' + datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    return accept_submission('confirmation', key, sanitized, subject, email_body, None,
+                             'Thanks for confirming!')
 
 
 @app.route("/api/csp-report", methods=["POST"])

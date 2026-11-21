@@ -1,0 +1,19 @@
+[Unit]
+Description=Retry a bounded batch of directory notification emails
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=englishspeaking
+Group=www-data
+WorkingDirectory=/home/englishspeaking/englishspeakinggermany.online/api
+EnvironmentFile=/home/englishspeaking/englishspeakinggermany.online/api/.env
+ExecStart=/home/englishspeaking/englishspeakinggermany.online/api/venv/bin/flask --app main retry-notifications --limit 10
+TimeoutStartSec=5min
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/englishspeaking/englishspeakinggermany.online/api
+PrivateTmp=true
+
