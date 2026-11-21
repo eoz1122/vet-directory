@@ -95,9 +95,15 @@ class SubmissionStore:
 
     def mark_projected(self, submission_id, *, legacy_duplicate=False):
         with self.connection() as db:
-            db.execute('''UPDATE submissions SET projected = 1,
+            db.execute('''UPDATE submissions SET projected = 1, next_attempt_at = 0,
                 status = CASE WHEN ? AND status = 'pending' THEN 'suppressed' ELSE status END
                 WHERE id = ?''', (legacy_duplicate, submission_id))
+
+    def defer_projection(self, submission_id, *, now=None):
+        now = time.time() if now is None else now
+        with self.connection() as db:
+            db.execute('''UPDATE submissions SET next_attempt_at = ?
+                WHERE id = ? AND projected = 0''', (now + 600, submission_id))
 
     def suppress_confirmations(self, *, now=None):
         """Keep evidence, but never build or replay a switch-off mail backlog."""
@@ -114,7 +120,7 @@ class SubmissionStore:
                 WHERE (projected = 0 OR status IN ('pending', 'leased')) AND next_attempt_at <= ?
                 AND (status != 'leased' OR lease_until <= ?)
                 AND (projected = 0 OR ? OR kind != 'confirmation')
-                ORDER BY created_at, id LIMIT ?''',
+                ORDER BY next_attempt_at, created_at, id LIMIT ?''',
                 (now, now, confirmations_enabled, limit))]
 
     def claim(self, submission_id, *, hourly_limit, lease_seconds=120, now=None):

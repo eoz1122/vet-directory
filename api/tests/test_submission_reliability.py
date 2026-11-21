@@ -149,6 +149,24 @@ def test_disabled_confirmation_can_repair_its_projection_without_email(monkeypat
     assert sent == []
 
 
+def test_broken_projection_cannot_starve_other_forms_notification_retries(monkeypatch):
+    monkeypatch.setattr(main, 'CONFIRMATION_EMAILS_ENABLED', False)
+    monkeypatch.setattr(main, 'append_confirmation', lambda *a, **kw: 'failed')
+    client = main.app.test_client()
+    for payload in (CONFIRMATION, {'vetId': 'Internal-4', 'vetName': 'Tierklinik Ismaning', 'vetCity': 'Ismaning'}):
+        assert client.post('/api/confirm-vet', json=payload, headers=ORIGIN).status_code == 503
+    monkeypatch.setattr(main, 'send_email', fail_mail)
+    assert client.post('/api/contact', json=OWNER).status_code == 200
+    with sqlite3.connect(main.SUBMISSION_DB) as db:
+        db.execute('UPDATE submissions SET next_attempt_at = 0')
+    sent = []
+    monkeypatch.setattr(main, 'send_email', lambda *a, **kw: sent.append(a))
+    main.drain_notifications(limit=2)
+    main.drain_notifications(limit=2)
+    assert len(sent) == 1
+    assert next(row for row in stored(main) if row['kind'] == 'contact')['status'] == 'sent'
+
+
 def test_cli_retry_is_bounded_and_does_not_print_private_payloads(monkeypatch):
     monkeypatch.setattr(main, 'send_email', fail_mail)
     main.app.test_client().post('/api/contact', json=OWNER)

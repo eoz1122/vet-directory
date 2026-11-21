@@ -2231,3 +2231,13 @@ Never restore the source-root exposure as a rollback strategy.
 **Verification:** Observed failing tests for switch-off queue exhaustion, existing-backlog recovery, projection repair, stale-lease suppression, receipt retention and CLI dry-run before the corresponding fixes. The final backend/deployment/maintenance suite passes 134 tests. The unchanged frontend retains the prior green 558-test, lint and TypeScript evidence. A focused independent re-review of this P1 correction follows; no deployment, remote service operation or real email delivery has occurred.
 
 **Rollback:** Preserve all submission data and retain the confirmation kill switch. Restore the prior local implementation only for diagnosis, since dad7b58 contains the reviewed queue-exhaustion issue. Use the original baseline and private-data backup/reconciliation procedure above if a complete rollback is required.
+
+## 2026-11-22T00:04:00+01:00 - Isolate projection failures from healthy notification retries
+
+**Context:** The focused independent review cleared b416ae3. An additional bounded regression then reproduced an H3 recovery failure: a batch full of old, persistently failing JSONL projections was selected again every run, permanently preventing later healthy contact notifications from being retried.
+
+**Decision:** Defer failed projection attempts for ten minutes and select due work by next-attempt time before creation time. Reset the due time when projection succeeds, and do not consume any SMTP budget for projection failures. This preserves the bounded worker batch without allowing a broken review-output file to block unrelated forms indefinitely.
+
+**Verification:** Observed the cross-form starvation test fail, then pass after the correction. The complete backend/deployment/maintenance suite passes 135 tests. No frontend bytes changed, so the existing 558-test/lint/TypeScript evidence remains applicable. This is a local high-impact reliability correction; a narrowly scoped exact-head review follows. No deployment or real email was performed.
+
+**Rollback:** Preserve private submission data. Reverting only this correction restores the known cross-form retry starvation, so prefer correcting the affected JSONL output or worker issue rather than rolling back the isolation behavior.

@@ -32,6 +32,9 @@ record. An incomplete legacy JSONL tail requires manual repair; it is not delete
 - SQLite leases prevent concurrent Gunicorn/worker delivery of the same record.
 - SMTP is outside the database transaction, so slow mail does not block new saves.
 - Retry delays are 60, 120, 240 and 480 seconds, with at most five SMTP attempts.
+- Failed JSONL projection attempts are deferred for ten minutes. Due work is
+  ordered by its next-attempt timestamp so broken projections cannot permanently
+  starve later healthy notifications. Projection failures consume no SMTP budget.
 - A crashed worker's lease becomes available after at least 120 seconds.
 - After five failures the record remains `failed` for human investigation.
 - At most 500 pending/leased submissions are admitted at once. Existing retries

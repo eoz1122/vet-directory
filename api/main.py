@@ -543,7 +543,11 @@ def drain_notifications(limit=10):
         try:
             if project_submission(store, row):
                 deliver_notification(store, row)
+            else:
+                store.defer_projection(row['id'])
         except Exception as error:
+            if not row['projected']:
+                store.defer_projection(row['id'])
             logger.error('Notification retry deferred: id=%s error=%s', row['id'], type(error).__name__)
     return store.counts()
 
