@@ -172,4 +172,32 @@ describe('PlaceAutocomplete accessibility', () => {
             expect(onPlaceSelect).toHaveBeenCalledWith(null, '');
         } finally { Object.defineProperty(navigator, 'geolocation', { configurable: true, value: previous }); }
     });
+
+    it('uses the latest callback when GPS resolves after a filter update', () => {
+        let success!: PositionCallback;
+        const previous = navigator.geolocation;
+        Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition: (callback: PositionCallback) => { success = callback; } } });
+        try {
+            const first = vi.fn();
+            const latest = vi.fn();
+            const { rerender } = render(<PlaceAutocomplete onPlaceSelect={first} />);
+            fireEvent.click(screen.getByRole('button', { name: 'Use my current location' }));
+            rerender(<PlaceAutocomplete onPlaceSelect={latest} />);
+            act(() => success({ coords: { latitude: 52.52, longitude: 13.4 } } as GeolocationPosition));
+            expect(first).not.toHaveBeenCalled();
+            expect(latest).toHaveBeenCalledWith({ lat: 52.52, lng: 13.4 }, 'Current location');
+        } finally { Object.defineProperty(navigator, 'geolocation', { configurable: true, value: previous }); }
+    });
+
+    it('keeps a typed draft when the Places library finishes loading', async () => {
+        const callback = vi.fn();
+        const { rerender } = render(<PlaceAutocomplete onPlaceSelect={callback} />);
+        fireEvent.change(screen.getByRole('textbox', { name: 'Search by location' }), { target: { value: '10115' } });
+        const widget = document.createElement('div') as HTMLDivElement & { value: string };
+        const library = { PlaceAutocompleteElement: vi.fn(function () { return widget; }) };
+        mapsLibraryMock.mockImplementation((name: string) => name === 'places' ? library : null);
+        rerender(<PlaceAutocomplete onPlaceSelect={callback} />);
+        await waitFor(() => expect(library.PlaceAutocompleteElement).toHaveBeenCalledOnce());
+        expect(widget.value).toBe('10115');
+    });
 });

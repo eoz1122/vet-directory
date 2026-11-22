@@ -2255,3 +2255,13 @@ Never restore the source-root exposure as a rollback strategy.
 **Scope and rollback:** No listing evidence, backend submission logic, credentials, dependencies or production configuration changed. Ali's pre-existing dirty web-app/src/data/vets.json remains byte-identical (7bf308af1795fcba9dcb26f48460243d4909c5bb). Revert this frontend feature commit and rebuild to return to local baseline 877e3d370926ed811707be2da00c680d1073d64d, retaining the H1-H3 fixes and preserving that unrelated catalog edit. Hydration/startup architecture, map camera synchronization and the remaining audit backlog are separate work.
 
 **API reference:** https://developers.google.com/maps/documentation/javascript/reference/places-widget
+
+## 2026-11-23T00:48:00+01:00 - Preserve current filters and drafts through asynchronous location handoffs
+
+**Context:** The independent reviewer of 6b7d772 identified a P1 stale GPS closure that could overwrite a newer URL filter, a P2 draft loss when Places/provider loading replaced the input, and a P2 mismatch between bounded displayed city searches and unbounded URL writes.
+
+**Decision:** Resolve GPS through the current callback reference, not the callback captured when permission was requested. Keep unapplied drafts in the homepage keyed to their applied-location/reset context so they survive the mobile provider subtree handoff, and initialize the Places widget from the latest draft rather than only the last committed URL value. Other filter changes preserve that draft; location changes and explicit reset invalidate it. Bound search/location URL writes and city inputs to 200 characters, including synthetic paste events.
+
+**Verification:** Five focused regression cases were observed failing before these corrections, then all passed: current GPS callback, library-load draft preservation, mobile provider-handoff draft preservation, central URL write bounds and city input/URL bounds. The full frontend suite now passes 583 tests in 103 files, with lint, TypeScript and the production bundle green. Backend code is unchanged from the 135-test green check. Final static regeneration and a focused re-review of the P1 correction follow this checkpoint. No deployment, real GPS permission request, form submission or email delivery occurred.
+
+**Rollback:** Revert the frontend feature batch to 877e3d370926ed811707be2da00c680d1073d64d if needed. Do not return to 6b7d772 as a production workaround because it contains the reviewed filter-loss bug. Preserve the H1-H3 changes and Ali's unrelated catalog edit.

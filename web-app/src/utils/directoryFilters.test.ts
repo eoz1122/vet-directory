@@ -30,4 +30,9 @@ describe('directory URL filters', () => {
         expect(matchDirectoryLocation(vet, 'prenzlauer berg')).toBe(true);
         expect(matchDirectoryLocation(vet, 'not-a-place')).toBe(false);
     });
+    it('bounds written search text as well as parsed values', () => {
+        const params = patchDirectoryParams(new URLSearchParams(), { s: 'x'.repeat(10000), where: 'y'.repeat(10000) });
+        expect(params.get('s')).toHaveLength(200);
+        expect(params.get('where')).toHaveLength(200);
+    });
 });

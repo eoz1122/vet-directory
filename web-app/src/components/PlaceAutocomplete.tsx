@@ -7,6 +7,8 @@ interface Props {
     onTextSearch?: (text: string) => void;
     value?: string;
     apiError?: boolean;
+    draftValue?: string;
+    onDraftChange?: (text: string) => void;
 }
 interface PlaceWidget extends HTMLElement { description: string; placeholder: string; value: string }
 interface PlacesLibrary { PlaceAutocompleteElement: new (options: { includedRegionCodes: string[] }) => PlaceWidget }
@@ -18,16 +20,16 @@ interface SelectionEvent extends Event {
 }
 
 function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | null }) {
-    const { value = '', onPlaceSelect, onTextSearch } = props;
+    const { value = '', onPlaceSelect, onTextSearch, draftValue, onDraftChange } = props;
     const [edit, setEdit] = useState({ source: value, draft: value });
-    const inputValue = edit.source === value ? edit.draft : value;
+    const inputValue = draftValue ?? (edit.source === value ? edit.draft : value);
     const [error, setError] = useState<string | null>(null);
     const [sdkFailed, setSdkFailed] = useState(false);
     const [busy, setBusy] = useState(false);
     const host = useRef<HTMLDivElement>(null);
     const input = useRef<HTMLInputElement>(null);
     const widget = useRef<PlaceWidget | null>(null);
-    const callbacks = useRef({ onPlaceSelect, onTextSearch, value });
+    const callbacks = useRef({ onPlaceSelect, onTextSearch, value, inputValue, onDraftChange });
     const generation = useRef(0);
     const selectionPending = useRef<number | null>(null);
     const gpsRequest = useRef<number | null>(null);
@@ -36,7 +38,7 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
     const enterTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const useWidget = Boolean(places && !sdkFailed);
 
-    useEffect(() => { callbacks.current = { onPlaceSelect, onTextSearch, value }; }, [onPlaceSelect, onTextSearch, value]);
+    useEffect(() => { callbacks.current = { onPlaceSelect, onTextSearch, value, inputValue, onDraftChange }; }, [onPlaceSelect, onTextSearch, value, inputValue, onDraftChange]);
     useEffect(() => {
         generation.current++;
         if (widget.current && widget.current.value !== value) widget.current.value = value;
@@ -54,8 +56,9 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
         element.description = 'Search by location';
         element.placeholder = 'Search by city, zip, or street...';
         element.setAttribute('aria-label', 'Search by location');
+        element.setAttribute('maxlength', '200');
         element.className = 'w-full';
-        element.value = callbacks.current.value;
+        element.value = callbacks.current.inputValue;
         host.current.replaceChildren(element);
         widget.current = element;
         const handleInput = () => {
@@ -63,6 +66,7 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
             selectionPending.current = null;
             gpsRequest.current = null; setBusy(false);
             setEdit({ source: callbacks.current.value, draft: element.value ?? '' });
+            callbacks.current.onDraftChange?.((element.value ?? '').slice(0, 200));
             setError(null);
         };
         const handleSelection = async (event: Event) => {
@@ -135,6 +139,7 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
         selectionPending.current = null;
         gpsRequest.current = null; setBusy(false);
         setEdit({ source: value, draft: '' });
+        onDraftChange?.('');
         setError(null);
         if (widget.current) { widget.current.value = ''; widget.current.focus(); }
         else input.current?.focus();
@@ -151,8 +156,8 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
             gpsRequest.current = null;
             setBusy(false);
             if (request !== generation.current) return;
-            setEdit({ source: value, draft: 'Current location' });
-            onPlaceSelect({ lat: position.coords.latitude, lng: position.coords.longitude }, 'Current location');
+            setEdit({ source: callbacks.current.value, draft: 'Current location' });
+            callbacks.current.onPlaceSelect({ lat: position.coords.latitude, lng: position.coords.longitude }, 'Current location');
         }, () => {
             if (!live.current || gpsRequest.current !== request) return;
             gpsRequest.current = null;
@@ -167,7 +172,7 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
                 {useWidget ? <div ref={host} className="min-h-12 w-full" /> : <input
                     ref={input} type="text" aria-label="Search by location" maxLength={200} value={inputValue}
                     placeholder="City, district or postal code"
-                    onChange={event => { generation.current++; gpsRequest.current = null; setBusy(false); setEdit({ source: value, draft: event.target.value }); }}
+                    onChange={event => { generation.current++; gpsRequest.current = null; setBusy(false); setEdit({ source: value, draft: event.target.value }); onDraftChange?.(event.target.value.slice(0, 200)); }}
                     className="min-h-12 w-full rounded-xl bg-white px-3 text-sm text-primary" />}
             </div>
             <button type="submit" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>

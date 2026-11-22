@@ -26,4 +26,11 @@ describe('city filter navigation', () => {
         expect(screen.getByText('Hamburg Practice')).toBeTruthy();
         expect((screen.getByLabelText('Filter by district') as HTMLSelectElement).value).toBe('all');
     });
+    it('bounds a pasted city search consistently in the URL and input', () => {
+        render(<MemoryRouter><Query /><CityVetFinder city="Berlin" vets={[vet('Berlin', 'Mitte')]} /></MemoryRouter>);
+        fireEvent.change(screen.getByRole('searchbox', { name: 'Search Berlin vets' }), { target: { value: 'x'.repeat(10000) } });
+        const params = new URLSearchParams(screen.getByLabelText('Query').textContent!);
+        expect(params.get('s')).toHaveLength(200);
+        expect((screen.getByRole('searchbox', { name: 'Search Berlin vets' }) as HTMLInputElement).value).toHaveLength(200);
+    });
 });

@@ -70,9 +70,13 @@ const Home: React.FC = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const filters = readDirectoryFilters(searchParams, filterableCityNames);
     const [searchResetVersion, setSearchResetVersion] = useState(0);
+    const [locationDraftState, setLocationDraftState] = useState<{ context: string; text: string } | null>(null);
     const { city: selectedCity, search: searchTerm, verified: showVerifiedOnly,
         mobile: showMobileOnly, emergency: showEmergencyOnly, location: userLocation,
         radius: searchRadius, where: locationText } = filters;
+    const appliedLocationText = locationText || (userLocation ? 'Selected location' : selectedCity === 'All' ? '' : selectedCity);
+    const draftContext = JSON.stringify([selectedCity, locationText, userLocation?.lat, userLocation?.lng, searchResetVersion]);
+    const locationDraft = locationDraftState?.context === draftContext ? locationDraftState.text : appliedLocationText;
     const updateFilters = (patch: DirectoryPatch, replace = false) =>
         setSearchParams(patchDirectoryParams(searchParams, patch), { replace, preventScrollReset: true });
     const resetFilters = () => {
@@ -139,11 +143,13 @@ const Home: React.FC = () => {
 
     // Event Handlers
     const handlePlaceSelect = (location: { lat: number; lng: number } | null, address = '') => {
+        setLocationDraftState(null);
         setSelectedVet(null);
         updateFilters({ city: null, where: address, lat: location?.lat.toFixed(3) ?? null,
             lng: location?.lng.toFixed(3) ?? null, radius: location ? 25 : null });
     };
     const handleTextSearch = (text: string) => {
+        setLocationDraftState(null);
         const city = resolveDirectoryCity(text, filterableCityNames);
         setSelectedVet(null);
         updateFilters({ city, where: city ? null : text.trim().slice(0, 200), lat: null, lng: null, radius: null });
@@ -268,7 +274,9 @@ const Home: React.FC = () => {
                             }}
                             userLocation={userLocation}
                             setUserLocation={() => handlePlaceSelect(null)}
-                            locationText={locationText || (userLocation ? 'Selected location' : selectedCity === 'All' ? '' : selectedCity)}
+                            locationText={appliedLocationText}
+                            locationDraft={locationDraft}
+                            onLocationDraftChange={text => setLocationDraftState({ context: draftContext, text: text.slice(0, 200) })}
                             searchResetVersion={searchResetVersion}
                             onTextSearch={handleTextSearch}
                             searchRadius={searchRadius}

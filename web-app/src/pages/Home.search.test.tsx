@@ -3,13 +3,19 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Home from './Home';
+import { useState, type ReactNode } from 'react';
 
 vi.mock('../data/vets.json', () => ({ default: [
     { id: 'one', practice_name: 'Berlin Practice', city: 'Berlin', district: 'Mitte', address: 'Example 1, 10115 Berlin', coordinates: { lat: 52.52, lng: 13.405 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [], last_scanned: '2026-01-01' } },
     { id: 'two', practice_name: 'Hamburg Practice', city: 'Hamburg', district: 'Altona', address: 'Example 2, 22765 Hamburg', coordinates: { lat: 53.55, lng: 9.93 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [], last_scanned: '2026-01-01' } },
     { id: 'three', practice_name: 'Pending evidence practice', city: 'Berlin', district: 'Mitte', address: 'Example 3', coordinates: { lat: 52.53, lng: 13.4 }, contact: {}, community_status: 'Pending', verification: { status: 'Pending', english_signals: [], last_scanned: '' } },
 ] }));
-vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: false, desktopMapVisible: false, enableMaps: vi.fn() }) }));
+vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => {
+    const [mapsEnabled, setMapsEnabled] = useState(false);
+    return { mapsEnabled, desktopMapVisible: false, enableMaps: () => setMapsEnabled(true) };
+} }));
+vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children }: { children: ReactNode }) => <>{children}</> }));
+vi.mock('@vis.gl/react-google-maps', () => ({ useMapsLibrary: () => null }));
 vi.mock('../components/Footer', () => ({ default: () => null }));
 vi.mock('../components/vet/VetCard', () => ({ VetCard: ({ vet }: { vet: { practice_name: string } }) => <article>{vet.practice_name}</article> }));
 
@@ -61,5 +67,12 @@ describe('homepage URL and search recovery', () => {
         fireEvent.change(input, { target: { value: 'unapplied draft' } });
         fireEvent.click(screen.getByRole('button', { name: 'Clear all filters' }));
         await waitFor(() => expect((screen.getByRole('textbox', { name: 'Search by location' }) as HTMLInputElement).value).toBe(''));
+    });
+    it('keeps an unapplied postal draft through the mobile Maps activation handoff', async () => {
+        show();
+        fireEvent.change(screen.getByRole('textbox', { name: 'Search by location' }), { target: { value: '22765' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Activate location search' }));
+        await screen.findByRole('button', { name: 'Use my current location' });
+        expect((screen.getByRole('textbox', { name: 'Search by location' }) as HTMLInputElement).value).toBe('22765');
     });
 });

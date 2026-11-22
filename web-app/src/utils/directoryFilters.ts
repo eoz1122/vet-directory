@@ -41,7 +41,7 @@ export function patchDirectoryParams(params: URLSearchParams, patch: DirectoryPa
     }
     Object.entries(patch).forEach(([key, value]) => {
         if (value === null || value === '') next.delete(key);
-        else next.set(key, String(value));
+        else next.set(key, ['s', 'q', 'where'].includes(key) ? String(value).slice(0, 200) : String(value));
     });
     return next;
 }

@@ -40,7 +40,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
     const update = (patch: DirectoryPatch, replace = false) =>
         setParams(patchDirectoryParams(params, patch), { replace, preventScrollReset: true });
     const searchTerm = (params.get('s') ?? params.get('q') ?? '').slice(0, 200);
-    const setSearchTerm = (text: string) => update({ s: text }, true);
+    const setSearchTerm = (text: string) => update({ s: text.slice(0, 200) }, true);
     const evidenceValues: EvidenceFilter[] = ['all', 'official_website', 'government_source', 'practice_confirmed', 'community'];
     const evidence = evidenceValues.includes(params.get('evidence') as EvidenceFilter) ? params.get('evidence') as EvidenceFilter : 'all';
     const setEvidence = (value: EvidenceFilter) => update({ evidence: value === 'all' ? null : value });
@@ -117,6 +117,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                         </span>
                         <input
                             type="search"
+                            maxLength={200}
                             aria-label={`Search ${city} vets`}
                             value={searchTerm}
                             onChange={(event) => setSearchTerm(event.target.value)}

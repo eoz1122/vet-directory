@@ -28,6 +28,8 @@ interface VetFiltersProps {
     locationText?: string;
     onTextSearch?: (text: string) => void;
     searchResetVersion?: number;
+    locationDraft?: string;
+    onLocationDraftChange?: (text: string) => void;
 }
 
 export const VetFilters: React.FC<VetFiltersProps> = ({
@@ -47,6 +49,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     locationText = '',
     onTextSearch,
     searchResetVersion = 0,
+    locationDraft,
+    onLocationDraftChange,
 }) => {
     const [showRefine, setShowRefine] = useState(false);
     // Dynamic city list derived from data
@@ -79,7 +83,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 <div className="group/search relative z-50">
                     {mapsEnabled ? (
                         <Suspense fallback={<div className="w-full rounded-xl bg-white border border-primary/10 px-4 py-3 text-sm font-medium text-primary/70">Loading location search...</div>}>
-                            <PlaceAutocomplete key={searchResetVersion} onPlaceSelect={onPlaceSelect} onTextSearch={onTextSearch} value={locationText} apiError={mapApiError} />
+                            <PlaceAutocomplete key={searchResetVersion} onPlaceSelect={onPlaceSelect} onTextSearch={onTextSearch} value={locationText} draftValue={locationDraft} onDraftChange={onLocationDraftChange} apiError={mapApiError} />
                         </Suspense>
                     ) : (
                         <>
@@ -88,7 +92,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                             const text = new FormData(event.currentTarget).get('location')?.toString() ?? '';
                             onTextSearch?.(text);
                         }} className="flex gap-2">
-                            <input key={`${locationText}:${searchResetVersion}`} name="location" type="text" aria-label="Search by location" defaultValue={locationText} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
+                            <input key={`${locationText}:${searchResetVersion}`} name="location" type="text" aria-label="Search by location" defaultValue={locationDraft === undefined ? locationText : undefined} value={locationDraft} onChange={event => onLocationDraftChange?.(event.target.value)} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
                             <button type="submit" className="min-h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
                         </form>
                         <button
