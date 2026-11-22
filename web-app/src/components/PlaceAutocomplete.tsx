@@ -102,8 +102,8 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
             const request = generation.current;
             enterTimer.current = setTimeout(() => {
                 if (selectionPending.current !== null || request !== generation.current) return;
-                const text = element.value.trim().slice(0, 200);
                 const cb = callbacks.current;
+                const text = (element.value || cb.inputValue).trim().slice(0, 200);
                 if (cb.onTextSearch) cb.onTextSearch(text);
                 else cb.onPlaceSelect(null, text);
             }, 0);
@@ -130,7 +130,7 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
         gpsRequest.current = null; setBusy(false);
         clearTimeout(enterTimer.current);
         setError(null);
-        const text = (widget.current?.value ?? inputValue).trim().slice(0, 200);
+        const text = (widget.current?.value || inputValue).trim().slice(0, 200);
         if (onTextSearch) onTextSearch(text);
         else onPlaceSelect(null, text);
     };
@@ -179,10 +179,11 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
             <button type="button" onClick={currentLocation} aria-label="Use my current location" aria-disabled={busy} aria-busy={busy} className="min-h-11 min-w-11 rounded-xl bg-white text-primary border border-primary/15"><span aria-hidden="true">{busy ? '…' : '◎'}</span></button>
         </form>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="text-xs text-primary/80">Press Search to apply typed text, or choose a Google suggestion.</p>
+            <p className="text-xs text-primary/80">{useWidget ? 'Press Search to apply typed text, or choose a Google suggestion.' : 'Search cities, districts and postal codes in the directory.'}</p>
+            {useWidget && <button type="button" onClick={() => setSdkFailed(true)} className="min-h-11 text-xs font-bold underline text-primary">Use directory text search</button>}
             {inputValue && <button type="button" onClick={clear} aria-label="Clear location search" className="min-h-11 min-w-11 text-xs font-bold underline text-primary">Clear location</button>}
         </div>
-        {!useWidget && props.apiError && <p className="text-xs text-primary/80">Google suggestions are unavailable. Directory text search still works.</p>}
+        {!useWidget && (props.apiError || sdkFailed) && <p className="text-xs text-primary/80">Directory text search is active without Google suggestions.</p>}
         {error && <p role="alert" className="text-xs font-bold text-red-700">{error}</p>}
     </div>;
 }

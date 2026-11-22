@@ -200,4 +200,20 @@ describe('PlaceAutocomplete accessibility', () => {
         await waitFor(() => expect(library.PlaceAutocompleteElement).toHaveBeenCalledOnce());
         expect(widget.value).toBe('10115');
     });
+
+    it('can recover the draft when the SDK silently leaves its field blank', async () => {
+        const callback = vi.fn();
+        const onTextSearch = vi.fn();
+        const { rerender } = render(<PlaceAutocomplete onPlaceSelect={callback} onTextSearch={onTextSearch} />);
+        fireEvent.change(screen.getByRole('textbox', { name: 'Search by location' }), { target: { value: '10115' } });
+        const widget = document.createElement('div') as HTMLDivElement & { value: string };
+        const library = { PlaceAutocompleteElement: vi.fn(function () { return widget; }) };
+        mapsLibraryMock.mockImplementation((name: string) => name === 'places' ? library : null);
+        rerender(<PlaceAutocomplete onPlaceSelect={callback} onTextSearch={onTextSearch} />);
+        widget.value = '';
+        fireEvent.click(screen.getByRole('button', { name: 'Search', exact: true }));
+        expect(onTextSearch).toHaveBeenCalledWith('10115');
+        fireEvent.click(screen.getByRole('button', { name: 'Use directory text search' }));
+        expect((screen.getByRole('textbox', { name: 'Search by location' }) as HTMLInputElement).value).toBe('10115');
+    });
 });

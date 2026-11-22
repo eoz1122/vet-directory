@@ -2265,3 +2265,13 @@ Never restore the source-root exposure as a rollback strategy.
 **Verification:** Five focused regression cases were observed failing before these corrections, then all passed: current GPS callback, library-load draft preservation, mobile provider-handoff draft preservation, central URL write bounds and city input/URL bounds. The full frontend suite now passes 583 tests in 103 files, with lint, TypeScript and the production bundle green. Backend code is unchanged from the 135-test green check. Final static regeneration and a focused re-review of the P1 correction follow this checkpoint. No deployment, real GPS permission request, form submission or email delivery occurred.
 
 **Rollback:** Revert the frontend feature batch to 877e3d370926ed811707be2da00c680d1073d64d if needed. Do not return to 6b7d772 as a production workaround because it contains the reviewed filter-loss bug. Preserve the H1-H3 changes and Ali's unrelated catalog edit.
+
+## 2026-11-23T00:53:00+01:00 - Keep native directory search reachable after a silent widget failure
+
+**Context:** The focused independent re-review cleared f47a79d. The local browser then showed Google's referrer rejection leaving its suggestion field blank without a component error event, despite the parent retaining the typed draft. This local authorization limitation must not prevent users from using the directory.
+
+**Decision:** Keep an explicit Use directory text search control beside the optional widget. A blank widget value falls back to the retained current draft for explicit Search/Enter, rather than erasing it. Switching to native text input preserves that draft. Do not weaken CSP or change Google credentials/referrer restrictions to make the preview work.
+
+**Verification:** The silent-blank-widget regression failed before the change and passed after it. Full frontend verification passes 584 tests, lint, TypeScript and the production bundle. Browser verification recovered the retained Prenzlauer Berg draft from the locally rejected widget, applied it as the URL location search and displayed four matching cards, with no horizontal overflow at 390px. Native/manual recovery is verified; a live authorized Google prediction selection remains unverified locally. This final small escape-hatch delta is self-verified after the quota-limited independent review; no additional broad review was launched. Static output is regenerated after this checkpoint. No deployment or external account/configuration change occurred.
+
+**Rollback:** Use the frontend feature-batch rollback above and retain all private API data and unrelated catalog edits. Do not remove the native recovery control as a workaround for a Google service outage.
