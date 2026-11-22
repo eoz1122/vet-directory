@@ -1,4 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { patchDirectoryParams, type DirectoryPatch } from '../../utils/directoryFilters';
+import { useDirectoryScrollRestore } from '../../hooks/useDirectoryScrollRestore';
 
 import type { Vet } from '../../types/vet';
 import { VetCard } from './VetCard';
@@ -32,10 +35,16 @@ function matchesEvidence(vet: Vet, evidence: EvidenceFilter): boolean {
 }
 
 export function CityVetFinder({ city, vets }: CityVetFinderProps) {
-    const [searchTerm, setSearchTerm] = useState('');
-    const [district, setDistrict] = useState(ALL_DISTRICTS);
-    const [evidence, setEvidence] = useState<EvidenceFilter>('all');
-    const [emergencyOnly, setEmergencyOnly] = useState(false);
+    useDirectoryScrollRestore();
+    const [params, setParams] = useSearchParams();
+    const update = (patch: DirectoryPatch, replace = false) =>
+        setParams(patchDirectoryParams(params, patch), { replace, preventScrollReset: true });
+    const searchTerm = (params.get('s') ?? params.get('q') ?? '').slice(0, 200);
+    const setSearchTerm = (text: string) => update({ s: text }, true);
+    const evidenceValues: EvidenceFilter[] = ['all', 'official_website', 'government_source', 'practice_confirmed', 'community'];
+    const evidence = evidenceValues.includes(params.get('evidence') as EvidenceFilter) ? params.get('evidence') as EvidenceFilter : 'all';
+    const setEvidence = (value: EvidenceFilter) => update({ evidence: value === 'all' ? null : value });
+    const emergencyOnly = params.get('emergency') === '1';
 
     const districts = useMemo(
         () => Array.from(new Set(
@@ -45,6 +54,10 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
         )).sort((left, right) => left.localeCompare(right, 'en')),
         [vets],
     );
+
+    const districtParam = params.get('district');
+    const district = districtParam && districts.includes(districtParam) ? districtParam : ALL_DISTRICTS;
+    const setDistrict = (value: string) => update({ district: value === ALL_DISTRICTS ? null : value });
 
     const indexableDistricts = useMemo(() => {
         const counts = new Map<string, number>();
@@ -79,10 +92,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
     );
 
     const resetFilters = () => {
-        setSearchTerm('');
-        setDistrict(ALL_DISTRICTS);
-        setEvidence('all');
-        setEmergencyOnly(false);
+        setParams(patchDirectoryParams(params, {}, true), { preventScrollReset: true });
     };
 
     return (
@@ -160,7 +170,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                                 : 'Show only 24-hour emergency practices'
                         }
                         aria-pressed={emergencyOnly}
-                        onClick={() => setEmergencyOnly((current) => !current)}
+                        onClick={() => update({ emergency: emergencyOnly ? null : '1' })}
                         className={`min-h-11 rounded-xl border px-4 text-sm font-bold transition-colors ${
                             emergencyOnly
                                 ? 'border-red-600 bg-red-600 text-white'

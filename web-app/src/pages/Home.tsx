@@ -17,13 +17,14 @@ import ReportIssueDialog from '../components/vet/ReportIssueDialog';
 import { Pagination } from '../components/ui/Pagination';
 import { useGoogleMapsActivation } from '../hooks/useGoogleMapsActivation';
 import MapLoadingState from '../components/MapLoadingState';
+import { useDirectoryScrollRestore } from '../hooks/useDirectoryScrollRestore';
 import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
 import {
     trackDirectoryFilterChange,
     trackDirectoryNoResults,
     trackGuideDiscoveryClick,
 } from '../utils/analytics';
-import { normalizeDirectoryCity } from '../utils/analyticsDimensions';
+import { readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity, type DirectoryPatch } from '../utils/directoryFilters';
 
 // Lazy load the Map component to reduce initial bundle size causing TBT
 const AppMap = lazy(() => import('../components/Map'));
@@ -66,40 +67,29 @@ const essentialGuideLinks = [
 const Home: React.FC = () => {
     const [mapApiError, setMapApiError] = useState(false);
     const { mapsEnabled, desktopMapVisible, enableMaps } = useGoogleMapsActivation();
-    // Parse query params for initial city filtering
-    const [searchParams] = useSearchParams();
-
-    // Initialize state with URL params
-    const [selectedCity, setSelectedCity] = useState(
-        normalizeDirectoryCity(searchParams.get('city'), filterableCityNames),
-    );
-    const [searchTerm, setSearchTerm] = useState(searchParams.get('s') || searchParams.get('q') || '');
-    const [showVerifiedOnly, setShowVerifiedOnly] = useState(true);
-    const [showMobileOnly, setShowMobileOnly] = useState(false);
-    const [showEmergencyOnly, setShowEmergencyOnly] = useState(false);
-    const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const filters = readDirectoryFilters(searchParams, filterableCityNames);
+    const [searchResetVersion, setSearchResetVersion] = useState(0);
+    const { city: selectedCity, search: searchTerm, verified: showVerifiedOnly,
+        mobile: showMobileOnly, emergency: showEmergencyOnly, location: userLocation,
+        radius: searchRadius, where: locationText } = filters;
+    const updateFilters = (patch: DirectoryPatch, replace = false) =>
+        setSearchParams(patchDirectoryParams(searchParams, patch), { replace, preventScrollReset: true });
+    const resetFilters = () => {
+        setSearchResetVersion(version => version + 1);
+        setSelectedVet(null);
+        setSearchParams(patchDirectoryParams(searchParams, { verified: '0' }, true), { preventScrollReset: true });
+    };
+    const setSelectedCity = (city: string) => updateFilters({ city: city === 'All' ? null : city, lat: null, lng: null, radius: null, where: null });
+    const setSearchTerm = (text: string) => updateFilters({ s: text }, true);
+    const setShowVerifiedOnly = (value: boolean) => updateFilters({ verified: value ? null : '0' });
+    const setShowMobileOnly = (value: boolean) => updateFilters({ mobile: value ? '1' : null });
+    const setShowEmergencyOnly = (value: boolean) => updateFilters({ emergency: value ? '1' : null });
+    const setSearchRadius = (radius: number | null) => updateFilters({ radius });
     const [selectedVet, setSelectedVet] = useState<Vet | null>(null);
-    const [currentPage, setCurrentPage] = useState(1);
     const [reportingVet, setReportingVet] = useState<Vet | null>(null);
     const [reportDialogTrigger, setReportDialogTrigger] = useState<HTMLButtonElement | null>(null);
     const lastNoResultsSignatureRef = useRef<string | null>(null);
-
-    const [searchRadius, setSearchRadius] = useState<number | null>(null);
-
-    // Sync state with URL param during render to avoid cascading updates
-    const cityParam = searchParams.get('city');
-    const normalizedCityParam = cityParam
-        ? normalizeDirectoryCity(cityParam, filterableCityNames)
-        : null;
-    const queryParam = searchParams.get('s') || searchParams.get('q');
-
-    if (normalizedCityParam && normalizedCityParam !== selectedCity) {
-        setSelectedCity(normalizedCityParam);
-    }
-
-    if (queryParam && queryParam !== searchTerm) {
-        setSearchTerm(queryParam);
-    }
 
     // Filter logic
     const filteredVets = vets.filter(vet => {
@@ -122,7 +112,8 @@ const Home: React.FC = () => {
             }
         }
 
-        return matchesCity && matchesText && matchesVerification && matchesDistance && matchesMobile && matchesEmergency;
+        const matchesLocationText = userLocation || matchDirectoryLocation(vet, locationText);
+        return matchesCity && matchesText && matchesVerification && matchesDistance && matchesMobile && matchesEmergency && matchesLocationText;
     });
 
     // Sort logic
@@ -139,23 +130,23 @@ const Home: React.FC = () => {
 
     // Pagination logic
     const totalPages = Math.ceil(sortedVets.length / ITEMS_PER_PAGE);
+    const currentPage = Math.min(filters.page, Math.max(1, totalPages));
+    const setCurrentPage = (page: number) => updateFilters({ page: page === 1 ? null : page });
     const paginatedVets = sortedVets.slice(
         (currentPage - 1) * ITEMS_PER_PAGE,
         currentPage * ITEMS_PER_PAGE
     );
 
     // Event Handlers
-    const handlePlaceSelect = (location: { lat: number; lng: number } | null) => {
-        if (location) {
-            setUserLocation(location);
-            setSelectedCity('All');
-            setCurrentPage(1);
-            setSearchRadius(null); // Reset radius to "All" initially
-        } else {
-            setUserLocation(null);
-            setCurrentPage(1);
-            setSearchRadius(null);
-        }
+    const handlePlaceSelect = (location: { lat: number; lng: number } | null, address = '') => {
+        setSelectedVet(null);
+        updateFilters({ city: null, where: address, lat: location?.lat.toFixed(3) ?? null,
+            lng: location?.lng.toFixed(3) ?? null, radius: location ? 25 : null });
+    };
+    const handleTextSearch = (text: string) => {
+        const city = resolveDirectoryCity(text, filterableCityNames);
+        setSelectedVet(null);
+        updateFilters({ city, where: city ? null : text.trim().slice(0, 200), lat: null, lng: null, radius: null });
     };
 
     const handleReportIssue = (vet: Vet, trigger: HTMLButtonElement) => {
@@ -180,12 +171,7 @@ const Home: React.FC = () => {
 
     const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-    // Scroll to top on page change
-    useEffect(() => {
-        if (scrollContainerRef.current) {
-            scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }, [currentPage, selectedCity, searchTerm, searchRadius, userLocation, showMobileOnly]);
+    useDirectoryScrollRestore(scrollContainerRef);
 
     // Google Maps fires window.gm_authFailure for RefererNotAllowedMapError -
     // the APIProvider.onError prop does NOT catch this specific error type.
@@ -281,14 +267,17 @@ const Home: React.FC = () => {
                                 setShowEmergencyOnly(show);
                             }}
                             userLocation={userLocation}
-                            setUserLocation={setUserLocation}
+                            setUserLocation={() => handlePlaceSelect(null)}
+                            locationText={locationText || (userLocation ? 'Selected location' : selectedCity === 'All' ? '' : selectedCity)}
+                            searchResetVersion={searchResetVersion}
+                            onTextSearch={handleTextSearch}
                             searchRadius={searchRadius}
                             setSearchRadius={(radius) => {
                                 trackDirectoryFilterChange('radius', radius ?? 'any');
                                 setSearchRadius(radius);
                             }}
                             onPlaceSelect={handlePlaceSelect}
-                            onResetPagination={() => setCurrentPage(1)}
+                            onResetPagination={() => {}}
                             mapApiError={mapApiError}
                             mapsEnabled={mapFeaturesEnabled}
                             onEnableMaps={enableMaps}
@@ -321,11 +310,22 @@ const Home: React.FC = () => {
                             </div>
                             <div className="flex flex-col items-end">
                                 <span className="text-[10px] font-bold text-primary/80 uppercase tracking-widest leading-none mb-1">Page</span>
-                                <span className="text-[14px] font-black text-primary/80">{currentPage} <span className="text-[10px] text-primary/70 font-bold uppercase mx-1">of</span> {totalPages}</span>
+                                <span className="text-[14px] font-black text-primary/80">{sortedVets.length ? currentPage : 0} <span className="text-[10px] text-primary/70 font-bold uppercase mx-1">of</span> {totalPages}</span>
                             </div>
                         </div>
 
                         <div className="space-y-4 pt-2">
+                            {sortedVets.length === 0 && (
+                                <section aria-label="Search recovery" className="rounded-2xl border border-primary/15 bg-white p-5 space-y-3">
+                                    <h2 className="text-lg font-bold">No practices match these filters.</h2>
+                                    <p className="text-sm text-primary/80">Try a city, district or postal code from the directory, widen the distance, or clear all filters. Listings may not cover every area.</p>
+                                    {userLocation && searchRadius && <button onClick={() => setSearchRadius(null)} className="min-h-11 rounded-xl border border-primary/20 px-4 text-sm font-bold">Remove distance limit</button>}
+                                    <button onClick={resetFilters} className="min-h-11 rounded-xl bg-primary text-secondary px-4 text-sm font-bold">Clear all filters</button>
+                                    <nav aria-label="Other city directories" className="flex flex-wrap gap-3">
+                                        {popularCities.slice(0, 3).map(city => <Link key={city.path} to={city.path} className="min-h-11 flex items-center text-sm font-bold underline">{city.name} directory</Link>)}
+                                    </nav>
+                                </section>
+                            )}
                             {paginatedVets.map((vet: VetWithDistance) => (
                                 <VetCard
                                     key={vet.id}
@@ -371,12 +371,6 @@ const Home: React.FC = () => {
                                 </div>
                             </section>
 
-                            {sortedVets.length === 0 && (
-                                <div className="text-center py-20 text-primary/80">
-                                    <p className="text-sm font-medium">No results found.</p>
-                                    <button onClick={() => { setSearchTerm(''); setSelectedCity('All') }} className="mt-4 text-accent-ink font-bold hover:underline text-xs uppercase tracking-widest">Reset filters</button>
-                                </div>
-                            )}
                             <Footer />
                         </div>
                     </div>

@@ -1,8 +1,12 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render as renderView, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import type { ReactElement } from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Vet } from '../../types/vet';
 import { CityVetFinder } from './CityVetFinder';
+
+const render = (element: ReactElement) => renderView(<MemoryRouter>{element}</MemoryRouter>);
 
 vi.mock('./VetCard', () => ({
     VetCard: ({ vet }: { vet: Vet }) => (
@@ -83,6 +87,7 @@ function getResults() {
 }
 
 describe('CityVetFinder', () => {
+    beforeEach(() => { window.scrollTo = vi.fn(); });
     it('includes descriptive 24/7 clinic labels in emergency results', () => {
         render(<CityVetFinder city="Berlin" vets={[{
             ...berlinVets[1],

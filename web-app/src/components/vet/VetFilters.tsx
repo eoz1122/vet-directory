@@ -20,11 +20,14 @@ interface VetFiltersProps {
     setUserLocation: (loc: { lat: number; lng: number } | null) => void;
     searchRadius: number | null;
     setSearchRadius: (radius: number | null) => void;
-    onPlaceSelect: (location: { lat: number; lng: number } | null) => void;
+    onPlaceSelect: (location: { lat: number; lng: number } | null, address?: string) => void;
     onResetPagination: () => void;
     mapApiError?: boolean;
     mapsEnabled?: boolean;
     onEnableMaps?: () => void;
+    locationText?: string;
+    onTextSearch?: (text: string) => void;
+    searchResetVersion?: number;
 }
 
 export const VetFilters: React.FC<VetFiltersProps> = ({
@@ -41,6 +44,9 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     mapApiError = false,
     mapsEnabled = true,
     onEnableMaps = () => {},
+    locationText = '',
+    onTextSearch,
+    searchResetVersion = 0,
 }) => {
     const [showRefine, setShowRefine] = useState(false);
     // Dynamic city list derived from data
@@ -73,23 +79,34 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 <div className="group/search relative z-50">
                     {mapsEnabled ? (
                         <Suspense fallback={<div className="w-full rounded-xl bg-white border border-primary/10 px-4 py-3 text-sm font-medium text-primary/70">Loading location search...</div>}>
-                            <PlaceAutocomplete onPlaceSelect={(loc) => { onPlaceSelect(loc); onResetPagination(); }} apiError={mapApiError} />
+                            <PlaceAutocomplete key={searchResetVersion} onPlaceSelect={onPlaceSelect} onTextSearch={onTextSearch} value={locationText} apiError={mapApiError} />
                         </Suspense>
                     ) : (
+                        <>
+                        <form role="search" aria-label="Search directory locations" onSubmit={event => {
+                            event.preventDefault();
+                            const text = new FormData(event.currentTarget).get('location')?.toString() ?? '';
+                            onTextSearch?.(text);
+                        }} className="flex gap-2">
+                            <input key={`${locationText}:${searchResetVersion}`} name="location" type="text" aria-label="Search by location" defaultValue={locationText} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
+                            <button type="submit" className="min-h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
+                        </form>
                         <button
                             type="button"
                             aria-label="Activate location search"
                             onClick={onEnableMaps}
                             className="relative w-full rounded-xl bg-white border border-primary/10 px-4 py-3 text-left text-sm font-medium text-primary/70 shadow-sm hover:border-primary/20 hover:shadow-md transition-all"
                         >
-                            <span className="pl-7">Search by city, zip, or street...</span>
+                            <span className="pl-7">Enable Google location suggestions</span>
                             <svg className="w-4 h-4 text-primary/70 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                         </button>
+                        </>
                     )}
                 </div>
+                {!userLocation && locationText && <p role="status" className="text-xs text-primary/80">Directory location search: <strong>{locationText}</strong></p>}
 
                 {!userLocation && (
                     <div className="space-y-3">
@@ -185,6 +202,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 </label>
                 <div className="relative w-full group/filter z-0">
                     <input
+                        aria-label="Refine by practice, address or district"
+                        maxLength={200}
                         type="text"
                         placeholder="Filter by practice name..."
                         className="w-full pl-11 pr-4 py-3 bg-white border border-primary/5 rounded-2xl focus:outline-none focus:ring-4 focus:ring-accent/5 focus:border-accent/20 text-sm font-medium transition-all shadow-sm hover:border-primary/20"
@@ -195,6 +214,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 </div>
                 <div className="flex gap-2 flex-wrap lg:flex-nowrap overflow-x-hidden pb-1 no-scrollbar">
                     <button
+                        aria-pressed={showVerifiedOnly}
                         onClick={() => { setShowVerifiedOnly(!showVerifiedOnly); onResetPagination(); }}
                         className={`flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showVerifiedOnly
                             ? 'bg-green-500 text-white border-green-500 shadow-green-500/20'
@@ -204,6 +224,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                         <span>✅</span> Verified
                     </button>
                     <button
+                        aria-pressed={showEmergencyOnly}
                         onClick={() => { setShowEmergencyOnly(!showEmergencyOnly); onResetPagination(); }}
                         className={`flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showEmergencyOnly
                             ? 'bg-red-500 text-white border-red-500 shadow-red-500/20'
@@ -213,6 +234,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                         <span>🚑</span> 24h Emergency
                     </button>
                     <button
+                        aria-pressed={showMobileOnly}
                         onClick={() => { setShowMobileOnly(!showMobileOnly); onResetPagination(); }}
                         className={`flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showMobileOnly
                             ? 'bg-amber-400 text-white border-amber-400 shadow-amber-400/20'

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { sendGAEvent } from '../utils/analytics';
 
 export default function GoogleAnalyticsTracker() {
-    const { pathname, search } = useLocation();
+    const { pathname } = useLocation();
 
     useEffect(() => {
         const sendPageView = () => {
@@ -22,7 +22,7 @@ export default function GoogleAnalyticsTracker() {
             window.clearTimeout(timer);
             window.removeEventListener('analytics-consent-granted', sendPageView);
         };
-    }, [pathname, search]);
+    }, [pathname]);
 
     return null;
 }

@@ -1,256 +1,191 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMapsLibrary } from '@vis.gl/react-google-maps';
+import type { LocationPoint } from '../utils/directoryFilters';
 
 interface Props {
-    onPlaceSelect: (location: { lat: number; lng: number } | null, address: string) => void;
+    onPlaceSelect: (location: LocationPoint | null, address: string) => void;
+    onTextSearch?: (text: string) => void;
+    value?: string;
     apiError?: boolean;
 }
-
-interface PlaceAutocompleteWidget extends HTMLElement {
-    description: string;
-    placeholder: string;
-    value: string;
+interface PlaceWidget extends HTMLElement { description: string; placeholder: string; value: string }
+interface PlacesLibrary { PlaceAutocompleteElement: new (options: { includedRegionCodes: string[] }) => PlaceWidget }
+interface SelectionEvent extends Event {
+    placePrediction: { toPlace: () => {
+        formattedAddress?: string; location?: { lat: () => number; lng: () => number };
+        fetchFields: (options: { fields: string[] }) => Promise<void>;
+    } };
 }
 
-interface PlacesLibraryWithAutocompleteWidget {
-    PlaceAutocompleteElement: new (options: {
-        includedRegionCodes: string[];
-    }) => PlaceAutocompleteWidget;
-}
+function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | null }) {
+    const { value = '', onPlaceSelect, onTextSearch } = props;
+    const [edit, setEdit] = useState({ source: value, draft: value });
+    const inputValue = edit.source === value ? edit.draft : value;
+    const [error, setError] = useState<string | null>(null);
+    const [sdkFailed, setSdkFailed] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const host = useRef<HTMLDivElement>(null);
+    const input = useRef<HTMLInputElement>(null);
+    const widget = useRef<PlaceWidget | null>(null);
+    const callbacks = useRef({ onPlaceSelect, onTextSearch, value });
+    const generation = useRef(0);
+    const selectionPending = useRef<number | null>(null);
+    const gpsRequest = useRef<number | null>(null);
+    const invalidateSelection = useCallback(() => { generation.current++; }, []);
+    const live = useRef(true);
+    const enterTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const useWidget = Boolean(places && !sdkFailed);
 
-interface PlaceSelectionEvent extends Event {
-    placePrediction: {
-        toPlace: () => {
-            formattedAddress?: string;
-            location?: {
-                lat: () => number;
-                lng: () => number;
-            };
-            fetchFields: (options: { fields: string[] }) => Promise<void>;
-        };
-    };
-}
-
-function PlaceAutocompleteFallback() {
-    return (
-        <div className="relative w-full rounded-xl">
-            <input
-                type="text"
-                disabled
-                aria-label="Search by location"
-                placeholder="Location search unavailable"
-                className="w-full pl-11 pr-4 py-3 bg-primary/5 border border-primary/5 rounded-xl text-sm font-medium text-primary/30 placeholder:text-primary/30 cursor-not-allowed"
-            />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-widest text-primary/40">
-                Use city filters below
-            </span>
-        </div>
-    );
-}
-
-function SearchIcon() {
-    return (
-        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-    );
-}
-
-function PlaceAutocompleteSDK({ onPlaceSelect }: Pick<Props, 'onPlaceSelect'>) {
-    const places = useMapsLibrary('places');
-    const geocodingLib = useMapsLibrary('geocoding');
-    const widgetHostRef = useRef<HTMLDivElement>(null);
-    const loadingInputRef = useRef<HTMLInputElement>(null);
-    const widgetRef = useRef<PlaceAutocompleteWidget | null>(null);
-    const [inputValue, setInputValue] = useState('');
-    const [isLoadingLocation, setIsLoadingLocation] = useState(false);
-    const [locationError, setLocationError] = useState<string | null>(null);
+    useEffect(() => { callbacks.current = { onPlaceSelect, onTextSearch, value }; }, [onPlaceSelect, onTextSearch, value]);
+    useEffect(() => {
+        generation.current++;
+        if (widget.current && widget.current.value !== value) widget.current.value = value;
+    }, [value]);
+    useEffect(() => {
+        live.current = true;
+        return () => { live.current = false; invalidateSelection(); clearTimeout(enterTimer.current); };
+    }, [invalidateSelection]);
 
     useEffect(() => {
-        if (!places || !widgetHostRef.current) return;
-
-        let widget: PlaceAutocompleteWidget;
-        try {
-            const widgetLibrary = places as PlacesLibraryWithAutocompleteWidget;
-            widget = new widgetLibrary.PlaceAutocompleteElement({
-                includedRegionCodes: ['de'],
-            });
-        } catch (error) {
-            console.error('Unable to initialise location search:', error);
-            const message = document.createElement('p');
-            message.setAttribute('role', 'alert');
-            message.className = 'p-3 text-xs font-bold text-red-700';
-            message.textContent = 'Location suggestions are temporarily unavailable.';
-            widgetHostRef.current.replaceChildren(message);
-            return;
-        }
-
-        widget.description = 'Search by location';
-        widget.placeholder = 'Search by city, zip, or street...';
-        widget.setAttribute('aria-label', 'Search by location');
-        widget.className = 'w-full';
-        widgetHostRef.current.replaceChildren(widget);
-        widgetRef.current = widget;
-
+        if (!places || !host.current || sdkFailed) return;
+        let element: PlaceWidget;
+        try { element = new places.PlaceAutocompleteElement({ includedRegionCodes: ['de'] }); }
+        catch { queueMicrotask(() => { if (live.current) setSdkFailed(true); }); return; }
+        element.description = 'Search by location';
+        element.placeholder = 'Search by city, zip, or street...';
+        element.setAttribute('aria-label', 'Search by location');
+        element.className = 'w-full';
+        element.value = callbacks.current.value;
+        host.current.replaceChildren(element);
+        widget.current = element;
         const handleInput = () => {
-            const nextValue = widget.value ?? '';
-            setInputValue(nextValue);
-            if (!nextValue) onPlaceSelect(null, '');
+            generation.current++;
+            selectionPending.current = null;
+            gpsRequest.current = null; setBusy(false);
+            setEdit({ source: callbacks.current.value, draft: element.value ?? '' });
+            setError(null);
         };
         const handleSelection = async (event: Event) => {
-            setLocationError(null);
+            clearTimeout(enterTimer.current);
+            const request = ++generation.current;
+            selectionPending.current = request;
+            setError(null);
+            let timeout: ReturnType<typeof setTimeout> | undefined;
             try {
-                const selectionEvent = event as PlaceSelectionEvent;
-                const place = selectionEvent.placePrediction.toPlace();
-                await place.fetchFields({
-                    fields: ['formattedAddress', 'location'],
-                });
-
-                if (!place.location) {
-                    setLocationError('That location has no map coordinates. Try another result.');
-                    return;
-                }
-
-                const address = place.formattedAddress || widget.value || '';
-                widget.value = address;
-                setInputValue(address);
-                onPlaceSelect(
-                    { lat: place.location.lat(), lng: place.location.lng() },
-                    address,
-                );
-            } catch (error) {
-                console.error('Unable to load the selected place:', error);
-                setLocationError('Unable to load that location. Please try another result.');
+                const place = (event as SelectionEvent).placePrediction.toPlace();
+                await Promise.race([
+                    place.fetchFields({ fields: ['formattedAddress', 'location'] }),
+                    new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 10000); }),
+                ]);
+                if (!live.current || request !== generation.current) return;
+                if (!place.location) throw new Error('missing coordinates');
+                const address = place.formattedAddress || element.value || '';
+                element.value = address;
+                setEdit({ source: callbacks.current.value, draft: address });
+                callbacks.current.onPlaceSelect({ lat: place.location.lat(), lng: place.location.lng() }, address);
+            } catch {
+                if (live.current && request === generation.current) setError('Suggestions could not resolve this location. Press Search to match directory cities, districts or postal codes.');
+            } finally {
+                clearTimeout(timeout);
+                if (selectionPending.current === request) selectionPending.current = null;
             }
         };
-
-        widget.addEventListener('input', handleInput);
-        widget.addEventListener('gmp-select', handleSelection);
-
-        return () => {
-            widget.removeEventListener('input', handleInput);
-            widget.removeEventListener('gmp-select', handleSelection);
-            widget.remove();
-            widgetRef.current = null;
+        const handleKey = (event: KeyboardEvent) => {
+            if (event.key !== 'Enter' || event.isComposing) return;
+            event.preventDefault();
+            if (selectionPending.current !== null) return;
+            clearTimeout(enterTimer.current);
+            const request = generation.current;
+            enterTimer.current = setTimeout(() => {
+                if (selectionPending.current !== null || request !== generation.current) return;
+                const text = element.value.trim().slice(0, 200);
+                const cb = callbacks.current;
+                if (cb.onTextSearch) cb.onTextSearch(text);
+                else cb.onPlaceSelect(null, text);
+            }, 0);
         };
-    }, [onPlaceSelect, places]);
+        const handleFailure = () => setSdkFailed(true);
+        element.addEventListener('input', handleInput);
+        element.addEventListener('gmp-select', handleSelection);
+        element.addEventListener('gmp-error', handleFailure);
+        element.addEventListener('keydown', handleKey);
+        return () => {
+            invalidateSelection();
+            clearTimeout(enterTimer.current);
+            element.removeEventListener('input', handleInput);
+            element.removeEventListener('gmp-select', handleSelection);
+            element.removeEventListener('gmp-error', handleFailure);
+            element.removeEventListener('keydown', handleKey);
+            element.remove(); widget.current = null;
+        };
+    }, [places, sdkFailed, invalidateSelection]);
 
-    const handleClear = () => {
-        setInputValue('');
+    const submitText = () => {
+        generation.current++;
+        selectionPending.current = null;
+        gpsRequest.current = null; setBusy(false);
+        clearTimeout(enterTimer.current);
+        setError(null);
+        const text = (widget.current?.value ?? inputValue).trim().slice(0, 200);
+        if (onTextSearch) onTextSearch(text);
+        else onPlaceSelect(null, text);
+    };
+    const clear = () => {
+        generation.current++;
+        selectionPending.current = null;
+        gpsRequest.current = null; setBusy(false);
+        setEdit({ source: value, draft: '' });
+        setError(null);
+        if (widget.current) { widget.current.value = ''; widget.current.focus(); }
+        else input.current?.focus();
         onPlaceSelect(null, '');
-        if (widgetRef.current) {
-            widgetRef.current.value = '';
-            widgetRef.current.focus();
-        } else {
-            loadingInputRef.current?.focus();
-        }
+    };
+    const currentLocation = () => {
+        if (busy) return;
+        if (!navigator.geolocation) { setError('Location is not supported by this browser.'); return; }
+        const request = ++generation.current;
+        gpsRequest.current = request;
+        setBusy(true); setError(null);
+        navigator.geolocation.getCurrentPosition(position => {
+            if (!live.current || gpsRequest.current !== request) return;
+            gpsRequest.current = null;
+            setBusy(false);
+            if (request !== generation.current) return;
+            setEdit({ source: value, draft: 'Current location' });
+            onPlaceSelect({ lat: position.coords.latitude, lng: position.coords.longitude }, 'Current location');
+        }, () => {
+            if (!live.current || gpsRequest.current !== request) return;
+            gpsRequest.current = null;
+            setBusy(false);
+            if (request === generation.current) setError('Unable to retrieve your location. Check browser permissions or enter a city or postal code.');
+        }, { timeout: 10000, maximumAge: 60000 });
     };
 
-    const setSearchValue = (value: string) => {
-        setInputValue(value);
-        if (widgetRef.current) widgetRef.current.value = value;
-    };
-
-    const handleCurrentLocation = () => {
-        if (isLoadingLocation) return;
-        setLocationError(null);
-        if (!navigator.geolocation) {
-            setLocationError('Location is not supported by this browser.');
-            return;
-        }
-
-        setIsLoadingLocation(true);
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                const lat = position.coords.latitude;
-                const lng = position.coords.longitude;
-                const applyCurrentLocation = (address: string) => {
-                    setSearchValue(address);
-                    onPlaceSelect({ lat, lng }, address);
-                    setIsLoadingLocation(false);
-                };
-
-                if (!geocodingLib) {
-                    applyCurrentLocation(`${lat.toFixed(4)}, ${lng.toFixed(4)}`);
-                    return;
-                }
-
-                const geocoder = new geocodingLib.Geocoder();
-                geocoder.geocode(
-                    { location: { lat, lng } },
-                    (results: Array<{ formatted_address: string }> | null, status: string) => {
-                        const address = status === 'OK' && results?.[0]
-                            ? results[0].formatted_address
-                            : `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
-                        applyCurrentLocation(address);
-                    },
-                );
-            },
-            (error) => {
-                console.error('Error getting location:', error);
-                setLocationError('Unable to retrieve your location. Check your browser permissions and try again.');
-                setIsLoadingLocation(false);
-            },
-        );
-    };
-
-    return (
-        <div className="w-full">
-            <div className="flex w-full items-center gap-2">
-                <div className="relative min-h-12 min-w-0 flex-1 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow duration-300">
-                    {!places ? (
-                        <>
-                            <input
-                                ref={loadingInputRef}
-                                type="text"
-                                aria-label="Search by location"
-                                placeholder="Search by city, zip, or street..."
-                                className="w-full pl-11 pr-12 py-3 bg-white border border-primary/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/5 focus:border-primary/20 text-sm font-medium text-primary placeholder:text-primary/30 transition-all"
-                                value={inputValue}
-                                onChange={(event) => setInputValue(event.target.value)}
-                            />
-                            <div className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-primary/30">
-                                <SearchIcon />
-                            </div>
-                        </>
-                    ) : (
-                        <div ref={widgetHostRef} className="w-full min-h-12" />
-                    )}
-
-                    {inputValue && (
-                        <button
-                            type="button"
-                            onClick={handleClear}
-                            aria-label="Clear location search"
-                            className="absolute right-1 top-1/2 min-h-11 min-w-11 -translate-y-1/2 items-center justify-center text-primary/70 hover:text-red-700 hover:bg-red-50 rounded-lg transition-all"
-                            style={{ display: places ? 'none' : 'inline-flex' }}
-                        >
-                            <span aria-hidden="true">×</span>
-                        </button>
-                    )}
-                </div>
-                <button
-                    type="button"
-                    onClick={handleCurrentLocation}
-                    aria-label="Use my current location"
-                    aria-disabled={isLoadingLocation}
-                    aria-busy={isLoadingLocation}
-                    className="min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-xl bg-white text-primary/80 shadow-sm hover:bg-accent-ink hover:text-white transition-all"
-                >
-                    <span aria-hidden="true">{isLoadingLocation ? '…' : '◎'}</span>
-                </button>
+    return <div className="w-full space-y-2">
+        <form role="search" aria-label="Search directory locations" onSubmit={event => { event.preventDefault(); submitText(); }} className="flex flex-wrap gap-2">
+            <div className="min-w-0 flex-1 basis-48 rounded-xl border border-primary/15 bg-white">
+                {useWidget ? <div ref={host} className="min-h-12 w-full" /> : <input
+                    ref={input} type="text" aria-label="Search by location" maxLength={200} value={inputValue}
+                    placeholder="City, district or postal code"
+                    onChange={event => { generation.current++; gpsRequest.current = null; setBusy(false); setEdit({ source: value, draft: event.target.value }); }}
+                    className="min-h-12 w-full rounded-xl bg-white px-3 text-sm text-primary" />}
             </div>
-            {locationError && (
-                <p role="alert" className="mt-2 text-xs font-bold text-red-700">
-                    {locationError}
-                </p>
-            )}
+            <button type="submit" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
+            <button type="button" onClick={currentLocation} aria-label="Use my current location" aria-disabled={busy} aria-busy={busy} className="min-h-11 min-w-11 rounded-xl bg-white text-primary border border-primary/15"><span aria-hidden="true">{busy ? '…' : '◎'}</span></button>
+        </form>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="text-xs text-primary/80">Press Search to apply typed text, or choose a Google suggestion.</p>
+            {inputValue && <button type="button" onClick={clear} aria-label="Clear location search" className="min-h-11 min-w-11 text-xs font-bold underline text-primary">Clear location</button>}
         </div>
-    );
+        {!useWidget && props.apiError && <p className="text-xs text-primary/80">Google suggestions are unavailable. Directory text search still works.</p>}
+        {error && <p role="alert" className="text-xs font-bold text-red-700">{error}</p>}
+    </div>;
 }
 
-export default function PlaceAutocomplete({ onPlaceSelect, apiError = false }: Props) {
-    if (apiError) return <PlaceAutocompleteFallback />;
-    return <PlaceAutocompleteSDK onPlaceSelect={onPlaceSelect} />;
+function SDKSearch(props: Props) {
+    const places = useMapsLibrary('places');
+    return <LocationSearch {...props} places={places as PlacesLibrary | null} />;
+}
+export default function PlaceAutocomplete(props: Props) {
+    return props.apiError ? <LocationSearch {...props} places={null} /> : <SDKSearch {...props} />;
 }

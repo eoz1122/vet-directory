@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { act, fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -15,6 +15,7 @@ function NavigationHarness() {
             <button type="button" onClick={() => navigate('/contact?from=test')}>
                 Contact
             </button>
+            <button type="button" onClick={() => navigate('?city=Berlin&s=clinic', { replace: true })}>Apply directory filter</button>
         </>
     );
 }
@@ -76,6 +77,15 @@ describe('GoogleAnalyticsTracker', () => {
             page_location: window.location.origin + '/contact',
             page_title: document.title,
         });
+    });
+
+    it('does not inflate page views when directory query filters change', () => {
+        render(<MemoryRouter initialEntries={['/']}><NavigationHarness /></MemoryRouter>);
+        act(() => vi.runOnlyPendingTimers());
+        expect(window.gtag).toHaveBeenCalledTimes(1);
+        fireEvent.click(screen.getByRole('button', { name: 'Apply directory filter' }));
+        act(() => vi.runOnlyPendingTimers());
+        expect(window.gtag).toHaveBeenCalledTimes(1);
     });
 
     it('starts on consent and stops after consent is withdrawn', () => {

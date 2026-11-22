@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import CityVets from './CityVets';
 
@@ -23,6 +23,7 @@ function renderCity(path: string) {
 }
 
 describe('CityVets search and trust contract', () => {
+    beforeEach(() => { window.scrollTo = vi.fn(); });
     it.each([
         ['berlin', 'Berlin', 7, 55, 0],
         ['hamburg', 'Hamburg', 4, 29, 2],
