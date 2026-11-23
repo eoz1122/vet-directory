@@ -18,6 +18,24 @@ import {
 } from './prerender-readiness.js';
 
 describe('prerender readiness', () => {
+    it('accepts committed content labelled by its full-width page heading', () => {
+        document.body.innerHTML = '<div id="root"><div data-route-ready><header><h1 id="directory-title">Directory</h1></header><main aria-labelledby="directory-title"><article>Practice</article></main></div></div>';
+        expect(isRouteContentReady()).toBe(true);
+        document.documentElement.setAttribute('data-directory-pending', '');
+        expect(isRouteContentReady()).toBe(false);
+        document.documentElement.removeAttribute('data-directory-pending');
+    });
+    it.each([
+        '<header><h1>Unlinked heading</h1></header><main><article>Practice</article></main>',
+        '<main aria-labelledby="missing"><article>Practice</article></main>',
+        '<header><h2 id="not-page-heading">Other heading</h2></header><main aria-labelledby="not-page-heading"><article>Practice</article></main>',
+        '<h1 id="directory-title">Directory</h1><main role="status" aria-labelledby="directory-title">Loading...</main>',
+    ])('does not accept an unrelated heading or a labelled loading status: %s', markup => {
+        document.body.innerHTML = `<h1 id="outside-route">Outside route</h1><div id="root"><div data-route-ready>${markup}</div></div>`;
+        expect(isRouteContentReady()).toBe(false);
+        document.querySelector('main').setAttribute('aria-labelledby', 'outside-route');
+        expect(isRouteContentReady()).toBe(false);
+    });
     it('requires a committed real page, not just metadata or a spinner', () => {
         document.body.innerHTML = '<div id="root"><main role="status">Opening this page...</main></div>';
         expect(isRouteContentReady()).toBe(false);

@@ -97,6 +97,8 @@ describe('Home WebSite structured data', () => {
         const list = main.querySelector('[data-directory-shell]')!;
         expect(list.className).not.toMatch(/(?:overflow-y|h-dvh|h-screen)/);
         const header = document.querySelector('header')!;
+        expect(main.getAttribute('aria-labelledby')).toBe(screen.getByRole('heading', { level: 1 }).id);
+        expect(main.getAttribute('aria-labelledby')).toBeTruthy();
         expect(main.contains(header)).toBe(false);
         expect(main.contains(document.querySelector('footer'))).toBe(false);
         expect(header.className).toContain('xl:grid');

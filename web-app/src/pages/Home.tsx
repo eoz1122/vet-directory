@@ -249,7 +249,7 @@ const Home: React.FC = () => {
                             </div>
                         </Link>
 
-                        <h1 className="text-lg xl:text-xl font-black text-primary leading-tight xl:col-start-2 xl:row-start-1">
+                        <h1 id="directory-title" className="text-lg xl:text-xl font-black text-primary leading-tight xl:col-start-2 xl:row-start-1">
                             Find an English-Speaking Vet in Germany
                         </h1>
 
@@ -268,7 +268,7 @@ const Home: React.FC = () => {
                         </nav>
                     </header>
 
-                <main className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-6 xl:px-6">
+                <main aria-labelledby="directory-title" className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-6 xl:px-6">
                     <div data-directory-shell ref={setScrollContainer} className="min-w-0 p-4 space-y-5 bg-secondary/30 xl:p-0 xl:py-6">
                         <VetFilters
                             vets={vets}

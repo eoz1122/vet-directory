@@ -72,8 +72,15 @@ export function isRouteMetadataReady(
 }
 
 export function isRouteContentReady() {
-    return !document.documentElement.hasAttribute('data-directory-pending')
-        && Boolean(document.querySelector('#root [data-route-ready] main h1'));
+    if (document.documentElement.hasAttribute('data-directory-pending')) return false;
+    const route = document.querySelector('#root [data-route-ready]');
+    const main = route?.querySelector('main');
+    if (!main || main.getAttribute('role') === 'status') return false;
+    if (main.querySelector('h1')) return true;
+    return (main.getAttribute('aria-labelledby') || '').split(/\s+/).some(id => {
+        const heading = document.getElementById(id);
+        return heading?.tagName === 'H1' && route.contains(heading);
+    });
 }
 
 export async function renderPrerenderRoutes(
