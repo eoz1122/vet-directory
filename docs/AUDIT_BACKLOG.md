@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T15:28:44+01:00.
+Last status update: 2026-11-23T19:01:41+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -16,6 +16,8 @@ X1's reproduced Maps failure path is contained locally in `c8fa2aab50b1ca5d94bcd
 M4 runtime `cc0f68407d5f11b3f454aed9f40472855a0b0d15` passes 705 frontend tests and 177 backend/operations tests. The single independent review of `706e866` found a P2 email-format gap; the final correction was regression-tested and browser-verified, not independently re-reviewed. Nothing is deployed.
 
 M5 runtime `79f4a1ef9c516328715328b35eb92cf63030a4ba` passes 734 frontend tests. Its single independent review of `65d7de6` identified a generic guide-report compatibility P2; the focused correction was regression-tested without a duplicate review. Final preview/build handoff is recorded below.
+
+M6 runtime `e5ce80257371fff8feaf25f88d09e6217312cddb` passes 740 frontend tests and received a CLEAN independent exact-head review. Both local hostnames and bundled production-style form routing were browser-checked with intercepted responses, not real submissions or upstream delivery.
 
 ## Status rules
 
@@ -108,7 +110,7 @@ All remaining fixes require regression tests before production code, browser che
 | M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Fixed locally; edge rollout validation pending | No |
 | M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Fixed locally; previewed | No |
 | M5 | Copied correction links lose listing identity | Fixed locally; previewed | No |
-| M6 | Forms use inconsistent local API origins | Open | No |
+| M6 | Forms use inconsistent local API origins | Fixed locally; previewed | No |
 | M7 | Filter selected state and panel/input relationships are incomplete | Partial | No |
 | M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Open | No |
 | M9 | More Cities dismissal can strand keyboard focus | Open | No |
@@ -143,7 +145,7 @@ Implemented locally in `338aa96` and corrected in `dd8ad09`: typed safe public e
 
 Verification: 660 frontend tests, lint and TypeScript pass; all 145 backend/operations tests pass. Tests cover JSON/HTML 429/502/503, empty/malformed/nonobject bodies, message-only and error-shaped 200 bodies, untrusted diagnostics, Retry-After seconds/date/invalid hints, network failure, stalled connections/body reads, preserved contact/newsletter drafts and visible confirmation errors. Synthetic browser responses were intercepted before reaching the API; contact/newsletter drafts remained present, card retry guidance was visible at 390px, and final contact error states had no horizontal overflow at 360/390/1280px. A message-only 200 was also browser-tested against the final build and retained the contact draft instead of showing success. No real submission, notification or analytics conversion was created. Final runtime `dd8ad09` passed a CLEAN independent delta review after the initial P1 acknowledgement issue was fixed. Its production build completed 316/316 prerenders and the unchanged 153-URL sitemap. The initial Nginx P2 claim was retracted after source-path analysis, not silently marked fixed.
 
-Release gate: Native Nginx syntax and isolated unavailable-upstream tests were not run because no local Nginx binary is available. Validate and deliberately install the root-owned snippet before a future reload. Source-parser tests and intercepted browser responses do not prove a live edge rollout. M6 remains open; M4 is addressed separately below.
+Release gate: Native Nginx syntax and isolated unavailable-upstream tests were not run because no local Nginx binary is available. Validate and deliberately install the root-owned snippet before a future reload. Source-parser tests and intercepted browser responses do not prove a live edge rollout. M4 and M6 are addressed separately below.
 
 ### M4: Frontend/server constraints diverge; successful old requests can clear newer edits
 
@@ -167,11 +169,15 @@ Review and handoff: The single pinned independent review of `65d7de6` found the 
 
 ### M6: Forms use inconsistent local API origins
 
-Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>); [vite.config.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/vite.config.ts>).
+Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>); [publicFormEndpoints.test.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/publicFormEndpoints.test.tsx>); unchanged routing configuration: [vite.config.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/vite.config.ts>).
 
-Remaining work: Use relative /api endpoints consistently through the existing development proxy and production Nginx. Contact and patient confirmation still contain direct localhost:5000 development URLs.
+Implemented at `e5ce80257371fff8feaf25f88d09e6217312cddb`: contact uses /api/contact and patient confirmation uses /api/confirm-vet in every environment, matching the existing /api/newsletter path. The browser stays on its page's origin; existing Vite proxy and production Nginx routing remain unchanged. No new endpoint abstraction, environment variable, dependency, CORS/CSP change, credentials option, payload or retry behavior was introduced.
 
-Closure checks: Verify localhost and 127.0.0.1 previews against a mocked/local API, without broadening CORS, exposing ports or submitting real records.
+Verification: Three initial RED failures reproduced direct localhost:5000 calls. All 740 frontend tests across 120 files, 53 root focused tests, lint and TypeScript pass. Six isolated endpoint cases cover the three forms under development/production flags and exact relative paths resolving on localhost, 127.0.0.1 and production origins. The independent exact-head review returned CLEAN with 34 focused tests across three files and no actionable P0/P1/P2 findings. The final production build completed 316/316 prerenders and the unchanged 153-URL sitemap. Backend/operations bytes are unchanged at M4's 177-test checkpoint; no rerun is claimed.
+
+Browser evidence: Localhost:5173 and 127.0.0.1:5173 each issued same-origin contact and confirmation requests. Intercepted localhost HTML 429 responses showed the one-minute retry guidance; contact drafts remained present after intercepted failures on both hosts. The final production-style 127.0.0.1:4173 build issued same-origin confirmation/contact requests; an HTML 503 confirmation response showed readable unconfirmed guidance, and an HTML 429 contact response retained the draft with visible retry guidance. The final contact error state fits at 360/390/1280px without horizontal document overflow. No request was forwarded to the API, macOS Control Center on port 5000 or SMTP; no real submission, evidence record or conversion was created. This verifies browser destination and UI recovery, not actual upstream proxy forwarding or production delivery.
+
+Handoff: The visible local preview is 127.0.0.1:4173/contact, reloaded with blank fields and no simulated alerts. The temporary test tab is closed, request interception and viewport overrides are cleared, and existing services/ports are unchanged. Rollback M6 to `bbb1ed9` and rebuild while preserving private records and the user's catalog changes. Not deployed; the existing notification/edge/SDK release gates still apply.
 
 ### M7: Filter selected state and panel/input relationships are incomplete
 
@@ -361,6 +367,7 @@ Remaining gates: authorized successful Maps/Places/camera/marker integration and
 | Frontend, M1-M2 checkpoint | 628 tests across 112 files; lint and TypeScript pass at runtime head db86ac0 | Camera/InfoWindow SDK contracts are mocked; live SDK integration remains limited |
 | M4 final checkpoint | 705 frontend tests across 117 files; lint, TypeScript and 177 backend/operations tests pass at cc0f684 | Isolated storage, mocked SMTP and intercepted browser requests, not live delivery |
 | M5 final checkpoint | 734 frontend tests across 119 files; lint and TypeScript pass at 79f4a1e | Backend bytes unchanged at 177-test checkpoint; final P2 correction is self-verified |
+| M6 final checkpoint | 740 frontend tests across 120 files; lint and TypeScript pass at e5ce802; CLEAN independent review | Intercepted local browser requests, not real proxy-upstream/SMTP proof; backend unchanged at 177-test checkpoint |
 | Backend/deployment/maintenance | 135 tests passed; temporary storage and mocked SMTP | Retry timer not activated; real delivery not established |
 | Production build | 316/316 prerenders; 153-URL sitemap | Local build, not production publication |
 | Responsive directory | 360, 390, 768, 1024, 1280 and 1440px checks; no horizontal document overflow observed | Does not certify every page/state or all assistive technologies |
@@ -393,7 +400,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4 and M5 are fixed and previewed locally with their review corrections and rollout limits recorded above. Continue the original **M6-M15** queue next, starting with consistent local API origins. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Continue the original **M7-M15** queue next, starting with filter labels and panel relationships. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
