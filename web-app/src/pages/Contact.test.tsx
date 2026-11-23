@@ -31,6 +31,15 @@ function completeRequiredFields() {
 }
 
 describe('Contact analytics', () => {
+    it('retains the contact draft when a 200 body lacks an explicit success acknowledgement', async () => {
+        vi.mocked(fetch).mockResolvedValue(new Response('{"message":"upstream unavailable"}'));
+        renderContact();
+        completeRequiredFields();
+        fireEvent.click(screen.getByRole('button', { name: 'Send Message' }));
+        expect((await screen.findByRole('alert')).textContent).toContain('could not confirm');
+        expect((screen.getByLabelText('Message') as HTMLTextAreaElement).value).toBe('Please help with a directory question.');
+        expect(screen.queryByText('Message Sent')).toBeNull();
+    });
     it.each([429, 502, 503])('preserves all contact fields after HTML %i and keeps errors readable', async (status) => {
         vi.mocked(fetch).mockResolvedValue(new Response('<html>private diagnostic</html>', { status, headers: { 'Retry-After': '120' } }));
         renderContact();
@@ -41,7 +50,7 @@ describe('Contact analytics', () => {
         expect((screen.getByLabelText('Your Name') as HTMLInputElement).value).toBe('Jane Doe');
         expect((screen.getByLabelText('Your Email') as HTMLInputElement).value).toBe('jane@example.com');
         expect((screen.getByLabelText('Message') as HTMLTextAreaElement).value).toBe('Please help with a directory question.');
-        expect(document.activeElement).toBe(alert);
+        await waitFor(() => expect(document.activeElement).toBe(alert));
         expect(fetch).toHaveBeenCalledTimes(1);
     });
     it('submits the actual hidden anti-spam field', async () => {
@@ -64,7 +73,7 @@ describe('Contact analytics', () => {
     it('tracks one distinct conversion after a successful API response', async () => {
         vi.mocked(fetch).mockResolvedValue({
             ok: true,
-            json: async () => ({ message: 'sent' }),
+            json: async () => ({ success: true, message: 'sent' }),
         } as Response);
         renderContact();
         completeRequiredFields();

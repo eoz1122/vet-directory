@@ -20,6 +20,13 @@ const vet: Vet = {
 };
 
 describe('ConfirmEnglish accessibility', () => {
+    it('does not confirm English availability for a message-only 200 response', async () => {
+        vi.mocked(fetch).mockResolvedValue(new Response('{"message":"upstream unavailable"}'));
+        render(<ConfirmEnglish vet={vet} />);
+        fireEvent.click(screen.getByRole('button', { name: 'I visited Test Veterinary Clinic and English was available' }));
+        expect((await screen.findByRole('alert')).textContent).toContain('could not confirm');
+        expect(screen.queryByRole('status')).toBeNull();
+    });
     it('submits the hidden anti-spam field and a bounded request signal', async () => {
         vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ success: true }) } as Response);
         const { container } = render(<ConfirmEnglish vet={vet} />);

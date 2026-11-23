@@ -24,7 +24,7 @@ describe('bounded form requests', () => {
         await expect(postJson('/api/contact', {})).rejects.toThrow('Please check your details');
     });
 
-    it.each(['', '{broken', 'null', '[]', '{}', '{"success":false}', '{"error":"not saved"}'])('does not claim success for an invalid success body: %s', async (body) => {
+    it.each(['', '{broken', 'null', '[]', '{}', '{"success":false}', '{"error":"not saved"}', '{"message":"upstream unavailable"}', '{"success":"true"}'])('does not claim success for an invalid success body: %s', async (body) => {
             vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(body, { status: 200 })));
             await expect(postJson('/api/newsletter', {})).rejects.toMatchObject({ code: 'unconfirmed', status: 200 });
         });

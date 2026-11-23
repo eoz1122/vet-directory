@@ -80,8 +80,7 @@ export async function postJson(url: string, payload: unknown): Promise<Record<st
             const data = body !== null && typeof body === 'object' && !Array.isArray(body)
                 ? body as Record<string, unknown> : null;
             if (!response.ok) throw httpError(response, data);
-            if (!data || 'error' in data || data.success === false
-                || !(data.success === true || (typeof data.message === 'string' && data.message.trim()))) {
+            if (!data || 'error' in data || data.success !== true) {
                 throw new PublicRequestError(UNCONFIRMED, 'unconfirmed', status);
             }
             return data;

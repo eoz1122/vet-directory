@@ -5,6 +5,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import NewsletterSignup from './NewsletterSignup';
 
 describe('NewsletterSignup', () => {
+    it('retains the email when a 200 body lacks an explicit success acknowledgement', async () => {
+        vi.mocked(fetch).mockResolvedValue(new Response('{"message":"upstream unavailable"}'));
+        render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
+        fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'preview@example.test' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Get periodic updates' }));
+        expect((await screen.findByRole('alert')).textContent).toContain('could not confirm');
+        expect((screen.getByLabelText('Email address') as HTMLInputElement).value).toBe('preview@example.test');
+        expect(screen.queryByRole('status')).toBeNull();
+    });
     it.each([429, 502, 503])('preserves the email draft after an HTML %i response', async (status) => {
         vi.mocked(fetch).mockResolvedValue(new Response('<html>private diagnostic</html>', { status, headers: { 'Retry-After': '120' } }));
         render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
@@ -38,7 +47,7 @@ describe('NewsletterSignup', () => {
     it('submits an explicit opt-in and tracks a privacy-safe success event', async () => {
         vi.mocked(fetch).mockResolvedValue({
             ok: true,
-            json: async () => ({ message: 'Thanks for joining.' }),
+            json: async () => ({ success: true, message: 'Thanks for joining.' }),
         } as Response);
 
         render(<MemoryRouter><NewsletterSignup source="dog_food_guide" /></MemoryRouter>);
