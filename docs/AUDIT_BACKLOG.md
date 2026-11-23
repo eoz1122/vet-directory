@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T12:04:42+01:00.
+Last status update: 2026-11-23T14:09:27+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -12,6 +12,8 @@ The subsequent M1-M2 runtime is `db86ac04b4ee046319eeb688a71c73beca12b7be`, with
 M3 runtime `dd8ad09f8be175e7f8bc213f06099e42a95dca46` passed its permitted post-P1 delta review, with 660 passing frontend tests and 145 backend/operations tests. This is local evidence only; edge configuration still requires operator validation and installation.
 
 X1's reproduced Maps failure path is contained locally in `c8fa2aab50b1ca5d94bcdb7246699dc6a253e2fe`, with a CLEAN independent review and 669 passing frontend tests. The original one-off cold-load cause and successful authorized live Maps integration are not claimed as resolved.
+
+M4 runtime `cc0f68407d5f11b3f454aed9f40472855a0b0d15` passes 705 frontend tests and 177 backend/operations tests. The single independent review of `706e866` found a P2 email-format gap; the final correction was regression-tested and browser-verified, not independently re-reviewed. Nothing is deployed.
 
 ## Status rules
 
@@ -102,7 +104,7 @@ All remaining fixes require regression tests before production code, browser che
 | M1 | Map, search and paginated list selection disagree | Fixed locally; live map validation pending | No |
 | M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Fixed locally; live InfoWindow validation pending | No |
 | M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Fixed locally; edge rollout validation pending | No |
-| M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Open | No |
+| M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Fixed locally; previewed | No |
 | M5 | Copied correction links lose listing identity | Open | No |
 | M6 | Forms use inconsistent local API origins | Open | No |
 | M7 | Filter selected state and panel/input relationships are incomplete | Partial | No |
@@ -139,15 +141,17 @@ Implemented locally in `338aa96` and corrected in `dd8ad09`: typed safe public e
 
 Verification: 660 frontend tests, lint and TypeScript pass; all 145 backend/operations tests pass. Tests cover JSON/HTML 429/502/503, empty/malformed/nonobject bodies, message-only and error-shaped 200 bodies, untrusted diagnostics, Retry-After seconds/date/invalid hints, network failure, stalled connections/body reads, preserved contact/newsletter drafts and visible confirmation errors. Synthetic browser responses were intercepted before reaching the API; contact/newsletter drafts remained present, card retry guidance was visible at 390px, and final contact error states had no horizontal overflow at 360/390/1280px. A message-only 200 was also browser-tested against the final build and retained the contact draft instead of showing success. No real submission, notification or analytics conversion was created. Final runtime `dd8ad09` passed a CLEAN independent delta review after the initial P1 acknowledgement issue was fixed. Its production build completed 316/316 prerenders and the unchanged 153-URL sitemap. The initial Nginx P2 claim was retracted after source-path analysis, not silently marked fixed.
 
-Release gate: Native Nginx syntax and isolated unavailable-upstream tests were not run because no local Nginx binary is available. Validate and deliberately install the root-owned snippet before a future reload. Source-parser tests and intercepted browser responses do not prove a live edge rollout. M4/M6 remain open.
+Release gate: Native Nginx syntax and isolated unavailable-upstream tests were not run because no local Nginx binary is available. Validate and deliberately install the root-owned snippet before a future reload. Source-parser tests and intercepted browser responses do not prove a live edge rollout. M6 remains open; M4 is addressed separately below.
 
 ### M4: Frontend/server constraints diverge; successful old requests can clear newer edits
 
-Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [NewsletterSignup.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/NewsletterSignup.tsx>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>).
+Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [NewsletterSignup.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/NewsletterSignup.tsx>); [useEditableDraft.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useEditableDraft.ts>); [formValidation.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/formValidation.ts>); [postJson.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/postJson.ts>); [formRules.json](</Users/aliemreozen/Documents/Vet Directory/web-app/src/config/formRules.json>); [form_validation.py](</Users/aliemreozen/Documents/Vet Directory/api/form_validation.py>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>).
 
-Remaining work: Mirror backend lengths and topic-specific requirements, trim consistently, return safe field errors and associate them using aria-invalid/aria-describedby. Freeze submitted fields or clear only the exact submitted version.
+Implemented in `706e866`, with the email correction in `cc0f684`: contact/newsletter limits, trimming, topic-specific requirements, email/domain formatting and optional HTTP(S) website checks agree across client and server. Tests enforce the public limit contract and UTF-16 length semantics before HTML escaping. Fixed field/code errors are associated through aria-invalid/aria-describedby; untrusted server messages are not rendered. Fields stay editable while submitting, synchronous pending guards prevent double clicks, and only an unchanged submitted revision is cleared or hidden. A successful older revision leaves newer edits with an explicit unsent-draft receipt. Stale errors preserve current validation and focus. No persistent draft storage or automatic POST retry was added.
 
-Closure checks: Test boundary lengths, whitespace-only values, ownership/submission requirements, duplicate clicks, edit-during-send, transient failure and retry. Existing ordinary failure input preservation must remain.
+Verification: 705 frontend tests across 117 files, lint, TypeScript and all 177 backend/deployment/maintenance tests pass. RED cases covered whitespace, boundary lengths, malformed domain labels, conditional practice requirements, URL/type validation, safe metadata, double clicks, edit/revert during pending requests, stale success/failure, repeat invalid-submit focus and explicit retry. The production build completed 316/316 prerenders and the unchanged 153-URL sitemap. Browser checks used intercepted requests only: invalid contact/practice/newsletter fields blocked API requests, valid older synthetic successes retained newer contact/newsletter drafts, and the corrected malformed contact email was rejected. The final contact receipt remained usable without horizontal document overflow at 360/390/768/1280px. No real submission, lead, email or analytics conversion was created. Test drafts, interception and viewport overrides are cleared; the local production-style preview is 127.0.0.1:4173/contact.
+
+Review and release limits: The single independent review of `706e866` found one P2 malformed-email issue and no other actionable P0/P1/P2 findings. Its correction in `cc0f684` was self-verified with failing-first regressions and the final browser/build checks; do not label that delta independently CLEAN. Ship api/form_validation.py with api/main.py before any future authorized worker restart. Real delivery, Nginx rollout, M6 origins and A2 city choices remain separate gates. Rollback for M4 is `381245c159b68b64d9c47e3b1883c941abdc7c3d`, preserving private records and the user's catalog changes.
 
 ### M5: Copied correction links lose listing identity
 
@@ -336,6 +340,7 @@ Remaining gates: authorized successful Maps/Places/camera/marker integration and
 ## Release gates separate from issue closure
 
 - [ ] Ali approves the current local preview and explicitly authorizes deployment.
+- [ ] For M4, ship api/form_validation.py together with api/main.py before restarting API workers. Confirm both modules import successfully in the deployment environment; do not publish main.py alone.
 - [ ] Follow [the notification rollout guide](</Users/aliemreozen/Documents/Vet Directory/api/notification-reliability.md>). Back up private SQLite/JSONL data, preserve legacy budget/deduplication state and reconcile pending/suppressed work without replaying historical emails blindly.
 - [ ] Install and verify [the retry service](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.service>) and [timer](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.timer>) with least privilege only under approved operational authority. They are source files, not evidence of an active production worker.
 - [ ] Record the last working production release and rollback procedure. Preserve public-root isolation and unrelated VPS services/ports. Do not assume a local git hash is the deployed release.
@@ -350,6 +355,7 @@ Remaining gates: authorized successful Maps/Places/camera/marker integration and
 |---|---|---|
 | Frontend, H1-H9 checkpoint | 607 tests across 108 files; lint and TypeScript pass at runtime head 6ca0060 | Historical checkpoint, not the latest count |
 | Frontend, M1-M2 checkpoint | 628 tests across 112 files; lint and TypeScript pass at runtime head db86ac0 | Camera/InfoWindow SDK contracts are mocked; live SDK integration remains limited |
+| M4 final checkpoint | 705 frontend tests across 117 files; lint, TypeScript and 177 backend/operations tests pass at cc0f684 | Isolated storage, mocked SMTP and intercepted browser requests, not live delivery |
 | Backend/deployment/maintenance | 135 tests passed; temporary storage and mocked SMTP | Retry timer not activated; real delivery not established |
 | Production build | 316/316 prerenders; 153-URL sitemap | Local build, not production publication |
 | Responsive directory | 360, 390, 768, 1024, 1280 and 1440px checks; no horizontal document overflow observed | Does not certify every page/state or all assistive technologies |
@@ -366,7 +372,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 ## Controls and audit questions that must not be misreported as open defects
 
 - Existing newsletter/confirmation JSONL append paths were locked, flushed and synced. The original problem was durability acknowledgement and notification recovery, not blanket unlocked JSONL. Preserve those controls while addressing M15.
-- Normal transient contact/newsletter failure preserves input. M4 concerns edits made while an earlier request is in flight, plus missing field-level constraints/recovery.
+- Normal transient contact/newsletter failure preserves input. M4 now also protects edits made during an earlier request and provides bounded field-level validation/recovery; do not regress either control.
 - Pending-submit guards already exist. Evaluate actual double-click behavior rather than treating every aria-disabled control as broken.
 - Consent denial does not intentionally gate native forms, map/list discovery or outbound Awin links. Preserve this and test ignoring/denying consent; do not require analytics consent for ordinary navigation.
 - Inspected Awin links used new-tab and sponsored safety attributes. L2 concerns consistency and announcement, not a finding that every affiliate link is unsafe.
@@ -382,7 +388,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. Continue the original **M4-M15** queue next, starting with field validation and edit-during-submit draft protection. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4 is fixed and previewed locally with the review correction and rollout limits recorded above. Continue the original **M5-M15** queue next, starting with copied correction-link identity. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
