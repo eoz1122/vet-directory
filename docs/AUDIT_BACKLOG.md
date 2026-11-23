@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T11:39:34+01:00.
+Last status update: 2026-11-23T12:04:42+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -10,6 +10,8 @@ The original audits inspected baseline `31861644ad814bd7104f78d06d20202b6c7c44b6
 The subsequent M1-M2 runtime is `db86ac04b4ee046319eeb688a71c73beca12b7be`, with a CLEAN focused independent review, 628 passing frontend tests and the live Maps limitation recorded below.
 
 M3 runtime `dd8ad09f8be175e7f8bc213f06099e42a95dca46` passed its permitted post-P1 delta review, with 660 passing frontend tests and 145 backend/operations tests. This is local evidence only; edge configuration still requires operator validation and installation.
+
+X1's reproduced Maps failure path is contained locally in `c8fa2aab50b1ca5d94bcdb7246699dc6a253e2fe`, with a CLEAN independent review and 669 passing frontend tests. The original one-off cold-load cause and successful authorized live Maps integration are not claimed as resolved.
 
 ## Status rules
 
@@ -315,15 +317,21 @@ Closure checks: Use the current compact cards as the baseline. Check long names,
 
 ## X1: cold-load Maps/blank-page investigation
 
-Status: **Investigation open; startup recovery partly addressed by H7.**
+Status: **Reproduced Maps failure fixed locally and previewed; original cold-load investigation and healthy live SDK gate remain open. Not deployed.**
 
-Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [GoogleMapsProvider.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/GoogleMapsProvider.tsx>); [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>).
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [GoogleMapsProvider.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/GoogleMapsProvider.tsx>); [MapsErrorBoundary.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/MapsErrorBoundary.tsx>); [MapUnavailable.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/MapUnavailable.tsx>); [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>); [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>).
 
 The original audit observed one cold blank load alongside a Maps SDK error, followed by recovery on reload. That observation alone did not prove a root cause. Later local testing confirmed localhost referrer/authentication rejection and exposed raw SDK error UI in some paths. H7 now retains readable snapshots, bounds route preparation and provides recovery, but does not establish that every Maps failure or the original blank-load cause is fixed.
 
 2026-11-23 M3 preview evidence: at 1280px, localhost referrer rejection was followed by an SDK marker getRootNode exception and the route-level This page could not open recovery UI. The list did not remain independently usable in that path. Reloading at 390px without map activation kept the list usable and allowed safely intercepted confirmation testing. This is a reproducible desktop failure path, not proof that the original cold blank load has the same cause. Isolate Maps failures before claiming robust desktop degradation or releasing that path; no key restriction was relaxed and no map code changed in M3.
 
-Closure requires deterministic reproduction or a bounded investigation record; friendly map-only failure UI for script blocking/auth errors; an independently usable list and native search; no blank entire page; and an authorized Maps/Places integration check. Do not weaken CSP, expose credentials or broaden key restrictions merely to make a preview pass.
+Subsequent X1 implementation `c8fa2aa`: stable local boundaries contain map/marker render, effect, cleanup and optional Places/lazy-module errors. Native text-search fallback retains the Home-owned draft; the map slot keeps a readable status and external Maps option. An APIProvider status bridge observes FAILED/AUTH_FAILURE without overwriting or deleting the SDK's global authentication callback. Failures do not auto-retry on ordinary filtering. The existing list tree remains mounted; no credential, CSP, consent or provider ownership refactor was made.
+
+Verification: seven initial RED failures reproduced the gaps before production changes. All 669 frontend tests across 115 files, lint and TypeScript pass; nine focused X1 tests passed in the CLEAN independent exact-head review. Tests preserve list/field node identity, scroll offset, unaffected focus/drafts, pagination and URL attribution, and cover render/effect/cleanup/Places/lazy failures plus SDK status/callback ownership. The final production build completed 316/316 prerenders and the same 153-URL sitemap. Backend/operations bytes remain unchanged at their 145-test green checkpoint.
+
+Browser evidence: both the real localhost key rejection and a temporarily blocked Maps script now leave the list and native search usable in the production build. The blocked Script request was observed with the browser's inspector-blocked reason. Filtering from four Berlin emergency cards to Valera retained URL state and one result; typed Hamburg search reached the expected zero-result state while preserving the practice filter, and Back recovered the previous query. At 360/390/768/1280px, no horizontal document overflow or route-level failure UI appeared. Blocking/cache/viewport test overrides were cleared, and the final preview retains one usable Valera card after real authentication rejection. No form, external map/affiliate link, email, geolocation permission or indexing request was submitted.
+
+Remaining gates: authorized successful Maps/Places/camera/marker integration and further evidence about the original one-off cold blank load. The fix contains the reproduced optional-widget failure paths, not arbitrary page/provider-module faults or all global asynchronous exceptions. Do not weaken CSP, expose credentials or broaden key restrictions merely to make a preview pass.
 
 ## Release gates separate from issue closure
 
@@ -374,7 +382,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Continue the original **M4-M15** queue next, starting with field validation and edit-during-submit draft protection. X1 has a reproducible desktop failure and should be considered before release. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. Continue the original **M4-M15** queue next, starting with field validation and edit-during-submit draft protection. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
