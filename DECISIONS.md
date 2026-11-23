@@ -2339,3 +2339,11 @@ Never restore the source-root exposure as a rollback strategy.
 **Verification:** Observed failing tests for both off-page selection and stale selected windows, then passed the new geometry/controller/handoff regressions. A further RED regression caught repeated list scrolling during draft edits and was fixed. All 619 frontend tests, lint and TypeScript pass. Browser/live SDK checks and a frozen-head review follow with M2. Localhost Google key restrictions remain; mocked camera calls are not live SDK integration evidence.
 
 **Rollback:** Revert this M1 implementation to documentation baseline 976a2fe and rebuild, preserving H1-H9, private submissions and the user's dirty vets.json. No deployment or server/credential change occurred.
+
+## 2026-11-23T01:54:00+01:00 - Match map and card evidence/emergency presentation (M2)
+
+**Decision:** Reuse getVerificationPresentation in a focused MapPracticeDetails component, never infer verified English from a nonempty signal array. Show the recorded evidence badge and call-ahead copy, provide a native phone action, and use readable 44px map contact/navigation actions with new-tab announcements. Render strict 24h clinic availability independently of English-evidence text in both map details and cards. Keep telephone/on-call exclusions, the approved compact card sizing, existing website attribution and underlying directory evidence unchanged. Unknown-date cleanup remains A1, not silently folded into this batch.
+
+**Verification:** Observed RED cases for all evidence labels, unconfirmed nonempty signals, missing English text with true 24h availability and absent map call actions before production changes. Corrected the new card test's missing router fixture before checking the intended missing-emergency failure. All 628 frontend tests, lint and TypeScript pass. Existing backend/operations evidence is unchanged at 135 tests; no API/runtime configuration changed. Final production build, browser preview and one independent review of the frozen M1-M2 batch follow. Live Google integration remains limited by the existing localhost key restriction.
+
+**Rollback:** Revert M1-M2 to 976a2fe and rebuild without touching H1-H9, private submissions or the user's dirty catalog. Nothing is deployed or pushed.

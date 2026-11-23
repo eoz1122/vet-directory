@@ -28,6 +28,14 @@ const vet: VetWithDistance = {
 };
 
 describe('VetCard accessibility', () => {
+    it('shows recorded 24h clinic availability even without English signal text', () => {
+        render(<MemoryRouter><VetCard vet={{ ...vet, verification: { ...vet.verification, english_signals: [], emergency_services: '24/7 emergency clinic' } }} /></MemoryRouter>);
+        expect(screen.getByText('24h Emergency Service')).toBeTruthy();
+    });
+    it('does not promote telephone-only support to 24h clinic availability', () => {
+        render(<MemoryRouter><VetCard vet={{ ...vet, verification: { ...vet.verification, emergency_services: '24/7 telephone advice only' } }} /></MemoryRouter>);
+        expect(screen.queryByText('24h Emergency Service')).toBeNull();
+    });
     it('uses compact card spacing while keeping touch targets intact', () => {
         render(
             <VetCard
