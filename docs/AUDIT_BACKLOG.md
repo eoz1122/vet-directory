@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T23:51:05+01:00.
+Last status update: 2026-11-24T00:04:19+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -20,6 +20,8 @@ M5 runtime `79f4a1ef9c516328715328b35eb92cf63030a4ba` passes 734 frontend tests.
 M6 runtime `e5ce80257371fff8feaf25f88d09e6217312cddb` passes 740 frontend tests and received a CLEAN independent exact-head review. Both local hostnames and bundled production-style form routing were browser-checked with intercepted responses, not real submissions or upstream delivery.
 
 Ali subsequently approved replacing the homepage desktop inner scroll with document flow as an H8 UX refinement before M7. Final runtime `e266bf772ab985aee48e7a27d62086c1220e51db` passes 748 frontend tests, lint, TypeScript and all 316 prerenders. Its initial layout review and the permitted post-P1 readiness delta review are recorded below. This is not a deployment.
+
+M7-M9 are now implemented and previewed locally. Their respective frozen runtime heads `5615c2c`, `94bd6f8` and `7a3113d` each received one CLEAN independent review. The final M9 runtime passes 771 frontend tests, lint, TypeScript and 316/316 prerenders, with 153 sitemap URLs. Backend/operations remain unchanged at M4's 177-test checkpoint; no new backend run is claimed. Live authorized Maps/Places integration and existing operational release gates remain open. No push or deployment occurred.
 
 ## Status rules
 
@@ -123,7 +125,7 @@ All remaining fixes require regression tests before production code, browser che
 | M6 | Forms use inconsistent local API origins | Fixed locally; previewed | No |
 | M7 | Filter selected state and panel/input relationships are incomplete | Fixed locally; previewed | No |
 | M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Fixed locally; previewed | No |
-| M9 | More Cities dismissal can strand keyboard focus | Open | No |
+| M9 | More Cities dismissal can strand keyboard focus | Fixed locally; previewed | No |
 | M10 | Contents links hide headings behind the header and omit URL hashes | Open | No |
 | M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Partial | No |
 | M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Partial; live SDK check limited | No |
@@ -191,7 +193,7 @@ Handoff: The visible local preview is 127.0.0.1:4173/contact, reloaded with blan
 
 ### M7: Filter selected state and panel/input relationships are incomplete
 
-Files: [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>).
+Files: [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>); [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>); [filter accessibility tests](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.accessibility.test.tsx>).
 
 Fixed locally in `5615c2cfdb125a2e2fe48a3ee39dfc166f620bac`: stable per-instance label/input IDs, matching visible and accessible names, named city/distance groups, explicit aria-pressed states and a persistent refine panel connected with aria-controls. The Places host receives the same IDs as its native fallback; ordinary edits do not recreate it.
 
@@ -199,7 +201,7 @@ Verification: Seven new cases failed before implementation. All 755 frontend tes
 
 ### M8: Tooltip hover/focus CSS can defeat Escape dismissal
 
-Files: [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>).
+Files: [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>); [tooltip accessibility tests](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.accessibility.test.tsx>).
 
 Fixed locally in `94bd6f8c8467983d442d83fe8d474aa6bddf0f69`: one controlled visibility model replaces CSS hover/focus overrides. Escape remains dismissed until hover/focus resets; clicks can pin/toggle the explanation, outside pointer interaction dismisses it and a cancellable 120ms transfer interval makes its content hoverable. A fixed body portal avoids transformed-card clipping and clamps within viewport bounds on open/scroll/resize.
 
@@ -207,11 +209,13 @@ Verification: Five initial RED failures, eight focused cases, all 762 frontend t
 
 ### M9: More Cities dismissal can strand keyboard focus
 
-Files: [MoreCitiesDropdown.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/MoreCitiesDropdown.tsx>).
+Files: [MoreCitiesDropdown.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/MoreCitiesDropdown.tsx>); [menu regression tests](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/MoreCitiesDropdown.test.tsx>).
 
-Remaining work: Define deterministic Tab progression and focus restoration for Escape, outside click, scroll, resize and option selection. Closing must not leave focus on an unmounted option.
+Fixed locally in `7a3113d06f97141d7dd4257c880a72cd9687cdb6`: native Tab/Shift+Tab starts from the trigger's DOM position, options use tabIndex=-1, Escape/selection restore trigger focus, and outside-click/scroll/resize dismissals recover only focus stranded by the menu. A pointer-start record covers blur-before-click while preserving another control's focus. Window scroll targets are type-guarded. ArrowUp starts at the last option, arrow/Home/End navigation keeps options visible, and portal placement clamps/flips within available viewport space.
 
-Closure checks: Exercise arrow/Home/End keys, Tab/Shift+Tab, selection, scroll and resize. Recheck portal placement near viewport edges and at narrow widths.
+Verification: Eight initial RED cases plus a ninth blur-order RED regression preceded implementation. Ten focused menu cases and all 771 frontend tests across 122 files, lint and TypeScript pass. The single exact-head independent review returned CLEAN. Final build completed 316/316 prerenders and the unchanged 153-URL sitemap. Browser checks cover actual native Tab/Shift+Tab destinations, last-option/Home/Escape, actual pointer blur/click recovery, page-scroll and resize restoration, and 360px/390px portal bounds. Final production-style preview verifies mobile Tab destinations and M7 labels/M8 dismissal at measured 390px, desktop Tab to the refine input at 1440px, and no document overflow at 360/768/1440px. A background tab did not inherit the responsive override; final responsive checks were rerun in the active production-preview tab with dimensions explicitly measured, not inferred from the requested override.
+
+Handoff: Visible local production preview is http://127.0.0.1:4173/?city=Berlin&emergency=1, menu/tooltip left closed. The duplicate preview tab was closed, temporary viewport overrides cleared, and the existing city development tab retained. Evidence screenshot is outside the workspace in a private temporary delivery directory. No real submissions, SMTP, affiliate clicks, analytics conversions, indexing, catalog changes, credentials/consent changes, push or deployment occurred. Catalog hash remains `7bf308af1795fcba9dcb26f48460243d4909c5bb`. Rollback M9 to `f14e71f` and rebuild while preserving private records and catalog changes. Site-wide WCAG and authorized live Maps integration are not certified by these checks.
 
 ### M10: Contents links hide headings behind the header and omit URL hashes
 
@@ -411,7 +415,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. Continue the original **M7-M15** queue next after preview feedback, starting with filter labels and panel relationships. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M9 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. Continue the original **M10-M15** queue next after preview feedback, starting with contents links and sticky-header offsets. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
