@@ -2,6 +2,8 @@ import os
 import re
 import json
 import hashlib
+import math
+import time
 import click
 from datetime import datetime, timezone
 import smtplib
@@ -18,6 +20,7 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
 from werkzeug.middleware.proxy_fix import ProxyFix
+from werkzeug.exceptions import HTTPException
 from submission_store import SubmissionStore
 from submission_logs import append_record
 
@@ -57,6 +60,28 @@ limiter = Limiter(
     default_limits=["200 per day", "50 per hour"],
     storage_uri="memory://",
 )
+
+
+@app.errorhandler(HTTPException)
+def public_http_error(error):
+    """Keep framework status/headers, but never expose HTML or exception details."""
+    response = error.get_response()
+    status = response.status_code
+    payload = {'error': 'Please check your details and try again.', 'code': 'invalid_request'}
+    if status == 429:
+        limit = limiter.current_limit
+        retry = max(1, math.ceil(limit.reset_at - time.time())) if limit else 60
+        payload = {'error': 'Too many attempts. Please wait before trying again.',
+                   'code': 'rate_limited', 'retry_after': retry}
+        response.headers['Retry-After'] = str(retry)
+    elif status == 413:
+        payload = {'error': 'Your submission is too long. Please shorten it and try again.', 'code': 'too_large'}
+    elif status >= 500:
+        payload = {'error': 'We could not confirm your submission. Please try again later.', 'code': 'unavailable'}
+    response.set_data(json.dumps(payload))
+    response.content_type = 'application/json'
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 # --- Configuration ---
 SMTP_HOST = os.getenv("SMTP_HOST")

@@ -31,6 +31,19 @@ function completeRequiredFields() {
 }
 
 describe('Contact analytics', () => {
+    it.each([429, 502, 503])('preserves all contact fields after HTML %i and keeps errors readable', async (status) => {
+        vi.mocked(fetch).mockResolvedValue(new Response('<html>private diagnostic</html>', { status, headers: { 'Retry-After': '120' } }));
+        renderContact();
+        completeRequiredFields();
+        fireEvent.click(screen.getByRole('button', { name: 'Send Message' }));
+        const alert = await screen.findByRole('alert');
+        expect(alert.textContent).toMatch(status === 429 ? /2 minutes/ : /could not confirm/i);
+        expect((screen.getByLabelText('Your Name') as HTMLInputElement).value).toBe('Jane Doe');
+        expect((screen.getByLabelText('Your Email') as HTMLInputElement).value).toBe('jane@example.com');
+        expect((screen.getByLabelText('Message') as HTMLTextAreaElement).value).toBe('Please help with a directory question.');
+        expect(document.activeElement).toBe(alert);
+        expect(fetch).toHaveBeenCalledTimes(1);
+    });
     it('submits the actual hidden anti-spam field', async () => {
         vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ success: true }) } as Response);
         const { container } = renderContact();

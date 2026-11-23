@@ -5,6 +5,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import NewsletterSignup from './NewsletterSignup';
 
 describe('NewsletterSignup', () => {
+    it.each([429, 502, 503])('preserves the email draft after an HTML %i response', async (status) => {
+        vi.mocked(fetch).mockResolvedValue(new Response('<html>private diagnostic</html>', { status, headers: { 'Retry-After': '120' } }));
+        render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
+        fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'preview@example.test' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Get periodic updates' }));
+        const alert = await screen.findByRole('alert');
+        expect(alert.textContent).toMatch(status === 429 ? /2 minutes/ : /could not confirm/i);
+        expect((screen.getByLabelText('Email address') as HTMLInputElement).value).toBe('preview@example.test');
+        expect(screen.getByRole('button', { name: 'Get periodic updates' }).hasAttribute('disabled')).toBe(false);
+        expect(fetch).toHaveBeenCalledTimes(1);
+    });
     it('contains offscreen labels inside the form instead of extending the desktop document', () => {
         const { container } = render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
         expect(container.querySelector('form')?.className).toContain('relative');

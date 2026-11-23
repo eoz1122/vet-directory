@@ -16,6 +16,7 @@ type State = 'idle' | 'sending' | 'done' | 'error';
  */
 export function ConfirmEnglish({ vet }: { vet: Vet }) {
     const [state, setState] = useState<State>('idle');
+    const [errorMessage, setErrorMessage] = useState('');
     const successRef = useRef<HTMLDivElement>(null);
     const honeypotRef = useRef<HTMLInputElement>(null);
     const practiceConfirmationHref = `/contact?topic=vet_owner&vetId=${encodeURIComponent(vet.id)}&vetName=${encodeURIComponent(vet.practice_name)}`;
@@ -29,6 +30,7 @@ export function ConfirmEnglish({ vet }: { vet: Vet }) {
         e.stopPropagation();
         if (state === 'sending' || state === 'done') return;
         setState('sending');
+        setErrorMessage('');
         trackConfirmEnglishClick(vet.id, vet.city);
         try {
             await postJson(API_URL, {
@@ -38,7 +40,8 @@ export function ConfirmEnglish({ vet }: { vet: Vet }) {
                     company: honeypotRef.current?.value ?? '',
             });
             setState('done');
-        } catch {
+        } catch (error) {
+            setErrorMessage(error instanceof Error ? error.message : 'Please try again later.');
             setState('error');
         }
     };
@@ -89,12 +92,12 @@ export function ConfirmEnglish({ vet }: { vet: Vet }) {
                     : state === 'error'
                         ? 'Patient confirmation failed. Try again.'
                         : '🐾 I visited and English was available'}
-                {state === 'error' && (
-                    <span role="alert" className="sr-only">
-                        Confirmation failed. Try again.
-                    </span>
-                )}
             </button>
+            {state === 'error' && (
+                <p role="alert" className="text-xs leading-relaxed text-red-700 px-1">
+                    {errorMessage}
+                </p>
+            )}
             <a
                 href={practiceConfirmationHref}
                 onClick={(event) => event.stopPropagation()}

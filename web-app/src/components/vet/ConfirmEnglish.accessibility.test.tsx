@@ -54,10 +54,12 @@ describe('ConfirmEnglish accessibility', () => {
         expect(button.hasAttribute('disabled')).toBe(false);
         expect(document.activeElement).toBe(button);
 
-        resolveRequest?.({ ok: false } as Response);
+        resolveRequest?.(new Response('<html>Too many requests</html>', { status: 429, headers: { 'Retry-After': '120' } }));
 
         const alert = await screen.findByRole('alert');
-        expect(alert.textContent).toContain('Confirmation failed. Try again.');
+        expect(alert.textContent).toContain('2 minutes');
+        expect(alert.className).not.toContain('sr-only');
+        expect(fetch).toHaveBeenCalledTimes(1);
         expect(document.activeElement).toBe(button);
     });
 
