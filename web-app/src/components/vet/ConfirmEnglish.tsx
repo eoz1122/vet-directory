@@ -3,11 +3,6 @@ import type { Vet } from '../../types/vet';
 import { trackConfirmEnglishClick } from '../../utils/analytics';
 import { postJson } from '../../utils/postJson';
 
-// Nginx routes /api/* to the Flask app in production; localhost in dev.
-const API_URL = import.meta.env.DEV
-    ? 'http://localhost:5000/api/confirm-vet'
-    : '/api/confirm-vet';
-
 type State = 'idle' | 'sending' | 'done' | 'error';
 
 /**
@@ -33,7 +28,7 @@ export function ConfirmEnglish({ vet }: { vet: Vet }) {
         setErrorMessage('');
         trackConfirmEnglishClick(vet.id, vet.city);
         try {
-            await postJson(API_URL, {
+            await postJson('/api/confirm-vet', {
                     vetId: vet.id,
                     vetName: vet.practice_name,
                     vetCity: vet.city,

@@ -96,12 +96,8 @@ export default function Contact() {
         };
 
         try {
-            // Send to our custom Python Backend
-            // In development, this points to localhost:5000 via proxy or direct
-            // In production, Nginx will route /api/contact to the Flask app
-            const API_URL = import.meta.env.DEV ? 'http://localhost:5000/api/contact' : '/api/contact';
-
-            await postJson(API_URL, finalData);
+            // The development proxy and production Nginx route this same-origin path.
+            await postJson('/api/contact', finalData);
 
             // Track successful submission in GA
             sendGAEvent('contact_form_success', {
