@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sendGAEvent } from '../utils/analytics';
-import { postJson } from '../utils/postJson';
+import { postJson, PublicRequestError } from '../utils/postJson';
+import { useEditableDraft } from '../hooks/useEditableDraft';
+import { FORM_LIMITS, fieldErrorMessage, validateEmail, type FieldCode } from '../utils/formValidation';
 
 type NewsletterSource = 'site_footer' | 'dog_food_guide';
 
@@ -18,48 +20,76 @@ export default function NewsletterSignup({
 }: NewsletterSignupProps) {
     const inputId = useId();
     const resultRef = useRef<HTMLDivElement>(null);
-    const [email, setEmail] = useState('');
+    const emailRef = useRef<HTMLInputElement>(null);
+    const pendingRef = useRef(false);
+    const focusFieldRef = useRef(false);
+    const focusResultRef = useRef(false);
+    const { draft: email, setDraft: setEmail, snapshot, isCurrent, clearIfCurrent } = useEditableDraft('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
+    const [fieldError, setFieldError] = useState<FieldCode>();
+    const [editsKept, setEditsKept] = useState(false);
 
     useEffect(() => {
-        if (status !== 'idle') resultRef.current?.focus();
-    }, [status]);
+        if (focusFieldRef.current) emailRef.current?.focus();
+        else if (focusResultRef.current && status !== 'idle') resultRef.current?.focus();
+        focusFieldRef.current = false;
+        focusResultRef.current = false;
+    }, [status, fieldError]);
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (isSubmitting) return;
+        if (pendingRef.current) return;
+        const sent = snapshot();
+        const emailError = validateEmail(sent.value);
+        setFieldError(emailError);
+        setEditsKept(false);
+        if (emailError) {
+            emailRef.current?.focus();
+            setStatus('idle');
+            return;
+        }
         const company = new FormData(event.currentTarget).get('company')?.toString() ?? '';
 
+        pendingRef.current = true;
         setIsSubmitting(true);
         setStatus('idle');
         setErrorMessage('');
 
         try {
             await postJson('/api/newsletter', {
-                    email: email.trim(),
+                    email: sent.value.trim().toLowerCase(),
                     source,
                     consent: true,
                     company,
             });
 
-            setEmail('');
-            setStatus('success');
+            if (clearIfCurrent(sent, '')) {
+                focusResultRef.current = true;
+                setStatus('success');
+            } else setEditsKept(true);
             sendGAEvent('newsletter_signup_success', {
                 form_name: 'newsletter_signup',
                 source,
                 event_category: 'engagement',
             });
         } catch (error) {
+            const current = isCurrent(sent);
+            const code = current && error instanceof PublicRequestError ? error.fieldErrors.email : undefined;
+            if (current) setFieldError(code);
+            focusFieldRef.current = Boolean(code);
+            focusResultRef.current = current;
             setStatus('error');
-            setErrorMessage(error instanceof Error ? error.message : 'Please try again.');
+            const message = error instanceof Error ? error.message : 'Please try again.';
+            setErrorMessage(current ? message : `Earlier opt-in: ${message} Your newer email has not been submitted.`);
             sendGAEvent('newsletter_signup_error', {
                 form_name: 'newsletter_signup',
                 source,
                 event_category: 'engagement',
             });
         } finally {
+            pendingRef.current = false;
             setIsSubmitting(false);
         }
     };
@@ -91,15 +121,27 @@ export default function NewsletterSignup({
                     You are subscribed. We will send occasional pet-care updates. Contact us if you want to unsubscribe.
                 </div>
             ) : (
-                <form className="relative mt-5" onSubmit={handleSubmit}>
+                <form className="relative mt-5" noValidate aria-busy={isSubmitting} onSubmit={handleSubmit}>
+                    {editsKept && <p role="status" className={`mb-3 text-sm ${bodyClass}`}>Your earlier email was subscribed. Your newer email has not been submitted.</p>}
                     <label htmlFor={inputId} className="sr-only">Email address</label>
                     <div className="flex flex-col gap-3 sm:flex-row">
                         <input
+                            ref={emailRef}
                             id={inputId}
                             name="email"
                             type="email"
+                            maxLength={FORM_LIMITS.email}
+                            aria-invalid={Boolean(fieldError)}
+                            aria-describedby={fieldError ? `${inputId}-error` : `${inputId}-privacy`}
                             value={email}
-                            onChange={(event) => setEmail(event.target.value)}
+                            onChange={(event) => {
+                                const value = event.target.value;
+                                setEmail(value);
+                                setEditsKept(false);
+                                setStatus('idle');
+                                if (fieldError) setFieldError(validateEmail(value));
+                            }}
+                            onBlur={() => setFieldError(validateEmail(snapshot().value))}
                             required
                             autoComplete="email"
                             placeholder="you@example.com"
@@ -117,7 +159,8 @@ export default function NewsletterSignup({
                         Company
                         <input name="company" tabIndex={-1} autoComplete="off" />
                     </label>
-                    <p className={`mt-3 text-xs leading-relaxed ${finePrintClass}`}>
+                    {fieldError && <p id={`${inputId}-error`} role={status === 'error' ? undefined : 'alert'} className={`mt-3 text-sm font-medium ${errorClass}`}>{fieldErrorMessage('email', fieldError)}</p>}
+                    <p id={`${inputId}-privacy`} className={`mt-3 text-xs leading-relaxed ${finePrintClass}`}>
                         By subscribing, you agree to receive these updates. See our <Link to="/privacy" className="font-bold underline">Privacy Policy</Link>.
                     </p>
                     {status === 'error' && (

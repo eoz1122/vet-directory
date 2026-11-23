@@ -6,7 +6,14 @@ import Footer from '../components/Footer';
 import { sendGAEvent } from '../utils/analytics';
 import { normalizeContactFormTopic } from '../utils/analyticsDimensions';
 import { isReportIssueNavigationState } from '../utils/reportIssue';
-import { postJson } from '../utils/postJson';
+import { postJson, PublicRequestError } from '../utils/postJson';
+import { useEditableDraft } from '../hooks/useEditableDraft';
+import { FORM_LIMITS, fieldErrorMessage, normalizeContactDraft, validateContactDraft, type ContactDraft, type FieldErrors, type FormField } from '../utils/formValidation';
+
+const EMPTY_CONTACT: ContactDraft = {
+    name: '', email: '', topic: 'general', message: '',
+    vetName: '', vetCity: '', otherCity: '', vetAddress: '', vetWebsite: '',
+};
 
 export default function Contact() {
     const location = useLocation();
@@ -18,28 +25,26 @@ export default function Contact() {
         reportIssueState?.topic || searchParams.get('topic'),
     );
 
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        topic: initialTopic,
-        message: '',
-        // Structured data for Vet Submission
-        vetName: '',
-        vetCity: '',
-        otherCity: '',
-        vetAddress: '',
-        vetWebsite: ''
-    });
+    const { draft: formData, setDraft: setFormData, snapshot, isCurrent, clearIfCurrent } = useEditableDraft<ContactDraft>({ ...EMPTY_CONTACT, topic: initialTopic });
 
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+    const [editsKept, setEditsKept] = useState(false);
     const resultRef = useRef<HTMLDivElement>(null);
+    const formRef = useRef<HTMLFormElement>(null);
+    const pendingRef = useRef(false);
+    const focusFieldRef = useRef<FormField | null>(null);
+    const focusResultRef = useRef(false);
 
     useEffect(() => {
-        if (submitted || submitError) resultRef.current?.focus();
-    }, [submitted, submitError]);
+        if (focusFieldRef.current) formRef.current?.querySelector<HTMLElement>(`[name="${focusFieldRef.current}"]`)?.focus();
+        else if (focusResultRef.current && (submitted || submitError)) resultRef.current?.focus();
+        focusFieldRef.current = null;
+        focusResultRef.current = false;
+    }, [submitted, submitError, fieldErrors]);
 
     // Pre-fill form if coming from a report link
     useEffect(() => {
@@ -63,20 +68,31 @@ export default function Contact() {
                 message: `[PRACTICE CONFIRMATION]\nPractice: ${vetName}\nID: ${vetId}\n\nI am a practice representative. Please confirm that this practice provides English-language support, including the official practice email or website and any limits on availability.\n`
             }));
         }
-    }, [reportIssueState, searchParams]);
+    }, [reportIssueState, searchParams, setFormData]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (isSubmitting) return;
+        if (pendingRef.current) return;
+        const sent = snapshot();
+        const errors = validateContactDraft(sent.value);
+        setFieldErrors(errors);
+        setEditsKept(false);
+        if (Object.keys(errors).length) {
+            focusFieldRef.current = Object.keys(errors)[0] as FormField;
+            setSubmitError('Please check the highlighted fields.');
+            return;
+        }
+        pendingRef.current = true;
         setIsSubmitting(true);
         setSubmitError(null);
 
-        const normalizedTopic = normalizeContactFormTopic(formData.topic);
+        const normalized = normalizeContactDraft(sent.value);
+        const normalizedTopic = normalizeContactFormTopic(normalized.topic);
         const finalData = {
-            ...formData,
+            ...normalized,
             company: new FormData(e.currentTarget as HTMLFormElement).get('company')?.toString() ?? '',
             topic: normalizedTopic,
-            _subject: `[The Pack] ${normalizedTopic.toUpperCase()} - ${formData.name}`,
+            _subject: `[The Pack] ${normalizedTopic.toUpperCase()} - ${normalized.name}`,
             submittedAt: new Date().toISOString()
         };
 
@@ -96,29 +112,53 @@ export default function Contact() {
                 event_label: `Contact Form - ${normalizedTopic}`
             });
 
-            setSubmitted(true);
-            setFormData({
-                name: '', email: '', topic: 'general', message: '',
-                vetName: '', vetCity: '', otherCity: '', vetAddress: '', vetWebsite: ''
-            });
+            if (clearIfCurrent(sent, { ...EMPTY_CONTACT })) {
+                focusResultRef.current = true;
+                setSubmitted(true);
+                setFieldErrors({});
+            } else setEditsKept(true);
         } catch (err) {
             sendGAEvent('contact_form_error', {
                 form_name: 'contact_form',
                 form_topic: normalizedTopic,
                 event_category: 'engagement',
             });
-            setSubmitError(err instanceof Error ? err.message : 'Something went wrong.');
+            const current = isCurrent(sent);
+            const errors = current && err instanceof PublicRequestError ? { ...err.fieldErrors } : {};
+            if (current) setFieldErrors(errors);
+            focusFieldRef.current = Object.keys(errors)[0] as FormField | undefined ?? null;
+            focusResultRef.current = current;
+            const message = err instanceof Error ? err.message : 'Please try again later.';
+            setSubmitError(current ? message : `Earlier submission: ${message} Your newer edits have not been sent.`);
         } finally {
+            pendingRef.current = false;
             setIsSubmitting(false);
         }
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        setFormData(prev => ({
-            ...prev,
-            [e.target.name]: e.target.value
-        }));
-    }
+        const { name, value } = e.target;
+        if (!(name in FORM_LIMITS)) return;
+        const next = { ...snapshot().value, [name]: value };
+        setFormData(next);
+        setEditsKept(false);
+        const errors = validateContactDraft(next);
+        setFieldErrors(previous => Object.fromEntries(Object.keys(previous).flatMap(field => errors[field as FormField] ? [[field, errors[field as FormField]]] : [])));
+        setSubmitError(null);
+    };
+    const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const field = e.target.name as FormField;
+        const error = validateContactDraft(snapshot().value)[field];
+        setFieldErrors(previous => { const next = { ...previous }; if (error) next[field] = error; else delete next[field]; return next; });
+    };
+    const fieldAttributes = (field: FormField) => ({
+        'aria-invalid': Boolean(fieldErrors[field]),
+        'aria-describedby': fieldErrors[field] ? `${field}-error` : undefined,
+        onBlur: handleBlur,
+    });
+    const inlineError = (field: FormField) => fieldErrors[field] ? (
+        <p id={`${field}-error`} className="mt-2 text-sm font-medium text-red-700">{fieldErrorMessage(field, fieldErrors[field])}</p>
+    ) : null;
 
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
@@ -161,6 +201,7 @@ export default function Contact() {
                 </section>
 
                 <div className="bg-white p-8 rounded-2xl shadow-sm border border-primary/5">
+                    {editsKept && <p role="status" className="mb-6 rounded-xl bg-green-50 p-4 text-sm text-green-800">Your earlier message was sent. Your newer edits are kept and have not been sent.</p>}
                     {submitError && (
                         <div
                             ref={resultRef}
@@ -192,7 +233,7 @@ export default function Contact() {
                             </button>
                         </div>
                     ) : (
-                        <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-6">
+                        <form ref={formRef} noValidate onSubmit={handleSubmit} aria-busy={isSubmitting} className="relative space-y-6">
                             <label aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
                                 Company
                                 <input name="company" tabIndex={-1} autoComplete="off" />
@@ -202,6 +243,7 @@ export default function Contact() {
                                 <label htmlFor="topic" className="block text-sm font-bold text-primary mb-2">I want to...</label>
                                 <select
                                     id="topic"
+                                    {...fieldAttributes('topic')}
                                     name="topic"
                                     value={formData.topic}
                                     onChange={handleChange}
@@ -212,6 +254,7 @@ export default function Contact() {
                                     <option value="report_issue">Report an Issue / Correction</option>
                                     <option value="vet_owner">Confirm English Support (Practice)</option>
                                 </select>
+                                {inlineError('topic')}
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-6">
@@ -220,6 +263,8 @@ export default function Contact() {
                                     <input
                                         type="text"
                                         id="name"
+                                        {...fieldAttributes('name')}
+                                        maxLength={FORM_LIMITS.name}
                                         name="name"
                                         required
                                         value={formData.name}
@@ -227,12 +272,15 @@ export default function Contact() {
                                         className="w-full px-4 py-3 bg-primary/5 border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                         placeholder="Jane Doe"
                                     />
+                                    {inlineError('name')}
                                 </div>
                                 <div>
                                     <label htmlFor="email" className="block text-sm font-bold text-primary mb-2">Your Email</label>
                                     <input
                                         type="email"
                                         id="email"
+                                        {...fieldAttributes('email')}
+                                        maxLength={FORM_LIMITS.email}
                                         name="email"
                                         required
                                         value={formData.email}
@@ -240,6 +288,7 @@ export default function Contact() {
                                         className="w-full px-4 py-3 bg-primary/5 border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                         placeholder="jane@example.com"
                                     />
+                                    {inlineError('email')}
                                 </div>
                             </div>
 
@@ -260,6 +309,8 @@ export default function Contact() {
                                         <input
                                             type="text"
                                             id="vetName"
+                                            {...fieldAttributes('vetName')}
+                                            maxLength={FORM_LIMITS.vetName}
                                             name="vetName"
                                             required={formData.topic === 'submit_vet' || formData.topic === 'vet_owner'}
                                             value={formData.vetName}
@@ -267,6 +318,7 @@ export default function Contact() {
                                             className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                             placeholder="e.g. Tierarztpraxis Berlin Mitte"
                                         />
+                                        {inlineError('vetName')}
                                     </div>
 
                                     <div className="grid md:grid-cols-2 gap-4">
@@ -274,6 +326,7 @@ export default function Contact() {
                                             <label htmlFor="vetCity" className="block text-sm font-bold text-primary mb-2">City</label>
                                             <select
                                                 id="vetCity"
+                                                {...fieldAttributes('vetCity')}
                                                 name="vetCity"
                                                 required={formData.topic === 'submit_vet'}
                                                 value={formData.vetCity}
@@ -287,6 +340,7 @@ export default function Contact() {
                                                 <option value="Munich">Munich</option>
                                                 <option value="Other">Other (Type Below)</option>
                                             </select>
+                                            {inlineError('vetCity')}
                                         </div>
                                         {formData.vetCity === 'Other' ? (
                                             <div>
@@ -294,6 +348,8 @@ export default function Contact() {
                                                 <input
                                                     type="text"
                                                     id="otherCity"
+                                                    {...fieldAttributes('otherCity')}
+                                                    maxLength={FORM_LIMITS.otherCity}
                                                     name="otherCity"
                                                     required={formData.vetCity === 'Other'}
                                                     value={formData.otherCity}
@@ -301,6 +357,7 @@ export default function Contact() {
                                                     className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                                     placeholder="e.g. Düsseldorf"
                                                 />
+                                                {inlineError('otherCity')}
                                             </div>
                                         ) : (
                                             <div>
@@ -308,12 +365,15 @@ export default function Contact() {
                                                 <input
                                                     type="text"
                                                     id="vetAddress"
+                                                    {...fieldAttributes('vetAddress')}
+                                                    maxLength={FORM_LIMITS.vetAddress}
                                                     name="vetAddress"
                                                     value={formData.vetAddress}
                                                     onChange={handleChange}
                                                     className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                                     placeholder="e.g. Prenzlauer Allee 123"
                                                 />
+                                                {inlineError('vetAddress')}
                                             </div>
                                         )}
                                     </div>
@@ -324,12 +384,15 @@ export default function Contact() {
                                             <input
                                                 type="text"
                                                 id="vetAddress"
+                                                {...fieldAttributes('vetAddress')}
+                                                maxLength={FORM_LIMITS.vetAddress}
                                                 name="vetAddress"
                                                 value={formData.vetAddress}
                                                 onChange={handleChange}
                                                 className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                                 placeholder="e.g. Königsallee 1"
                                             />
+                                            {inlineError('vetAddress')}
                                         </div>
                                     )}
 
@@ -338,12 +401,15 @@ export default function Contact() {
                                         <input
                                             type="url"
                                             id="vetWebsite"
+                                            {...fieldAttributes('vetWebsite')}
+                                            maxLength={FORM_LIMITS.vetWebsite}
                                             name="vetWebsite"
                                             value={formData.vetWebsite}
                                             onChange={handleChange}
                                             className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                             placeholder="https://..."
                                         />
+                                        {inlineError('vetWebsite')}
                                     </div>
                                 </div>
                             )}
@@ -354,6 +420,8 @@ export default function Contact() {
                                 </label>
                                 <textarea
                                     id="message"
+                                    {...fieldAttributes('message')}
+                                    maxLength={FORM_LIMITS.message}
                                     name="message"
                                     aria-label={formData.topic === 'vet_owner' ? 'Message' : undefined}
                                     required
@@ -368,6 +436,7 @@ export default function Contact() {
                                                 "How can we help?"
                                     }
                                 ></textarea>
+                                {inlineError('message')}
                             </div>
 
                             <button

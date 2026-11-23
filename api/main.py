@@ -8,7 +8,6 @@ import click
 from datetime import datetime, timezone
 import smtplib
 import logging
-from html import escape as html_escape
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from pathlib import Path
@@ -23,6 +22,10 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.exceptions import HTTPException
 from submission_store import SubmissionStore
 from submission_logs import append_record
+from form_validation import (
+    FORM_LIMITS, contact_fields, newsletter_fields, sanitize,
+    validate_contact_payload, validate_newsletter_payload,
+)
 
 # Load environment variables
 load_dotenv()
@@ -92,10 +95,10 @@ RECIPIENT_EMAIL = os.getenv("RECIPIENT_EMAIL")
 SMTP_TIMEOUT_SECONDS = float(os.getenv("SMTP_TIMEOUT_SECONDS", "10"))
 
 # --- Validation constants ---
-MAX_NAME_LEN = 100
-MAX_EMAIL_LEN = 254  # RFC 5321
-MAX_TOPIC_LEN = 50
-MAX_MESSAGE_LEN = 5000
+MAX_NAME_LEN = FORM_LIMITS['name']
+MAX_EMAIL_LEN = FORM_LIMITS['email']
+MAX_TOPIC_LEN = FORM_LIMITS['topic']
+MAX_MESSAGE_LEN = FORM_LIMITS['message']
 MAX_SUBJECT_LEN = 200
 MAX_CSP_REPORT_BYTES = 16 * 1024
 MAX_CSP_DIRECTIVE_LEN = 100
@@ -103,11 +106,8 @@ MAX_CSP_URI_LEN = 500
 MAX_VET_ID_LEN = 100
 MAX_NEWSLETTER_SOURCE_LEN = 100
 
-EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$")
 VET_ID_REGEX = re.compile(r"^[A-Za-z0-9._-]+$")
 
-ALLOWED_TOPICS = {"general", "submit_vet", "report_issue", "vet_owner"}
-ALLOWED_NEWSLETTER_SOURCES = {"site_footer", "dog_food_guide"}
 VALID_VET_IDS_PATH = Path(__file__).with_name("valid_vet_ids.json")
 CANONICAL_VETS_PATH = Path(__file__).resolve().parents[1] / "web-app" / "src" / "data" / "vets.json"
 NEWSLETTER_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "newsletter_subscribers.jsonl")
@@ -217,107 +217,6 @@ def sanitize_csp_uri(value: object) -> str:
         return clean.split("?", 1)[0].split("#", 1)[0][:MAX_CSP_URI_LEN]
 
 
-def sanitize(value: str) -> str:
-    """Strip HTML tags and escape special characters to prevent XSS via email."""
-    if not isinstance(value, str):
-        return ""
-    # Remove any HTML tags
-    clean = re.sub(r"<[^>]+>", "", value)
-    # Escape remaining special characters
-    return html_escape(clean).strip()
-
-
-def validate_contact_payload(data: dict) -> tuple[dict | None, str | None]:
-    """Validate and sanitize the contact form payload.
-
-    Returns (sanitized_data, error_message). error_message is None on success.
-    """
-    if not data or not isinstance(data, dict):
-        return None, "No data provided."
-
-    # Honeypot: the hidden "company" field must be empty for real users.
-    if data.get("company"):
-        return None, "Spam detected."
-
-    name = sanitize(data.get("name", ""))
-    if not isinstance(data.get('email', ''), str) or not isinstance(data.get('topic', ''), str):
-        return None, 'Email and topic must be text.'
-    email = data.get("email", "").strip()
-    topic = data.get("topic", "").strip()
-    message = sanitize(data.get("message", ""))
-
-    # --- Required fields ---
-    if not name:
-        return None, "Name is required."
-    if not email:
-        return None, "Email is required."
-    if not message:
-        return None, "Message is required."
-
-    # --- Length limits ---
-    if len(name) > MAX_NAME_LEN:
-        return None, f"Name must be under {MAX_NAME_LEN} characters."
-    if len(email) > MAX_EMAIL_LEN:
-        return None, f"Email must be under {MAX_EMAIL_LEN} characters."
-    if len(message) > MAX_MESSAGE_LEN:
-        return None, f"Message must be under {MAX_MESSAGE_LEN} characters."
-
-    # --- Format checks ---
-    if not EMAIL_REGEX.match(email):
-        return None, "Invalid email format."
-
-    # --- Topic validation ---
-    if topic and topic not in ALLOWED_TOPICS:
-        return None, "Invalid topic."
-    if not topic:
-        topic = "general"
-
-    # Build sanitized data
-    sanitized = {
-        "name": name,
-        "email": email,
-        "topic": topic,
-        "message": message,
-    }
-
-    # Optional structured fields for vet submission
-    for key in ("vetName", "vetCity", "otherCity", "vetAddress", "vetWebsite"):
-        val = sanitize(data.get(key, ""))
-        if len(val) > 200:
-            return None, f"{key} must be under 200 characters."
-        sanitized[key] = val
-
-    return sanitized, None
-
-
-def validate_newsletter_payload(data: dict) -> tuple[dict | None, str | None]:
-    """Validate a double-purpose newsletter opt-in without storing extra profile data."""
-    if not data or not isinstance(data, dict):
-        return None, "No data provided."
-
-    if data.get("company"):
-        return None, "Spam detected."
-
-    raw_email = data.get("email", "")
-    email = raw_email.strip().lower() if isinstance(raw_email, str) else ""
-    source = sanitize(data.get("source", ""))
-
-    if not email:
-        return None, "Email is required."
-    if len(email) > MAX_EMAIL_LEN:
-        return None, f"Email must be under {MAX_EMAIL_LEN} characters."
-    if not EMAIL_REGEX.fullmatch(email):
-        return None, "Invalid email format."
-    if data.get("consent") is not True:
-        return None, "Consent is required."
-    if source not in ALLOWED_NEWSLETTER_SOURCES:
-        return None, "Invalid source."
-    if len(source) > MAX_NEWSLETTER_SOURCE_LEN:
-        return None, f"Source must be under {MAX_NEWSLETTER_SOURCE_LEN} characters."
-
-    return {"email": email, "source": source}, None
-
-
 def validate_confirm_payload(data: dict) -> tuple[dict | None, str | None]:
     """Validate a community 'speaks English' confirmation (one-click, anonymous).
 
@@ -416,9 +315,9 @@ def contact():
     data = request.json
 
     # Validate and sanitize
-    sanitized, error = validate_contact_payload(data)
-    if error:
-        return jsonify({"error": error}), 400
+    sanitized, issue = contact_fields(data)
+    if issue:
+        return jsonify(issue.public_body()), 400
 
     name = sanitized["name"]
     email = sanitized["email"]
@@ -462,11 +361,11 @@ def contact():
 @limiter.limit("3 per minute")
 def newsletter():
     """Record an explicit periodic-update opt-in and notify the admin."""
-    sanitized, error = validate_newsletter_payload(request.json)
-    if error:
-        if error == "Spam detected.":
+    sanitized, issue = newsletter_fields(request.json)
+    if issue:
+        if issue.code == 'spam':
             return jsonify({"success": True})
-        return jsonify({"error": error}), 400
+        return jsonify(issue.public_body()), 400
 
     email = sanitized["email"]
     source = sanitized["source"]

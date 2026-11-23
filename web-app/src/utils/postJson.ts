@@ -1,3 +1,5 @@
+import { readSafeFieldErrors, type FieldErrors } from './formValidation';
+
 type ErrorCode = 'rate_limited' | 'unavailable' | 'invalid_request' | 'too_large' | 'unconfirmed' | 'network' | 'timeout';
 
 /** Safe public metadata only. Never retain a response body, URL or form payload. */
@@ -5,13 +7,15 @@ export class PublicRequestError extends Error {
     readonly code: ErrorCode;
     readonly status: number | null;
     readonly retryAfterSeconds: number | null;
+    readonly fieldErrors: Readonly<FieldErrors>;
 
-    constructor(message: string, code: ErrorCode, status: number | null, retryAfterSeconds: number | null = null) {
+    constructor(message: string, code: ErrorCode, status: number | null, retryAfterSeconds: number | null = null, fieldErrors: FieldErrors = {}) {
         super(message);
         this.name = 'PublicRequestError';
         this.code = code;
         this.status = status;
         this.retryAfterSeconds = retryAfterSeconds;
+        this.fieldErrors = Object.freeze({ ...fieldErrors });
     }
 }
 
@@ -55,7 +59,8 @@ function httpError(response: Response, data: Record<string, unknown> | null): Pu
     const message = (status === null || status === 400 || status === 422)
         && typeof data?.error === 'string' && VALIDATION_MESSAGES.has(data.error)
         ? data.error : 'Please check your details and try again.';
-    return new PublicRequestError(message, 'invalid_request', status);
+    const fields = status === 400 || status === 422 ? readSafeFieldErrors(data?.field_errors) : {};
+    return new PublicRequestError(message, 'invalid_request', status, null, fields);
 }
 
 /** One bounded attempt, including body reads. No automatic retries or payload logging. */
