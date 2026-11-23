@@ -27,6 +27,11 @@ function expectInline(label: string, text: RegExp) {
 beforeEach(() => { vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{"success":true}'))); });
 
 describe('contact field validation and editable submission drafts', () => {
+    it('does not submit an email rejected by native domain-label validation', () => {
+        show(); complete(); change('Your Email', 'preview@example..test'); submit();
+        expect(fetch).not.toHaveBeenCalled();
+        expectInline('Your Email', /valid email/i);
+    });
     it('rejects whitespace-only fields inline and focuses the first invalid field', async () => {
         show(); change('Your Name', '  '); change('Your Email', 'not-an-email'); change('Message', '\n  '); submit();
         expect(fetch).not.toHaveBeenCalled();

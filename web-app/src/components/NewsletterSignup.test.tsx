@@ -5,6 +5,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import NewsletterSignup from './NewsletterSignup';
 
 describe('NewsletterSignup', () => {
+    it('does not submit a malformed email domain when native validation is bypassed', () => {
+        render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
+        const email = screen.getByLabelText('Email address');
+        fireEvent.change(email, { target: { value: 'preview@example..test' } });
+        fireEvent.submit(email.closest('form')!);
+        expect(fetch).not.toHaveBeenCalled();
+        expect(email.getAttribute('aria-invalid')).toBe('true');
+    });
     it('focuses an invalid email on submit even when blur already showed the same error', () => {
         render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
         const email = screen.getByLabelText('Email address');

@@ -28,7 +28,7 @@ def test_topic_requirements_return_safe_field_codes_without_side_effects(monkeyp
 @pytest.mark.parametrize('field,limit', [('name', 100), ('email', 254), ('message', 5000), ('vetName', 200), ('vetCity', 200), ('otherCity', 200), ('vetAddress', 200), ('vetWebsite', 200)])
 def test_limits_measure_trimmed_input_before_html_escaping(field, limit):
     if field == 'email':
-        value = 'a' * 64 + '@' + 'b' * (limit - 70) + '.test'
+        value = 'a' * 64 + '@' + 'b' * 63 + '.' + 'c' * 63 + '.' + 'd' * (limit - 198) + '.test'
     elif field == 'vetWebsite':
         value = 'https://example.test/' + 'x' * (limit - 21)
     else:
@@ -80,3 +80,11 @@ def test_unicode_lengths_match_html_and_client_limits():
     assert clean['name'] == '🐾' * 50
     _clean, error = main.validate_contact_payload({**BASE, 'name': '🐾' * 51})
     assert error is not None
+
+
+@pytest.mark.parametrize('email', ['preview@example..test', 'preview@-example.test', 'preview@example-.test', 'preview@' + 'b' * 64 + '.test'])
+def test_malformed_email_domain_labels_are_rejected_for_both_public_forms(email):
+    _clean, error = main.validate_contact_payload({**BASE, 'email': email})
+    assert error == 'Invalid email format.'
+    _clean, error = main.validate_newsletter_payload({'email': email, 'consent': True, 'source': 'site_footer'})
+    assert error == 'Invalid email format.'

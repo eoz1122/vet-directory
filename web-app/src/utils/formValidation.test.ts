@@ -4,6 +4,14 @@ import { normalizeContactDraft, readSafeFieldErrors, validateContactDraft, valid
 const base: ContactDraft = { name: 'Example Tester', email: 'preview@example.test', topic: 'general', message: 'Question', vetName: '', vetCity: '', otherCity: '', vetAddress: '', vetWebsite: '' };
 
 describe('public form validation contracts', () => {
+    it.each(['preview@example..test', 'preview@-example.test', 'preview@example-.test', `preview@${'b'.repeat(64)}.test`])('rejects malformed email domain labels: %s', email => {
+        expect(validateEmail(email)).toBe('invalid_email');
+    });
+    it('accepts a valid 254-character email with bounded domain labels', () => {
+        const email = `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(56)}.test`;
+        expect(email).toHaveLength(254);
+        expect(validateEmail(email)).toBeUndefined();
+    });
     it.each(['https:example.test', 'http://example.test:0', 'https://example.test/a b'])('rejects a URL the API rejects: %s', vetWebsite => {
         expect(validateContactDraft({ ...base, topic: 'vet_owner', vetName: 'Practice', vetWebsite }).vetWebsite).toBe('invalid_url');
     });

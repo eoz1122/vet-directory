@@ -6,7 +6,7 @@ export type ContactDraft = Record<FormField, string>;
 export type FieldCode = 'required' | 'too_long' | 'invalid_email' | 'invalid_url' | 'invalid_choice' | 'invalid_type';
 export type FieldErrors = Partial<Record<FormField, FieldCode>>;
 const FIELDS = Object.keys(FORM_LIMITS) as FormField[];
-const EMAIL = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const EMAIL = /^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$/;
 const TOPICS = ['general', 'submit_vet', 'report_issue', 'vet_owner'];
 
 export function normalizeContactDraft(draft: ContactDraft): ContactDraft {

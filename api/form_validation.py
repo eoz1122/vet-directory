@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 FORM_LIMITS = {'name': 100, 'email': 254, 'topic': 50, 'message': 5000,
                'vetName': 200, 'vetCity': 200, 'otherCity': 200, 'vetAddress': 200, 'vetWebsite': 200}
-EMAIL_REGEX = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
+EMAIL_REGEX = re.compile(r"[a-zA-Z0-9._%+\-]+@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}")
 TOPICS = {'general', 'submit_vet', 'report_issue', 'vet_owner'}
 SOURCES = {'site_footer', 'dog_food_guide'}
 LABELS = {'name': 'Name', 'email': 'Email', 'topic': 'Topic', 'message': 'Message', 'source': 'Source'}
