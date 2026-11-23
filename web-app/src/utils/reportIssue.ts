@@ -47,7 +47,7 @@ export function buildReportIssueHref(vetId: string, reason: string): string {
 }
 
 interface ReportContext {
-    status: 'none' | 'ready' | 'invalid';
+    status: 'none' | 'generic' | 'ready' | 'invalid';
     message: string;
     notice: string;
 }
@@ -67,6 +67,9 @@ export function resolveReportIssue(
     const explicit = params.has('topic') || params.has('vetId') || params.has('reason');
     const legacy = isReportIssueNavigationState(state) ? state : null;
     if (explicit ? params.get('topic') !== 'report_issue' : !legacy) return noReport;
+    if (explicit && params.getAll('topic').length === 1 && !['vetId', 'vetName', 'reason'].some(key => params.has(key))) {
+        return { status: 'generic', message: '', notice: '' };
+    }
     if (explicit && ['topic', 'vetId', 'reason'].some(key => params.getAll(key).length !== 1)) return invalidReport;
     const id = explicit ? params.get('vetId') : legacy?.vetId;
     const reason = reportReason(explicit ? params.get('reason') : legacy?.reason);

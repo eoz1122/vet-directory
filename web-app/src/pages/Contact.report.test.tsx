@@ -3,6 +3,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import Contact from './Contact';
+import GuideDisclaimer from '../components/GuideDisclaimer';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
@@ -16,6 +17,15 @@ function Navigation() { const navigate = useNavigate(); return <button onClick={
 function show(query: string) { return render(<HelmetProvider><MemoryRouter initialEntries={[query]}><Contact /><Navigation /></MemoryRouter></HelmetProvider>); }
 
 describe('contact report links without navigation state', () => {
+    it('keeps the generic guide disclaimer report path free of broken-link warnings', () => {
+        const { unmount } = render(<MemoryRouter><GuideDisclaimer /></MemoryRouter>);
+        const query = screen.getByRole('link', { name: /report an outdated detail/i }).getAttribute('href')!;
+        unmount(); show(query);
+        expect((screen.getByLabelText('I want to...') as HTMLSelectElement).value).toBe('report_issue');
+        expect((screen.getByLabelText('Message') as HTMLTextAreaElement).value).toBe('');
+        expect(screen.queryByRole('status')).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Find the practice in the directory' })).toBeNull();
+    });
     it('prefills a copied/reloaded link from catalog identity, not URL name', () => {
         const query = '/contact?topic=report_issue&vetId=Berlin-17&reason=data_incorrect&vetName=Forged';
         const { unmount } = show(query);

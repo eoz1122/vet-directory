@@ -49,6 +49,8 @@ describe('shareable report context', () => {
         'topic=report_issue&vetId=unknown&reason=data_incorrect',
         'topic=report_issue&vetId=Berlin-17&reason=untrusted',
         'topic=report_issue&vetId=Berlin-17',
+        'topic=report_issue&reason=data_incorrect',
+        'topic=report_issue&vetName=SuppliedName',
         'topic=report_issue&vetId=Berlin-17&vetId=closed-vet&reason=data_incorrect',
         'topic=report_issue&vetId=Berlin-17&reason=data_incorrect&reason=permanently_closed',
         `topic=report_issue&vetId=${'x'.repeat(101)}&reason=data_incorrect`,
@@ -69,5 +71,11 @@ describe('shareable report context', () => {
     it('does not affect ordinary contact and owner flows', () => {
         expect(resolve('').status).toBe('none');
         expect(resolve('topic=vet_owner&vetId=Berlin-17').status).toBe('none');
+    });
+    it('keeps intentionally generic report links neutral rather than broken', () => {
+        const result = resolve('topic=report_issue');
+        expect(result.status).toBe('generic');
+        expect(result.message).toBe('');
+        expect(result.notice).toBe('');
     });
 });
