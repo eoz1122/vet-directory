@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+:root {
+  --site-anchor-offset: calc(var(--site-header-height, 0px) + 1rem);
+}
+
+/* Shared fragment clearance supersedes legacy fixed scroll-mt utilities. */
+:where(main) [id] {
+  scroll-margin-top: var(--site-anchor-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+
 .startup-error {
   position: sticky;
   top: 0;

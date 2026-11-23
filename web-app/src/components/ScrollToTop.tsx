@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
-const HEADER_OFFSET = 100;
 const TARGET_WAIT_MS = 2_000;
 
 function getTargetId(hash: string) {
@@ -22,7 +21,10 @@ function scrollToTarget(targetId: string) {
     }
 
     const sectionMargin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
-    const top = target.getBoundingClientRect().top + window.scrollY - Math.max(HEADER_OFFSET, sectionMargin);
+    const header = document.querySelector<HTMLElement>('[data-sticky-site-header]');
+    const gap = Number.parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+    const clearance = Math.ceil(header?.getBoundingClientRect().height ?? 0) + gap;
+    const top = target.getBoundingClientRect().top + window.scrollY - Math.max(clearance, sectionMargin);
     window.scrollTo({
         top: Math.max(0, top),
         behavior: 'auto',
@@ -32,8 +34,16 @@ function scrollToTarget(targetId: string) {
 
 export default function ScrollToTop() {
     const { pathname, hash } = useLocation();
+    const navigationType = useNavigationType();
+    const previous = useRef<{ pathname: string; hash: string } | null>(null);
 
     useEffect(() => {
+        const nativeHistory = previous.current?.pathname === pathname
+            && previous.current.hash !== hash && navigationType === 'POP';
+        previous.current = { pathname, hash };
+        // Native fragments and same-document history restore their own scroll position.
+        // Repeated initial effects still run so StrictMode cannot cancel a bookmark jump.
+        if (nativeHistory) return;
         if (!hash) {
             window.scrollTo(0, 0);
             return;
@@ -75,7 +85,7 @@ export default function ScrollToTop() {
             window.cancelAnimationFrame(frameId);
             stopWaiting();
         };
-    }, [pathname, hash]);
+    }, [pathname, hash, navigationType]);
 
     return null;
 }

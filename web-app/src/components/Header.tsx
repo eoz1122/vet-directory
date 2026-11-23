@@ -1,9 +1,34 @@
 import { Link } from 'react-router-dom';
+import { useLayoutEffect, useRef } from 'react';
 import BrandLogo from './BrandLogo';
 
 export default function Header() {
+    const headerRef = useRef<HTMLElement>(null);
+
+    useLayoutEffect(() => {
+        const header = headerRef.current;
+        if (!header) return;
+        const root = document.documentElement;
+        let ownedHeight = '';
+        const measure = () => {
+            ownedHeight = `${Math.ceil(header.getBoundingClientRect().height)}px`;
+            root.style.setProperty('--site-header-height', ownedHeight);
+        };
+        measure();
+        const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
+        observer?.observe(header);
+        window.addEventListener('resize', measure);
+        return () => {
+            observer?.disconnect();
+            window.removeEventListener('resize', measure);
+            if (root.style.getPropertyValue('--site-header-height') === ownedHeight) {
+                root.style.removeProperty('--site-header-height');
+            }
+        };
+    }, []);
+
     return (
-        <header className="sticky top-0 z-50 bg-secondary backdrop-blur-md border-b border-primary/10 p-5">
+        <header ref={headerRef} data-sticky-site-header className="sticky top-0 z-50 bg-secondary backdrop-blur-md border-b border-primary/10 p-5">
             <div className="max-w-6xl mx-auto flex justify-between items-center">
                 <Link to="/" className="text-2xl font-bold flex items-center gap-2 sm:gap-4 group shrink-0">
                     <BrandLogo
