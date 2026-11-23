@@ -14,6 +14,17 @@ describe('PlaceAutocomplete accessibility', () => {
         mapsLibraryMock.mockReset();
         mapsLibraryMock.mockReturnValue(null);
     });
+    it('passes a visible label relationship to the SDK host without recreating it on ordinary edits', async () => {
+        const widget = document.createElement('div');
+        const library = { PlaceAutocompleteElement: vi.fn(function () { return widget; }) };
+        mapsLibraryMock.mockReturnValue(library);
+        const { rerender } = render(<><label id="location-label" htmlFor="location-input">Search by location</label><PlaceAutocomplete inputId="location-input" labelledBy="location-label" onPlaceSelect={vi.fn()} /></>);
+        await waitFor(() => expect(library.PlaceAutocompleteElement).toHaveBeenCalledOnce());
+        expect(widget.id).toBe('location-input');
+        expect(widget.getAttribute('aria-labelledby')).toBe('location-label');
+        rerender(<><label id="location-label" htmlFor="location-input">Search by location</label><PlaceAutocomplete inputId="location-input" labelledBy="location-label" onPlaceSelect={vi.fn()} value="Berlin" /></>);
+        expect(library.PlaceAutocompleteElement).toHaveBeenCalledOnce();
+    });
 
     it('labels both active and unavailable location fields', () => {
         const { rerender } = render(<PlaceAutocomplete onPlaceSelect={vi.fn()} />);

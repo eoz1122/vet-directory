@@ -9,6 +9,8 @@ interface Props {
     apiError?: boolean;
     draftValue?: string;
     onDraftChange?: (text: string) => void;
+    inputId?: string;
+    labelledBy?: string;
 }
 interface PlaceWidget extends HTMLElement { description: string; placeholder: string; value: string }
 interface PlacesLibrary { PlaceAutocompleteElement: new (options: { includedRegionCodes: string[] }) => PlaceWidget }
@@ -20,7 +22,7 @@ interface SelectionEvent extends Event {
 }
 
 function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | null }) {
-    const { value = '', onPlaceSelect, onTextSearch, draftValue, onDraftChange } = props;
+    const { value = '', onPlaceSelect, onTextSearch, draftValue, onDraftChange, inputId, labelledBy } = props;
     const [edit, setEdit] = useState({ source: value, draft: value });
     const inputValue = draftValue ?? (edit.source === value ? edit.draft : value);
     const [error, setError] = useState<string | null>(null);
@@ -56,6 +58,8 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
         element.description = 'Search by location';
         element.placeholder = 'Search by city, zip, or street...';
         element.setAttribute('aria-label', 'Search by location');
+        if (inputId) element.id = inputId;
+        if (labelledBy) element.setAttribute('aria-labelledby', labelledBy);
         element.setAttribute('maxlength', '200');
         element.className = 'w-full';
         element.value = callbacks.current.inputValue;
@@ -122,7 +126,7 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
             element.removeEventListener('keydown', handleKey);
             element.remove(); widget.current = null;
         };
-    }, [places, sdkFailed, invalidateSelection]);
+    }, [places, sdkFailed, invalidateSelection, inputId, labelledBy]);
 
     const submitText = () => {
         generation.current++;
@@ -170,7 +174,7 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
         <form role="search" aria-label="Search directory locations" onSubmit={event => { event.preventDefault(); submitText(); }} className="flex flex-wrap gap-2">
             <div className="min-w-0 flex-1 basis-48 rounded-xl border border-primary/15 bg-white">
                 {useWidget ? <div ref={host} className="min-h-12 w-full" /> : <input
-                    ref={input} type="text" aria-label="Search by location" maxLength={200} value={inputValue}
+                    ref={input} id={inputId} aria-labelledby={labelledBy} type="text" aria-label="Search by location" maxLength={200} value={inputValue}
                     placeholder="City, district or postal code"
                     onChange={event => { generation.current++; gpsRequest.current = null; setBusy(false); setEdit({ source: value, draft: event.target.value }); onDraftChange?.(event.target.value.slice(0, 200)); }}
                     className="min-h-12 w-full rounded-xl bg-white px-3 text-sm text-primary" />}

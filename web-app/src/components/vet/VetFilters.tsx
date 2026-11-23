@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState } from 'react';
+import React, { lazy, Suspense, useId, useState } from 'react';
 import { MoreCitiesDropdown } from './MoreCitiesDropdown';
 import type { Vet } from '../../types/vet';
 import MapsErrorBoundary from '../MapsErrorBoundary';
@@ -56,6 +56,12 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     onLocationDraftChange,
 }) => {
     const [showRefine, setShowRefine] = useState(false);
+    const instanceId = useId();
+    const locationInputId = `${instanceId}-location`;
+    const locationLabelId = `${instanceId}-location-label`;
+    const refineInputId = `${instanceId}-refine`;
+    const refineLabelId = `${instanceId}-refine-label`;
+    const refinePanelId = `${instanceId}-refine-panel`;
     // Dynamic city list derived from data
     const allCities = Array.from(new Set(vets.map(v => v.city || 'Unknown'))).sort();
 
@@ -82,7 +88,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
             const text = new FormData(event.currentTarget).get('location')?.toString() ?? '';
             onTextSearch?.(text);
         }} className="flex gap-2">
-            <input key={`${locationText}:${searchResetVersion}`} name="location" type="text" aria-label="Search by location" defaultValue={locationDraft === undefined ? locationText : undefined} value={locationDraft} onChange={event => onLocationDraftChange?.(event.target.value)} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
+            <input key={`${locationText}:${searchResetVersion}`} id={locationInputId} aria-labelledby={locationLabelId} name="location" type="text" aria-label="Search by location" defaultValue={locationDraft === undefined ? locationText : undefined} value={locationDraft} onChange={event => onLocationDraftChange?.(event.target.value)} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
             <button type="submit" className="min-h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
         </form>
     );
@@ -91,8 +97,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
         <div className="space-y-6">
             {/* Location Section */}
             <div className="space-y-3">
-                <label className="text-[10px] font-bold text-primary/80 uppercase tracking-widest px-1">
-                    Where to look?
+                <label id={locationLabelId} htmlFor={locationInputId} className="text-[10px] font-bold text-primary/80 uppercase tracking-widest px-1">
+                    Search by location
                 </label>
                 <div className="group/search relative z-50">
                     {mapsEnabled ? (
@@ -101,7 +107,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                             <p role="status" className="text-xs text-primary/80">Google suggestions are unavailable. Directory text search still works.</p>
                         </div>}>
                         <Suspense fallback={<div className="w-full rounded-xl bg-white border border-primary/10 px-4 py-3 text-sm font-medium text-primary/70">Loading location search...</div>}>
-                            <PlaceAutocomplete key={searchResetVersion} onPlaceSelect={onPlaceSelect} onTextSearch={onTextSearch} value={locationText} draftValue={locationDraft} onDraftChange={onLocationDraftChange} apiError={mapApiError} />
+                            <PlaceAutocomplete key={searchResetVersion} inputId={locationInputId} labelledBy={locationLabelId} onPlaceSelect={onPlaceSelect} onTextSearch={onTextSearch} value={locationText} draftValue={locationDraft} onDraftChange={onLocationDraftChange} apiError={mapApiError} />
                         </Suspense>
                         </MapsErrorBoundary>
                     ) : (
@@ -126,9 +132,10 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
 
                 {!userLocation && (
                     <div className="space-y-3">
-                        <div className="flex flex-wrap gap-2 pb-2">
+                        <div role="group" aria-label="Filter by city" className="flex flex-wrap gap-2 pb-2">
                             {/* "All" Button */}
                             <button
+                                aria-pressed={selectedCity === 'All'}
                                 onClick={() => handleCityChange('All')}
                                 className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border shadow-sm inline-flex items-center justify-center text-center active:scale-90 ${selectedCity === 'All'
                                     ? 'bg-primary text-secondary border-primary shadow-primary/20 scale-105'
@@ -142,6 +149,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                             {mainCities.map(city => (
                                 <button
                                     key={city}
+                                    aria-pressed={selectedCity === city}
                                     onClick={() => handleCityChange(city)}
                                     className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border shadow-sm inline-flex items-center justify-center text-center active:scale-90 ${selectedCity === city
                                         ? 'bg-primary text-secondary border-primary shadow-primary/20 scale-105'
@@ -174,10 +182,11 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                             </div>
                             <button onClick={() => { setUserLocation(null); onResetPagination(); }} className="min-h-11 min-w-11 px-2 text-[10px] font-black uppercase tracking-widest text-accent-ink hover:underline">Change Location</button>
                         </div>
-                        <div className="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-widest">
+                        <div role="group" aria-label="Distance from selected location" className="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-widest">
                             {[1, 3, 5, 10, 25, 50].map(km => (
                                 <button
                                     key={km}
+                                    aria-pressed={searchRadius === km}
                                     onClick={() => { setSearchRadius(km); onResetPagination(); }}
                                     className={`min-h-11 min-w-11 px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap ${searchRadius === km
                                         ? 'bg-primary text-white border-primary'
@@ -188,6 +197,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                                 </button>
                             ))}
                             <button
+                                aria-pressed={searchRadius === null}
                                 onClick={() => { setSearchRadius(null); onResetPagination(); }}
                                 className={`min-h-11 min-w-11 px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap ${searchRadius === null
                                     ? 'bg-primary text-white border-primary'
@@ -205,19 +215,22 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
 
             {/* Refine Section: collapsed by default on mobile so listings surface sooner */}
             <button
-                onClick={() => setShowRefine(!showRefine)}
+                onClick={() => setShowRefine(show => !show)}
                 className="lg:hidden w-full flex items-center justify-between px-4 py-3 bg-white border border-primary/5 rounded-2xl text-xs font-bold text-primary/80 shadow-sm"
                 aria-expanded={showRefine}
+                aria-controls={refinePanelId}
             >
                 <span>🔍 Refine results</span>
                 <span className={`transition-transform ${showRefine ? 'rotate-180' : ''}`}>▾</span>
             </button>
-            <div className={`space-y-3 ${showRefine ? '' : 'hidden lg:block'}`}>
-                <label className="text-[10px] font-bold text-primary/80 uppercase tracking-widest px-1">
-                    Refine Results
+            <div id={refinePanelId} role="group" aria-label="Refine results" className={`space-y-3 ${showRefine ? '' : 'hidden lg:block'}`}>
+                <label id={refineLabelId} htmlFor={refineInputId} className="text-[10px] font-bold text-primary/80 uppercase tracking-widest px-1">
+                    Refine by practice, address or district
                 </label>
                 <div className="relative w-full group/filter z-0">
                     <input
+                        id={refineInputId}
+                        aria-labelledby={refineLabelId}
                         aria-label="Refine by practice, address or district"
                         maxLength={200}
                         type="text"
