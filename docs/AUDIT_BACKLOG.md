@@ -1,10 +1,13 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
+Last status update: 2026-11-23T01:59:00+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
 The original audits inspected baseline `31861644ad814bd7104f78d06d20202b6c7c44b6`. The implementation evidence below is recorded against runtime head `6ca006006ff3077546762d276559905a8a462c99`, followed by documentation-only head `90d30db`. These are local verification records, not a new production audit.
+
+The subsequent M1-M2 runtime is `db86ac04b4ee046319eeb688a71c73beca12b7be`, with a CLEAN focused independent review, 628 passing frontend tests and the live Maps limitation recorded below.
 
 ## Status rules
 
@@ -92,8 +95,8 @@ All remaining fixes require regression tests before production code, browser che
 
 | ID | Original finding | Current status | Deployed |
 |---|---|---|---|
-| M1 | Map, search and paginated list selection disagree | Open | No |
-| M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Open | No |
+| M1 | Map, search and paginated list selection disagree | Fixed locally; live map validation pending | No |
+| M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Fixed locally; live InfoWindow validation pending | No |
 | M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Open | No |
 | M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Open | No |
 | M5 | Copied correction links lose listing identity | Open | No |
@@ -110,19 +113,19 @@ All remaining fixes require regression tests before production code, browser che
 
 ### M1: Map, search and paginated list selection disagree
 
-Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>).
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [mapCamera.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/mapCamera.ts>); [MapCameraController.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/map/MapCameraController.tsx>).
 
-Remaining work: Initialize the camera from city/location deep links and explicit search bounds. Reveal the selected marker's corresponding list page/card. Clear selections that leave the result set. Keep hover separate from committed selection and preserve deliberate manual panning.
+Implemented locally in `19ac215`: camera targets use applied city/location/radius and active catalog geometry. Explicit marker selection reveals its matching list page/card while retaining URL filters. Selection is resolved against filtered results, and filter edits clear it. Stable search/selection keys prevent ordinary rerenders or closing a window from resetting manual map movement. Once-only card reveal requests preserve manual list position during draft edits.
 
-Closure checks: Test initial city and coordinate/radius links, off-page marker selection, filtering away a selected practice, and manual camera movement. URL filters are fixed under H4; camera and selection synchronization are not.
+Verification: geometry, initial/late map availability, explicit camera requests, same-card reselection, off-page selection, filter removal, URL preservation and draft-edit scroll stability pass automated tests. Browser checks confirm selection highlighting is removed after filtering and no horizontal overflow at 360/390/768/1280px. Live camera/marker behavior is not browser-verified because localhost is rejected by the current Maps key; retain that integration gate before release. Frozen batch `db86ac0` passed independent review.
 
 ### M2: Map trust labels overgeneralize evidence; emergency signal is conditional
 
-Files: [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>); [verifiedLabel.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/verifiedLabel.ts>).
+Files: [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [MapPracticeDetails.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/map/MapPracticeDetails.tsx>); [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>); [verifiedLabel.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/verifiedLabel.ts>).
 
-Remaining work: Reuse getVerificationPresentation in map windows rather than treating any english_signals entry as English Verified. Render confirmed 24h availability independently of English-evidence text. Add an actionable phone link to map windows.
+Implemented locally in `db86ac0`: map windows reuse getVerificationPresentation instead of inferring verified English from signal-array length. Recorded strict 24h clinic availability renders independently of English text in map details and cards. Map details include a native phone action, readable evidence badges and touch-sized navigation links with new-tab announcements. Catalog evidence and verification dates are unchanged; A1 remains open.
 
-Closure checks: Cover official website, practice, government, community and unconfirmed evidence; missing English text with true 24h availability; telephone-only/on-call services must never become 24h clinics. Do not promote or downgrade catalog evidence.
+Verification: shared official/practice/government/community/unconfirmed labels, nonempty unconfirmed signals, true 24h availability without English text, telephone-only exclusions and phone hrefs pass regression tests. Browser preview shows the recorded emergency labels without increasing approved card padding. The actual third-party InfoWindow cannot be exercised locally under the current key restriction, so keep that live integration gate. Frozen batch `db86ac0` passed independent review.
 
 ### M3: HTML/non-JSON errors become parser errors; confirmation hides server feedback
 
@@ -330,7 +333,8 @@ Closure requires deterministic reproduction or a bounded investigation record; f
 
 | Scope | Evidence | Limits |
 |---|---|---|
-| Frontend | 607 tests across 108 files; lint and TypeScript pass at runtime head 6ca0060 | No rerun claimed for this documentation-only reconciliation |
+| Frontend, H1-H9 checkpoint | 607 tests across 108 files; lint and TypeScript pass at runtime head 6ca0060 | Historical checkpoint, not the latest count |
+| Frontend, M1-M2 checkpoint | 628 tests across 112 files; lint and TypeScript pass at runtime head db86ac0 | Camera/InfoWindow SDK contracts are mocked; live SDK integration remains limited |
 | Backend/deployment/maintenance | 135 tests passed; temporary storage and mocked SMTP | Retry timer not activated; real delivery not established |
 | Production build | 316/316 prerenders; 153-URL sitemap | Local build, not production publication |
 | Responsive directory | 360, 390, 768, 1024, 1280 and 1440px checks; no horizontal document overflow observed | Does not certify every page/state or all assistive technologies |
@@ -339,6 +343,8 @@ Closure requires deterministic reproduction or a bounded investigation record; f
 | Contrast | Shared surface/status tokens, selected filters, tooltip, footer, newsletter and consent checks | Not a whole-site WCAG conformance declaration |
 
 The independent H7-H9 review of `efdd587186bf5e9caef9338444f484eb173725ff` found two P2 issues: indefinite initial imports and error boundaries remaining failed after Back. Both were corrected and regression/browser-tested at `6ca0060`. Do not describe the final correction delta as independently re-reviewed or imply a second CLEAN review occurred.
+
+The separate independent M1-M2 review of `db86ac04b4ee046319eeb688a71c73beca12b7be` returned CLEAN with no actionable P0/P1/P2 findings; its 37 focused tests passed. Its final production build also completed 316/316 prerenders and the same 153-URL sitemap. This is not live publication. No API bytes changed, so the unchanged 135-test backend evidence is reused rather than claimed as rerun.
 
 Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/Documents/Vet Directory/DECISIONS.md>).
 
@@ -361,7 +367,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. Continue the original **M1-M15** queue. M1 is the next uncompleted numbered item, not H10. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M2 are implemented/tested/reviewed locally, with the live Maps/InfoWindow gates above. Continue the original **M3-M15** queue next, starting with M3 form/API error recovery, not an invented H10. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
