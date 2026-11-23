@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useState } from 'react';
 import { MoreCitiesDropdown } from './MoreCitiesDropdown';
 import type { Vet } from '../../types/vet';
+import MapsErrorBoundary from '../MapsErrorBoundary';
 
 const PlaceAutocomplete = lazy(() => import('../PlaceAutocomplete'));
 
@@ -23,6 +24,7 @@ interface VetFiltersProps {
     onPlaceSelect: (location: { lat: number; lng: number } | null, address?: string) => void;
     onResetPagination: () => void;
     mapApiError?: boolean;
+    onMapsError?: () => void;
     mapsEnabled?: boolean;
     onEnableMaps?: () => void;
     locationText?: string;
@@ -44,6 +46,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     onPlaceSelect,
     onResetPagination,
     mapApiError = false,
+    onMapsError,
     mapsEnabled = true,
     onEnableMaps = () => {},
     locationText = '',
@@ -73,6 +76,17 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
         onResetPagination();
     };
 
+    const directoryTextSearch = (
+        <form role="search" aria-label="Search directory locations" onSubmit={event => {
+            event.preventDefault();
+            const text = new FormData(event.currentTarget).get('location')?.toString() ?? '';
+            onTextSearch?.(text);
+        }} className="flex gap-2">
+            <input key={`${locationText}:${searchResetVersion}`} name="location" type="text" aria-label="Search by location" defaultValue={locationDraft === undefined ? locationText : undefined} value={locationDraft} onChange={event => onLocationDraftChange?.(event.target.value)} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
+            <button type="submit" className="min-h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
+        </form>
+    );
+
     return (
         <div className="space-y-6">
             {/* Location Section */}
@@ -82,19 +96,17 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 </label>
                 <div className="group/search relative z-50">
                     {mapsEnabled ? (
+                        <MapsErrorBoundary onError={onMapsError} fallback={<div className="space-y-2">
+                            {directoryTextSearch}
+                            <p role="status" className="text-xs text-primary/80">Google suggestions are unavailable. Directory text search still works.</p>
+                        </div>}>
                         <Suspense fallback={<div className="w-full rounded-xl bg-white border border-primary/10 px-4 py-3 text-sm font-medium text-primary/70">Loading location search...</div>}>
                             <PlaceAutocomplete key={searchResetVersion} onPlaceSelect={onPlaceSelect} onTextSearch={onTextSearch} value={locationText} draftValue={locationDraft} onDraftChange={onLocationDraftChange} apiError={mapApiError} />
                         </Suspense>
+                        </MapsErrorBoundary>
                     ) : (
                         <>
-                        <form role="search" aria-label="Search directory locations" onSubmit={event => {
-                            event.preventDefault();
-                            const text = new FormData(event.currentTarget).get('location')?.toString() ?? '';
-                            onTextSearch?.(text);
-                        }} className="flex gap-2">
-                            <input key={`${locationText}:${searchResetVersion}`} name="location" type="text" aria-label="Search by location" defaultValue={locationDraft === undefined ? locationText : undefined} value={locationDraft} onChange={event => onLocationDraftChange?.(event.target.value)} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
-                            <button type="submit" className="min-h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
-                        </form>
+                        {directoryTextSearch}
                         <button
                             type="button"
                             aria-label="Activate location search"

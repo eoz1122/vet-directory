@@ -12,6 +12,8 @@ import Home from './Home';
 
 vi.mock('@vis.gl/react-google-maps', () => ({
     APIProvider: ({ children }: { children: ReactNode }) => <>{children}</>,
+    useApiLoadingStatus: () => 'LOADED',
+    APILoadingStatus: { FAILED: 'FAILED', AUTH_FAILURE: 'AUTH_FAILURE' },
 }));
 vi.mock('../components/Map', () => ({ default: () => null }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { is24HourEmergency } from '../utils/emergency';
@@ -17,6 +17,8 @@ import ReportIssueDialog from '../components/vet/ReportIssueDialog';
 import { Pagination } from '../components/ui/Pagination';
 import { useGoogleMapsActivation } from '../hooks/useGoogleMapsActivation';
 import MapLoadingState from '../components/MapLoadingState';
+import MapUnavailable from '../components/MapUnavailable';
+import MapsErrorBoundary from '../components/MapsErrorBoundary';
 import { useDirectoryScrollRestore } from '../hooks/useDirectoryScrollRestore';
 import { getMapSearchTarget } from '../utils/mapCamera';
 import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
@@ -67,6 +69,7 @@ const essentialGuideLinks = [
 
 const Home: React.FC = () => {
     const [mapApiError, setMapApiError] = useState(false);
+    const handleMapsError = useCallback(() => setMapApiError(true), []);
     const { mapsEnabled, desktopMapVisible, enableMaps } = useGoogleMapsActivation();
     const [searchParams, setSearchParams] = useSearchParams();
     const filters = readDirectoryFilters(searchParams, filterableCityNames);
@@ -204,17 +207,6 @@ const Home: React.FC = () => {
         }
     }, [selection, selectedVet, scrollContainer, currentPage]);
 
-    // Google Maps fires window.gm_authFailure for RefererNotAllowedMapError -
-    // the APIProvider.onError prop does NOT catch this specific error type.
-    useEffect(() => {
-        (window as Window & { gm_authFailure?: () => void }).gm_authFailure = () => {
-            setMapApiError(true);
-        };
-        return () => {
-            delete (window as Window & { gm_authFailure?: () => void }).gm_authFailure;
-        };
-    }, []);
-
     const renderPage = (mapFeaturesEnabled: boolean) => (
         <>
             <Helmet>
@@ -312,6 +304,7 @@ const Home: React.FC = () => {
                             onPlaceSelect={handlePlaceSelect}
                             onResetPagination={() => {}}
                             mapApiError={mapApiError}
+                            onMapsError={handleMapsError}
                             mapsEnabled={mapFeaturesEnabled}
                             onEnableMaps={enableMaps}
                         />
@@ -411,35 +404,17 @@ const Home: React.FC = () => {
                 </main>
 
                 <div className="hidden xl:block xl:w-[62%] h-dvh relative bg-secondary/10">
+                    <MapsErrorBoundary fallback={<MapUnavailable />} onError={handleMapsError}>
                     {!desktopMapVisible ? null : !mapFeaturesEnabled ? (
                         <MapLoadingState />
                     ) : mapApiError ? (
-                        <div className="h-full w-full flex flex-col items-center justify-center gap-6 bg-secondary/30 p-12">
-                            <div className="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center">
-                                <svg className="w-10 h-10 text-primary/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                                </svg>
-                            </div>
-                            <div className="text-center max-w-xs">
-                                <h3 className="font-black text-primary text-lg mb-2">Map unavailable</h3>
-                                <p className="text-sm text-primary/80 leading-relaxed">
-                                    The interactive map couldn't load. Use the list on the left to browse all {vets.length} mapped practices.
-                                </p>
-                            </div>
-                            <a
-                                href="https://www.google.com/maps/search/english+speaking+vet+germany"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="px-6 py-3 bg-accent-ink text-white text-sm font-bold rounded-xl hover:bg-accent-ink/90 transition-all shadow-sm hover:shadow-md"
-                            >
-                                Open Google Maps instead
-                            </a>
-                        </div>
+                        <MapUnavailable />
                     ) : (
                         <Suspense fallback={<MapLoadingState />}>
                             <AppMap vets={sortedVets} selectedCity={selectedCity} searchTarget={mapSearchTarget} selectedVet={selectedVet} selectionRevision={selection?.revision ?? 0} onSelectVet={handleMarkerSelect} />
                         </Suspense>
                     )}
+                    </MapsErrorBoundary>
                 </div>
 
                 {/* Mobile Navigation */}
@@ -506,7 +481,7 @@ const Home: React.FC = () => {
 
     return (
         <Suspense fallback={renderPage(false)}>
-            <GoogleMapsProvider apiKey={apiKey} onError={() => setMapApiError(true)}>
+            <GoogleMapsProvider apiKey={apiKey} onError={handleMapsError}>
                 {renderPage(true)}
             </GoogleMapsProvider>
         </Suspense>
