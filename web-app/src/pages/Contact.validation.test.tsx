@@ -6,6 +6,7 @@ import Contact from './Contact';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
+vi.mock('../data/vets.json', () => ({ default: [] }));
 
 function show() { return render(<HelmetProvider><MemoryRouter><Contact /></MemoryRouter></HelmetProvider>); }
 function change(label: string, value: string) { fireEvent.change(screen.getByLabelText(label), { target: { value } }); }

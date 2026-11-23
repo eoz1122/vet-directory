@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 
-import type { ReportIssueNavigationState } from '../../utils/reportIssue';
+import { buildReportIssueHref, type ReportIssueNavigationState } from '../../utils/reportIssue';
 
 interface ReportIssueLinkProps extends Omit<ComponentProps<typeof Link>, 'state' | 'to'> {
     vetId: string;
@@ -28,7 +28,7 @@ export default function ReportIssueLink({
         <Link
             {...linkProps}
             className={`min-h-11 min-w-11 inline-flex items-center justify-center ${className}`}
-            to="/contact"
+            to={buildReportIssueHref(vetId, reason)}
             state={state}
         >
             {children}

@@ -1,11 +1,13 @@
-import { useState, useEffect, useRef } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { sendGAEvent } from '../utils/analytics';
 import { normalizeContactFormTopic } from '../utils/analyticsDimensions';
-import { isReportIssueNavigationState } from '../utils/reportIssue';
+import { resolveReportIssue } from '../utils/reportIssue';
+import vetsData from '../data/vets.json';
+import type { Vet } from '../types/vet';
 import { postJson, PublicRequestError } from '../utils/postJson';
 import { useEditableDraft } from '../hooks/useEditableDraft';
 import { FORM_LIMITS, fieldErrorMessage, normalizeContactDraft, validateContactDraft, type ContactDraft, type FieldErrors, type FormField } from '../utils/formValidation';
@@ -18,11 +20,9 @@ const EMPTY_CONTACT: ContactDraft = {
 export default function Contact() {
     const location = useLocation();
     const [searchParams] = useSearchParams();
-    const reportIssueState = isReportIssueNavigationState(location.state)
-        ? location.state
-        : null;
+    const report = useMemo(() => resolveReportIssue(searchParams, location.state, vetsData as Vet[]), [searchParams, location.state]);
     const initialTopic = normalizeContactFormTopic(
-        reportIssueState?.topic || searchParams.get('topic'),
+        report.status !== 'none' ? 'report_issue' : searchParams.get('topic'),
     );
 
     const { draft: formData, setDraft: setFormData, snapshot, isCurrent, clearIfCurrent } = useEditableDraft<ContactDraft>({ ...EMPTY_CONTACT, topic: initialTopic });
@@ -48,16 +48,15 @@ export default function Contact() {
 
     // Pre-fill form if coming from a report link
     useEffect(() => {
-        const topic = reportIssueState?.topic || searchParams.get('topic');
-        const vetId = reportIssueState?.vetId || searchParams.get('vetId');
-        const vetName = reportIssueState?.vetName || searchParams.get('vetName');
-        const reason = reportIssueState?.reason || searchParams.get('reason');
+        const topic = searchParams.get('topic');
+        const vetId = searchParams.get('vetId');
+        const vetName = searchParams.get('vetName');
 
-        if (topic === 'report_issue' && vetName && reason) {
+        if (report.status !== 'none') {
             setFormData(prev => ({
                 ...prev,
                 topic: 'report_issue',
-                message: `[REPORT] ${reason}\nPractice: ${vetName}\nID: ${vetId}\n\nDetails: `
+                message: report.message,
             }));
         }
         if (topic === 'vet_owner' && vetName) {
@@ -68,7 +67,7 @@ export default function Contact() {
                 message: `[PRACTICE CONFIRMATION]\nPractice: ${vetName}\nID: ${vetId}\n\nI am a practice representative. Please confirm that this practice provides English-language support, including the official practice email or website and any limits on availability.\n`
             }));
         }
-    }, [reportIssueState, searchParams, setFormData]);
+    }, [report.status, report.message, searchParams, setFormData]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -201,6 +200,10 @@ export default function Contact() {
                 </section>
 
                 <div className="bg-white p-8 rounded-2xl shadow-sm border border-primary/5">
+                    {report.notice && <div role="status" className="mb-6 rounded-xl border border-primary/15 bg-secondary/60 p-4 text-sm text-primary">
+                        <p>{report.notice}</p>
+                        {report.status === 'invalid' && <Link to="/" className="mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Find the practice in the directory</Link>}
+                    </div>}
                     {editsKept && <p role="status" className="mb-6 rounded-xl bg-green-50 p-4 text-sm text-green-800">Your earlier message was sent. Your newer edits are kept and have not been sent.</p>}
                     {submitError && (
                         <div

@@ -7,6 +7,10 @@ import Contact from './Contact';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
+vi.mock('../data/vets.json', () => ({ default: [
+    { id: 'Berlin-17', practice_name: 'Tierarztpraxis Bartels & Wende', verification: { status: 'Verified' } },
+    { id: 'Berlin-16', practice_name: 'Catalog Practice Lorenz', verification: { status: 'Verified' } },
+] }));
 
 function renderContact(initialEntry = '/contact') {
     return render(
@@ -157,7 +161,8 @@ describe('Contact analytics', () => {
 
         await waitFor(() => {
             const message = screen.getByLabelText('Message') as HTMLTextAreaElement;
-            expect(message.value).toContain('Practice: Tierarztpraxis Lorenz');
+            expect(message.value).toContain('Practice: Catalog Practice Lorenz');
+            expect(message.value).not.toContain('Practice: Tierarztpraxis Lorenz');
             expect(message.value).toContain('ID: Berlin-16');
         });
     });

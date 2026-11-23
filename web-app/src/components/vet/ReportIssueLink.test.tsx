@@ -10,7 +10,7 @@ function LocationStateProbe() {
 }
 
 describe('ReportIssueLink', () => {
-    it('keeps report details out of the URL and passes them as navigation state', () => {
+    it('keeps only public identity and a bounded reason in the URL while retaining legacy navigation state', () => {
         render(
             <MemoryRouter initialEntries={['/']}>
                 <Routes>
@@ -32,7 +32,7 @@ describe('ReportIssueLink', () => {
         );
 
         const link = screen.getByRole('link', { name: 'Report Issue' });
-        expect(link.getAttribute('href')).toBe('/contact');
+        expect(link.getAttribute('href')).toBe('/contact?topic=report_issue&vetId=Berlin-17&reason=data_incorrect');
         expect(link.className).toContain('min-h-11');
         expect(link.className).toContain('min-w-11');
 

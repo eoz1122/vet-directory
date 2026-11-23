@@ -29,6 +29,16 @@ function renderDialog(onClose = vi.fn(), returnFocusTo: HTMLElement | null = nul
 }
 
 describe('ReportIssueDialog', () => {
+    it('offers copyable public links for every correction reason without names in URLs', () => {
+        renderDialog();
+        for (const [name, reason] of [
+            ['Report this practice as permanently closed', 'permanently_closed'],
+            ['Report incorrect practice data', 'data_incorrect'],
+            ['Request removal as the practice owner', 'owner_removal'],
+        ]) {
+            expect(screen.getByRole('link', { name }).getAttribute('href')).toBe(`/contact?topic=report_issue&vetId=dialog-vet&reason=${reason}`);
+        }
+    });
     it('announces a modal dialog, moves focus inside, and closes with Escape', () => {
         const onClose = vi.fn();
         renderDialog(onClose);
