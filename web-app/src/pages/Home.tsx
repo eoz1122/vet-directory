@@ -194,8 +194,14 @@ const Home: React.FC = () => {
 
     const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(null);
     const lastRevealedCard = useRef<{ node: HTMLElement; revision: number } | null>(null);
+    const revealPageResults = useRef(false);
 
-    useDirectoryScrollRestore(scrollContainer, '(min-width: 1280px)');
+    useDirectoryScrollRestore();
+    useEffect(() => {
+        if (!revealPageResults.current || !scrollContainer) return;
+        revealPageResults.current = false;
+        scrollContainer.querySelector('[data-directory-results]')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }, [currentPage, scrollContainer]);
     useEffect(() => {
         if (!selection?.reveal || !selectedVet || !scrollContainer) return;
         if (lastRevealedCard.current?.node === scrollContainer && lastRevealedCard.current.revision === selection.revision) return;
@@ -226,15 +232,14 @@ const Home: React.FC = () => {
                 </script>
             </Helmet>
 
-            <div className="min-h-dvh flex flex-col xl:flex-row bg-secondary">
-                <main className="min-w-0 min-h-dvh xl:min-h-0 xl:w-[38%] flex flex-col xl:h-dvh xl:overflow-hidden border-r border-primary/5">
-                    <header className="shrink-0 z-10 bg-secondary border-b border-primary/5 p-4 xl:p-5 space-y-3">
-                        <Link to="/" className="flex items-center gap-3 group">
+            <div className="min-h-dvh bg-secondary">
+                    <header className="bg-secondary border-b border-primary/5 p-4 space-y-3 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:items-center xl:gap-x-8 xl:gap-y-1 xl:space-y-0 xl:px-8 xl:py-4">
+                        <Link to="/" className="flex items-center gap-3 group xl:row-span-2">
                             <div className="relative">
                                 <BrandLogo
                                     alt="EnglishSpeakingVets"
                                     priority
-                                    className="h-10 xl:h-12 w-auto drop-shadow-sm transition-transform group-hover:scale-105"
+                                    className="h-10 w-auto drop-shadow-sm transition-transform group-hover:scale-105"
                                 />
                                 <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-white animate-pulse"></div>
                             </div>
@@ -244,18 +249,18 @@ const Home: React.FC = () => {
                             </div>
                         </Link>
 
-                        <h1 className="text-lg xl:text-xl font-black text-primary leading-tight">
+                        <h1 className="text-lg xl:text-xl font-black text-primary leading-tight xl:col-start-2 xl:row-start-1">
                             Find an English-Speaking Vet in Germany
                         </h1>
 
-                        <p className="text-sm text-primary/80 font-medium leading-relaxed">
+                        <p className="text-sm text-primary/80 font-medium leading-relaxed xl:col-start-2 xl:row-start-2 xl:max-w-3xl">
                             Browse {directoryCounts.communityVerified} community-verified practices across {directoryCounts.cities} German cities. Confirm English availability when booking.{' '}
                             <Link to="/quality-promise" className="font-bold text-accent-ink hover:underline">
                                 How we verify listings
                             </Link>
                         </p>
 
-                        <nav className="flex flex-wrap gap-x-4 text-xs font-bold uppercase tracking-widest text-primary">
+                        <nav className="flex flex-wrap gap-x-4 text-xs font-bold uppercase tracking-widest text-primary xl:col-start-3 xl:row-start-1 xl:row-span-2">
                             <Link to="/blog" className="min-h-11 inline-flex items-center hover:text-accent-ink transition-colors">Guides</Link>
                             <Link to="/about" className="min-h-11 inline-flex items-center hover:text-accent-ink transition-colors">About</Link>
                             <Link to="/quality-promise" className="min-h-11 inline-flex items-center hover:text-accent-ink transition-colors">Quality</Link>
@@ -263,7 +268,8 @@ const Home: React.FC = () => {
                         </nav>
                     </header>
 
-                    <div data-directory-shell ref={setScrollContainer} className="min-w-0 xl:min-h-0 flex-1 xl:overflow-y-auto p-4 pb-[calc(7rem+env(safe-area-inset-bottom))] xl:pb-4 space-y-5 custom-scrollbar bg-secondary/30">
+                <main className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-6 xl:px-6">
+                    <div data-directory-shell ref={setScrollContainer} className="min-w-0 p-4 space-y-5 bg-secondary/30 xl:p-0 xl:py-6">
                         <VetFilters
                             vets={vets}
                             selectedCity={selectedCity}
@@ -366,7 +372,7 @@ const Home: React.FC = () => {
                             <Pagination
                                 currentPage={currentPage}
                                 totalPages={totalPages}
-                                onPageChange={setCurrentPage}
+                                onPageChange={(page) => { revealPageResults.current = true; setCurrentPage(page); }}
                             />
 
 
@@ -398,12 +404,10 @@ const Home: React.FC = () => {
                                 </div>
                             </section>
 
-                            <Footer />
                         </div>
                     </div>
-                </main>
 
-                <div className="hidden xl:block xl:w-[62%] h-dvh relative bg-secondary/10">
+                <aside data-directory-map aria-label="Practice map" className="hidden xl:block xl:sticky xl:top-4 xl:self-start xl:my-6 h-[calc(100dvh-10rem)] min-h-80 rounded-2xl overflow-hidden border border-primary/10 bg-secondary/10">
                     <MapsErrorBoundary fallback={<MapUnavailable />} onError={handleMapsError}>
                     {!desktopMapVisible ? null : !mapFeaturesEnabled ? (
                         <MapLoadingState />
@@ -415,6 +419,11 @@ const Home: React.FC = () => {
                         </Suspense>
                     )}
                     </MapsErrorBoundary>
+                </aside>
+                </main>
+
+                <div className="p-4 pt-0 pb-[calc(7rem+env(safe-area-inset-bottom))] xl:p-0">
+                    <Footer />
                 </div>
 
                 {/* Mobile Navigation */}

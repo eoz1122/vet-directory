@@ -24,6 +24,7 @@ vi.mock('../components/ui/Pagination', () => ({ Pagination: () => null }));
 describe('Home WebSite structured data', () => {
     beforeEach(() => {
         HTMLElement.prototype.scrollTo = vi.fn();
+        window.scrollTo = vi.fn();
     });
 
     it('keeps site identity without advertising the retired sitelinks search box', async () => {
@@ -73,7 +74,7 @@ describe('Home WebSite structured data', () => {
         expect(mobileHomeLink.className).toContain('min-h-11');
     });
 
-    it('keeps the directory and map split for large desktops only', () => {
+    it('uses document scrolling with a sticky map only on large desktops', () => {
         render(
             <HelmetProvider>
                 <MemoryRouter initialEntries={['/']}>
@@ -82,24 +83,23 @@ describe('Home WebSite structured data', () => {
             </HelmetProvider>,
         );
 
-        const layout = screen.getByRole('main').parentElement;
-        expect(layout?.className).toContain('xl:flex-row');
-        expect(layout?.className).not.toContain('lg:flex-row');
-        expect(screen.getByRole('main').className).toContain('xl:w-[38%]');
-        expect(document.querySelector('main + div')?.className).toContain('xl:block');
-        expect(document.querySelector('main + div')?.className).not.toContain('lg:block');
+        const main = screen.getByRole('main');
+        expect(main.className).toContain('xl:grid');
+        expect(main.className).toContain('xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]');
+        const map = main.querySelector('[data-directory-map]')!;
+        expect(map.className).toContain('xl:block');
+        expect(map.className).toContain('xl:sticky');
+        expect(map.className).toContain('xl:top-4');
+        expect(map.className).not.toContain('lg:block');
         expect(screen.getByRole('link', { name: 'Directory home' }).closest('nav')?.className)
             .toContain('xl:hidden');
-        const main = screen.getByRole('main');
-        expect(main.className).toContain('min-h-dvh');
-        expect(main.className).toContain('xl:h-dvh');
-        expect(main.className.split(' ')).not.toContain('h-screen');
-        expect(main.className.split(' ')).not.toContain('overflow-hidden');
+        expect(main.className).not.toMatch(/(?:h-dvh|h-screen|overflow-hidden)/);
         const list = main.querySelector('[data-directory-shell]')!;
-        expect(list.className).toContain('xl:overflow-y-auto');
-        expect(list.className.split(' ')).not.toContain('overflow-y-auto');
-        expect(list.className).toContain('pb-[calc(7rem+env(safe-area-inset-bottom))]');
-        const header = main.querySelector('header')!;
+        expect(list.className).not.toMatch(/(?:overflow-y|h-dvh|h-screen)/);
+        const header = document.querySelector('header')!;
+        expect(main.contains(header)).toBe(false);
+        expect(main.contains(document.querySelector('footer'))).toBe(false);
+        expect(header.className).toContain('xl:grid');
         expect(header.className.split(' ')).not.toContain('sticky');
         const navigation = screen.getByRole('link', { name: 'Directory home' }).closest('nav')!;
         expect(navigation.className).toContain('bottom-[calc(1rem+env(safe-area-inset-bottom))]');

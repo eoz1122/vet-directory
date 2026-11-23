@@ -38,10 +38,12 @@ function show() {
 
 beforeEach(() => {
     failure.kind = 'none'; failure.trigger = undefined;
+    vi.stubGlobal('scrollTo', vi.fn());
+    vi.stubGlobal('scrollY', 0);
     HTMLElement.prototype.scrollTo = vi.fn();
     vi.spyOn(console, 'error').mockImplementation(() => {});
 });
-afterEach(() => { vi.restoreAllMocks(); });
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('directory survives optional Maps failures', () => {
     it.each(['render', 'effect'] as const)('contains a map %s exception and keeps native search usable', async (kind) => {
@@ -64,7 +66,8 @@ describe('directory survives optional Maps failures', () => {
         const view = show();
         await screen.findByText('Healthy map fixture');
         const list = document.querySelector<HTMLElement>('[data-directory-shell]')!;
-        list.scrollTop = 430;
+        window.scrollY = 430;
+        fireEvent.scroll(window);
         const footer = screen.getByRole('textbox', { name: 'Unaffected footer draft' });
         fireEvent.change(footer, { target: { value: 'Keep this draft' } });
         const input = screen.getByRole('textbox', { name: 'Search by location' });
@@ -75,7 +78,7 @@ describe('directory survives optional Maps failures', () => {
         else act(() => failure.trigger?.());
         await waitFor(() => expect(screen.getByRole('heading', { name: 'Map unavailable' })).toBeTruthy());
         expect(document.querySelector('[data-directory-shell]')).toBe(list);
-        expect(list.scrollTop).toBe(430);
+        expect(window.scrollY).toBe(430);
         expect(screen.getByRole('textbox', { name: 'Unaffected footer draft' })).toBe(footer);
         expect((footer as HTMLInputElement).value).toBe('Keep this draft');
         expect(document.activeElement).toBe(footer);

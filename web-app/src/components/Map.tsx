@@ -25,7 +25,7 @@ export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet, s
                 mapId={'bf9e34e7'}
                 defaultCenter={target.center}
                 defaultZoom={target.zoom}
-                gestureHandling={'greedy'}
+                gestureHandling={'cooperative'}
                 disableDefaultUI={false}
                 className="h-full w-full"
                 onClick={() => onSelectVet(null)}

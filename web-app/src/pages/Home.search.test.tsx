@@ -29,7 +29,7 @@ function show(url = '/') {
 }
 
 describe('homepage URL and search recovery', () => {
-    beforeEach(() => { HTMLElement.prototype.scrollTo = vi.fn(); });
+    beforeEach(() => { window.scrollTo = vi.fn(); HTMLElement.prototype.scrollTo = vi.fn(); });
     it('lets users change URL-initialized filters and restores them with Back', async () => {
         show('/?city=Berlin&s=Practice');
         expect(screen.getByText('Berlin Practice')).toBeTruthy();

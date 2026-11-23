@@ -23,7 +23,16 @@ function Query() { return <output aria-label="Query">{useLocation().search}</out
 function show(url = '/?city=Berlin&utm_source=test') { return render(<HelmetProvider><MemoryRouter initialEntries={[url]}><Query /><Home /></MemoryRouter></HelmetProvider>); }
 
 describe('directory map/list handoff', () => {
-    beforeEach(() => { HTMLElement.prototype.scrollTo = vi.fn(); HTMLElement.prototype.scrollIntoView = vi.fn(); });
+    beforeEach(() => { window.scrollTo = vi.fn(); HTMLElement.prototype.scrollTo = vi.fn(); HTMLElement.prototype.scrollIntoView = vi.fn(); });
+    it('reveals new results after explicit pagination without an inner scroll reset', async () => {
+        show();
+        fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
+        expect(await screen.findByRole('article', { name: 'Clinic 12' })).toBeTruthy();
+        const results = document.querySelector('[data-directory-results]');
+        expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+        expect(vi.mocked(HTMLElement.prototype.scrollIntoView).mock.instances).toContain(results);
+        expect(HTMLElement.prototype.scrollTo).not.toHaveBeenCalled();
+    });
     it('reveals the off-page marker card and preserves applied URL filters', async () => {
         show();
         fireEvent.click(await screen.findByRole('button', { name: 'Select marker vet-12' }));
