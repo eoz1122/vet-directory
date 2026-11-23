@@ -1,0 +1,369 @@
+# Audit remediation backlog
+
+Created and reconciled: 2026-11-23T01:41:00+01:00.
+
+This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
+
+The original audits inspected baseline `31861644ad814bd7104f78d06d20202b6c7c44b6`. The implementation evidence below is recorded against runtime head `6ca006006ff3077546762d276559905a8a462c99`, followed by documentation-only head `90d30db`. These are local verification records, not a new production audit.
+
+## Status rules
+
+- **Open:** not remediated, or no closure evidence has been recorded.
+- **Partial:** some subproblems were fixed in another batch; remaining acceptance checks must still be completed.
+- **Fixed locally:** implemented and regression-tested locally. This does not mean deployed.
+- **Previewed:** browser-checked only for the stated scope; mocks do not establish successful live third-party integration.
+- **Deployed:** requires explicit deployment approval and recorded live verification. Every issue remediation in this document is currently **not deployed**.
+- **Investigation:** an observation with incomplete root-cause/closure evidence, not an invented confirmed defect.
+
+Original severities are retained: no Critical/P0 issue was confirmed in these four audits; H items were High/P1, M items Medium/P2, and L items lower-priority polish. This is not a security certification or a claim that production has no critical vulnerabilities. Some individual source audits ranked map/error subproblems higher than the consolidated table; any reprioritization must be recorded explicitly.
+
+## High-priority original issues
+
+| ID | Original finding | Implementation status | Automated tests | Local preview | Deployed |
+|---|---|---|---|---|---|
+| H1 | Practice-owner structured fields missing from notifications | Fixed locally | Yes | Not end-to-end | No |
+| H2 | Newsletter can acknowledge an unsaved subscriber | Fixed locally | Yes | Not end-to-end | No |
+| H3 | Transient email failure can permanently lose notification | Fixed locally; operational gate open | Yes | N/A: worker | No |
+| H4 | URL filters lock controls or leak district state between cities | Fixed locally | Yes | Yes | No |
+| H5 | Typed location does not reliably apply without a Places selection | Fixed locally; live SDK validation limited | Yes | Native fallback: yes; live Places: limited | No |
+| H6 | Zero-result reset leaves restrictive filters active | Fixed locally | Yes | Yes | No |
+| H7 | Useful prerendered HTML flashes into loading UI | Fixed locally | Yes | Yes, production build | No |
+| H8 | Nested scrolling, tall header and dock obscure small-screen controls | Fixed locally for the audited directory layout | Yes | Yes, 360-1440px | No |
+| H9 | Selected controls and small text fail surface contrast | Fixed locally in the audited shared controls | Yes | Yes | No |
+
+### H1: Practice-owner structured fields missing from notifications
+
+Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>).
+
+Preserve practice name, city, address and website in durable submissions and owner/suggestion notifications. Covered by isolated reliability tests; no real notification was sent.
+
+### H2: Newsletter can acknowledge an unsaved subscriber
+
+Files: [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>); [submission_store.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_store.py>).
+
+Acknowledge only after durable storage; a storage failure must not be masked by successful SMTP. Email delivery and enrollment persistence remain separate outcomes.
+
+### H3: Transient email failure can permanently lose notification
+
+Files: [submission_store.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_store.py>); [submission_logs.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_logs.py>); [operations guide](</Users/aliemreozen/Documents/Vet Directory/api/notification-reliability.md>).
+
+Stable submission IDs, durable outbox, bounded retries/leases/budgets, synced retry-safe projections, kill-switch suppression and projection-failure isolation are implemented. The retry service/timer is not installed or enabled. See release gates.
+
+### H4: URL filters lock controls or leak district state between cities
+
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [CityVetFinder.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/CityVetFinder.tsx>); [directoryFilters.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/directoryFilters.ts>).
+
+Use validated URL state for filters and atomic updates; preserve unrelated query parameters, city-specific district validity, pagination and Back/Forward scroll context.
+
+### H5: Typed location does not reliably apply without a Places selection
+
+Files: [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>); [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>).
+
+Draft/applied separation, explicit Search and Enter fallback, stable widget callbacks, preserved drafts, stale-response cancellation and bounded GPS/detail waits. Manual recovery is browser-verified; authorized live Places selection is not.
+
+### H6: Zero-result reset leaves restrictive filters active
+
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [CityVetFinder.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/CityVetFinder.tsx>).
+
+Put recovery beside results. Clear all known filters and unapplied drafts, offer distance-limit removal and city alternatives. Initial verified-only browsing stays unchanged; explicit complete reset includes all active listings without changing their evidence labels.
+
+### H7: Useful prerendered HTML flashes into loading UI
+
+Files: [main.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/main.tsx>); [App.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/App.tsx>); [routes.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/routes.tsx>); [clientStartup.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/clientStartup.ts>); [prerender.js](</Users/aliemreozen/Documents/Vet Directory/web-app/scripts/prerender.js>).
+
+Prepare the matched module before createRoot; preserve snapshots, conceal generic cards on filtered links, retain content during transitions, require explicit content/metadata readiness, bound startup to 20 seconds and recover on Back after route errors. This is not an SSR/hydrateRoot migration.
+
+### H8: Nested scrolling, tall header and dock obscure small-screen controls
+
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [scroll restoration](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useDirectoryScrollRestore.ts>); [Maps activation](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useGoogleMapsActivation.ts>).
+
+Use document flow below xl and a viewport list/map split above it; compact the header and reserve dock/safe-area clearance. Track actual committed list nodes after provider handoffs. Hidden newsletter labels no longer inflate document height. Remaining site-wide target work stays in L2.
+
+### H9: Selected controls and small text fail surface contrast
+
+Files: [index.css](</Users/aliemreozen/Documents/Vet Directory/web-app/src/index.css>); [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>); [Footer.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Footer.tsx>); [CookieConsent.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/CookieConsent.tsx>); [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>).
+
+Surface-aware helper/accent colours; accessible selected fills; readable footer, newsletter and cookie text; preserve focus rings. This does not certify every route/state as WCAG AA compliant.
+
+
+## Medium-priority original issues
+
+All remaining fixes require regression tests before production code, browser checks for affected UI, and a local preview before deployment. A partial status is not a closure.
+
+| ID | Original finding | Current status | Deployed |
+|---|---|---|---|
+| M1 | Map, search and paginated list selection disagree | Open | No |
+| M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Open | No |
+| M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Open | No |
+| M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Open | No |
+| M5 | Copied correction links lose listing identity | Open | No |
+| M6 | Forms use inconsistent local API origins | Open | No |
+| M7 | Filter selected state and panel/input relationships are incomplete | Partial | No |
+| M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Open | No |
+| M9 | More Cities dismissal can strand keyboard focus | Open | No |
+| M10 | Contents links hide headings behind the header and omit URL hashes | Open | No |
+| M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Partial | No |
+| M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Partial; live SDK check limited | No |
+| M13 | Dense/co-located markers overlap | Open | No |
+| M14 | Large images and unmeasured font swaps increase loading/CLS risk | Open; measurement needed | No |
+| M15 | JSONL deduplication scans grow while locks are held | Partial | No |
+
+### M1: Map, search and paginated list selection disagree
+
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>).
+
+Remaining work: Initialize the camera from city/location deep links and explicit search bounds. Reveal the selected marker's corresponding list page/card. Clear selections that leave the result set. Keep hover separate from committed selection and preserve deliberate manual panning.
+
+Closure checks: Test initial city and coordinate/radius links, off-page marker selection, filtering away a selected practice, and manual camera movement. URL filters are fixed under H4; camera and selection synchronization are not.
+
+### M2: Map trust labels overgeneralize evidence; emergency signal is conditional
+
+Files: [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>); [verifiedLabel.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/verifiedLabel.ts>).
+
+Remaining work: Reuse getVerificationPresentation in map windows rather than treating any english_signals entry as English Verified. Render confirmed 24h availability independently of English-evidence text. Add an actionable phone link to map windows.
+
+Closure checks: Cover official website, practice, government, community and unconfirmed evidence; missing English text with true 24h availability; telephone-only/on-call services must never become 24h clinics. Do not promote or downgrade catalog evidence.
+
+### M3: HTML/non-JSON errors become parser errors; confirmation hides server feedback
+
+Files: [postJson.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/postJson.ts>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>); [API Nginx blueprint](</Users/aliemreozen/Documents/Vet Directory/api/nginx_vet_api.conf>).
+
+Remaining work: Defensively parse bodies and standardize public error responses. Preserve HTTP status, safe validation messages and retry timing. Show useful 429 guidance rather than JSON parser messages or endless generic retry.
+
+Closure checks: Mock JSON and HTML 429/502/503 responses, empty/malformed bodies, network failure and timeouts. Verify drafts survive and no customer payload or raw HTML is rendered/logged.
+
+### M4: Frontend/server constraints diverge; successful old requests can clear newer edits
+
+Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [NewsletterSignup.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/NewsletterSignup.tsx>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>).
+
+Remaining work: Mirror backend lengths and topic-specific requirements, trim consistently, return safe field errors and associate them using aria-invalid/aria-describedby. Freeze submitted fields or clear only the exact submitted version.
+
+Closure checks: Test boundary lengths, whitespace-only values, ownership/submission requirements, duplicate clicks, edit-during-send, transient failure and retry. Existing ordinary failure input preservation must remain.
+
+### M5: Copied correction links lose listing identity
+
+Files: [ReportIssueLink.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ReportIssueLink.tsx>); [reportIssue.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/reportIssue.ts>); [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>).
+
+Remaining work: Put a stable public practice ID and bounded reason enum in the URL; resolve the practice from trusted catalog data. Retain compatibility with existing router-state links.
+
+Closure checks: Open copied/new-tab/reloaded links without router state. Test unknown/closed/aliased IDs and invalid reasons. Never trust a supplied practice name as identity.
+
+### M6: Forms use inconsistent local API origins
+
+Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>); [vite.config.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/vite.config.ts>).
+
+Remaining work: Use relative /api endpoints consistently through the existing development proxy and production Nginx. Contact and patient confirmation still contain direct localhost:5000 development URLs.
+
+Closure checks: Verify localhost and 127.0.0.1 previews against a mocked/local API, without broadening CORS, exposing ports or submitting real records.
+
+### M7: Filter selected state and panel/input relationships are incomplete
+
+Files: [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>).
+
+Remaining work: H4-H6 added aria-pressed and an accessible refine-input name; the refine toggle already exposes aria-expanded. Finish associated visible labels and aria-controls/id relationships for the expanded panel.
+
+Closure checks: Test accessible names, announced toggle state, keyboard opening/closing and panel visibility. Do not classify aria-controls alone as a blanket WCAG failure.
+
+### M8: Tooltip hover/focus CSS can defeat Escape dismissal
+
+Files: [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>).
+
+Remaining work: Use one controlled visibility model for hover, focus, touch and Escape. Make the tooltip hoverable/persistent and keep it dismissed until the relevant interaction resets. H9 changed colours, not this lifecycle.
+
+Closure checks: Test Escape while pointer or focus remains on the trigger, pointer movement onto tooltip content, focus changes, touch toggling and viewport clipping.
+
+### M9: More Cities dismissal can strand keyboard focus
+
+Files: [MoreCitiesDropdown.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/MoreCitiesDropdown.tsx>).
+
+Remaining work: Define deterministic Tab progression and focus restoration for Escape, outside click, scroll, resize and option selection. Closing must not leave focus on an unmounted option.
+
+Closure checks: Exercise arrow/Home/End keys, Tab/Shift+Tab, selection, scroll and resize. Recheck portal placement near viewport edges and at narrow widths.
+
+### M10: Contents links hide headings behind the header and omit URL hashes
+
+Files: [TableOfContents.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/TableOfContents.tsx>); [Header.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Header.tsx>).
+
+Remaining work: Prefer native hash links with a shared sticky-header scroll offset instead of preventDefault plus a hardcoded 100px adjustment. Respect prefers-reduced-motion.
+
+Closure checks: Test direct #section loads, clicking/copying anchors, Back/Forward, wrapped mobile headers, browser zoom and reduced motion.
+
+### M11: Maps loads while hidden; prerendered search can retain SDK-specific markup
+
+Files: [Maps activation](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useGoogleMapsActivation.ts>); [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [prerender.js](</Users/aliemreozen/Documents/Vet Directory/web-app/scripts/prerender.js>).
+
+Remaining work: H8 aligned automatic activation with the 1280px map breakpoint. Finish/verify independent interaction-driven Places loading and a deterministic, dimension-reserved SDK-free prerender search representation.
+
+Closure checks: Check fresh 768/960/1024/1279px loads do not fetch an invisible map, 1280px activation works, mobile explicit activation preserves drafts, and saved HTML contains real listings rather than SDK/skeleton-only UI.
+
+### M12: Autocomplete failure recovery and narrow-layout messages are incomplete
+
+Files: [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>); [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>).
+
+Remaining work: H4-H6 added bounded GPS/place waits, error handling, stale-response protection, explicit Search and manual text fallback. Verify remaining retry/status geometry and authorized live predictions; do not confuse native fallback success with complete Google SDK verification.
+
+Closure checks: Test script block, auth failure, gmp-error, rejected/late details, denied/timed-out GPS, silent blank widget, clear/reset races and 360/390px failure copy. Preserve drafts and offer manual search.
+
+### M13: Dense/co-located markers overlap
+
+Files: [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>).
+
+Remaining work: Cluster dense markers with counts. Give exactly co-located practices a keyboard-accessible list rather than repeated zooming. Preserve evidence and selected-state semantics.
+
+Closure checks: Test Germany-wide and district zoom, identical coordinates, cluster expand/collapse, keyboard selection and list synchronization. Verify any dependency is necessary and maintained before adding it.
+
+### M14: Large images and unmeasured font swaps increase loading/CLS risk
+
+Files: [About.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/About.tsx>); [QualityPromise.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/QualityPromise.tsx>); [index.html](</Users/aliemreozen/Documents/Vet Directory/web-app/index.html>); [index.css](</Users/aliemreozen/Documents/Vet Directory/web-app/src/index.css>).
+
+Remaining work: Reserve hero/image geometry, generate appropriately sized compressed responsive assets and lazy-load below-fold images. Measure font metrics/loading before choosing preload, self-hosting or adjusted fallbacks.
+
+Closure checks: Use cold-cache mobile/desktop checks and reproducible performance evidence. Original large-PNG sizes were audit-time observations, not current field CLS values. Do not invent a Lighthouse or CrUX score.
+
+### M15: JSONL deduplication scans grow while locks are held
+
+Files: [submission_store.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_store.py>); [submission_logs.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_logs.py>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>).
+
+Remaining work: H1-H3 indexed transactional outbox/budget state and bounded receipt retention. JSONL projection duplicate detection still scans existing records under a lock. Benchmark and bound/archive safely without weakening durability.
+
+Closure checks: Use seeded temporary files, multi-worker concurrency and interruption tests. Preserve flock, flush/fsync, retry idempotence, records and coordinated rotation. Do not read live private submissions for benchmarks.
+
+
+## Lower-priority original issues
+
+| ID | Original item | Current status | Deployed |
+|---|---|---|---|
+| L1 | Shared design system and semantic heading consistency | Partial | No |
+| L2 | Site-wide touch targets, external-link cues and landmark names | Partial | No |
+| L3 | Newsletter capture versus actual delivery/unsubscribe operations | Open | No |
+| L4 | Admin local save/export workflow and dialog/draft safety | Open | No |
+
+### L1: Shared design system and semantic heading consistency
+
+Files: [index.css](</Users/aliemreozen/Documents/Vet Directory/web-app/src/index.css>); [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>); [ArticleHeader.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/ArticleHeader.tsx>); [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>).
+
+Remaining work: H9 introduced surface/status colour tokens. Finish consistent spacing, radii, heading/button variants and semantic heading order across directory, city, district and guide templates. Preserve approved compact cards; see A3 for decision-signal hierarchy.
+
+Closure checks: Compare representative templates at 360/390px and desktop; check one meaningful h1, appropriate section nesting, focus styling and unchanged approved structure. Tiny text or skipped heading levels are not automatically AA failures.
+
+### L2: Site-wide touch targets, external-link cues and landmark names
+
+Files: [Header.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Header.tsx>); [Footer.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Footer.tsx>); [TableOfContents.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/TableOfContents.tsx>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>); [AffiliateCallout.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/AffiliateCallout.tsx>); [AffiliateBanner.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/AffiliateBanner.tsx>).
+
+Remaining work: H8 fixed primary directory navigation, radius/service and pagination targets; H9 improved footer text. Finish small inline contribution/TOC/refine targets, clear navigation names and new-tab indicators. Keep appropriate rel attributes and the directory session.
+
+Closure checks: Measure real target boxes and check keyboard/screen-reader names. Validate affiliate links without following them or creating test clicks. 44x44px is the project target and WCAG 2.1 AAA guidance, not a blanket AA requirement.
+
+### L3: Newsletter capture versus actual delivery/unsubscribe operations
+
+Files: [NewsletterSignup.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/NewsletterSignup.tsx>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>); [notification operations](</Users/aliemreozen/Documents/Vet Directory/api/notification-reliability.md>).
+
+Remaining work: Document what subscribing currently does, how periodic updates will be produced/sent, and how manual unsubscribe requests are processed. Add confirmation/subscription management before scaling campaigns if that workflow is approved.
+
+Closure checks: Keep the agreed wording periodic. Verify clear consent, retention/deletion and unsubscribe expectations without claiming an existing automated newsletter platform, self-service unsubscribe endpoint or automatic double-opt-in.
+
+### L4: Admin local save/export workflow and dialog/draft safety
+
+Files: [Admin.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Admin.tsx>).
+
+Remaining work: Make browser-memory save versus downloaded export versus server persistence explicit. Guard storage failures and unsaved edits; complete modal keyboard/focus behavior.
+
+Closure checks: Test refresh/logout/navigation with drafts, denied storage, export and Escape/focus restoration. Do not turn a browser-side access code into authorization for future protected API writes.
+
+
+## Additional original-audit findings omitted from the consolidated numbering
+
+These were present in the detailed source audits. A IDs are assigned here for tracking only; they are not a claim that these IDs existed in the original list and do not silently change the approved delivery order.
+
+| ID | Finding | Original severity | Status | Deployed |
+|---|---|---|---|---|
+| A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Open | No |
+| A2 | Recommendation form offers only four named cities | Medium / P2 | Open | No |
+| A3 | Card decision signals compete with contribution metadata | Medium / P2 | Open; preserve approved density | No |
+
+### A1: Unknown or invalid evidence dates display an invented 2025
+
+Files: [verifiedLabel.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/verifiedLabel.ts>); [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>).
+
+Remaining work: Replace the date fallback with an honest unavailable-date label. Consider Evidence checked where the date does not mean direct clinician/practice verification. Current formatVerifiedLabel still returns 2025 for missing/invalid input.
+
+Closure checks: Test missing, invalid, recent, old and future dates. Do not change evidence dates or labels to imply a fresh review.
+
+### A2: Recommendation form offers only four named cities
+
+Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [city alias handling](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/directoryFilters.ts>).
+
+Remaining work: Populate choices from the shared active city catalog and retain Other. Reuse the same English/German city aliases as search where appropriate.
+
+Closure checks: Test cities beyond Berlin/Hamburg/Frankfurt/Munich, Other input, practice-owner context, unknown/new cities and validation.
+
+### A3: Card decision signals compete with contribution metadata
+
+Files: [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>); [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>).
+
+Remaining work: Keep a scannable order: practice name, neighborhood/distance, English evidence and emergency scope, contact actions, then contribute/report. Review essential 9px/11px metadata for readability without enlarging the approved desktop/mobile cards indiscriminately.
+
+Closure checks: Use the current compact cards as the baseline. Check long names, absent phone/site, mobile practices, emergency/non-emergency, unconfirmed evidence, keyboard use and 360/390px wrapping.
+
+
+## X1: cold-load Maps/blank-page investigation
+
+Status: **Investigation open; startup recovery partly addressed by H7.**
+
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [GoogleMapsProvider.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/GoogleMapsProvider.tsx>); [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>).
+
+The original audit observed one cold blank load alongside a Maps SDK error, followed by recovery on reload. That observation alone did not prove a root cause. Later local testing confirmed localhost referrer/authentication rejection and exposed raw SDK error UI in some paths. H7 now retains readable snapshots, bounds route preparation and provides recovery, but does not establish that every Maps failure or the original blank-load cause is fixed.
+
+Closure requires deterministic reproduction or a bounded investigation record; friendly map-only failure UI for script blocking/auth errors; an independently usable list and native search; no blank entire page; and an authorized Maps/Places integration check. Do not weaken CSP, expose credentials or broaden key restrictions merely to make a preview pass.
+
+## Release gates separate from issue closure
+
+- [ ] Ali approves the current local preview and explicitly authorizes deployment.
+- [ ] Follow [the notification rollout guide](</Users/aliemreozen/Documents/Vet Directory/api/notification-reliability.md>). Back up private SQLite/JSONL data, preserve legacy budget/deduplication state and reconcile pending/suppressed work without replaying historical emails blindly.
+- [ ] Install and verify [the retry service](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.service>) and [timer](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.timer>) with least privilege only under approved operational authority. They are source files, not evidence of an active production worker.
+- [ ] Record the last working production release and rollback procedure. Preserve public-root isolation and unrelated VPS services/ports. Do not assume a local git hash is the deployed release.
+- [ ] Verify storage failure, queue failure and rate-limit behavior safely on the deployed configuration. A controlled real-email test needs a designated recipient and explicit scope; mocked SMTP is not delivery proof.
+- [ ] Verify live assets, canonical metadata, shared filters, mobile layout, consent, map failure recovery, sitemap and intended analytics behavior. Do not create affiliate test clicks or indexing requests as a side effect.
+- [ ] Mark each item deployed only after live evidence is recorded. Keep unresolved M/L/A/X items open.
+
+## Verification already recorded
+
+| Scope | Evidence | Limits |
+|---|---|---|
+| Frontend | 607 tests across 108 files; lint and TypeScript pass at runtime head 6ca0060 | No rerun claimed for this documentation-only reconciliation |
+| Backend/deployment/maintenance | 135 tests passed; temporary storage and mocked SMTP | Retry timer not activated; real delivery not established |
+| Production build | 316/316 prerenders; 153-URL sitemap | Local build, not production publication |
+| Responsive directory | 360, 390, 768, 1024, 1280 and 1440px checks; no horizontal document overflow observed | Does not certify every page/state or all assistive technologies |
+| Startup recovery | Held/failed chunks, 20-second timeout, late completion ignored, retry recovery and Back after route failure | Final runtime recovery corrections were focused self-verified after the quota-limited review |
+| Search | URL/Back/reset cases, native location fallback, preserved drafts and provider handoff | Healthy live Google prediction selection remains unverified locally |
+| Contrast | Shared surface/status tokens, selected filters, tooltip, footer, newsletter and consent checks | Not a whole-site WCAG conformance declaration |
+
+The independent H7-H9 review of `efdd587186bf5e9caef9338444f484eb173725ff` found two P2 issues: indefinite initial imports and error boundaries remaining failed after Back. Both were corrected and regression/browser-tested at `6ca0060`. Do not describe the final correction delta as independently re-reviewed or imply a second CLEAN review occurred.
+
+Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/Documents/Vet Directory/DECISIONS.md>).
+
+## Controls and audit questions that must not be misreported as open defects
+
+- Existing newsletter/confirmation JSONL append paths were locked, flushed and synced. The original problem was durability acknowledgement and notification recovery, not blanket unlocked JSONL. Preserve those controls while addressing M15.
+- Normal transient contact/newsletter failure preserves input. M4 concerns edits made while an earlier request is in flight, plus missing field-level constraints/recovery.
+- Pending-submit guards already exist. Evaluate actual double-click behavior rather than treating every aria-disabled control as broken.
+- Consent denial does not intentionally gate native forms, map/list discovery or outbound Awin links. Preserve this and test ignoring/denying consent; do not require analytics consent for ordinary navigation.
+- Inspected Awin links used new-tab and sponsored safety attributes. L2 concerns consistency and announcement, not a finding that every affiliate link is unsafe.
+- No individual vet detail route existed in the audited app. Test real card/map/external-navigation paths rather than inventing a detail-page workflow.
+- The inline map is hidden below xl, so no current phone-map greedy-scroll trap was established. If a mobile inline map is introduced, assess cooperative gestures; reserve greedy interaction for an explicit full-screen mode.
+- The cookie banner is a non-modal region, not automatically a modal that must trap focus. Preserve the existing report-dialog focus-management strengths.
+- Logo dimensions already reserve its aspect ratio. The audited AdSense setup had publisher metadata but no active ad-slot renderer, so ad-slot CLS was not a confirmed current defect. Reserve format-specific space before any new ad insertion.
+- Font-swap/image findings are measured-loading/geometry risks, not invented field CLS or Lighthouse results. A measured mobile Lighthouse target of 90+ remains a project objective, not achieved evidence.
+- Community/practice submissions remain untrusted pending human review. Never automatically change verification status, evidence labels or last-scanned dates, and never downgrade listings as a side effect of this UX backlog.
+
+## Delivery order and maintenance
+
+1. H1-H3: local implementation complete; release gates remain.
+2. H4-H6: local implementation complete with the stated live-SDK limitation.
+3. H7-H9: local implementation complete and previewed; not deployed.
+4. Continue the original **M1-M15** queue. M1 is the next uncompleted numbered item, not H10. Record any approved reprioritization instead of silently starting unrelated work.
+5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
+
+Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
+
+When closing an item, record: reproduction, exact files, test commands/results, browser sizes/states, third-party limitations, preview approval, deployment identity/live proof and rollback. Never substitute fixed locally for deployed.
