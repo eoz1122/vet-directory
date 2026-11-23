@@ -122,7 +122,7 @@ All remaining fixes require regression tests before production code, browser che
 | M5 | Copied correction links lose listing identity | Fixed locally; previewed | No |
 | M6 | Forms use inconsistent local API origins | Fixed locally; previewed | No |
 | M7 | Filter selected state and panel/input relationships are incomplete | Fixed locally; previewed | No |
-| M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Open | No |
+| M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Fixed locally; previewed | No |
 | M9 | More Cities dismissal can strand keyboard focus | Open | No |
 | M10 | Contents links hide headings behind the header and omit URL hashes | Open | No |
 | M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Partial | No |
@@ -201,9 +201,9 @@ Verification: Seven new cases failed before implementation. All 755 frontend tes
 
 Files: [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>).
 
-Remaining work: Use one controlled visibility model for hover, focus, touch and Escape. Make the tooltip hoverable/persistent and keep it dismissed until the relevant interaction resets. H9 changed colours, not this lifecycle.
+Fixed locally in `94bd6f8c8467983d442d83fe8d474aa6bddf0f69`: one controlled visibility model replaces CSS hover/focus overrides. Escape remains dismissed until hover/focus resets; clicks can pin/toggle the explanation, outside pointer interaction dismisses it and a cancellable 120ms transfer interval makes its content hoverable. A fixed body portal avoids transformed-card clipping and clamps within viewport bounds on open/scroll/resize.
 
-Closure checks: Test Escape while pointer or focus remains on the trigger, pointer movement onto tooltip content, focus changes, touch toggling and viewport clipping.
+Verification: Five initial RED failures, eight focused cases, all 762 frontend tests, lint and TypeScript pass. The single exact-head review returned CLEAN. Production build completed 316/316 prerenders and 153 sitemap URLs. Browser checks at 390px and 1440px confirm bounded placement, Escape with focus/pointer remaining on the badge and pointer transfer into the actual tooltip content. Click/touch toggle lifecycle and cleanup are covered by tests; no physical touch-device or screen-reader certification is claimed. No data/evidence/provider changes, external submissions or deployment. Rollback to `eef5d27` and rebuild while preserving the user catalog.
 
 ### M9: More Cities dismissal can strand keyboard focus
 

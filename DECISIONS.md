@@ -2531,3 +2531,7 @@ As a directory visitor, I need to read evidence explanations with pointer, keybo
 
 Five new cases failed before production changes. All 762 frontend tests, lint and TypeScript now pass. Regression cases cover persistent Escape, focus reset, clicks, outside dismissal, pointer transfer, timer cleanup and viewport constraints. Local browser checks at 390px confirm retained-focus and hover dismissal, actual pointer transfer into the explanation and bounded placement without horizontal overflow. Required frozen-head review and final production build follow. Rollback M8 to `eef5d27` and rebuild, preserving private records and the user-owned catalog. No deployment or external submission is authorized.
 
+## 2026-11-23T23:58:00+01:00 - M8 final local evidence
+
+Frozen M8 runtime `94bd6f8c8467983d442d83fe8d474aa6bddf0f69` received the required single CLEAN independent review with eight focused tests. The production build completed successfully with 316/316 prerenders and 153 sitemap URLs. Actual pointer transfer and Escape while hovered/focused were browser-checked; 390px and 1440px placements fit inside the viewport. Temporary viewport override cleared and tooltip left closed. The approved M9 continuation changes only city-menu focus/navigation/placement, not the unchanged M8 lifecycle. No deployment, outbound submission or catalog mutation.
+
