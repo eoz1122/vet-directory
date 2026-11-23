@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T19:01:41+01:00.
+Last status update: 2026-11-23T23:28:38+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -18,6 +18,8 @@ M4 runtime `cc0f68407d5f11b3f454aed9f40472855a0b0d15` passes 705 frontend tests 
 M5 runtime `79f4a1ef9c516328715328b35eb92cf63030a4ba` passes 734 frontend tests. Its single independent review of `65d7de6` identified a generic guide-report compatibility P2; the focused correction was regression-tested without a duplicate review. Final preview/build handoff is recorded below.
 
 M6 runtime `e5ce80257371fff8feaf25f88d09e6217312cddb` passes 740 frontend tests and received a CLEAN independent exact-head review. Both local hostnames and bundled production-style form routing were browser-checked with intercepted responses, not real submissions or upstream delivery.
+
+Ali subsequently approved replacing the homepage desktop inner scroll with document flow as an H8 UX refinement before M7. Final runtime `e266bf772ab985aee48e7a27d62086c1220e51db` passes 748 frontend tests, lint, TypeScript and all 316 prerenders. Its initial layout review and the permitted post-P1 readiness delta review are recorded below. This is not a deployment.
 
 ## Status rules
 
@@ -41,7 +43,7 @@ Original severities are retained: no Critical/P0 issue was confirmed in these fo
 | H5 | Typed location does not reliably apply without a Places selection | Fixed locally; live SDK validation limited | Yes | Native fallback: yes; live Places: limited | No |
 | H6 | Zero-result reset leaves restrictive filters active | Fixed locally | Yes | Yes | No |
 | H7 | Useful prerendered HTML flashes into loading UI | Fixed locally | Yes | Yes, production build | No |
-| H8 | Nested scrolling, tall header and dock obscure small-screen controls | Fixed locally for the audited directory layout | Yes | Yes, 360-1440px | No |
+| H8 | Nested scrolling, tall header and dock obscure small-screen controls | Fixed locally; approved desktop-flow refinement | Yes | Yes, 360-1920px | No |
 | H9 | Selected controls and small text fail surface contrast | Fixed locally in the audited shared controls | Yes | Yes | No |
 
 ### H1: Practice-owner structured fields missing from notifications
@@ -88,9 +90,17 @@ Prepare the matched module before createRoot; preserve snapshots, conceal generi
 
 ### H8: Nested scrolling, tall header and dock obscure small-screen controls
 
-Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [scroll restoration](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useDirectoryScrollRestore.ts>); [Maps activation](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useGoogleMapsActivation.ts>).
+Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [scroll restoration](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useDirectoryScrollRestore.ts>); [Maps activation](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useGoogleMapsActivation.ts>); [Map.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Map.tsx>); [prerender readiness](</Users/aliemreozen/Documents/Vet Directory/web-app/scripts/prerender-readiness.js>); [document-scroll regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.documentScroll.test.tsx>).
 
-Use document flow below xl and a viewport list/map split above it; compact the header and reserve dock/safe-area clearance. Track actual committed list nodes after provider handoffs. Hidden newsletter labels no longer inflate document height. Remaining site-wide target work stays in L2.
+Original implementation used document flow below xl and a viewport list/map split above it, compacted the header and reserved dock/safe-area clearance. Hidden newsletter labels no longer inflate document height. Ali's 2026-11-23 approved desktop refinement supersedes that inner-pane layout: normal document scrolling at every width, a slimmer full-width desktop header, approximately 55/45 results/map columns, a bounded sticky map and a footer outside main at full width. Compact VetCard code/mobile dock behavior, catalog evidence, URL filters and map selection contracts are unchanged. Home uses the existing history hook in document mode; explicit pagination reveals new results without resetting an inner scroller. The embedded map uses cooperative gestures; healthy live SDK interaction remains a separate key-restricted integration gate. Site-wide touch-target work stays in L2.
+
+Verification: Four initial RED cases reproduced the constrained layout/gestures/history/pagination gaps. Root checks pass 748 frontend tests across 121 files, lint and TypeScript. The first production run caught a P1 readiness regression after the header moved outside main and failed 315/316 pages. Two additional RED assertions reproduced it; Home now explicitly labels main with its H1, and the self-contained readiness predicate accepts that same-route relationship while rejecting unrelated/missing/non-H1 labels, loading-status mains and pending snapshots. Final build completes 316/316 prerenders and the unchanged 153-URL sitemap. Backend/operations bytes remain unchanged at M4's 177-test checkpoint; no rerun is claimed.
+
+Review record: Initial runtime `57255c3` received CLEAN with 21 focused tests, but that did not establish production-build success. After the concrete P1 correction, the one permitted focused delta review of final runtime `e266bf7` returned CLEAN with 29 readiness/schema tests and no actionable findings. Unchanged layout controls reuse their earlier green evidence; no further independent review is needed for a documentation-only handoff.
+
+Browser evidence: At 1440x900 the header is about 108px instead of 248px; results are about 752px wide instead of 547px. The final production preview has ten listings, visible results overflow, no inner list scroll, document scrolling over the map fallback and a sticky map top of 16px. Final responsive checks show no horizontal document overflow at 360/390/768/1280/1440/1920px, with the map hidden below xl. Development checks verify pagination reveals the new results, the footer spans 1440px and bounds the map, and Back from a fully committed correction page restores page=2 and the exact tested mid-page offset. A small transient bottom-of-page clamp remains part of M14 loading/font investigation, not claimed fixed. Native map-failure scrolling and API prop tests do not establish authorized healthy live Maps behavior.
+
+Handoff: Visible local homepage preview is 127.0.0.1:4173/. Temporary test tab/viewport overrides are cleared; the development preview and original city tab are retained. No real submissions, notifications, affiliate clicks, indexing, credential changes, API/port/VPS mutations, push or deployment occurred. Catalog blob remains 7bf308af1795fcba9dcb26f48460243d4909c5bb. Rollback this refinement to `4fa2725f3df7896e46db794546ee89efad4913a9` and rebuild, preserving private records and catalog edits. M7-M15 and the existing operational/SDK gates remain open.
 
 ### H9: Selected controls and small text fail surface contrast
 
@@ -368,6 +378,7 @@ Remaining gates: authorized successful Maps/Places/camera/marker integration and
 | M4 final checkpoint | 705 frontend tests across 117 files; lint, TypeScript and 177 backend/operations tests pass at cc0f684 | Isolated storage, mocked SMTP and intercepted browser requests, not live delivery |
 | M5 final checkpoint | 734 frontend tests across 119 files; lint and TypeScript pass at 79f4a1e | Backend bytes unchanged at 177-test checkpoint; final P2 correction is self-verified |
 | M6 final checkpoint | 740 frontend tests across 120 files; lint and TypeScript pass at e5ce802; CLEAN independent review | Intercepted local browser requests, not real proxy-upstream/SMTP proof; backend unchanged at 177-test checkpoint |
+| H8 approved desktop refinement | 748 frontend tests across 121 files; lint, TypeScript, 316 prerenders and 153 sitemap URLs pass at e266bf7 | Initial CLEAN layout review plus permitted CLEAN post-P1 readiness delta review; healthy live Maps and M14 remain separate |
 | Backend/deployment/maintenance | 135 tests passed; temporary storage and mocked SMTP | Retry timer not activated; real delivery not established |
 | Production build | 316/316 prerenders; 153-URL sitemap | Local build, not production publication |
 | Responsive directory | 360, 390, 768, 1024, 1280 and 1440px checks; no horizontal document overflow observed | Does not certify every page/state or all assistive technologies |
@@ -400,7 +411,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Continue the original **M7-M15** queue next, starting with filter labels and panel relationships. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. Continue the original **M7-M15** queue next after preview feedback, starting with filter labels and panel relationships. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
