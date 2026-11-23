@@ -160,14 +160,14 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                                     {searchRadius ? `Within ${searchRadius}km` : 'Sorted by Proximity'}
                                 </span>
                             </div>
-                            <button onClick={() => { setUserLocation(null); onResetPagination(); }} className="text-[10px] font-black uppercase tracking-widest text-accent-ink hover:opacity-70 transition-opacity">Change Location</button>
+                            <button onClick={() => { setUserLocation(null); onResetPagination(); }} className="min-h-11 min-w-11 px-2 text-[10px] font-black uppercase tracking-widest text-accent-ink hover:underline">Change Location</button>
                         </div>
-                        <div className="flex gap-2 text-[10px] font-bold uppercase tracking-widest overflow-x-auto pb-1 no-scrollbar">
+                        <div className="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-widest">
                             {[1, 3, 5, 10, 25, 50].map(km => (
                                 <button
                                     key={km}
                                     onClick={() => { setSearchRadius(km); onResetPagination(); }}
-                                    className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap ${searchRadius === km
+                                    className={`min-h-11 min-w-11 px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap ${searchRadius === km
                                         ? 'bg-primary text-white border-primary'
                                         : 'bg-white border-primary/10 text-primary/80 hover:border-primary/30 hover:bg-white/80'
                                         }`}
@@ -177,7 +177,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                             ))}
                             <button
                                 onClick={() => { setSearchRadius(null); onResetPagination(); }}
-                                className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap ${searchRadius === null
+                                className={`min-h-11 min-w-11 px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap ${searchRadius === null
                                     ? 'bg-primary text-white border-primary'
                                     : 'bg-white border-primary/10 text-primary/80 hover:border-primary/30 hover:bg-white/80'
                                     }`}
@@ -220,7 +220,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                     <button
                         aria-pressed={showVerifiedOnly}
                         onClick={() => { setShowVerifiedOnly(!showVerifiedOnly); onResetPagination(); }}
-                        className={`flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showVerifiedOnly
+                        className={`min-h-11 flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showVerifiedOnly
                             ? 'bg-green-500 text-white border-green-500 shadow-green-500/20'
                             : 'bg-white border-primary/5 text-primary/80 hover:border-green-500/30 hover:text-green-600 hover:bg-green-50/50'
                             }`}
@@ -230,7 +230,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                     <button
                         aria-pressed={showEmergencyOnly}
                         onClick={() => { setShowEmergencyOnly(!showEmergencyOnly); onResetPagination(); }}
-                        className={`flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showEmergencyOnly
+                        className={`min-h-11 flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showEmergencyOnly
                             ? 'bg-red-500 text-white border-red-500 shadow-red-500/20'
                             : 'bg-white border-primary/5 text-primary/80 hover:border-red-500/30 hover:text-red-600 hover:bg-red-50/50'
                             }`}
@@ -240,7 +240,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                     <button
                         aria-pressed={showMobileOnly}
                         onClick={() => { setShowMobileOnly(!showMobileOnly); onResetPagination(); }}
-                        className={`flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showMobileOnly
+                        className={`min-h-11 flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showMobileOnly
                             ? 'bg-amber-400 text-white border-amber-400 shadow-amber-400/20'
                             : 'bg-white border-primary/5 text-primary/80 hover:border-amber-400/30 hover:text-amber-500 hover:bg-amber-50/50'
                             }`}

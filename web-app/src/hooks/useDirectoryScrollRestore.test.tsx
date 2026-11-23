@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useRef } from 'react';
 import { Link, MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { useDirectoryScrollRestore } from './useDirectoryScrollRestore';
 
 function Directory() {
@@ -14,8 +14,49 @@ function WindowDirectory() {
     useDirectoryScrollRestore();
     return <><Link to="?s=clinic">Apply filter</Link><Link to="/other">Leave directory</Link></>;
 }
+function ResponsiveDirectory() {
+    const ref = useRef<HTMLDivElement>(null);
+    useDirectoryScrollRestore(ref, '(min-width: 1280px)');
+    return <div ref={ref} role="region" aria-label="Responsive list"><Link to="/other">Leave directory</Link></div>;
+}
 
 describe('directory history scroll', () => {
+    it('restores document scrolling below xl and switches safely to desktop list scrolling', async () => {
+        let desktop = false;
+        let change!: () => void;
+        const descriptor = Object.getOwnPropertyDescriptor(window, 'scrollY');
+        Object.defineProperty(window, 'scrollY', { configurable: true, writable: true, value: 0 });
+        const previousScroll = window.scrollTo;
+        window.scrollTo = ((options: ScrollToOptions) => { window.scrollY = options.top ?? 0; }) as typeof window.scrollTo;
+        HTMLElement.prototype.scrollTo = function (options?: ScrollToOptions | number) { this.scrollTop = typeof options === 'number' ? options : options?.top ?? 0; };
+        vi.stubGlobal('matchMedia', vi.fn(() => ({ get matches() { return desktop; }, addEventListener: (_: string, fn: () => void) => { change = fn; }, removeEventListener: vi.fn() })));
+        try {
+            const view = render(<MemoryRouter initialEntries={[{ pathname: '/', key: 'responsive-offset' }]}><Routes><Route path="/" element={<ResponsiveDirectory />} /><Route path="/other" element={<Back />} /></Routes></MemoryRouter>);
+            window.scrollY = 850;
+            fireEvent.scroll(window);
+            fireEvent.click(screen.getByRole('link', { name: 'Leave directory' }));
+            window.scrollY = 0;
+            fireEvent.click(screen.getByRole('button', { name: 'Back to results' }));
+            await waitFor(() => expect(window.scrollY).toBe(850));
+            desktop = true;
+            change();
+            const list = screen.getByRole('region', { name: 'Responsive list' });
+            list.scrollTop = 430;
+            fireEvent.scroll(list);
+            fireEvent.click(screen.getByRole('link', { name: 'Leave directory' }));
+            fireEvent.click(screen.getByRole('button', { name: 'Back to results' }));
+            await waitFor(() => expect(screen.getByRole('region', { name: 'Responsive list' }).scrollTop).toBe(430));
+            desktop = false;
+            window.scrollY = 0;
+            change();
+            await waitFor(() => expect(window.scrollY).toBe(850));
+            view.unmount();
+        } finally {
+            vi.unstubAllGlobals();
+            window.scrollTo = previousScroll;
+            if (descriptor) Object.defineProperty(window, 'scrollY', descriptor);
+        }
+    });
     it('restores list offset when returning to the same history entry', async () => {
         HTMLElement.prototype.scrollTo = function (options?: ScrollToOptions | number) {
             this.scrollTop = typeof options === 'number' ? options : options?.top ?? 0;

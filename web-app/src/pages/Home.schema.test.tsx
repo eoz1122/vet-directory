@@ -88,6 +88,22 @@ describe('Home WebSite structured data', () => {
         expect(document.querySelector('main + div')?.className).not.toContain('lg:block');
         expect(screen.getByRole('link', { name: 'Directory home' }).closest('nav')?.className)
             .toContain('xl:hidden');
+        const main = screen.getByRole('main');
+        expect(main.className).toContain('min-h-dvh');
+        expect(main.className).toContain('xl:h-dvh');
+        expect(main.className.split(' ')).not.toContain('h-screen');
+        expect(main.className.split(' ')).not.toContain('overflow-hidden');
+        const list = main.querySelector('[data-directory-shell]')!;
+        expect(list.className).toContain('xl:overflow-y-auto');
+        expect(list.className.split(' ')).not.toContain('overflow-y-auto');
+        expect(list.className).toContain('pb-[calc(7rem+env(safe-area-inset-bottom))]');
+        const header = main.querySelector('header')!;
+        expect(header.className.split(' ')).not.toContain('sticky');
+        const navigation = screen.getByRole('link', { name: 'Directory home' }).closest('nav')!;
+        expect(navigation.className).toContain('bottom-[calc(1rem+env(safe-area-inset-bottom))]');
+        for (const link of Array.from(header.querySelectorAll('nav a'))) {
+            expect(link.className).toContain('min-h-11');
+        }
     });
 
     it('targets English-speaking vet searches with city paths and transparent trust copy', async () => {

@@ -2283,3 +2283,11 @@ Never restore the source-root exposure as a rollback strategy.
 **Verification:** RED tests preceded the implementation for prepared pages, snapshot preservation/failure recovery, first-paint filter gating and explicit prerender readiness. All 591 frontend tests pass, with TypeScript and lint green. Full production prerender and browser testing follow with H8-H9. No deployment or external write was made. Ali's dirty catalog remains untouched.
 
 **Rollback:** Revert the H7-H9 local feature commits to edd3135de7186af1e3e71f8f42808a4e8cfad401 and rebuild, preserving H1-H6, private API data and unrelated catalog edits. This is not a full SSR migration. References: https://react.dev/reference/react-dom/client/hydrateRoot and https://react.dev/reference/react/Suspense.
+
+## 2026-11-23T01:15:00+01:00 - Responsive directory scrolling and touch ergonomics (H8)
+
+**Decision:** Below xl, the homepage uses normal document scrolling, a smaller non-sticky header and safe-area-aware bottom space for the navigation dock. Only large desktops retain the independently scrolling list and viewport-height map split. Do not change the approved compact card layout. Activate the automatic map only at the same 1280px breakpoint that displays it; mobile users can still explicitly activate suggestions. Preserve separate bounded history offsets for document and list scrolling and rebind on breakpoint changes. Radius, location, filter and pagination controls have minimum 44px heights, and radius choices wrap rather than requiring a horizontal strip.
+
+**Verification:** Observed regression failures for mobile document flow, map activation breakpoint, responsive Back restoration and small tap targets before production changes. All 594 frontend tests, TypeScript and lint pass. Visual viewport checks follow with H9. No deployment or provider setting changes occurred.
+
+**Rollback:** Revert this local commit and the H7-H9 batch as described above without touching user catalog edits or private submissions.

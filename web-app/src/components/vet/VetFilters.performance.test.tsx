@@ -29,6 +29,14 @@ const baseProps = {
 };
 
 describe('VetFilters map loading', () => {
+    it('keeps radius and location controls touch-sized without a horizontal strip', () => {
+        render(<VetFilters {...baseProps} userLocation={{ lat: 52.5, lng: 13.4 }} mapsEnabled={false} />);
+        for (const name of ['Change Location', '1 km', '50 km', 'Any Distance', '✅ Verified', '🚑 24h Emergency', '🚐 Mobile']) {
+            const button = screen.getByRole('button', { name });
+            expect(button.className).toContain('min-h-11');
+        }
+        expect(screen.getByRole('button', { name: '1 km' }).parentElement?.className).toContain('flex-wrap');
+    });
     it('wraps city filters and preserves touch-friendly sizing at narrow widths', () => {
         render(
             <VetFilters

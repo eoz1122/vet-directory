@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const DESKTOP_MAP_QUERY = '(min-width: 768px)';
+const DESKTOP_MAP_QUERY = '(min-width: 1280px)';
 
 function shouldEnableMapsInitially() {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {

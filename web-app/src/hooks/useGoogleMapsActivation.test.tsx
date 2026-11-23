@@ -44,4 +44,10 @@ describe('useGoogleMapsActivation', () => {
         expect(result.current.mapsEnabled).toBe(true);
         expect(result.current.desktopMapVisible).toBe(true);
     });
+
+    it('uses the same xl breakpoint as the visible map instead of loading a hidden tablet map', () => {
+        mockMatchMedia(false);
+        renderHook(() => useGoogleMapsActivation());
+        expect(window.matchMedia).toHaveBeenCalledWith('(min-width: 1280px)');
+    });
 });
