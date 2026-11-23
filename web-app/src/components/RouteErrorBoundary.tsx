@@ -1,7 +1,14 @@
 import { Component, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 
-export default class RouteErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-    state = { failed: false };
+type BoundaryProps = { children: ReactNode; pathname: string };
+type BoundaryState = { failed: boolean; pathname: string };
+
+class PageErrorBoundary extends Component<BoundaryProps, BoundaryState> {
+    state = { failed: false, pathname: this.props.pathname };
+    static getDerivedStateFromProps(props: BoundaryProps, state: BoundaryState) {
+        return props.pathname !== state.pathname ? { failed: false, pathname: props.pathname } : null;
+    }
     static getDerivedStateFromError() { return { failed: true }; }
     render() {
         if (!this.state.failed) return this.props.children;
@@ -14,4 +21,9 @@ export default class RouteErrorBoundary extends Component<{ children: ReactNode 
             </div>
         </main>;
     }
+}
+
+export default function RouteErrorBoundary({ children }: { children: ReactNode }) {
+    const { pathname } = useLocation();
+    return <PageErrorBoundary pathname={pathname}>{children}</PageErrorBoundary>;
 }

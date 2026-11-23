@@ -1,8 +1,16 @@
 import { removePrerenderedHeadMetadata } from './prerenderMetadata';
 
+export const CLIENT_STARTUP_TIMEOUT_MS = 20_000;
+
 export async function startClient(prepare: () => Promise<unknown>, mount: () => void) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-        await prepare();
+        await Promise.race([
+            prepare(),
+            new Promise<never>((_, reject) => {
+                timer = setTimeout(() => reject(new Error('Page download timed out')), CLIENT_STARTUP_TIMEOUT_MS);
+            }),
+        ]);
         removePrerenderedHeadMetadata();
         mount();
     } catch {
@@ -16,5 +24,7 @@ export async function startClient(prepare: () => Promise<unknown>, mount: () => 
         reload.textContent = 'Reload this page';
         notice.append(reload);
         document.body.prepend(notice);
+    } finally {
+        clearTimeout(timer);
     }
 }

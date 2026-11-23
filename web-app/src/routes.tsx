@@ -78,4 +78,3 @@ export async function prepareRoute(pathname: string): Promise<void> {
     const matches = matchRoutes(appRoutes, pathname);
     await matches?.at(-1)?.route.prepare();
 }
-
