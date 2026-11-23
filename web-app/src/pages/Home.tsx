@@ -175,9 +175,9 @@ const Home: React.FC = () => {
         "A directory of verified English-speaking veterinarians in Berlin, Hamburg, Frankfurt, Munich, and Stuttgart."
     );
 
-    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(null);
 
-    useDirectoryScrollRestore(scrollContainerRef, '(min-width: 1280px)');
+    useDirectoryScrollRestore(scrollContainer, '(min-width: 1280px)');
 
     // Google Maps fires window.gm_authFailure for RefererNotAllowedMapError -
     // the APIProvider.onError prop does NOT catch this specific error type.
@@ -246,7 +246,7 @@ const Home: React.FC = () => {
                         </nav>
                     </header>
 
-                    <div data-directory-shell ref={scrollContainerRef} className="min-w-0 xl:min-h-0 flex-1 xl:overflow-y-auto p-4 pb-[calc(7rem+env(safe-area-inset-bottom))] xl:pb-4 space-y-5 custom-scrollbar bg-secondary/30">
+                    <div data-directory-shell ref={setScrollContainer} className="min-w-0 xl:min-h-0 flex-1 xl:overflow-y-auto p-4 pb-[calc(7rem+env(safe-area-inset-bottom))] xl:pb-4 space-y-5 custom-scrollbar bg-secondary/30">
                         <VetFilters
                             vets={vets}
                             selectedCity={selectedCity}

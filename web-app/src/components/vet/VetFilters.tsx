@@ -221,8 +221,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                         aria-pressed={showVerifiedOnly}
                         onClick={() => { setShowVerifiedOnly(!showVerifiedOnly); onResetPagination(); }}
                         className={`min-h-11 flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showVerifiedOnly
-                            ? 'bg-green-500 text-white border-green-500 shadow-green-500/20'
-                            : 'bg-white border-primary/5 text-primary/80 hover:border-green-500/30 hover:text-green-600 hover:bg-green-50/50'
+                            ? 'bg-primary text-secondary border-primary shadow-primary/20'
+                            : 'bg-white border-primary/5 text-primary/80 hover:border-primary/30 hover:text-primary hover:bg-green-50/50'
                             }`}
                     >
                         <span>✅</span> Verified
@@ -231,8 +231,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                         aria-pressed={showEmergencyOnly}
                         onClick={() => { setShowEmergencyOnly(!showEmergencyOnly); onResetPagination(); }}
                         className={`min-h-11 flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showEmergencyOnly
-                            ? 'bg-red-500 text-white border-red-500 shadow-red-500/20'
-                            : 'bg-white border-primary/5 text-primary/80 hover:border-red-500/30 hover:text-red-600 hover:bg-red-50/50'
+                            ? 'bg-status-emergency text-white border-status-emergency shadow-red-700/20'
+                            : 'bg-white border-primary/5 text-primary/80 hover:border-red-700/30 hover:text-red-700 hover:bg-red-50/50'
                             }`}
                     >
                         <span>🚑</span> 24h Emergency
@@ -241,8 +241,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                         aria-pressed={showMobileOnly}
                         onClick={() => { setShowMobileOnly(!showMobileOnly); onResetPagination(); }}
                         className={`min-h-11 flex-1 md:flex-none px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 border shadow-sm flex items-center justify-center gap-2 active:scale-95 ${showMobileOnly
-                            ? 'bg-amber-400 text-white border-amber-400 shadow-amber-400/20'
-                            : 'bg-white border-primary/5 text-primary/80 hover:border-amber-400/30 hover:text-amber-500 hover:bg-amber-50/50'
+                            ? 'bg-status-mobile text-primary border-amber-700 shadow-amber-700/20'
+                            : 'bg-white border-primary/5 text-primary/80 hover:border-amber-700/30 hover:text-amber-800 hover:bg-amber-50/50'
                             }`}
                     >
                         <span>🚐</span> Mobile

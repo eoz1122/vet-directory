@@ -43,7 +43,7 @@ export function VerificationBadge({ vet }: VerificationBadgeProps) {
                 }`}
             >
                 <p className="text-[11px] leading-relaxed font-medium text-secondary/90 normal-case tracking-normal">
-                    <span className="font-bold text-accent block mb-1 uppercase tracking-widest text-[9px]">
+                    <span className="font-bold text-on-dark-accent block mb-1 uppercase tracking-widest text-[9px]">
                         {presentation.title}
                     </span>
                     {presentation.description}

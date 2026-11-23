@@ -67,12 +67,12 @@ export default function CookieConsent() {
         >
             <div className="max-w-4xl mx-auto bg-primary/95 backdrop-blur-md text-secondary p-4 sm:p-6 lg:p-8 rounded-2xl shadow-2xl border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6">
                 <div className="flex-1">
-                    <h3 id={titleId} className="text-xl font-bold text-accent mb-2 flex items-center gap-2">
+                    <h3 id={titleId} className="text-xl font-bold text-on-dark-accent mb-2 flex items-center gap-2">
                         <span aria-hidden="true">🍪</span> Cookie Settings
                     </h3>
                     <p className="text-sm opacity-90 leading-relaxed">
                         Analytics cookies help us understand how visitors use the directory. They are optional, and advertising storage remains disabled.
-                        View our <Link to="/privacy" className="underline hover:text-accent transition-colors">Privacy Policy</Link> for more details.
+                        View our <Link to="/privacy" className="underline hover:text-white transition-colors">Privacy Policy</Link> for more details.
                     </p>
                 </div>
 

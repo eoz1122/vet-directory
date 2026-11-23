@@ -3,7 +3,7 @@ import NewsletterSignup from './NewsletterSignup';
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
-    const navigationLinkClass = 'min-h-11 inline-flex items-center justify-center hover:text-accent transition-colors';
+    const navigationLinkClass = 'min-h-11 inline-flex items-center justify-center hover:text-white transition-colors';
 
     return (
         <footer className="bg-primary text-secondary py-12 text-center text-sm mt-auto border-t border-primary/10">
@@ -21,26 +21,26 @@ export default function Footer() {
                     <Link to="/quality-promise" className={navigationLinkClass}>Quality</Link>
                     <Link to="/contact" className={navigationLinkClass}>Contact</Link>
                     <div className="w-full md:w-auto md:hidden"></div> {/* Break on mobile if needed */}
-                    <Link to="/impressum" className={`${navigationLinkClass} opacity-80 font-normal`}>Impressum</Link>
-                    <Link to="/privacy" className={`${navigationLinkClass} opacity-80 font-normal`}>Privacy</Link>
+                    <Link to="/impressum" className={`${navigationLinkClass} text-secondary/80 font-normal`}>Impressum</Link>
+                    <Link to="/privacy" className={`${navigationLinkClass} text-secondary/80 font-normal`}>Privacy</Link>
                     <button
                         type="button"
                         onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
-                        className={`${navigationLinkClass} opacity-80 font-normal`}
+                        className={`${navigationLinkClass} text-secondary/80 font-normal`}
                     >
                         Cookie settings
                     </button>
                 </nav>
                 <NewsletterSignup compact tone="dark" />
-                <p className="opacity-60 text-[10px] md:text-xs leading-relaxed max-w-2xl mx-auto italic">
+                <p className="text-secondary/80 text-[10px] md:text-xs leading-relaxed max-w-2xl mx-auto italic">
                     <strong>Affiliate Disclosure:</strong> Some of the links on this website are affiliate links, meaning, at no additional cost to you, we may earn a commission if you click through and make a purchase. This helps us keep the directory free for everyone.
                 </p>
-                <p className="opacity-60 text-xs md:text-sm">
+                <p className="text-secondary/80 text-xs md:text-sm">
                     © {currentYear} EnglishSpeakingVets Germany • Made with ❤️ for pets.
                 </p>
-                <div className="mt-2 text-[14px] flex items-center justify-center gap-2 opacity-60">
+                <div className="mt-2 text-[14px] flex items-center justify-center gap-2 text-secondary/80">
                     Software designed by{' '}
-                    <a href="https://aequabil.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-cyan-400 transition-colors">
+                    <a href="https://aequabil.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
                         aequabil.com
                         <span
                             className="inline-block w-[8px] h-[8px] bg-white rounded-[1px]"

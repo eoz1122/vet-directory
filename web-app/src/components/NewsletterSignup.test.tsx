@@ -5,6 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import NewsletterSignup from './NewsletterSignup';
 
 describe('NewsletterSignup', () => {
+    it('contains offscreen labels inside the form instead of extending the desktop document', () => {
+        const { container } = render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
+        expect(container.querySelector('form')?.className).toContain('relative');
+    });
     it('submits the actual hidden anti-spam field', async () => {
         vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ success: true }) } as Response);
         const { container } = render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);

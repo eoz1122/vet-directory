@@ -556,7 +556,7 @@ def test_hamburg_emergency_content_has_one_canonical_url():
     web_app = repository_root / "web-app"
     site_config = (web_app / "nginx_site.conf").read_text(encoding="utf-8")
     sitemap = (web_app / "public" / "sitemap.xml").read_text(encoding="utf-8")
-    app_source = (web_app / "src" / "App.tsx").read_text(encoding="utf-8")
+    app_source = (web_app / "src" / "routes.tsx").read_text(encoding="utf-8")
     guide_catalog_source = (
         web_app / "src" / "content" / "guideCatalog.ts"
     ).read_text(encoding="utf-8")
@@ -587,7 +587,7 @@ def test_berlin_emergency_content_has_one_canonical_url():
     web_app = repository_root / "web-app"
     site_config = (web_app / "nginx_site.conf").read_text(encoding="utf-8")
     sitemap = (web_app / "public" / "sitemap.xml").read_text(encoding="utf-8")
-    app_source = (web_app / "src" / "App.tsx").read_text(encoding="utf-8")
+    app_source = (web_app / "src" / "routes.tsx").read_text(encoding="utf-8")
     guide_catalog_source = (
         web_app / "src" / "content" / "guideCatalog.ts"
     ).read_text(encoding="utf-8")
@@ -613,7 +613,10 @@ def test_berlin_emergency_content_has_one_canonical_url():
     assert f"const ARTICLE_URL = '{base_url}{canonical_path}';" in article_source
     assert article_source.count("ARTICLE_URL") >= 4
     assert "import('./pages/EmergencyVetsBerlin')" not in app_source
-    assert f'<Route path="{canonical_path}" element={{<EmergencyVetBerlinGuide />}} />' in app_source
+    assert (
+        f"{{ path: '{canonical_path}', "
+        "...preparedPage(() => import('./pages/EmergencyVetBerlinGuide')) },"
+    ) in app_source
     assert f'<Navigate replace to="{canonical_path}" />' in app_source
     assert not (web_app / "src" / "pages" / "EmergencyVetsBerlin.tsx").exists()
 

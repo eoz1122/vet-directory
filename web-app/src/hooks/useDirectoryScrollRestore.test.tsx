@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link, MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { useDirectoryScrollRestore } from './useDirectoryScrollRestore';
@@ -19,8 +19,26 @@ function ResponsiveDirectory() {
     useDirectoryScrollRestore(ref, '(min-width: 1280px)');
     return <div ref={ref} role="region" aria-label="Responsive list"><Link to="/other">Leave directory</Link></div>;
 }
+function ReplacedDirectory() {
+    const [node, setNode] = useState<HTMLDivElement | null>(null);
+    const [version, setVersion] = useState(0);
+    useDirectoryScrollRestore(node);
+    return <><button onClick={() => setVersion(value => value + 1)}>Replace loading list</button>
+        <div key={version} ref={setNode} role="region" aria-label="Current list"><Link to="/other">Leave directory</Link></div></>;
+}
 
 describe('directory history scroll', () => {
+    it('tracks the actual committed list after a provider replaces its loading subtree', async () => {
+        HTMLElement.prototype.scrollTo = function (options?: ScrollToOptions | number) { this.scrollTop = typeof options === 'number' ? options : options?.top ?? 0; };
+        render(<MemoryRouter initialEntries={[{ pathname: '/', key: 'provider-handoff' }]}><Routes><Route path="/" element={<ReplacedDirectory />} /><Route path="/other" element={<Back />} /></Routes></MemoryRouter>);
+        fireEvent.click(screen.getByRole('button', { name: 'Replace loading list' }));
+        const list = screen.getByRole('region', { name: 'Current list' });
+        list.scrollTop = 620;
+        fireEvent.scroll(list);
+        fireEvent.click(screen.getByRole('link', { name: 'Leave directory' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Back to results' }));
+        await waitFor(() => expect(screen.getByRole('region', { name: 'Current list' }).scrollTop).toBe(620));
+    });
     it('restores document scrolling below xl and switches safely to desktop list scrolling', async () => {
         let desktop = false;
         let change!: () => void;

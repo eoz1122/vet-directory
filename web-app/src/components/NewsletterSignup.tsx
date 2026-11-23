@@ -69,14 +69,16 @@ export default function NewsletterSignup({
     const headingClass = isDark ? 'text-secondary' : 'text-primary';
     const bodyClass = isDark ? 'text-secondary/80' : 'text-primary/75';
     const finePrintClass = isDark ? 'text-secondary/70' : 'text-primary/60';
-    const buttonClass = isDark ? 'bg-accent-ink text-white hover:bg-accent-dark' : 'bg-primary text-secondary hover:bg-black';
+    const buttonClass = isDark ? 'bg-accent-ink text-white hover:bg-black' : 'bg-primary text-secondary hover:bg-black';
+    const accentClass = isDark ? 'text-on-dark-accent' : 'text-accent-ink';
+    const errorClass = isDark ? 'text-red-200' : 'text-red-700';
 
     return (
         <section
             aria-labelledby={`${inputId}-title`}
             className={`not-prose rounded-2xl border ${sectionClass} ${compact ? 'p-5' : 'p-6 md:p-8'}`}
         >
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-accent">Periodic updates</p>
+            <p className={`text-xs font-black uppercase tracking-[0.16em] ${accentClass}`}>Periodic updates</p>
             <h2 id={`${inputId}-title`} className={`mt-2 text-xl font-bold ${headingClass}`}>
                 Practical pet updates for Germany
             </h2>
@@ -89,7 +91,7 @@ export default function NewsletterSignup({
                     You are subscribed. We will send occasional pet-care updates. Contact us if you want to unsubscribe.
                 </div>
             ) : (
-                <form className="mt-5" onSubmit={handleSubmit}>
+                <form className="relative mt-5" onSubmit={handleSubmit}>
                     <label htmlFor={inputId} className="sr-only">Email address</label>
                     <div className="flex flex-col gap-3 sm:flex-row">
                         <input
@@ -119,7 +121,7 @@ export default function NewsletterSignup({
                         By subscribing, you agree to receive these updates. See our <Link to="/privacy" className="font-bold underline">Privacy Policy</Link>.
                     </p>
                     {status === 'error' && (
-                        <div ref={resultRef} role="alert" tabIndex={-1} className="mt-3 text-sm font-medium text-red-700">
+                        <div ref={resultRef} role="alert" tabIndex={-1} className={`mt-3 text-sm font-medium ${errorClass}`}>
                             {errorMessage}
                         </div>
                     )}

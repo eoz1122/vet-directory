@@ -18,6 +18,10 @@
   /* Darker accent for TEXT + button fills: #FB8500 on cream is 2.1:1 (WCAG fail) */
   --color-accent-ink: #9A3412;
   --color-readable-muted: #4D6B57;
+  --color-on-dark-muted: #D5DCD3;
+  --color-on-dark-accent: #FFB86B;
+  --color-status-emergency: #B91C1C;
+  --color-status-mobile: #FEF3C7;
 
   --font-sans: "Work Sans", sans-serif;
   --font-heading: "Inter", sans-serif;
@@ -25,6 +29,16 @@
 }
 
 @layer base {
+  :root, :where(.bg-white, .bg-secondary, .surface-light) {
+    --surface-muted: var(--color-readable-muted);
+    --surface-accent: var(--color-accent-ink);
+  }
+
+  :where(.bg-primary, .bg-primary\/90, .bg-primary\/95, .surface-dark) {
+    --surface-muted: var(--color-on-dark-muted);
+    --surface-accent: var(--color-on-dark-accent);
+  }
+
   body {
     @apply bg-secondary text-primary font-sans;
     overflow-x: hidden;
@@ -49,19 +63,31 @@
 @layer utilities {
   /* Keep legacy small-print classes readable while pages adopt shared components. */
   :where(main, header) :is(.text-primary\/40, .text-primary\/50, .text-primary\/60, .text-primary\/70) {
-    color: var(--color-readable-muted);
+    color: var(--surface-muted);
   }
 
   :where(main) :is(p, span, small, h1, h2, h3, h4).text-accent {
-    color: var(--color-accent-ink);
+    color: var(--surface-accent);
   }
 
   :where(main, header) a.text-accent {
-    color: var(--color-accent-ink);
+    color: var(--surface-accent);
   }
 
   :where(main, header) a.hover\:text-accent:hover {
-    color: var(--color-accent-ink);
+    color: var(--surface-accent);
+  }
+
+  /* Legacy orange action fills need white-on-rust, not white-on-orange. */
+  :is(a, button).bg-accent,
+  :is(a, button).hover\:bg-accent:hover {
+    background-color: var(--color-accent-ink);
+    color: #fff;
+  }
+
+  :where(input, textarea)::placeholder {
+    color: var(--color-readable-muted);
+    opacity: 1;
   }
 
   /* Hide scrollbar for Chrome, Safari and Opera */

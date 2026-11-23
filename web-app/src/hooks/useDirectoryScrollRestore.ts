@@ -4,7 +4,7 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 // Bounded, in-memory history offsets only. No query text or location data is stored.
 const offsets = new Map<string, { document?: number; list?: number }>();
 
-export function useDirectoryScrollRestore(container?: RefObject<HTMLElement | null>, containerQuery?: string) {
+export function useDirectoryScrollRestore(container?: RefObject<HTMLElement | null> | HTMLElement | null, containerQuery?: string) {
     const { key } = useLocation();
     const navigation = useNavigationType();
     useEffect(() => {
@@ -12,7 +12,8 @@ export function useDirectoryScrollRestore(container?: RefObject<HTMLElement | nu
         let release = () => {};
         const bind = (restore: boolean) => {
             release();
-            const node = !media || media.matches ? container?.current : null;
+            const committedNode = container && 'current' in container ? container.current : container;
+            const node = !media || media.matches ? committedNode : null;
             const target = node ?? window;
             const mode = node ? 'list' : 'document';
             const saved = restore ? offsets.get(key)?.[mode] : undefined;
