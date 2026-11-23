@@ -1,0 +1,51 @@
+import type { Vet } from '../types/vet';
+import { matchDirectoryLocation, type LocationPoint } from './directoryFilters';
+
+export type MapBounds = { north: number; south: number; east: number; west: number };
+export type MapSearchTarget = { key: string; center: LocationPoint; zoom: number; bounds?: MapBounds };
+type SearchCriteria = { city: string; where: string; location: LocationPoint | null; radius: number | null };
+export const GERMANY_CAMERA = { center: { lat: 51.1657, lng: 10.4515 }, zoom: 6 };
+
+function isFinitePoint(point?: LocationPoint | null): point is LocationPoint {
+    return Boolean(point && Number.isFinite(point.lat) && Number.isFinite(point.lng)
+        && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180);
+}
+
+export function isMappableCoordinates(point?: LocationPoint | null): point is LocationPoint {
+    return isFinitePoint(point) && point.lat !== 0 && point.lng !== 0;
+}
+
+function radiusBounds(point: LocationPoint, radius: number): MapBounds {
+    const angle = radius / 6371;
+    const degrees = angle * 180 / Math.PI;
+    const polar = Math.abs(point.lat) + degrees >= 90;
+    const delta = polar ? 180 : Math.asin(Math.min(1, Math.sin(angle) / Math.cos(point.lat * Math.PI / 180))) * 180 / Math.PI;
+    const wrap = (longitude: number) => ((longitude + 540) % 360) - 180;
+    return {
+        north: Math.min(90, point.lat + degrees), south: Math.max(-90, point.lat - degrees),
+        west: polar ? -180 : wrap(point.lng - delta), east: polar ? 180 : wrap(point.lng + delta),
+    };
+}
+
+/** Derive the geographic request from applied filters, not transient result UI. */
+export function getMapSearchTarget(criteria: SearchCriteria, vets: readonly Vet[]): MapSearchTarget {
+    const { city, where, location, radius } = criteria;
+    const key = JSON.stringify([city, where, location?.lat, location?.lng, radius]);
+    if (isFinitePoint(location)) {
+        return { key, center: location, zoom: 12,
+            ...(radius && Number.isFinite(radius) && radius > 0 && radius <= 50 ? { bounds: radiusBounds(location, radius) } : {}),
+        };
+    }
+    const candidates = city !== 'All' || where ? vets.filter(vet =>
+        (city === 'All' || vet.city === city) && matchDirectoryLocation(vet, where)
+        && isMappableCoordinates(vet.coordinates),
+    ) : [];
+    if (!candidates.length) return { key, ...GERMANY_CAMERA };
+    const points = candidates.map(vet => vet.coordinates);
+    const north = Math.max(...points.map(point => point.lat));
+    const south = Math.min(...points.map(point => point.lat));
+    const east = Math.max(...points.map(point => point.lng));
+    const west = Math.min(...points.map(point => point.lng));
+    const center = { lat: (north + south) / 2, lng: (east + west) / 2 };
+    return { key, center, zoom: 12, ...(north !== south || east !== west ? { bounds: { north, south, east, west } } : {}) };
+}

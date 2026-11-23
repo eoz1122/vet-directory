@@ -2329,3 +2329,13 @@ Never restore the source-root exposure as a rollback strategy.
 **Verification and scope:** This is documentation-only reconciliation of the original audit responses, existing decision/test records and bounded current-source checks. Validate all 28 original IDs, three supplemental IDs, the investigation, file links and whitespace. Prior 607-test frontend and 135-test backend evidence is recorded with its runtime head, not falsely claimed as rerun for a Markdown change. No new feature, independent review, deployment, real submission or external message is authorized or performed.
 
 **Rollback:** Revert only this documentation change to remove the register; runtime, private submissions and the dirty vet catalog are unaffected. Future implementations must name their original issue IDs and update evidence here without silently reprioritizing.
+
+## 2026-11-23T01:52:00+01:00 - Synchronize applied geography and map/list selection (M1)
+
+**User story and scope:** As a pet owner, I want the searched area, selected map practice and visible directory card to agree without losing my manual map movement. Ali authorized continuing the original medium backlog. Choose targeted state wiring over a new map framework, new geocoding endpoint or a map rewrite. No dependency or evidence-record changes are needed.
+
+**Decision:** Derive a scalar-keyed camera request from applied city/location/radius text using active catalog geometry and spherical radius bounds. Use uncontrolled map defaults with an imperative controller that moves only for a new map instance, explicit geographic request or explicit selection revision. Do not reset on ordinary rerenders or closing a window. Support all catalog cities rather than a short hardcoded city table. Marker selection reveals its matching pagination page and card while retaining filter/campaign parameters; the displayed selection is always resolved against the current filtered results. Once-only reveal requests avoid overriding manual list scrolling during draft edits or rerenders.
+
+**Verification:** Observed failing tests for both off-page selection and stale selected windows, then passed the new geometry/controller/handoff regressions. A further RED regression caught repeated list scrolling during draft edits and was fixed. All 619 frontend tests, lint and TypeScript pass. Browser/live SDK checks and a frozen-head review follow with M2. Localhost Google key restrictions remain; mocked camera calls are not live SDK integration evidence.
+
+**Rollback:** Revert this M1 implementation to documentation baseline 976a2fe and rebuild, preserving H1-H9, private submissions and the user's dirty vets.json. No deployment or server/credential change occurred.

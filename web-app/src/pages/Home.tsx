@@ -18,6 +18,7 @@ import { Pagination } from '../components/ui/Pagination';
 import { useGoogleMapsActivation } from '../hooks/useGoogleMapsActivation';
 import MapLoadingState from '../components/MapLoadingState';
 import { useDirectoryScrollRestore } from '../hooks/useDirectoryScrollRestore';
+import { getMapSearchTarget } from '../utils/mapCamera';
 import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
 import {
     trackDirectoryFilterChange,
@@ -77,8 +78,10 @@ const Home: React.FC = () => {
     const appliedLocationText = locationText || (userLocation ? 'Selected location' : selectedCity === 'All' ? '' : selectedCity);
     const draftContext = JSON.stringify([selectedCity, locationText, userLocation?.lat, userLocation?.lng, searchResetVersion]);
     const locationDraft = locationDraftState?.context === draftContext ? locationDraftState.text : appliedLocationText;
-    const updateFilters = (patch: DirectoryPatch, replace = false) =>
+    const updateFilters = (patch: DirectoryPatch, replace = false) => {
+        if (Object.keys(patch).some(key => key !== 'page')) setSelectedVet(null);
         setSearchParams(patchDirectoryParams(searchParams, patch), { replace, preventScrollReset: true });
+    };
     const resetFilters = () => {
         setSearchResetVersion(version => version + 1);
         setSelectedVet(null);
@@ -90,7 +93,9 @@ const Home: React.FC = () => {
     const setShowMobileOnly = (value: boolean) => updateFilters({ mobile: value ? '1' : null });
     const setShowEmergencyOnly = (value: boolean) => updateFilters({ emergency: value ? '1' : null });
     const setSearchRadius = (radius: number | null) => updateFilters({ radius });
-    const [selectedVet, setSelectedVet] = useState<Vet | null>(null);
+    const [selection, setSelection] = useState<{ id: string; revision: number; reveal: boolean } | null>(null);
+    const selectionCounter = useRef(0);
+    const setSelectedVet = (vet: Vet | null) => setSelection(vet ? { id: vet.id, revision: ++selectionCounter.current, reveal: false } : null);
     const [reportingVet, setReportingVet] = useState<Vet | null>(null);
     const [reportDialogTrigger, setReportDialogTrigger] = useState<HTMLButtonElement | null>(null);
     const lastNoResultsSignatureRef = useRef<string | null>(null);
@@ -140,6 +145,15 @@ const Home: React.FC = () => {
         (currentPage - 1) * ITEMS_PER_PAGE,
         currentPage * ITEMS_PER_PAGE
     );
+    const selectedVet = sortedVets.find(vet => vet.id === selection?.id) ?? null;
+    const mapSearchTarget = getMapSearchTarget({ city: selectedCity, where: locationText, location: userLocation, radius: searchRadius }, vets);
+    const handleMarkerSelect = (vet: Vet | null) => {
+        const index = vet ? sortedVets.findIndex(candidate => candidate.id === vet.id) : -1;
+        if (index < 0) { setSelection(null); return; }
+        const page = Math.floor(index / ITEMS_PER_PAGE) + 1;
+        if (page !== currentPage) setCurrentPage(page);
+        setSelection({ id: vet!.id, revision: ++selectionCounter.current, reveal: true });
+    };
 
     // Event Handlers
     const handlePlaceSelect = (location: { lat: number; lng: number } | null, address = '') => {
@@ -176,8 +190,19 @@ const Home: React.FC = () => {
     );
 
     const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(null);
+    const lastRevealedCard = useRef<{ node: HTMLElement; revision: number } | null>(null);
 
     useDirectoryScrollRestore(scrollContainer, '(min-width: 1280px)');
+    useEffect(() => {
+        if (!selection?.reveal || !selectedVet || !scrollContainer) return;
+        if (lastRevealedCard.current?.node === scrollContainer && lastRevealedCard.current.revision === selection.revision) return;
+        const card = Array.from(scrollContainer.querySelectorAll<HTMLElement>('[data-directory-card]'))
+            .find(element => element.dataset.directoryCard === selectedVet.id);
+        if (card) {
+            card.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+            lastRevealedCard.current = { node: scrollContainer, revision: selection.revision };
+        }
+    }, [selection, selectedVet, scrollContainer, currentPage]);
 
     // Google Maps fires window.gm_authFailure for RefererNotAllowedMapError -
     // the APIProvider.onError prop does NOT catch this specific error type.
@@ -335,13 +360,14 @@ const Home: React.FC = () => {
                                 </section>
                             )}
                             {paginatedVets.map((vet: VetWithDistance) => (
+                                <div key={vet.id} data-directory-card={vet.id}>
                                 <VetCard
-                                    key={vet.id}
                                     vet={vet}
                                     isSelected={selectedVet?.id === vet.id}
                                     onSelect={setSelectedVet}
                                     onReportIssue={handleReportIssue}
                                 />
+                                </div>
                             ))}
 
                             <Pagination
@@ -411,7 +437,7 @@ const Home: React.FC = () => {
                         </div>
                     ) : (
                         <Suspense fallback={<MapLoadingState />}>
-                            <AppMap vets={sortedVets} selectedCity={selectedCity} selectedVet={selectedVet} onSelectVet={setSelectedVet} />
+                            <AppMap vets={sortedVets} selectedCity={selectedCity} searchTarget={mapSearchTarget} selectedVet={selectedVet} selectionRevision={selection?.revision ?? 0} onSelectVet={handleMarkerSelect} />
                         </Suspense>
                     )}
                 </div>

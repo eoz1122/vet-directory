@@ -1,83 +1,36 @@
-import { useEffect, useRef } from 'react';
-import { Map as GoogleMap, AdvancedMarker, InfoWindow, useMap } from '@vis.gl/react-google-maps';
+import { Map as GoogleMap, AdvancedMarker, InfoWindow } from '@vis.gl/react-google-maps';
 import { trackMapPinClick } from '../utils/analytics';
 import { appendUTM } from '../utils/url';
 import type { Vet } from '../types/vet';
+import { MapCameraController } from './map/MapCameraController';
+import { getMapSearchTarget, isMappableCoordinates, type MapSearchTarget } from '../utils/mapCamera';
 
 interface MapProps {
     vets: Vet[];
     selectedCity: string;
+    searchTarget?: MapSearchTarget;
+    selectionRevision?: number;
     selectedVet: Vet | null;
     onSelectVet: (vet: Vet | null) => void;
 }
 
-const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
-    'Berlin': { lat: 52.5200, lng: 13.4050 },
-    'Frankfurt': { lat: 50.1109, lng: 8.6821 },
-    'Hamburg': { lat: 53.5511, lng: 9.9937 },
-    'Mainz': { lat: 49.9929, lng: 8.2473 },
-    'Stuttgart': { lat: 48.7758, lng: 9.1829 },
-    'Munich': { lat: 48.1351, lng: 11.5820 },
-    'Leipzig': { lat: 51.3397, lng: 12.3731 },
-    'Cologne': { lat: 50.9375, lng: 6.9603 },
-    'Hannover': { lat: 52.3759, lng: 9.7320 },
-    'Nuremberg': { lat: 49.4521, lng: 11.0767 },
-    'All': { lat: 51.1657, lng: 10.4515 }, // Center of Germany
-};
+export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet, searchTarget, selectionRevision = 0 }: MapProps) {
+    const target = searchTarget ?? getMapSearchTarget({ city: selectedCity, where: '', location: null, radius: null }, vets);
 
-// Component to handle camera updates
-function CameraUpdater({ selectedCity, selectedVet }: { selectedCity: string, selectedVet: Vet | null }) {
-    const map = useMap();
-    const prevCityRef = useRef(selectedCity);
-
-    useEffect(() => {
-        if (!map) return;
-
-        // Priority 1: Selected Vet - Always pan and zoom when a vet is clicked
-        if (selectedVet && selectedVet.coordinates.lat !== 0) {
-            map.panTo(selectedVet.coordinates);
-            map.setZoom(15);
-            return;
-        }
-
-        // Priority 2: City Selection - Only reset camera if the city FILTER itself changed
-        // This prevents the map from jumping back when you just close a vet window
-        if (prevCityRef.current !== selectedCity) {
-            if (selectedCity !== 'All') {
-                const target = CITY_COORDS[selectedCity];
-                if (target) {
-                    map.moveCamera({ center: target, zoom: 12 });
-                }
-            } else {
-                // Reset to Germany view when "All" is selected
-                map.moveCamera({ center: CITY_COORDS['All'], zoom: 6 });
-            }
-            prevCityRef.current = selectedCity;
-        }
-
-    }, [selectedCity, map, selectedVet]);
-
-    return null;
-}
-
-export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet }: MapProps) {
-    const defaultCenter = CITY_COORDS['All'];
-    const defaultZoom = 6;
-
-    const validVets = vets.filter(v => v.coordinates.lat !== 0 && v.coordinates.lng !== 0);
+    const validVets = vets.filter(v => isMappableCoordinates(v.coordinates));
 
     return (
         <div className="h-full w-full">
             <GoogleMap
                 mapId={'bf9e34e7'}
-                defaultCenter={defaultCenter}
-                defaultZoom={defaultZoom}
+                defaultCenter={target.center}
+                defaultZoom={target.zoom}
                 gestureHandling={'greedy'}
                 disableDefaultUI={false}
                 className="h-full w-full"
                 onClick={() => onSelectVet(null)}
             >
-                <CameraUpdater selectedCity={selectedCity} selectedVet={selectedVet} />
+                <MapCameraController target={target} selectedVet={selectedVet} selectionRevision={selectionRevision} />
 
                 {validVets.map(vet => (
                     <AdvancedMarker
@@ -108,7 +61,7 @@ export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet }:
                     </AdvancedMarker>
                 ))}
 
-                {selectedVet && selectedVet.coordinates.lat !== 0 && (
+                {selectedVet && validVets.some(vet => vet.id === selectedVet.id) && (
                     <InfoWindow
                         position={selectedVet.coordinates}
                         onCloseClick={() => onSelectVet(null)}
