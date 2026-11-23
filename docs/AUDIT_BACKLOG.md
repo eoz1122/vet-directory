@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-24T00:04:19+01:00.
+Last status update: 2026-11-24T00:31:55+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -22,6 +22,8 @@ M6 runtime `e5ce80257371fff8feaf25f88d09e6217312cddb` passes 740 frontend tests 
 Ali subsequently approved replacing the homepage desktop inner scroll with document flow as an H8 UX refinement before M7. Final runtime `e266bf772ab985aee48e7a27d62086c1220e51db` passes 748 frontend tests, lint, TypeScript and all 316 prerenders. Its initial layout review and the permitted post-P1 readiness delta review are recorded below. This is not a deployment.
 
 M7-M9 are now implemented and previewed locally. Their respective frozen runtime heads `5615c2c`, `94bd6f8` and `7a3113d` each received one CLEAN independent review. The final M9 runtime passes 771 frontend tests, lint, TypeScript and 316/316 prerenders, with 153 sitemap URLs. Backend/operations remain unchanged at M4's 177-test checkpoint; no new backend run is claimed. Live authorized Maps/Places integration and existing operational release gates remain open. No push or deployment occurred.
+
+M10 runtime `f68a853af0e7f4844ebb44edda188773f987033c` is also fixed/previewed locally with one CLEAN exact-head independent review, 779 frontend tests, lint, TypeScript and a successful 316-page/153-URL production build. On 24 November, remote origin/main still points to `a1f932380ccc45d99f05b37abbab27e10f0faf12`. The public site returns release UUID `df24bdb2fd834cb29123d7ef881a68bc`; this opaque identity is not a source SHA. None of the audit batches was pushed/deployed through this workflow, and no independent VPS commit attribution is claimed.
 
 ## Status rules
 
@@ -126,7 +128,7 @@ All remaining fixes require regression tests before production code, browser che
 | M7 | Filter selected state and panel/input relationships are incomplete | Fixed locally; previewed | No |
 | M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Fixed locally; previewed | No |
 | M9 | More Cities dismissal can strand keyboard focus | Fixed locally; previewed | No |
-| M10 | Contents links hide headings behind the header and omit URL hashes | Open | No |
+| M10 | Contents links hide headings behind the header and omit URL hashes | Fixed locally; previewed | No |
 | M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Partial | No |
 | M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Partial; live SDK check limited | No |
 | M13 | Dense/co-located markers overlap | Open | No |
@@ -219,11 +221,15 @@ Handoff: Visible local production preview is http://127.0.0.1:4173/?city=Berlin&
 
 ### M10: Contents links hide headings behind the header and omit URL hashes
 
-Files: [TableOfContents.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/TableOfContents.tsx>); [Header.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Header.tsx>).
+Files: [TableOfContents.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/TableOfContents.tsx>); [Header.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Header.tsx>); [ScrollToTop.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/ScrollToTop.tsx>); [shared anchor CSS](</Users/aliemreozen/Documents/Vet Directory/web-app/src/index.css>); [contents regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/TableOfContents.test.tsx>); [header regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/Header.test.tsx>); [history and initial-hash regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/ScrollToTop.test.tsx>).
 
-Remaining work: Prefer native hash links with a shared sticky-header scroll offset instead of preventDefault plus a hardcoded 100px adjustment. Respect prefers-reduced-motion.
+Fixed locally in `f68a853af0e7f4844ebb44edda188773f987033c`: native encoded fragments replace cancelled/smooth manual clicks. Header height is measured into an owned CSS property with resize/observer cleanup; shared target margins use measured height plus 1rem instead of legacy fixed utilities. Initial/lazy and React Router PUSH targets use measured geometry; same-document POP history retains native scroll restoration. Native jumps remain immediate, including explicit reduced-motion handling. No content, routes, evidence, provider or API changes.
 
-Closure checks: Test direct #section loads, clicking/copying anchors, Back/Forward, wrapped mobile headers, browser zoom and reduced motion.
+Verification: Failing-first regressions reproduced click cancellation, fragment encoding, missing CSS/header measurement, hardcoded offset and unwanted history scrolling. Final suite passes 779 frontend tests in 123 files, including 13 focused contents/header/scroll cases, lint and TypeScript. Wrapped-height observer cleanup, StrictMode initial bookmarks, lazy targets, larger explicit margins and same-page Router PUSH are tested. The single exact-head independent review returned CLEAN. Final production build completed 316/316 prerenders and 153 sitemap URLs. Backend/operations are unchanged at M4's 177-test checkpoint, not rerun here.
+
+Browser evidence: Development and production-style guide links update the hash; Back restores the contents-list scroll position and Forward restores the section. Direct/reloaded bookmarks and keyboard Enter activation clear the header. Final production checks at measured 360/390px show an 85px header with about 101px target top; 768/1440px show a 113px header with about 129px target top. No horizontal document overflow. Reduced-motion emulation confirms auto behavior and immediate section placement. 720x450 CSS pixels at device scale 2 test zoom-equivalent reflow, not literal browser-toolbar zoom; arbitrary device/assistive-technology certification is not claimed.
+
+Handoff: Local preview remains open at http://127.0.0.1:4173/blog/vet-costs-germany#got-basics. Viewport and reduced-motion/device emulation overrides are cleared; current delivery screenshot is outside the workspace. No real submission, SMTP, affiliate click, analytics conversion, indexing, credential/consent change, push or deployment occurred. User catalog hash remains `7bf308af1795fcba9dcb26f48460243d4909c5bb`. Rollback to `781ba49` and rebuild while preserving catalog/private records. The existing release gates and M11-M15 remain open.
 
 ### M11: Maps loads while hidden; prerendered search can retain SDK-specific markup
 
@@ -415,7 +421,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M9 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. Continue the original **M10-M15** queue next after preview feedback, starting with contents links and sticky-header offsets. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M10 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. Continue the original **M11-M15** queue next after preview feedback, starting with Maps activation and deterministic prerender search markup. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.

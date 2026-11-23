@@ -2557,3 +2557,11 @@ Failing-first regressions reproduced native-click cancellation, unencoded IDs, m
 
 Deployment status check: remote origin/main is still `a1f932380ccc45d99f05b37abbab27e10f0faf12`; audit H1-H9 and M1-M9 are local-only per the backlog. The public release identity responds with `df24bdb2fd834cb29123d7ef881a68bc`, but it is an opaque publication UUID, not a source SHA. No claim of independent VPS commit attribution is made. No push, deployment, real submission, SMTP, indexing or affiliate interaction occurred. Port 4174 was checked free before the build; existing 5173/4173 services remain untouched. Rollback M10 to `781ba49` and rebuild, preserving the user-owned catalog and private records.
 
+## 2026-11-24T00:31:55+01:00 - M10 reviewed production-style preview, not deployment
+
+The single independent exact-head review of `f68a853af0e7f4844ebb44edda188773f987033c` returned CLEAN with 13 focused tests. All 779 frontend tests, lint and TypeScript pass; final build completed 316/316 prerenders and the unchanged 153-URL sitemap. Unchanged backend/operations reuse M4's 177-test checkpoint rather than claiming a new run.
+
+Final production-style browser checks confirm native hash URLs, keyboard activation, direct/reloaded bookmarks, Back to the contents-list position and Forward to the section. At measured 360/390px the 85px header leaves about 16px before the target; 768/1440px use the same gap below a 113px header. Reduced-motion emulation yields auto behavior; zoom-equivalent reflow was checked separately from literal toolbar zoom. No document overflow. Cleared all viewport, reduced-motion and device-metrics overrides; left the local guide preview open at http://127.0.0.1:4173/blog/vet-costs-germany#got-basics. Only the current temporary delivery image lives outside the workspace; no proof media was added to the repo.
+
+The backlog preserves all audit IDs and advances to M11-M15. All audit fixes remain local-only, with the remote release-branch and public-UUID evidence above. No push, deployment, external submissions, emails, affiliate clicks, conversions, indexing or credential/provider changes. The sole pre-existing dirty file remains the user-owned catalog with hash `7bf308af1795fcba9dcb26f48460243d4909c5bb`. Rollback and existing release gates remain unchanged.
+
