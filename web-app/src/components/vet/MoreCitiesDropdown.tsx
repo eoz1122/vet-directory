@@ -8,39 +8,69 @@ interface Props {
 }
 
 /**
- * "More Cities" dropdown. The filter panel and the chips row both clip overflow
- * (overflow-y-auto / overflow-x-hidden), so a normally-positioned menu gets cut
- * off. This renders the menu in a portal with fixed positioning to escape every
- * clipping ancestor, and opens on click (works on touch, unlike the old hover menu).
+ * Portalled city listbox with native Tab progression anchored at its trigger.
  */
 export function MoreCitiesDropdown({ cities, selectedCity, onSelect }: Props) {
     const [open, setOpen] = useState(false);
-    const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+    const [pos, setPos] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
     const btnRef = useRef<HTMLButtonElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
     const listboxId = useId();
+    const initialFocus = useRef<'first' | 'last'>('first');
 
     const place = () => {
         const r = btnRef.current?.getBoundingClientRect();
-        if (r) setPos({ top: r.bottom + 8, left: r.left });
+        if (!r) return;
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const width = Math.min(192, Math.max(0, viewportWidth - 16));
+        const below = Math.max(0, viewportHeight - r.bottom - 16);
+        const above = Math.max(0, r.top - 16);
+        const desiredHeight = Math.min(256, cities.length * 44);
+        const flip = below < desiredHeight && above > below;
+        const maxHeight = Math.min(256, flip ? above : below);
+        setPos({
+            left: Math.max(8, Math.min(r.left, viewportWidth - width - 8)),
+            top: flip ? Math.max(8, r.top - maxHeight - 8) : r.bottom + 8,
+            width,
+            maxHeight,
+        });
     };
 
     const toggle = (e: MouseEvent) => {
         e.stopPropagation();
-        if (!open) place();
+        if (!open) {
+            initialFocus.current = 'first';
+            place();
+        }
         setOpen((o) => !o);
     };
 
     const closeAndRestoreFocus = () => {
-        btnRef.current?.focus();
+        btnRef.current?.focus({ preventScroll: true });
         setOpen(false);
     };
 
     const openFromKeyboard = (event: KeyboardEvent<HTMLButtonElement>) => {
+        if (event.key === 'Escape' && open) {
+            event.preventDefault();
+            closeAndRestoreFocus();
+            return;
+        }
+        if (event.key === 'Tab' && open) {
+            setOpen(false);
+            return;
+        }
         if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
         event.preventDefault();
+        initialFocus.current = event.key === 'ArrowUp' ? 'last' : 'first';
         if (!open) place();
         setOpen(true);
+    };
+
+    const focusOption = (option: HTMLElement | undefined) => {
+        option?.focus({ preventScroll: true });
+        option?.scrollIntoView?.({ block: 'nearest' });
     };
 
     const handleListboxKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -55,35 +85,51 @@ export function MoreCitiesDropdown({ cities, selectedCity, onSelect }: Props) {
             closeAndRestoreFocus();
         } else if (event.key === 'ArrowDown') {
             event.preventDefault();
-            options[(currentIndex + 1) % options.length].focus();
+            focusOption(options[(currentIndex + 1) % options.length]);
         } else if (event.key === 'ArrowUp') {
             event.preventDefault();
-            options[(currentIndex - 1 + options.length) % options.length].focus();
+            focusOption(options[(currentIndex - 1 + options.length) % options.length]);
         } else if (event.key === 'Home') {
             event.preventDefault();
-            options[0].focus();
+            focusOption(options[0]);
         } else if (event.key === 'End') {
             event.preventDefault();
-            options[options.length - 1].focus();
+            focusOption(options[options.length - 1]);
         } else if (event.key === 'Tab') {
-            setOpen(false);
+            // Leave the default Tab action intact, starting at the trigger's DOM position.
+            closeAndRestoreFocus();
         }
     };
 
     useEffect(() => {
         if (!open) return;
-        const close = () => setOpen(false);
-        const onScroll = (e: Event) => {
-            // Don't close when scrolling INSIDE the menu; only on page/panel scroll.
-            const t = e.target as Node | null;
-            if (menuRef.current && t && menuRef.current.contains(t)) return;
+        let outsidePointerStartedInMenu = false;
+        const onPointerDown = (event: PointerEvent) => {
+            const target = event.target;
+            if (target instanceof Node && (menuRef.current?.contains(target) || btnRef.current?.contains(target))) return;
+            outsidePointerStartedInMenu = Boolean(menuRef.current?.contains(document.activeElement));
+        };
+        const close = () => {
+            if (menuRef.current?.contains(document.activeElement)
+                || (outsidePointerStartedInMenu && document.activeElement === document.body)) {
+                btnRef.current?.focus({ preventScroll: true });
+            }
+            outsidePointerStartedInMenu = false;
             setOpen(false);
         };
+        const onScroll = (e: Event) => {
+            // Don't close when scrolling INSIDE the menu; only on page/panel scroll.
+            const t = e.target;
+            if (t instanceof Node && menuRef.current?.contains(t)) return;
+            close();
+        };
         window.addEventListener('click', close);
+        window.addEventListener('pointerdown', onPointerDown);
         window.addEventListener('resize', close);
         window.addEventListener('scroll', onScroll, true);
         return () => {
             window.removeEventListener('click', close);
+            window.removeEventListener('pointerdown', onPointerDown);
             window.removeEventListener('resize', close);
             window.removeEventListener('scroll', onScroll, true);
         };
@@ -92,7 +138,9 @@ export function MoreCitiesDropdown({ cities, selectedCity, onSelect }: Props) {
     useEffect(() => {
         if (!open) return;
         const frame = window.requestAnimationFrame(() => {
-            menuRef.current?.querySelector<HTMLElement>('[role="option"]')?.focus();
+            const options = menuRef.current?.querySelectorAll<HTMLElement>('[role="option"]');
+            if (!options?.length) return;
+            focusOption(options[initialFocus.current === 'last' ? options.length - 1 : 0]);
         });
         return () => window.cancelAnimationFrame(frame);
     }, [open]);
@@ -119,18 +167,19 @@ export function MoreCitiesDropdown({ cities, selectedCity, onSelect }: Props) {
                     id={listboxId}
                     role="listbox"
                     aria-label="More cities"
-                    style={{ position: 'fixed', top: pos.top, left: pos.left, width: 192 }}
+                    style={{ position: 'fixed', ...pos }}
                     onClick={(e) => e.stopPropagation()}
                     onKeyDown={handleListboxKeyDown}
-                    className="bg-white rounded-xl shadow-xl border border-primary/10 overflow-y-auto overscroll-contain max-h-64 z-[1000] custom-scrollbar"
+                    className="bg-white rounded-xl shadow-xl border border-primary/10 overflow-y-auto overscroll-contain z-[1000] custom-scrollbar"
                 >
                     {cities.map((city) => (
                         <button
                             key={city}
                             type="button"
                             role="option"
+                            tabIndex={-1}
                             aria-selected={selectedCity === city}
-                            onClick={() => { onSelect(city); closeAndRestoreFocus(); }}
+                            onClick={() => { closeAndRestoreFocus(); onSelect(city); }}
                             className={`w-full min-h-11 block px-4 py-2 text-xs font-bold text-left transition-colors ${selectedCity === city
                                 ? 'bg-primary/10 text-primary'
                                 : 'text-primary/70 hover:bg-primary/5 hover:text-primary'
