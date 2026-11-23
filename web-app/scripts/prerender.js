@@ -16,6 +16,7 @@ import {
     canonicalForRoute,
     extractBlogRoutes,
     isRouteMetadataReady,
+    isRouteContentReady,
     markPrerenderRouteMetadata,
     PRERENDER_FALLBACK_SELECTOR,
     renderPrerenderRoutes,
@@ -188,14 +189,8 @@ async function prerender() {
             // networkidle2 is more resilient than networkidle0 (tolerates analytics/maps)
             await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
 
-            // Step 1: Wait for React to mount (the root div must have children)
-            await page.waitForFunction(
-                () => {
-                    const root = document.getElementById('root');
-                    return root && root.children.length > 0;
-                },
-                { timeout: 10000 }
-            );
+            // Require a committed page heading, not a Suspense fallback or empty shell.
+            await page.waitForFunction(isRouteContentReady, { timeout: 10000 });
 
             // Step 2: Wait for react-helmet-async to flush this route's head tags.
             // The fallback index can already contain the homepage canonical, so any

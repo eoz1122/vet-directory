@@ -6,6 +6,7 @@ import {
     canonicalForRoute,
     extractBlogRoutes,
     isRouteMetadataReady,
+    isRouteContentReady,
     markPrerenderRouteMetadata,
     removePrerenderFallbackMetadata,
     renderPrerenderRoutes,
@@ -17,6 +18,15 @@ import {
 } from './prerender-readiness.js';
 
 describe('prerender readiness', () => {
+    it('requires a committed real page, not just metadata or a spinner', () => {
+        document.body.innerHTML = '<div id="root"><main role="status">Opening this page...</main></div>';
+        expect(isRouteContentReady()).toBe(false);
+        document.body.innerHTML = '<div id="root"><div data-route-ready><main><h1>Directory</h1><article>Practice</article></main></div></div>';
+        expect(isRouteContentReady()).toBe(true);
+        document.documentElement.setAttribute('data-directory-pending', '');
+        expect(isRouteContentReady()).toBe(false);
+        document.documentElement.removeAttribute('data-directory-pending');
+    });
     it('prerenders single-practice district pages so their noindex head is emitted', () => {
         const prerenderSource = fs.readFileSync(path.join(process.cwd(), 'scripts/prerender.js'), 'utf8');
 

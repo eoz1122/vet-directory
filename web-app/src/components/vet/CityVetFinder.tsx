@@ -96,7 +96,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
     };
 
     return (
-        <div className="space-y-6">
+        <div data-directory-shell className="space-y-6">
             <form
                 role="search"
                 aria-label={`Filter ${city} vets`}
@@ -211,6 +211,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
 
             <div
                 role="region"
+                data-directory-results
                 aria-label={`${city} vet results`}
                 className="grid gap-6 md:grid-cols-2"
             >

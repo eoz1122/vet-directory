@@ -71,6 +71,11 @@ export function isRouteMetadataReady(
     return canonicalMatches && (!requireTitleChange || titleChanged);
 }
 
+export function isRouteContentReady() {
+    return !document.documentElement.hasAttribute('data-directory-pending')
+        && Boolean(document.querySelector('#root [data-route-ready] main h1'));
+}
+
 export async function renderPrerenderRoutes(
     routes,
     renderRoute,

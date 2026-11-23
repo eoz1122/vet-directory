@@ -246,7 +246,7 @@ const Home: React.FC = () => {
                         </nav>
                     </header>
 
-                    <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-6 space-y-6 scroll-smooth custom-scrollbar bg-secondary/30">
+                    <div data-directory-shell ref={scrollContainerRef} className="flex-1 overflow-y-auto p-6 space-y-6 scroll-smooth custom-scrollbar bg-secondary/30">
                         <VetFilters
                             vets={vets}
                             selectedCity={selectedCity}
@@ -322,7 +322,7 @@ const Home: React.FC = () => {
                             </div>
                         </div>
 
-                        <div className="space-y-4 pt-2">
+                        <div data-directory-results className="space-y-4 pt-2">
                             {sortedVets.length === 0 && (
                                 <section aria-label="Search recovery" className="rounded-2xl border border-primary/15 bg-white p-5 space-y-3">
                                     <h2 className="text-lg font-bold">No practices match these filters.</h2>

@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+.startup-error {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem;
+  color: #1B4332;
+  background: #fff;
+  border-bottom: 2px solid #9A3412;
+}
+.startup-error a { font-weight: 700; text-decoration: underline; }
+
 @theme {
   --color-primary: #1B4332;
   --color-secondary: #F5EBE0;

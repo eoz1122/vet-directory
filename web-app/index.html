@@ -5,6 +5,21 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script data-directory-bootstrap>
+    // The path snapshot has no saved filters. Do not paint unrelated results.
+    if ((location.pathname === '/' || location.pathname.startsWith('/vets/')) &&
+        ['city', 's', 'q', 'verified', 'mobile', 'emergency', 'lat', 'lng', 'radius', 'where', 'page', 'district', 'evidence']
+          .some(key => new URLSearchParams(location.search).has(key))) {
+      document.documentElement.setAttribute('data-directory-pending', '');
+    }
+  </script>
+  <style>
+    [data-directory-pending] [data-directory-results] { visibility: hidden; }
+    [data-directory-pending] [data-directory-shell]::before {
+      content: 'Applying saved filters...'; display: block; padding: 1rem;
+      color: #1B4332; background: #F5EBE0;
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
