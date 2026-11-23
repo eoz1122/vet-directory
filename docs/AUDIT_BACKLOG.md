@@ -1,13 +1,15 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T01:59:00+01:00.
+Last status update: 2026-11-23T11:39:34+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
 The original audits inspected baseline `31861644ad814bd7104f78d06d20202b6c7c44b6`. The implementation evidence below is recorded against runtime head `6ca006006ff3077546762d276559905a8a462c99`, followed by documentation-only head `90d30db`. These are local verification records, not a new production audit.
 
 The subsequent M1-M2 runtime is `db86ac04b4ee046319eeb688a71c73beca12b7be`, with a CLEAN focused independent review, 628 passing frontend tests and the live Maps limitation recorded below.
+
+M3 runtime `dd8ad09f8be175e7f8bc213f06099e42a95dca46` passed its permitted post-P1 delta review, with 660 passing frontend tests and 145 backend/operations tests. This is local evidence only; edge configuration still requires operator validation and installation.
 
 ## Status rules
 
@@ -97,7 +99,7 @@ All remaining fixes require regression tests before production code, browser che
 |---|---|---|---|
 | M1 | Map, search and paginated list selection disagree | Fixed locally; live map validation pending | No |
 | M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Fixed locally; live InfoWindow validation pending | No |
-| M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Open | No |
+| M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Fixed locally; edge rollout validation pending | No |
 | M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Open | No |
 | M5 | Copied correction links lose listing identity | Open | No |
 | M6 | Forms use inconsistent local API origins | Open | No |
@@ -131,9 +133,11 @@ Verification: shared official/practice/government/community/unconfirmed labels, 
 
 Files: [postJson.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/postJson.ts>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>); [API Nginx blueprint](</Users/aliemreozen/Documents/Vet Directory/api/nginx_vet_api.conf>).
 
-Remaining work: Defensively parse bodies and standardize public error responses. Preserve HTTP status, safe validation messages and retry timing. Show useful 429 guidance rather than JSON parser messages or endless generic retry.
+Implemented locally in `338aa96` and corrected in `dd8ad09`: typed safe public errors preserve HTTP status and validated Retry-After timing without retaining raw bodies, URLs or payloads. Only fixed known validation messages cross the response boundary. The whole connection/body-read lifecycle is bounded; uncertain writes are not retried automatically or falsely described as unsaved. Only an explicit boolean success acknowledgement can clear a draft or show confirmation success. Confirmation cards show visible, announced retry guidance while preserving keyboard focus. Flask framework/rate-limit failures use safe JSON and actual retry windows; operator-owned Nginx source handlers cover edge failures without intercepting valid upstream responses.
 
-Closure checks: Mock JSON and HTML 429/502/503 responses, empty/malformed bodies, network failure and timeouts. Verify drafts survive and no customer payload or raw HTML is rendered/logged.
+Verification: 660 frontend tests, lint and TypeScript pass; all 145 backend/operations tests pass. Tests cover JSON/HTML 429/502/503, empty/malformed/nonobject bodies, message-only and error-shaped 200 bodies, untrusted diagnostics, Retry-After seconds/date/invalid hints, network failure, stalled connections/body reads, preserved contact/newsletter drafts and visible confirmation errors. Synthetic browser responses were intercepted before reaching the API; contact/newsletter drafts remained present, card retry guidance was visible at 390px, and final contact error states had no horizontal overflow at 360/390/1280px. A message-only 200 was also browser-tested against the final build and retained the contact draft instead of showing success. No real submission, notification or analytics conversion was created. Final runtime `dd8ad09` passed a CLEAN independent delta review after the initial P1 acknowledgement issue was fixed. Its production build completed 316/316 prerenders and the unchanged 153-URL sitemap. The initial Nginx P2 claim was retracted after source-path analysis, not silently marked fixed.
+
+Release gate: Native Nginx syntax and isolated unavailable-upstream tests were not run because no local Nginx binary is available. Validate and deliberately install the root-owned snippet before a future reload. Source-parser tests and intercepted browser responses do not prove a live edge rollout. M4/M6 remain open.
 
 ### M4: Frontend/server constraints diverge; successful old requests can clear newer edits
 
@@ -317,6 +321,8 @@ Files: [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/
 
 The original audit observed one cold blank load alongside a Maps SDK error, followed by recovery on reload. That observation alone did not prove a root cause. Later local testing confirmed localhost referrer/authentication rejection and exposed raw SDK error UI in some paths. H7 now retains readable snapshots, bounds route preparation and provides recovery, but does not establish that every Maps failure or the original blank-load cause is fixed.
 
+2026-11-23 M3 preview evidence: at 1280px, localhost referrer rejection was followed by an SDK marker getRootNode exception and the route-level This page could not open recovery UI. The list did not remain independently usable in that path. Reloading at 390px without map activation kept the list usable and allowed safely intercepted confirmation testing. This is a reproducible desktop failure path, not proof that the original cold blank load has the same cause. Isolate Maps failures before claiming robust desktop degradation or releasing that path; no key restriction was relaxed and no map code changed in M3.
+
 Closure requires deterministic reproduction or a bounded investigation record; friendly map-only failure UI for script blocking/auth errors; an independently usable list and native search; no blank entire page; and an authorized Maps/Places integration check. Do not weaken CSP, expose credentials or broaden key restrictions merely to make a preview pass.
 
 ## Release gates separate from issue closure
@@ -326,6 +332,7 @@ Closure requires deterministic reproduction or a bounded investigation record; f
 - [ ] Install and verify [the retry service](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.service>) and [timer](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.timer>) with least privilege only under approved operational authority. They are source files, not evidence of an active production worker.
 - [ ] Record the last working production release and rollback procedure. Preserve public-root isolation and unrelated VPS services/ports. Do not assume a local git hash is the deployed release.
 - [ ] Verify storage failure, queue failure and rate-limit behavior safely on the deployed configuration. A controlled real-email test needs a designated recipient and explicit scope; mocked SMTP is not delivery proof.
+- [ ] For M3, validate the reviewed API snippet with native nginx -t and an isolated unavailable-upstream test. Install through the operator-owned configuration workflow, preserving upstream JSON status/Retry-After and all existing limits. Do not stop the live API to test this.
 - [ ] Verify live assets, canonical metadata, shared filters, mobile layout, consent, map failure recovery, sitemap and intended analytics behavior. Do not create affiliate test clicks or indexing requests as a side effect.
 - [ ] Mark each item deployed only after live evidence is recorded. Keep unresolved M/L/A/X items open.
 
@@ -367,7 +374,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M2 are implemented/tested/reviewed locally, with the live Maps/InfoWindow gates above. Continue the original **M3-M15** queue next, starting with M3 form/API error recovery, not an invented H10. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Continue the original **M4-M15** queue next, starting with field validation and edit-during-submit draft protection. X1 has a reproducible desktop failure and should be considered before release. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
