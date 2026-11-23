@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T14:09:27+01:00.
+Last status update: 2026-11-23T15:28:44+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -14,6 +14,8 @@ M3 runtime `dd8ad09f8be175e7f8bc213f06099e42a95dca46` passed its permitted post-
 X1's reproduced Maps failure path is contained locally in `c8fa2aab50b1ca5d94bcdb7246699dc6a253e2fe`, with a CLEAN independent review and 669 passing frontend tests. The original one-off cold-load cause and successful authorized live Maps integration are not claimed as resolved.
 
 M4 runtime `cc0f68407d5f11b3f454aed9f40472855a0b0d15` passes 705 frontend tests and 177 backend/operations tests. The single independent review of `706e866` found a P2 email-format gap; the final correction was regression-tested and browser-verified, not independently re-reviewed. Nothing is deployed.
+
+M5 runtime `79f4a1ef9c516328715328b35eb92cf63030a4ba` passes 734 frontend tests. Its single independent review of `65d7de6` identified a generic guide-report compatibility P2; the focused correction was regression-tested without a duplicate review. Final preview/build handoff is recorded below.
 
 ## Status rules
 
@@ -105,7 +107,7 @@ All remaining fixes require regression tests before production code, browser che
 | M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Fixed locally; live InfoWindow validation pending | No |
 | M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Fixed locally; edge rollout validation pending | No |
 | M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Fixed locally; previewed | No |
-| M5 | Copied correction links lose listing identity | Open | No |
+| M5 | Copied correction links lose listing identity | Fixed locally; previewed | No |
 | M6 | Forms use inconsistent local API origins | Open | No |
 | M7 | Filter selected state and panel/input relationships are incomplete | Partial | No |
 | M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Open | No |
@@ -157,9 +159,11 @@ Review and release limits: The single independent review of `706e866` found one 
 
 Files: [ReportIssueLink.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ReportIssueLink.tsx>); [reportIssue.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/reportIssue.ts>); [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>).
 
-Remaining work: Put a stable public practice ID and bounded reason enum in the URL; resolve the practice from trusted catalog data. Retain compatibility with existing router-state links.
+Implemented at `65d7de6e12a55aa3bfe75a1de7699a771081c451` with a focused correction in `79f4a1e`: report links include only the public practice ID and a fixed reason code, while retaining legacy router state. Contact resolves names from the catalog, ignoring URL/state names. Existing reason labels remain compatible. Canonical/reviewed aliases resolve to the current identity; missing targets and bounded/cyclic alias chains fail safely. Closed practices stay reportable with explicit human-review guidance. Unknown IDs, invalid reasons and repeated identity fields show directory recovery rather than fabricated prefill. Intentionally generic guide-report links open a neutral blank correction form without warnings; partial identity links remain invalid. Ordinary field edits do not rerun the navigation prefill. No catalog, evidence, backend or ownership-confirmation changes were made.
 
-Closure checks: Open copied/new-tab/reloaded links without router state. Test unknown/closed/aliased IDs and invalid reasons. Never trust a supplied practice name as identity.
+Verification: Initial focused tests produced 24 RED failures. All 734 frontend tests across 119 files, lint and TypeScript pass after the review correction; the earlier frozen runtime also passed 54 root focused tests and 39 reviewer focused tests. Backend/operations files are unchanged at the M4 177-test checkpoint; no rerun is claimed. The final production build completed 316/316 prerenders and the same 153-URL sitemap. Browser verification followed a real card's report action, then opened its URL without router state in the production preview, in a fresh tab and after reload. The correct practice/reason remained present. Unknown-ID recovery retained an empty editable message and a directory link. Ready/recovery states have no horizontal document overflow at 360/390/768/1280px. Alias/closed/malformed/cycle behavior is covered by synthetic automated fixtures, not a claim of exhaustive live catalog review. The actual GuideDisclaimer generic link was followed in the development browser and opened a blank report-topic form with no broken-link notice. The final production build also verified that neutral generic form and retained the correct specific report after reload. The earlier responsive ready/recovery checks are unchanged by the generic-only correction and their evidence is reused.
+
+Review and handoff: The single pinned independent review of `65d7de6` found the generic guide-report regression as P2 and no P0/P1 findings. Root reproduced it with two failing tests and corrected it in `79f4a1e`. This P2-only delta is self-verified, not independently CLEAN, with no duplicate review requested. The visible local preview is 127.0.0.1:4173/contact?topic=report_issue&vetId=Berlin-81&reason=data_incorrect, with blank reporter fields and no test submission. Viewport overrides are cleared and both temporary browser-test tabs are closed. No API/SMTP, affiliate, indexing or deployment action occurred. Rollback M5 to `34d74bb`, preserving private records and the user's dirty catalog.
 
 ### M6: Forms use inconsistent local API origins
 
@@ -356,6 +360,7 @@ Remaining gates: authorized successful Maps/Places/camera/marker integration and
 | Frontend, H1-H9 checkpoint | 607 tests across 108 files; lint and TypeScript pass at runtime head 6ca0060 | Historical checkpoint, not the latest count |
 | Frontend, M1-M2 checkpoint | 628 tests across 112 files; lint and TypeScript pass at runtime head db86ac0 | Camera/InfoWindow SDK contracts are mocked; live SDK integration remains limited |
 | M4 final checkpoint | 705 frontend tests across 117 files; lint, TypeScript and 177 backend/operations tests pass at cc0f684 | Isolated storage, mocked SMTP and intercepted browser requests, not live delivery |
+| M5 final checkpoint | 734 frontend tests across 119 files; lint and TypeScript pass at 79f4a1e | Backend bytes unchanged at 177-test checkpoint; final P2 correction is self-verified |
 | Backend/deployment/maintenance | 135 tests passed; temporary storage and mocked SMTP | Retry timer not activated; real delivery not established |
 | Production build | 316/316 prerenders; 153-URL sitemap | Local build, not production publication |
 | Responsive directory | 360, 390, 768, 1024, 1280 and 1440px checks; no horizontal document overflow observed | Does not certify every page/state or all assistive technologies |
@@ -388,7 +393,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4 is fixed and previewed locally with the review correction and rollout limits recorded above. Continue the original **M5-M15** queue next, starting with copied correction-link identity. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4 and M5 are fixed and previewed locally with their review corrections and rollout limits recorded above. Continue the original **M6-M15** queue next, starting with consistent local API origins. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
