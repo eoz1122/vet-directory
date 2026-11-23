@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-23T23:28:38+01:00.
+Last status update: 2026-11-23T23:51:05+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -121,7 +121,7 @@ All remaining fixes require regression tests before production code, browser che
 | M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Fixed locally; previewed | No |
 | M5 | Copied correction links lose listing identity | Fixed locally; previewed | No |
 | M6 | Forms use inconsistent local API origins | Fixed locally; previewed | No |
-| M7 | Filter selected state and panel/input relationships are incomplete | Partial | No |
+| M7 | Filter selected state and panel/input relationships are incomplete | Fixed locally; previewed | No |
 | M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Open | No |
 | M9 | More Cities dismissal can strand keyboard focus | Open | No |
 | M10 | Contents links hide headings behind the header and omit URL hashes | Open | No |
@@ -193,9 +193,9 @@ Handoff: The visible local preview is 127.0.0.1:4173/contact, reloaded with blan
 
 Files: [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>).
 
-Remaining work: H4-H6 added aria-pressed and an accessible refine-input name; the refine toggle already exposes aria-expanded. Finish associated visible labels and aria-controls/id relationships for the expanded panel.
+Fixed locally in `5615c2cfdb125a2e2fe48a3ee39dfc166f620bac`: stable per-instance label/input IDs, matching visible and accessible names, named city/distance groups, explicit aria-pressed states and a persistent refine panel connected with aria-controls. The Places host receives the same IDs as its native fallback; ordinary edits do not recreate it.
 
-Closure checks: Test accessible names, announced toggle state, keyboard opening/closing and panel visibility. Do not classify aria-controls alone as a blanket WCAG failure.
+Verification: Seven new cases failed before implementation. All 755 frontend tests across 122 files, lint and TypeScript pass; the focused set contains 26 tests. The single exact-head independent review returned CLEAN. Final generated output contains 316 prerendered route HTML files and 153 sitemap URLs. Browser checks confirmed label activation, Enter opening/closing, selected city/distance state and URL updates, and no horizontal overflow at 360/390/768/1280/1440px. Production-style 390px checks confirmed labels, panel relationships and Hamburg selection after React committed. Temporary tab and viewport override cleared. Live authorized SDK shadow-DOM/screen-reader validation remains limited; this is not whole-site WCAG certification. No deployment or external submission. Rollback to `56252b1858c699858608e9d6d199cf1934371aef` and rebuild, preserving the user's catalog edits.
 
 ### M8: Tooltip hover/focus CSS can defeat Escape dismissal
 
