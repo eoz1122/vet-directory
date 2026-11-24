@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-24T00:31:55+01:00.
+Last status update: 2026-11-24T17:10:04+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -24,6 +24,8 @@ Ali subsequently approved replacing the homepage desktop inner scroll with docum
 M7-M9 are now implemented and previewed locally. Their respective frozen runtime heads `5615c2c`, `94bd6f8` and `7a3113d` each received one CLEAN independent review. The final M9 runtime passes 771 frontend tests, lint, TypeScript and 316/316 prerenders, with 153 sitemap URLs. Backend/operations remain unchanged at M4's 177-test checkpoint; no new backend run is claimed. Live authorized Maps/Places integration and existing operational release gates remain open. No push or deployment occurred.
 
 M10 runtime `f68a853af0e7f4844ebb44edda188773f987033c` is also fixed/previewed locally with one CLEAN exact-head independent review, 779 frontend tests, lint, TypeScript and a successful 316-page/153-URL production build. On 24 November, remote origin/main still points to `a1f932380ccc45d99f05b37abbab27e10f0faf12`. The public site returns release UUID `df24bdb2fd834cb29123d7ef881a68bc`; this opaque identity is not a source SHA. None of the audit batches was pushed/deployed through this workflow, and no independent VPS commit attribution is claimed.
+
+M11 runtime `ce2a6905f742f47b698ed1d6a3d4ed1259616bc1` is fixed/previewed locally with one CLEAN exact-head independent review, all 802 frontend tests, lint, TypeScript and 316/316 prerenders plus 153 sitemap URLs. Maps requests were blocked during browser tests; successful authorized live Google Maps/Places integration remains an explicit gate, not established by these checks. No deployment.
 
 ## Status rules
 
@@ -129,7 +131,7 @@ All remaining fixes require regression tests before production code, browser che
 | M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Fixed locally; previewed | No |
 | M9 | More Cities dismissal can strand keyboard focus | Fixed locally; previewed | No |
 | M10 | Contents links hide headings behind the header and omit URL hashes | Fixed locally; previewed | No |
-| M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Partial | No |
+| M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Fixed locally; previewed; live SDK gate open | No |
 | M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Partial; live SDK check limited | No |
 | M13 | Dense/co-located markers overlap | Open | No |
 | M14 | Large images and unmeasured font swaps increase loading/CLS risk | Open; measurement needed | No |
@@ -233,11 +235,15 @@ Handoff: Local preview remains open at http://127.0.0.1:4173/blog/vet-costs-germ
 
 ### M11: Maps loads while hidden; prerendered search can retain SDK-specific markup
 
-Files: [Maps activation](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useGoogleMapsActivation.ts>); [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [prerender.js](</Users/aliemreozen/Documents/Vet Directory/web-app/scripts/prerender.js>).
+Files: [Maps activation](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useGoogleMapsActivation.ts>); [Home.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.tsx>); [prerender.js](</Users/aliemreozen/Documents/Vet Directory/web-app/scripts/prerender.js>); [snapshot readiness](</Users/aliemreozen/Documents/Vet Directory/web-app/scripts/prerender-readiness.js>); [native search fallback](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>); [activation tests](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useGoogleMapsActivation.test.tsx>); [provider integration tests](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Home.sdkLoading.test.tsx>); [snapshot regression tests](</Users/aliemreozen/Documents/Vet Directory/web-app/scripts/prerender-directory.test.js>).
 
-Remaining work: H8 aligned automatic activation with the 1280px map breakpoint. Finish/verify independent interaction-driven Places loading and a deterministic, dimension-reserved SDK-free prerender search representation.
+Fixed locally in `ce2a6905f742f47b698ed1d6a3d4ed1259616bc1`: separate explicit Places activation from the automatic 1280px desktop provider/map trigger. Native search remains available during lazy loading and reserves a 48px row. Prerender injects a build-context-only flag before scripts execute, prevents provider activation, retains native search/real cards and reserves the map region. A self-contained readiness gate rejects missing homepage search/cards and SDK-specific elements/scripts. Existing query/draft/evidence/consent/key settings remain unchanged.
 
-Closure checks: Check fresh 768/960/1024/1279px loads do not fetch an invisible map, 1280px activation works, mobile explicit activation preserves drafts, and saved HTML contains real listings rather than SDK/skeleton-only UI.
+Verification: Nine activation/UI and seven build-contract cases failed before implementation; an additional root-readiness RED assertion preceded its correction. All 802 frontend tests across 125 files, 26 focused cases, lint and TypeScript pass. One exact-head independent review returned CLEAN. Final build completed 316/316 prerenders and 153 sitemap URLs. Raw saved homepage contains ten real cards, native search, the reserved map placeholder, zero SDK elements, zero Google scripts/Maps-Places preloads and no serialized prerender flag. Backend/operations remain unchanged at M4's 177-test checkpoint, not rerun.
+
+Browser evidence: Fresh development loads at 768/960/1024/1279px made zero Maps requests; the latter three also showed zero Places module requests. At 1280px Maps activation was observed with its upstream request blocked, while Places remained off and ten cards stayed usable. The production-style 960px preview has ten cards, a 48px input, no persisted build flag and zero Maps requests. Explicit 390px activation preserves the public postal draft and city query in both development and production-style previews, without horizontal overflow. Desktop failure containment is verified with blocked requests, not healthy authorized markers or predictions. That live SDK gate remains open alongside M12.
+
+Handoff: Local preview is http://127.0.0.1:4173/?city=Berlin. Temporary Network blocking and viewport override were cleared, the older guide preview was closed, and the city/Oasy result tabs retained. The final desktop view may show the map fallback from the deliberately blocked request; this is not proof of a live provider outage. Delivery image remains outside the workspace. No real forms, SMTP, affiliate clicks, conversions, indexing, credential/DNS/provider changes, push or deployment occurred. User catalog hash remains `7bf308af1795fcba9dcb26f48460243d4909c5bb`. Rollback M11 to `7a981a4` and rebuild, preserving private records/catalog edits.
 
 ### M12: Autocomplete failure recovery and narrow-layout messages are incomplete
 
@@ -421,7 +427,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M10 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. Continue the original **M11-M15** queue next after preview feedback, starting with Maps activation and deterministic prerender search markup. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M11 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. Continue the original **M12-M15** queue next after preview feedback, starting with autocomplete recovery/status geometry and its authorized live-SDK limits. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
