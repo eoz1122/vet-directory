@@ -15,6 +15,8 @@ import {
     assertPrerenderComplete,
     canonicalForRoute,
     extractBlogRoutes,
+    enablePrerenderMode,
+    isDirectorySnapshotReady,
     isRouteMetadataReady,
     isRouteContentReady,
     markPrerenderRouteMetadata,
@@ -185,12 +187,14 @@ async function prerender() {
     async function renderRouteAttempt(route) {
         const page = await browser.newPage();
         try {
+            await page.evaluateOnNewDocument(enablePrerenderMode);
             const url = `http://localhost:${PREVIEW_PORT}${route}`;
             // networkidle2 is more resilient than networkidle0 (tolerates analytics/maps)
             await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
 
             // Require a committed page heading, not a Suspense fallback or empty shell.
             await page.waitForFunction(isRouteContentReady, { timeout: 10000 });
+            await page.waitForFunction(isDirectorySnapshotReady, { timeout: 10000 }, route === '/');
 
             // Step 2: Wait for react-helmet-async to flush this route's head tags.
             // The fallback index can already contain the homepage canonical, so any

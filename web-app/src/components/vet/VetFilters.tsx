@@ -88,8 +88,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
             const text = new FormData(event.currentTarget).get('location')?.toString() ?? '';
             onTextSearch?.(text);
         }} className="flex gap-2">
-            <input key={`${locationText}:${searchResetVersion}`} id={locationInputId} aria-labelledby={locationLabelId} name="location" type="text" aria-label="Search by location" defaultValue={locationDraft === undefined ? locationText : undefined} value={locationDraft} onChange={event => onLocationDraftChange?.(event.target.value)} maxLength={200} placeholder="City, district or postal code" className="min-h-11 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
-            <button type="submit" className="min-h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
+            <input key={`${locationText}:${searchResetVersion}`} id={locationInputId} aria-labelledby={locationLabelId} name="location" type="text" aria-label="Search by location" defaultValue={locationDraft === undefined ? locationText : undefined} value={locationDraft} onChange={event => onLocationDraftChange?.(event.target.value)} maxLength={200} placeholder="City, district or postal code" className="min-h-12 min-w-0 flex-1 rounded-xl border border-primary/15 bg-white px-3 text-sm" />
+            <button type="submit" className="min-h-12 shrink-0 rounded-xl bg-primary px-4 text-sm font-bold text-secondary">Search</button>
         </form>
     );
 
@@ -100,13 +100,13 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 <label id={locationLabelId} htmlFor={locationInputId} className="text-[10px] font-bold text-primary/80 uppercase tracking-widest px-1">
                     Search by location
                 </label>
-                <div className="group/search relative z-50">
+                <div data-directory-search className="group/search relative z-50 min-h-12">
                     {mapsEnabled ? (
                         <MapsErrorBoundary onError={onMapsError} fallback={<div className="space-y-2">
                             {directoryTextSearch}
                             <p role="status" className="text-xs text-primary/80">Google suggestions are unavailable. Directory text search still works.</p>
                         </div>}>
-                        <Suspense fallback={<div className="w-full rounded-xl bg-white border border-primary/10 px-4 py-3 text-sm font-medium text-primary/70">Loading location search...</div>}>
+                        <Suspense fallback={directoryTextSearch}>
                             <PlaceAutocomplete key={searchResetVersion} inputId={locationInputId} labelledBy={locationLabelId} onPlaceSelect={onPlaceSelect} onTextSearch={onTextSearch} value={locationText} draftValue={locationDraft} onDraftChange={onLocationDraftChange} apiError={mapApiError} />
                         </Suspense>
                         </MapsErrorBoundary>

@@ -11,7 +11,7 @@ vi.mock('../data/vets.json', () => ({ default: Array.from({ length: 14 }, (_, in
     district: 'Mitte', address: 'Example Street 1, 10115', coordinates: { lat: 52.5, lng: 13.4 },
     contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [] },
 })) }));
-vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: true, desktopMapVisible: true, enableMaps: vi.fn() }) }));
+vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: true, placesEnabled: true, desktopMapVisible: true, enableMaps: vi.fn() }) }));
 vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children, onError }: { children: ReactNode; onError: () => void }) => {
     failure.trigger = onError;
     return <>{children}</>;

@@ -70,7 +70,7 @@ const essentialGuideLinks = [
 const Home: React.FC = () => {
     const [mapApiError, setMapApiError] = useState(false);
     const handleMapsError = useCallback(() => setMapApiError(true), []);
-    const { mapsEnabled, desktopMapVisible, enableMaps } = useGoogleMapsActivation();
+    const { mapsEnabled, placesEnabled, desktopMapVisible, enableMaps, prerendering } = useGoogleMapsActivation();
     const [searchParams, setSearchParams] = useSearchParams();
     const filters = readDirectoryFilters(searchParams, filterableCityNames);
     const [searchResetVersion, setSearchResetVersion] = useState(0);
@@ -311,7 +311,7 @@ const Home: React.FC = () => {
                             onResetPagination={() => {}}
                             mapApiError={mapApiError}
                             onMapsError={handleMapsError}
-                            mapsEnabled={mapFeaturesEnabled}
+                            mapsEnabled={mapFeaturesEnabled && placesEnabled}
                             onEnableMaps={enableMaps}
                         />
 
@@ -409,7 +409,11 @@ const Home: React.FC = () => {
 
                 <aside data-directory-map aria-label="Practice map" className="hidden xl:block xl:sticky xl:top-4 xl:self-start xl:my-6 h-[calc(100dvh-10rem)] min-h-80 rounded-2xl overflow-hidden border border-primary/10 bg-secondary/10">
                     <MapsErrorBoundary fallback={<MapUnavailable />} onError={handleMapsError}>
-                    {!desktopMapVisible ? null : !mapFeaturesEnabled ? (
+                    {prerendering ? (
+                        <div data-prerender-map className="h-full min-h-80 flex items-center justify-center p-8 text-center text-sm text-primary/80">
+                            Browse practices in the list. The interactive map loads on desktop.
+                        </div>
+                    ) : !desktopMapVisible ? null : !mapFeaturesEnabled ? (
                         <MapLoadingState />
                     ) : mapApiError ? (
                         <MapUnavailable />

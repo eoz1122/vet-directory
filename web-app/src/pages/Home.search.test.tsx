@@ -12,7 +12,7 @@ vi.mock('../data/vets.json', () => ({ default: [
 ] }));
 vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => {
     const [mapsEnabled, setMapsEnabled] = useState(false);
-    return { mapsEnabled, desktopMapVisible: false, enableMaps: () => setMapsEnabled(true) };
+    return { mapsEnabled, placesEnabled: mapsEnabled, desktopMapVisible: false, enableMaps: () => setMapsEnabled(true) };
 } }));
 vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock('@vis.gl/react-google-maps', () => ({ useMapsLibrary: () => null }));

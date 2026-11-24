@@ -9,7 +9,7 @@ vi.mock('../data/vets.json', () => ({ default: Array.from({ length: 14 }, (_, i)
     coordinates: { lat: 52.5, lng: 13.4 }, contact: {}, community_status: 'Verified',
     verification: { status: 'Verified', last_scanned: '', english_signals: [] },
 })) }));
-vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: false, desktopMapVisible: false, enableMaps: vi.fn() }) }));
+vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: false, placesEnabled: false, desktopMapVisible: false, enableMaps: vi.fn() }) }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
 vi.mock('../components/vet/VetFilters', () => ({ VetFilters: () => null }));
 vi.mock('../components/vet/VetCard', () => ({ VetCard: () => <article /> }));

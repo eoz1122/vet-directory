@@ -71,6 +71,18 @@ export function isRouteMetadataReady(
     return canonicalMatches && (!requireTitleChange || titleChanged);
 }
 
+export function enablePrerenderMode() {
+    window.__ESV_PRERENDER__ = true;
+}
+
+export function isDirectorySnapshotReady(requireDirectory = false) {
+    const search = document.querySelector('[data-directory-search]');
+    if (!search) return !requireDirectory;
+    return Boolean(search.querySelector('input[name="location"]'))
+        && Boolean(document.querySelector('[data-directory-results] [data-directory-card] article'))
+        && !document.querySelector('gmp-place-autocomplete, .pac-container, .gm-style, script[src*="maps.googleapis.com"], script[src*="maps.gstatic.com"]');
+}
+
 export function isRouteContentReady() {
     if (document.documentElement.hasAttribute('data-directory-pending')) return false;
     const route = document.querySelector('#root [data-route-ready]');

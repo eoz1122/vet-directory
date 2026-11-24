@@ -10,7 +10,7 @@ vi.mock('../data/vets.json', () => ({ default: Array.from({ length: 14 }, (_, i)
     id: `vet-${i + 1}`, practice_name: `Clinic ${i + 1}`, city: i < 12 ? 'Berlin' : 'Hamburg', district: 'Centre', address: `Example ${i + 1}`,
     coordinates: { lat: 52.5 + i / 1000, lng: 13.4 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [], last_scanned: '' },
 })) }));
-vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: true, desktopMapVisible: true, enableMaps: vi.fn() }) }));
+vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: true, placesEnabled: false, desktopMapVisible: true, enableMaps: vi.fn() }) }));
 vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock('@vis.gl/react-google-maps', () => ({ useMapsLibrary: () => null }));
 vi.mock('../components/Footer', () => ({ default: () => null }));
