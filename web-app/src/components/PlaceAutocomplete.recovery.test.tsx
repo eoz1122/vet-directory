@@ -156,6 +156,21 @@ describe('PlaceAutocomplete bounded recovery', () => {
         expect((screen.getByRole('textbox', { name: 'Search by location' }) as HTMLInputElement).value).toBe('Hamburg');
     });
 
+    it.each(['selection', 'gps'])('clears a stale %s error when a new URL location is applied', async kind => {
+        const { widgets } = widgetLibrary();
+        vi.stubGlobal('navigator', { geolocation: { getCurrentPosition: (_: PositionCallback, error: PositionErrorCallback) => error({ code: 1 } as GeolocationPositionError) } });
+        const callback = vi.fn();
+        const view = render(<PlaceAutocomplete value="Berlin" onPlaceSelect={callback} />);
+        await act(async () => {
+            if (kind === 'selection') select(widgets[0], () => Promise.reject(new Error('unavailable')));
+            else fireEvent.click(screen.getByRole('button', { name: 'Use my current location' }));
+        });
+        expect(screen.getByRole('alert')).toBeTruthy();
+        await act(async () => view.rerender(<PlaceAutocomplete value="Hamburg" onPlaceSelect={callback} />));
+        expect(screen.queryByRole('alert')).toBeNull();
+        expect(widgets[0].value).toBe('Hamburg');
+    });
+
     it('does not start duplicate GPS work before React commits the busy state', () => {
         const locate = vi.fn();
         vi.stubGlobal('navigator', { geolocation: { getCurrentPosition: locate } });

@@ -65,7 +65,9 @@ function LocationSearch({ places, ...props }: Props & { places: PlacesLibrary | 
         const revision = ++generation.current;
         selectionPending.current = null; gpsRequest.current = null;
         stop('gps'); stop('selection');
-        queueMicrotask(() => { if (live.current && generation.current === revision) setActivity(null); });
+        queueMicrotask(() => {
+            if (live.current && generation.current === revision) { setActivity(null); setError(null); }
+        });
         if (widget.current && widget.current.value !== value) widget.current.value = value;
     }, [value, stop]);
     useEffect(() => {

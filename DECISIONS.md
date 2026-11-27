@@ -2593,3 +2593,7 @@ TDD evidence includes failing regressions before the GPS watchdog, provider-remo
 
 Rollback M12 to `ba92d13` and rebuild while preserving private records and the user-owned catalog. No real GPS permission, submission, SMTP, affiliate click, conversion, indexing, credential/DNS/provider change, push or deployment. Temporary browser request blocking will be cleared at handoff; no proof media belongs in the workspace.
 
+## 2026-11-27T14:10:16+01:00 - M12 review P2 correction
+
+The single independent review of exact runtime `8f352ee7586dd109f686aefd53162bc10eb42dd2` found one P2: applied value changes cancelled pending work but retained an old selection/GPS error alert. Two new regressions reproduced the stale selection and denied-GPS messages before the correction. The existing generation-guarded URL synchronization microtask now clears both activity and stale error state without clearing a newer request's feedback. All 823 frontend tests in 126 files, 35 focused autocomplete cases, lint and TypeScript pass. This bounded correction is self-verified, not independently re-reviewed; no duplicate review is requested for a P2-only delta. Final production rebuild follows. Rollback and all provider/device-validation limits above remain unchanged.
+
