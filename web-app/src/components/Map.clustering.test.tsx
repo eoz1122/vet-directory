@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Vet } from '../types/vet';
@@ -19,13 +19,27 @@ vi.mock('@vis.gl/react-google-maps', () => ({
         useEffect(() => { if (typeof ref === 'function') { ref(marker.current); return () => ref(null); } }, [ref]);
         return <button onClick={onClick} aria-label={title}>{children}</button>;
     },
-    InfoWindow: ({ children }: { children: ReactNode }) => <section aria-label="Map practice details">{children}</section>,
+    InfoWindow: ({ children, shouldFocus }: { children: ReactNode; shouldFocus?: boolean }) => <section aria-label="Map practice details" data-focus-requested={String(shouldFocus)}>{children}</section>,
     useMap: () => sdk.map,
 }));
 const vet = (id: string, lat = 52.5): Vet => ({ id, practice_name: `Practice ${id}`, city: 'Berlin', district: 'Mitte', address: `Street ${id}`, coordinates: { lat, lng: 13.4 }, contact: { website: null, phone: null }, community_status: 'Verified', verification: { status: 'Verified', last_scanned: '', english_signals: [], evidence_type: 'community' } });
 afterEach(() => { cleanup(); sdk.instances.length = 0; vi.clearAllMocks(); vi.unstubAllGlobals(); });
 
 describe('clustered directory map', () => {
+    it('assigns stable focus on keyboard selection and explicitly requests focus in the selected details', () => {
+        function Controlled() {
+            const [selected, setSelected] = useState<Vet | null>(null);
+            return <AppMap vets={[vet('a'), vet('b')]} selectedCity="Berlin" selectedVet={selected} onSelectVet={setSelected} />;
+        }
+        render(<Controlled />);
+        const focusTarget = screen.getByLabelText('Practice map and location picker');
+        fireEvent.click(screen.getByRole('button', { name: '2 practices at this location' }));
+        const choice = screen.getByRole('button', { name: 'Select Practice b' });
+        choice.focus(); fireEvent.click(choice);
+        expect(document.activeElement).toBe(focusTarget);
+        expect(focusTarget.getAttribute('aria-label')).toBe('Practice map and location picker, selected Practice b');
+        expect(screen.getByRole('region', { name: 'Map practice details' }).getAttribute('data-focus-requested')).toBe('true');
+    });
     it('opens a shared-location picker and selects the actual listing, not an arbitrary overlapping pin', () => {
         const onSelect = vi.fn();
         render(<AppMap vets={[vet('a'), vet('b')]} selectedCity="Berlin" selectedVet={null} onSelectVet={onSelect} />);

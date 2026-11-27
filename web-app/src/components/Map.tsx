@@ -38,15 +38,18 @@ export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet, s
         if (trigger?.isConnected && trigger !== document.body) trigger.focus({ preventScroll: true });
         else container.current?.focus({ preventScroll: true });
     };
-    const select = (vet: Vet) => { setPicker(null); trackMapPinClick(vet.id, vet.city); onSelectVet(vet); };
+    const select = (vet: Vet) => {
+        if (visiblePicker) container.current?.focus({ preventScroll: true });
+        setPicker(null); trackMapPinClick(vet.id, vet.city); onSelectVet(vet);
+    };
 
-    return <div ref={container} tabIndex={-1} aria-label="Practice map and location picker" className="relative h-full w-full">
+    return <div ref={container} tabIndex={-1} aria-label={`Practice map and location picker${selectedVet ? `, selected ${selectedVet.practice_name}` : ''}`} className="relative h-full w-full">
         <GoogleMap mapId="bf9e34e7" defaultCenter={target.center} defaultZoom={target.zoom}
             gestureHandling="cooperative" disableDefaultUI={false} className="h-full w-full"
             onClick={() => { setPicker(null); onSelectVet(null); }}>
             <MapCameraController target={target} selectedVet={selectedVet} selectionRevision={selectionRevision} />
             <ClusteredPracticeMarkers groups={groups} selectedVet={selectedVet} onSelect={select} onOpen={openGroup} />
-            {!visiblePicker && selectedVet && validVets.some(vet => vet.id === selectedVet.id) && <InfoWindow position={selectedVet.coordinates} onCloseClick={() => onSelectVet(null)}>
+            {!visiblePicker && selectedVet && validVets.some(vet => vet.id === selectedVet.id) && <InfoWindow shouldFocus position={selectedVet.coordinates} onCloseClick={() => onSelectVet(null)}>
                 <MapPracticeDetails vet={selectedVet} />
             </InfoWindow>}
         </GoogleMap>

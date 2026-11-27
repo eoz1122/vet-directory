@@ -2619,3 +2619,9 @@ Browser observation of the actual app confirms RefererNotAllowedMapError for htt
 
 No push or deployment. User-owned catalog hash remains 7bf308af1795fcba9dcb26f48460243d4909c5bb. No real submissions, evidence updates, messages, affiliate clicks, conversions, GPS permissions or indexing requests. Ports 5173, 4173, 4174 and the fixture's 4175 were checked before assignment; all servers bind loopback. Roll back M13 to `8ed0e58`, restore dependencies with npm ci and rebuild while preserving catalog/private records. Temporary fixture files can be removed after preview approval; no proof media is stored in the workspace.
 
+## 2026-11-27T15:27:41+01:00 - M13 selection-focus review correction
+
+The single independent exact-head review of `a75a3266b89d576530c7cb633d9630b59cf5a49e` found one P2: choosing a practice removed the focused picker button without assigning focus. A controlled-parent regression failed before the correction. Before removing the picker, focus its stable named map container without scrolling; its accessible name includes the selected practice once the parent applies selection. Explicitly request Google InfoWindow focus with shouldFocus, so the stable container is the fallback while the SDK mounts selected details rather than leaving focus at the document body or on a discarded cluster marker. No speculative timers or hidden focus targets are added.
+
+All 841 frontend tests across 129 files, lint and TypeScript pass. The focused map/group/algorithm/camera set now has 30 cases. The correction is self-verified, not independently re-reviewed under the P2-only quota rule. The actual SDK focus handoff still requires authorized live Google Maps because localhost is referrer-blocked; the mock asserts the explicit request and deterministic fallback, not the SDK's eventual DOM behavior. Final correction rebuild follows, with prior unchanged component-layout evidence reused. No deployment or provider restriction change.
+
