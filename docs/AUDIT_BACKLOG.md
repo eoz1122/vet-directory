@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-24T17:10:04+01:00.
+Last status update: 2026-11-27T14:12:33+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -26,6 +26,8 @@ M7-M9 are now implemented and previewed locally. Their respective frozen runtime
 M10 runtime `f68a853af0e7f4844ebb44edda188773f987033c` is also fixed/previewed locally with one CLEAN exact-head independent review, 779 frontend tests, lint, TypeScript and a successful 316-page/153-URL production build. On 24 November, remote origin/main still points to `a1f932380ccc45d99f05b37abbab27e10f0faf12`. The public site returns release UUID `df24bdb2fd834cb29123d7ef881a68bc`; this opaque identity is not a source SHA. None of the audit batches was pushed/deployed through this workflow, and no independent VPS commit attribution is claimed.
 
 M11 runtime `ce2a6905f742f47b698ed1d6a3d4ed1259616bc1` is fixed/previewed locally with one CLEAN exact-head independent review, all 802 frontend tests, lint, TypeScript and 316/316 prerenders plus 153 sitemap URLs. Maps requests were blocked during browser tests; successful authorized live Google Maps/Places integration remains an explicit gate, not established by these checks. No deployment.
+
+M12 final runtime `07f20fd16f983d6f83dd7c5613e3b00889a47126` passes 823 frontend tests, 35 focused autocomplete cases, lint and TypeScript. Its single independent review of `8f352ee` found one P2 stale-feedback case; the bounded correction is regression-tested, not independently re-reviewed. Local failure-state preview and final production-build evidence are recorded below. Healthy authorized SDK and actual GPS device validation remain distinct gates. No deployment.
 
 ## Status rules
 
@@ -132,7 +134,7 @@ All remaining fixes require regression tests before production code, browser che
 | M9 | More Cities dismissal can strand keyboard focus | Fixed locally; previewed | No |
 | M10 | Contents links hide headings behind the header and omit URL hashes | Fixed locally; previewed | No |
 | M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Fixed locally; previewed; live SDK gate open | No |
-| M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Partial; live SDK check limited | No |
+| M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Fixed locally; previewed; live SDK gate open | No |
 | M13 | Dense/co-located markers overlap | Open | No |
 | M14 | Large images and unmeasured font swaps increase loading/CLS risk | Open; measurement needed | No |
 | M15 | JSONL deduplication scans grow while locks are held | Partial | No |
@@ -247,11 +249,15 @@ Handoff: Local preview is http://127.0.0.1:4173/?city=Berlin. Temporary Network 
 
 ### M12: Autocomplete failure recovery and narrow-layout messages are incomplete
 
-Files: [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>); [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>).
+Files: [PlaceAutocomplete.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.tsx>); [request timers](</Users/aliemreozen/Documents/Vet Directory/web-app/src/hooks/useRequestTimers.ts>); [recovery regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/PlaceAutocomplete.recovery.test.tsx>); [VetFilters.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetFilters.tsx>).
 
-Remaining work: H4-H6 added bounded GPS/place waits, error handling, stale-response protection, explicit Search and manual text fallback. Verify remaining retry/status geometry and authorized live predictions; do not confuse native fallback success with complete Google SDK verification.
+Runtime `07f20fd16f983d6f83dd7c5613e3b00889a47126` adds ten-second owned deadlines for Places-library loading, zero-size widget startup, selected-place details and GPS. A stable library bridge preserves the internal draft across provider errors. Edits, text search, manual recovery, applied URL changes and unmount invalidate stale work. GPS has clear denial/unavailable/timeout copy, synchronous exception handling and an immediate duplicate guard. A local widget retry is offered only when its library remains available; shared provider failure stays in usable text mode. The mobile field uses a full-width row above 44px Search/GPS controls, with a reserved status row and wrapped error text.
 
-Closure checks: Test script block, auth failure, gmp-error, rejected/late details, denied/timed-out GPS, silent blank widget, clear/reset races and 360/390px failure copy. Preserve drafts and offer manual search.
+Verification: 823 frontend tests across 126 files, 35 focused autocomplete cases, lint and TypeScript pass. The final production build completes 316/316 prerenders and 153 sitemap URLs. Blocked-provider browser checks confirm draft retention, native text search, URL Back recovery and no horizontal overflow at 360/390/768/1440px; the built preview rechecks 360/390/1440px and 44px mobile controls. After the P2 correction, the rebuilt 390px preview again confirms the fallback message, Berlin query/input and no horizontal overflow; unchanged layout checks reuse their earlier evidence. Temporary request blocking and viewport overrides were cleared, and the local preview remains at http://127.0.0.1:4173/?city=Berlin.
+
+Review: The single independent exact-head review of `8f352ee` found one P2 stale-error issue after applied URL value changes. Two failing regressions reproduced both selected-place and GPS errors. The guarded synchronization microtask now clears stale feedback when a new applied value arrives. Final runtime `07f20fd` passes the full checks above; the P2-only delta is self-verified, not independently re-reviewed or declared CLEAN.
+
+Limits: The Google element has no documented reliable ready event, so the startup timer checks host geometry rather than closed internals. It cannot identify every rendered-but-blank widget; the manual escape remains available. GPS permission/device cases and SDK selection/error races use isolated simulations because browser geolocation injection is unsupported; no actual location was requested. Healthy authorized Google predictions remain a separate release gate. Backend/operations reuse M4's unchanged 177-test checkpoint, not a new run. No submission, provider restriction, catalog/evidence change, push or deployment. Rollback to `ba92d13` and rebuild, preserving private records and user-owned catalog changes.
 
 ### M13: Dense/co-located markers overlap
 
@@ -427,7 +433,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M11 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. Continue the original **M12-M15** queue next after preview feedback, starting with autocomplete recovery/status geometry and its authorized live-SDK limits. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M11 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. M12 is implemented/tested/previewed locally with its independent review checkpoint and live-SDK limits recorded above. Continue the original **M13-M15** queue next after preview feedback, starting with dense/co-located map markers. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
