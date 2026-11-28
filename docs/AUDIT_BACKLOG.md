@@ -472,6 +472,22 @@ combined production build, browser checks and one frozen-head delta review follo
 The supplemental React rule files were not bundled, so the available main skill
 and established application tests guided conditional SDK loading and cleanup.
 
+The single independent exact-head review of 43d091fc2aa770d4d1b9c7fbb663eec7983d96cc
+ran 196 relevant cases and found one P2: an unconsumed focus request plus an
+inline callback ref could refocus Map during a later error rerender. Two new
+RED regressions reproduce that and the loading-to-ready reparent lifecycle.
+The correction uses a layout effect scoped to view/readiness, keeps focus intent
+through the loading fallback, then consumes it when the provider is ready. A
+different active element is not displaced. All 863 frontend tests, 53 focused
+cases, lint and TypeScript pass. This P2-only delta is self-verified, not a second
+independent CLEAN review. The final corrected build/preview follows.
+
+Normal project configuration removes the provisional missing-key error, but the
+real local preview now reports RefererNotAllowedMapError for
+http://127.0.0.1:4173/. The failed-origin map fallback is readable; healthy Maps,
+Places, real cluster selection and focus remain an explicit R3 gate. Do not
+confuse the corrected visibility control with provider authorization.
+
 Native edge verification: a temporary non-root, read-only, network-isolated
 Nginx 1.30.8 container used the unchanged API snippet and exact four rate-zone
 declarations. Official image digest was
@@ -500,7 +516,7 @@ These R labels track release work only; they do not renumber the original audit:
 |---|---|---|
 | R1 Catalog inclusion | Approved, semantically reviewed, regression-tested and committed at 5862957 | Include that commit in the final immutable build/review |
 | R2 Blank scroll and compact map access | Live root cause confirmed; local containment already present; new switch and tests pass | Final browser/geometry/keyboard check and preview approval |
-| R3 Healthy Maps/Places integration | Provisional secret-free build reports ApiProjectMapError/NoApiKeys/InvalidKey; compact visibility is a separate issue | Rebuild with normal configuration and verify an authorized healthy origin; do not weaken keys or CSP |
+| R3 Healthy Maps/Places integration | Normal-config local build reports RefererNotAllowedMapError for 127.0.0.1:4173; fallback and visibility controls are distinct | Authorize a narrowly scoped test origin or provide an approved staging origin, then verify healthy Maps/Places/clusters; do not weaken keys or CSP |
 | R4 Installed edge configuration | Native isolated snippet syntax/error behavior now passes | Operator validates actual root-owned VPS TLS/site/snippet using nginx -t before any reload |
 | R5 Storage and notification operations | 214 local tests; private-index/outbox controls reviewed | Approved backup/restore, budget cutover, permissions, timer/dry-run and designated synthetic delivery check; no historical replay |
 | R6 Live release and rollback attribution | Public UUID, remote SHA and health observed | Confirm actual VPS commit/release/rollback and current timer/kill-switch state through authorized access |

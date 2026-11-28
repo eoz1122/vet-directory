@@ -4,6 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import type { Vet } from '../types/vet';
+import DirectoryViewSwitch, { type DirectoryView } from '../components/vet/DirectoryViewSwitch';
 import Home from './Home';
 
 const sdk = vi.hoisted(() => ({ mounted: vi.fn(), fail: undefined as (() => void) | undefined }));
@@ -97,6 +98,36 @@ describe('compact directory list/map view', () => {
         fireEvent.click(button);
         await screen.findByTestId('compact-map');
         expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Map', exact: true }));
+    });
+
+    it('does not reuse a recovered focus request during a later Maps error rerender', async () => {
+        show();
+        const button = screen.getByRole('button', { name: 'Map', exact: true });
+        button.focus(); fireEvent.click(button);
+        await screen.findByTestId('compact-map');
+        (document.activeElement as HTMLElement).blur();
+        expect(document.activeElement?.tagName).toBe('BODY');
+        act(() => sdk.fail?.());
+        await screen.findByRole('heading', { name: 'Map unavailable' });
+        expect(document.activeElement?.tagName).toBe('BODY');
+    });
+
+    it('preserves focus through a loading reparent, consumes it when ready, then respects later blur', () => {
+        const request = { current: 'map' as DirectoryView | null };
+        const container = { current: null };
+        const change = vi.fn();
+        const view = render(<DirectoryViewSwitch key="loading" view="map" onChange={change}
+            containerRef={container} focusRequest={request} focusReady={false} />);
+        expect(document.activeElement?.textContent).toBe('Map');
+        expect(request.current).toBe('map');
+        view.rerender(<DirectoryViewSwitch key="ready" view="map" onChange={change}
+            containerRef={container} focusRequest={request} focusReady />);
+        expect(document.activeElement?.textContent).toBe('Map');
+        expect(request.current).toBeNull();
+        (document.activeElement as HTMLElement).blur();
+        view.rerender(<DirectoryViewSwitch key="ready" view="map" onChange={vi.fn()}
+            containerRef={container} focusRequest={request} focusReady />);
+        expect(document.activeElement?.tagName).toBe('BODY');
     });
 
     it('explains empty map results instead of hiding all filter recovery', async () => {

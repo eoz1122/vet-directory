@@ -295,7 +295,8 @@ const Home: React.FC = () => {
                     </header>
 
                 <main aria-labelledby="directory-title" className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-6 xl:px-6">
-                    <DirectoryViewSwitch view={compactView} onChange={changeView} containerRef={viewSwitchRef} focusRequest={viewFocusRequest} />
+                    <DirectoryViewSwitch view={compactView} onChange={changeView} containerRef={viewSwitchRef}
+                        focusRequest={viewFocusRequest} focusReady={mapFeaturesEnabled} />
                     <div id="directory-list-view" data-directory-shell ref={setScrollContainer}
                         className={`min-w-0 p-4 space-y-5 bg-secondary/30 xl:p-0 xl:py-6 ${compactView === 'map' ? 'hidden xl:block' : ''}`}>
                         <VetFilters
