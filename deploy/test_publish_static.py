@@ -48,3 +48,21 @@ def test_previous_release_marker_cannot_overwrite_an_unrelated_file(tmp_path):
     with pytest.raises(ValueError):
         publisher.publish(tmp_path)
     assert marker.read_text() == 'retain me'
+
+
+@pytest.mark.parametrize('filename', [
+    'records.jsonl.index.sqlite3', 'records.jsonl.index.sqlite3-journal',
+    'records.jsonl.index.sqlite3-wal', 'records.jsonl.index.sqlite3-shm',
+    'records.jsonl.lock', 'submissions.sqlite3', 'submissions.sqlite3-journal',
+])
+def test_private_submission_sidecars_cannot_be_published(tmp_path, filename):
+    build = tmp_path / 'web-app/dist'
+    build.mkdir(parents=True)
+    (build / 'index.html').write_text('good')
+    publisher.publish(tmp_path)
+    current = (tmp_path / 'public-site').resolve()
+    (build / filename).write_bytes(b'synthetic private sentinel')
+    with pytest.raises(ValueError, match='private file type'):
+        publisher.publish(tmp_path)
+    assert (tmp_path / 'public-site').resolve() == current
+    assert not (current / filename).exists()

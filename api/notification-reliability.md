@@ -89,7 +89,80 @@ an open database without its journal. The database contains private contact data
 restrict backups and include it in access, deletion and retention procedures.
 Deleting only a JSONL row is no longer sufficient to remove a person's data.
 
+## M15: rebuildable JSONL duplicate index
+
+The canonical submission/outbox database above is unchanged. Each compatibility
+log now has two private sibling files: `<log>.lock` and `<log>.index.sqlite3`.
+The lock is acquired before opening the log, then the existing data-file lock
+is acquired. Never remove or replace the stable lock while any writer may run.
+The SQLite index is derived from the current log, not a second authoritative
+submission store. No existing records are imported into the canonical outbox.
+
+Warm string-identity lookups use a SHA-256 key and indexed byte offset/length.
+Every duplicate hit is checked against the actual JSONL line before returning
+success. Keys and offsets are not anonymized data: keep the files and backups
+private even though the index omits plaintext payloads. Log, lock, index and
+SQLite journals use 0600. Symlinks and multi-link/nonregular files are refused;
+an unsafe/unavailable index falls back to the locked log scan. An unsafe log or
+lock fails closed. Static publishing rejects SQLite sidecars and JSONL locks.
+
+The receipt includes identity-field definitions and the log's device, inode,
+size, nanosecond modification time and change time. Unexpected appends, rewrites,
+truncation or replacement invalidate it. First use/invalidation still requires
+an O(N) scan under the lock, with 64 KiB buffered reads and batches of 1,000
+index rows. Memory also includes the current parsed JSONL line. Warm lookups use
+SQLite B-tree searches rather than decoding N records. Non-string identities
+retain the original Python equality semantics through the safe full-scan path.
+
+Writes retain partial-write handling and rollback on caught write/sync failure.
+The log and parent directory are synced before the new receipt is committed.
+If indexing then fails, the durable log still counts as saved; a later request
+rebuilds the stale receipt rather than appending again. SQLite FULL transactions
+keep index entries and state together. A process killed mid-line can still leave
+an unterminated tail: subsequent writes fail closed for manual repair. This does
+not claim that an arbitrary power failure or hostile local process is harmless.
+The runtime directory must remain trusted, local and non-public; 0600 is not a
+defense against another process with the same OS identity or administrator access.
+
+Maintenance must acquire `submission_logs.projection_lock(log_path)` across log
+replacement and new-file creation, or pause **all** writers, including retry
+workers. Do not truncate/rename logs outside that protocol while requests run.
+Restart all old API/retry workers onto the new version before using this stable
+lock for maintenance. A healthy index rebuilds after replacement. Deduplication
+is scoped to the active JSONL file, as before; archives are not silently searched
+or replayed. The canonical store still owns accepted-submission deduplication.
+No automatic rotation, deletion, archive policy or historical notification is
+introduced. Agree retention/deletion and disk monitoring separately.
+
+Corrupt/unknown-format indexes are not deleted automatically. They retain safe
+scan fallback and a payload-free warning. For repair, pause writers, preserve a
+private diagnostic copy if needed, remove only the explicitly identified derived
+index and its SQLite journal files, and allow a rebuild. Never remove the log,
+canonical database or active lock as part of that repair. A first-use scan may
+need an approved maintenance window for very large legacy logs.
+
+Local synthetic verification command, which accepts no record path and imports
+neither Flask nor dotenv:
+
+```sh
+api/venv/bin/python api/benchmarks/benchmark_submission_logs.py --sizes 1000 50000 --repeats 5
+api/venv/bin/python -m pytest api/tests deploy scripts/maintenance -q --tb=short
+```
+
+These checks use temporary synthetic records, mocked SMTP and no production data.
+The benchmark deletes its temporary directory automatically. Timing is local
+median wall time, not a production latency/throughput SLA.
+
 ## Rollback
+
+For M15 alone, local pre-change head is
+`958accb9e970d31b650140c13467b3b704e23c6f`, not a verified production release.
+Pause all writers before restoring the prior projection modules. Preserve private
+records, the stable lock and the canonical database. Older code ignores derived
+indexes, so they can remain private; retain the new static-publication guard.
+Do not replace logs while old workers are running. Resume only after testing
+storage/idempotence and reviewing queued work. Record the actual deployed rollback
+release during the separately approved rollout.
 
 Stop/disable the retry timer first. Back up `submissions.sqlite3` using SQLite's
 backup API and preserve the JSONL files. Restore the last working API code

@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-28T01:46:21+01:00.
+Last status update: 2026-11-28T17:37:56+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -32,6 +32,8 @@ M12 final runtime `07f20fd16f983d6f83dd7c5613e3b00889a47126` passes 823 frontend
 M13 final runtime `cef90d448e09a9c595e221ec309eb055b3f5c455` passes 841 frontend tests, 30 focused map/group/algorithm/camera cases, lint, TypeScript and 316/316 prerenders with 153 sitemap URLs. The single independent review of `a75a326` identified one P2 selection-focus gap; its bounded correction is self-verified and regression-tested, not independently re-reviewed. The visible synthetic component preview is distinct from the actual directory, whose localhost Maps integration remains referrer-blocked. No deployment or provider-restriction change.
 
 M14 and the authorized factual About rewrite are fixed/previewed locally at `2a919437d60d3d1d3a5373918d841c70ad8948ab`, with one CLEAN exact-head independent review, all 848 frontend tests, lint, TypeScript and 316/316 prerenders plus 153 sitemap URLs. Controlled delayed-asset lab checks measure the stated About/Quality improvements below, not live-user or Lighthouse scores. No personal biography was added; Ali asked to skip it for now. Nothing deployed.
+
+Ali authorized M15 with synthetic records only and no deployment. Its local storage implementation and 214 backend/deployment/maintenance tests are green; the frozen-head review follows. Warm JSONL duplicate checks no longer parse all historical rows. Frontend bytes and the user-owned catalog remain unchanged. After M15, prepare a release candidate using the explicit plan below instead of automatically starting more polish. This is preparation only, not authorization to push or deploy.
 
 ## Status rules
 
@@ -141,7 +143,7 @@ All remaining fixes require regression tests before production code, browser che
 | M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Fixed locally; previewed; live SDK gate open | No |
 | M13 | Dense/co-located markers overlap | Implemented locally; component preview; live SDK gate open | No |
 | M14 | Large images and unmeasured font swaps increase loading/CLS risk | Fixed locally; measured and previewed | No |
-| M15 | JSONL deduplication scans grow while locks are held | Partial | No |
+| M15 | JSONL deduplication scans grow while locks are held | Fixed locally; independent review pending | No |
 
 ### M1: Map, search and paginated list selection disagree
 
@@ -304,11 +306,25 @@ Handoff: normal built previews are http://127.0.0.1:4173/about and http://127.0.
 
 ### M15: JSONL deduplication scans grow while locks are held
 
-Files: [submission_store.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_store.py>); [submission_logs.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_logs.py>); [main.py](</Users/aliemreozen/Documents/Vet Directory/api/main.py>).
+Files: [submission_logs.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_logs.py>); [submission_index.py](</Users/aliemreozen/Documents/Vet Directory/api/submission_index.py>); [storage regressions](</Users/aliemreozen/Documents/Vet Directory/api/tests/test_submission_index.py>); [synthetic benchmark](</Users/aliemreozen/Documents/Vet Directory/api/benchmarks/benchmark_submission_logs.py>); [static publisher](</Users/aliemreozen/Documents/Vet Directory/deploy/publish-static.py>); [publisher regressions](</Users/aliemreozen/Documents/Vet Directory/deploy/test_publish_static.py>); [storage operations](</Users/aliemreozen/Documents/Vet Directory/api/notification-reliability.md>).
 
-Remaining work: H1-H3 indexed transactional outbox/budget state and bounded receipt retention. JSONL projection duplicate detection still scans existing records under a lock. Benchmark and bound/archive safely without weakening durability.
+Root cause: every projection append used an unbuffered full-file JSON parse while holding the data-file lock. H1-H3's canonical transactional outbox/budget database already solved different acceptance/delivery problems and remains unchanged. M15 adds a rebuildable per-log SQLite index of hashed string identities and JSONL byte receipts, with FULL transactions and a stable sidecar lock acquired before opening the data file. Every indexed duplicate is verified against the real line. New data and its parent directory are synced before saving a receipt. Unexpected file identity/size/time changes or identity-field changes force a rebuild; unavailable/corrupt indexes fall back to a buffered locked scan. Non-string identities preserve legacy Python matching. No notification or verification policy changes.
 
-Closure checks: Use seeded temporary files, multi-worker concurrency and interruption tests. Preserve flock, flush/fsync, retry idempotence, records and coordinated rotation. Do not read live private submissions for benchmarks.
+Private log/lock/index/journals use 0600; unsafe links are refused and diagnostics omit identities/payloads. Git ignores the sidecars, and static publication refuses them before changing the active release. The cache is not anonymized and is not protection against a hostile same-UID local process. The runtime directory must remain trusted and local. First use/invalidation still costs O(N) under lock; warm SQLite lookups avoid N JSON decodes. Rebuild reads use a 64 KiB buffer, 1,000-row SQL batches and memory for the current parsed line. No automatic deletion or retention/archiving policy is introduced without a separate decision.
+
+Synthetic local benchmark, Python 3.14.2, five repeats, median wall milliseconds. Baseline is pre-M15 head `958accb`; first operation includes cache construction in the updated version. These are not live-user/p95/throughput or power-loss guarantees.
+
+| Synthetic rows | Baseline duplicate | Indexed duplicate | Baseline append | Indexed append | Indexed bootstrap |
+|---|---|---|---|---|---|
+| 1,000 | 24.823 ms | 0.624 ms | 24.394 ms | 0.808 ms | 5.868 ms |
+| 50,000 | 1,290.526 ms | 0.688 ms | 1,294.594 ms | 0.869 ms | 215.483 ms |
+| 200,000 | Not measured | 0.560 ms | Not measured | 0.823 ms | 1,017.666 ms |
+
+Warm duplicate parsing is one JSON line and new append parsing is zero, versus 50,000 and about 50,002 respectively at the larger baseline. The standalone benchmark accepts no private log path, imports neither Flask nor dotenv, uses example.test records and deletes its temporary directory. It never reads real evidence or sends mail.
+
+Verification: six initial RED cases preceded storage implementation; seven publication-guard cases reproduced sidecar publication before its correction. All 214 backend/deployment/maintenance tests pass, including 30 new index cases and seven new publication cases. Coverage includes multi-process/thread contention, hard death after durable write or during a receipt transaction, partial/zero writes, file/directory sync failure, bootstrap/receipt failure, cache corruption/permission failure, stale/misdirected hits, external append/truncate/rewrite/replace, malformed history, first-match legacy classification, typed fallback, private journals, descriptor cleanup and coordinated replacement. A hard death mid-line preserves the tail and fails closed rather than claiming automatic repair. SMTP is mocked and accepted data remains untrusted pending review. Frozen-head independent review is pending.
+
+Safety/handoff: no UI change or new visual preview is needed for this backend-only item; the M14 local previews remain the current frontend. Byte-identical frontend evidence remains 848 tests, lint, TypeScript, 316 prerenders and 153 sitemap URLs, not rerun here. Existing ports/services, catalog and private records are untouched. No new package, migration, timer activation, provider call, API submission, push or deployment. Follow the coordinated-lock protocol in the operations guide; pause/restart all old writers before any future replacement. Archives do not silently become part of active-file deduplication. Rollback M15's projection modules to local baseline `958accb`, preserving private records and retaining the publication guard; this is not a verified live rollback identity.
 
 
 ## Lower-priority original issues
@@ -408,8 +424,47 @@ Remaining gates: authorized successful Maps/Places/camera/marker integration and
 
 ## Release gates separate from issue closure
 
+### Next milestone: prepare one audit release candidate
+
+Ali asked when the accumulated fixes will ship. After M15 review, prioritize this
+bounded preparation over automatically extending L/A polish. Do not push, restart
+services or deploy until explicit approval, because pushing may trigger the VPS
+poller. Remaining lower-priority items stay tracked and need not all block release.
+
+1. Inventory the H1-H9/M1-M15 commits, review outcomes, preview approvals and open
+   release gates. Reconcile the user-owned uncommitted catalog with Ali before
+   creating a clean, immutable candidate. Do not silently include or discard it.
+   Earlier local builds used that working-tree catalog, so they are not proof of
+   a clean commit-only release. About copy/visual approval remains with Ali.
+2. Confirm the current production commit/release identity and rollback target
+   using authorized read-only checks. A public UUID is not a Git SHA; the recorded
+   24 November remote/public observation does not establish today's live state.
+3. Run final candidate checks: full frontend tests, lint, TypeScript, prerender
+   and sitemap validation, all backend/deployment/maintenance tests, then local
+   representative desktop/mobile previews. Reuse unchanged historical evidence
+   only where valid, not as a claim that a different candidate was tested.
+4. Complete the live integration/operations gates below. Authorized healthy
+   Maps/Places, clusters, shared-coordinate selection and keyboard focus remain
+   unverified locally due to referrer rejection. Seek a narrowly authorized
+   staging referrer or an approved safe integration-check plan; do not weaken
+   keys or CSP silently. Validate edge configuration in isolation. Confirm
+   private storage permissions, backup/restore, budget transition and worker
+   rollout. A designated synthetic email delivery test requires approval.
+5. Present the candidate, blockers, exact rollout and rollback procedure to Ali.
+   Only then request deployment approval. During an approved rollout, preserve
+   the last working release, private canonical DB/JSONL state, budgets and kill
+   switches; ship all new API modules together, restart workers coherently and
+   activate the notification timer only under its separately approved gates.
+6. Verify the actual live release, public-path denials, API health/recovery,
+   private storage/delivery controls, filters/maps/consent, static assets and
+   mobile layout. Record live evidence before marking any item deployed. Do not
+   generate affiliate clicks, indexing requests or historical notification replay.
+
+### Required rollout checks
+
 - [ ] Ali approves the current local preview and explicitly authorizes deployment.
 - [ ] For M4, ship api/form_validation.py together with api/main.py before restarting API workers. Confirm both modules import successfully in the deployment environment; do not publish main.py alone.
+- [ ] Ship api/submission_index.py with api/submission_logs.py for M15, confirm private sidecar creation under existing API ReadWritePaths, and restart all API/retry workers before any coordinated log maintenance. Do not delete active stable locks.
 - [ ] Follow [the notification rollout guide](</Users/aliemreozen/Documents/Vet Directory/api/notification-reliability.md>). Back up private SQLite/JSONL data, preserve legacy budget/deduplication state and reconcile pending/suppressed work without replaying historical emails blindly.
 - [ ] Install and verify [the retry service](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.service>) and [timer](</Users/aliemreozen/Documents/Vet Directory/api/vet-notifications.timer>) with least privilege only under approved operational authority. They are source files, not evidence of an active production worker.
 - [ ] Record the last working production release and rollback procedure. Preserve public-root isolation and unrelated VPS services/ports. Do not assume a local git hash is the deployed release.
@@ -460,8 +515,8 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M11 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. M12 is implemented/tested/previewed locally with its independent review checkpoint and live-SDK limits recorded above. Ali approved M13 option 1; its local implementation, component preview, review checkpoint and live integration limits are recorded above. M14 and the separately authorized factual About rewrite are now measured, tested, independently reviewed and previewed locally. Continue original **M15** next after preview feedback, using synthetic temporary records for JSONL benchmarks and preserving durability. Record any approved reprioritization instead of silently starting unrelated work.
-5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M11 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. M12 is implemented/tested/previewed locally with its independent review checkpoint and live-SDK limits recorded above. Ali approved M13 option 1; its local implementation, component preview, review checkpoint and live integration limits are recorded above. M14 and the separately authorized factual About rewrite are now measured, tested, independently reviewed and previewed locally. Ali authorized M15 with synthetic temporary records and no deployment; its storage/tests are now green locally, with independent review pending. Record any approved reprioritization instead of silently starting unrelated work.
+5. Prepare the audit release candidate using the plan above. Do not automatically start more feature work or deploy. Explicitly schedule L1-L4, supplemental A items and the remaining X1 investigation after release blockers are separated from follow-ups. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
 

@@ -49,6 +49,8 @@ npm-debug.log*
 confirmations.jsonl
 api/*.jsonl
 api/submissions.sqlite3*
+api/*.jsonl.index.sqlite3*
+api/*.jsonl.lock
 web-app/src/data/vets.json.bak
 outreach/
 

@@ -29,7 +29,9 @@ def publish(project_root: Path) -> Path:
     for item in build.rglob('*'):
         if item.is_symlink() or any(part.startswith('.') for part in item.relative_to(build).parts):
             raise ValueError('Build contains a symlink or hidden file.')
-        if item.suffix.lower() in {'.csv', '.jsonl', '.log', '.py', '.sh', '.toml', '.yaml', '.yml', '.md', '.bak'}:
+        if item.suffix.lower() in {'.csv', '.jsonl', '.log', '.py', '.sh', '.toml', '.yaml', '.yml', '.md', '.bak'} or item.name.lower().endswith(
+            ('.sqlite3', '.sqlite3-journal', '.sqlite3-wal', '.sqlite3-shm', '.jsonl.lock')
+        ):
             raise ValueError('Build contains a private file type.')
     current = root / 'public-site'
     previous = current.resolve() if current.is_symlink() else None

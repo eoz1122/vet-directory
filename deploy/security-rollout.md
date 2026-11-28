@@ -66,8 +66,12 @@ reverting its header does not immediately remove an already cached policy.
 ## Operational boundaries
 
 - Nginx is the shared per-IP rate limiter; Flask's memory limiter is a second,
-  worker-local layer. Public email budgets use a non-blocking cross-worker file
-  lock and hashed deduplication keys. Do not treat Origin or honeypots as bot proof.
+  worker-local layer. The audit candidate's canonical SQLite store transactionally
+  coordinates notification budgets, deduplication and leases across workers.
+  Compatibility JSONL projections use data-file and stable sidecar locks, with a
+  rebuildable private SQLite index. Follow api/notification-reliability.md for
+  budget transition and worker rollout; do not replay legacy receipts or remove
+  active lock files. Do not treat Origin or honeypots as bot proof.
 - Newsletter records remain admin-managed opt-ins, not verified mailbox ownership.
   No automatic campaigns or double-opt-in mail are introduced by this release.
 - Release directories are intentionally retained for rollback. Monitor disk use;
