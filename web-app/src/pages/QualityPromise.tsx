@@ -34,7 +34,14 @@ export default function QualityPromise() {
 
                     <div className="relative rounded-2xl overflow-hidden shadow-2xl max-w-2xl mx-auto border-8 border-white group">
                         <img
-                            src="/images/cat-hero.png"
+                            src="/images/cat-hero-768.webp"
+                            srcSet="/images/cat-hero-480.webp 480w, /images/cat-hero-768.webp 768w, /images/cat-hero-1024.webp 1024w"
+                            sizes="(min-width: 720px) 656px, calc(100vw - 64px)"
+                            width={1024}
+                            height={1024}
+                            loading="eager"
+                            fetchPriority="high"
+                            decoding="async"
                             alt="A calm, happy cat sitting on a sofa"
                             className="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105"
                         />

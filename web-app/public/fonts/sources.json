@@ -1,0 +1,131 @@
+{
+  "source": "https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Work+Sans:ital,wght@0,400..600;1,400&display=optional",
+  "date": "2026-11-28",
+  "faces": [
+    {
+      "family": "Inter",
+      "style": "normal",
+      "subset": "cyrillic-ext",
+      "file": "inter-cyrillic-ext-v20.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2",
+      "bytes": 25844,
+      "sha256": "fccca918fea40089dacadc7045861314d1a6bc91f1f323cc1eeb22ebcdb321b5"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "subset": "cyrillic",
+      "file": "inter-cyrillic-v20.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2",
+      "bytes": 18744,
+      "sha256": "aebf2ab4a4ce6810d73c1ac7be7cafb4e5ec4cee2d6db5fb3e09691747ec4bd6"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "subset": "greek-ext",
+      "file": "inter-greek-ext-v20.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2",
+      "bytes": 11272,
+      "sha256": "a2e2c783ca6f9c20486e81e72a279203e86730bbf8f01ff6a5ee9dbd09e1c271"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "subset": "greek",
+      "file": "inter-greek-v20.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2",
+      "bytes": 19044,
+      "sha256": "46dd4cdca58c26ae87cc6927657bf83b2e8abfc39ffd0ab176e301a8d28d22bf"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "subset": "vietnamese",
+      "file": "inter-vietnamese-v20.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2",
+      "bytes": 10280,
+      "sha256": "8db00ff46c67b22cda8bed865acf7077651cac8d2841d5b40980556b48961931"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "subset": "latin-ext",
+      "file": "inter-latin-ext-v20.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+      "bytes": 85272,
+      "sha256": "a28eb6d3ccb534ae0c94ca999371df024aab60b08c3c8a5720ee9e32fa0faaa2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "subset": "latin",
+      "file": "inter-latin-v20.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "bytes": 48432,
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "family": "Work Sans",
+      "style": "italic",
+      "subset": "vietnamese",
+      "file": "work-sans-italic-vietnamese-v24.woff2",
+      "url": "https://fonts.gstatic.com/s/worksans/v24/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU3ms5q4fYCSXCQNBfHFA.woff2",
+      "bytes": 4892,
+      "sha256": "6c948fc3994421c14a404812f1724c788d159fcb9338059c1387d335a0262835"
+    },
+    {
+      "family": "Work Sans",
+      "style": "italic",
+      "subset": "latin-ext",
+      "file": "work-sans-italic-latin-ext-v24.woff2",
+      "url": "https://fonts.gstatic.com/s/worksans/v24/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU3ms5qofYCSXCQNBfHFA.woff2",
+      "bytes": 13748,
+      "sha256": "f3bcf4db9c62c09822fa7935884071229d9ebf0697b419125d1ded5402053d83"
+    },
+    {
+      "family": "Work Sans",
+      "style": "italic",
+      "subset": "latin",
+      "file": "work-sans-italic-latin-v24.woff2",
+      "url": "https://fonts.gstatic.com/s/worksans/v24/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU3ms5pIfYCSXCQNBf.woff2",
+      "bytes": 19120,
+      "sha256": "a7c15aef0adfa8db0b36b40baed690054da4b2e2f2e835298e4eea7802a89e52"
+    },
+    {
+      "family": "Work Sans",
+      "style": "normal",
+      "subset": "vietnamese",
+      "file": "work-sans-vietnamese-v24.woff2",
+      "url": "https://fonts.gstatic.com/s/worksans/v24/QGYsz_wNahGAdqQ43Rh_c6DptfpA4cD3.woff2",
+      "bytes": 11776,
+      "sha256": "a7685ec477b23edc368efaa59d8f717a1e01208b68f52982673552a04f9398d3"
+    },
+    {
+      "family": "Work Sans",
+      "style": "normal",
+      "subset": "latin-ext",
+      "file": "work-sans-latin-ext-v24.woff2",
+      "url": "https://fonts.gstatic.com/s/worksans/v24/QGYsz_wNahGAdqQ43Rh_cqDptfpA4cD3.woff2",
+      "bytes": 35776,
+      "sha256": "fe0af300ce56932381af82ed960d8582dc8308ac2b7b48dd505dd49573a83ada"
+    },
+    {
+      "family": "Work Sans",
+      "style": "normal",
+      "subset": "latin",
+      "file": "work-sans-latin-v24.woff2",
+      "url": "https://fonts.gstatic.com/s/worksans/v24/QGYsz_wNahGAdqQ43Rh_fKDptfpA4Q.woff2",
+      "bytes": 50524,
+      "sha256": "72cd8f67849cc714f3364eeeb378df9a49f4aff00e6a3640fad36c9c93a9b197"
+    }
+  ],
+  "Inter": {
+    "license": "OFL-Inter.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt"
+  },
+  "Work Sans": {
+    "license": "OFL-Work-Sans.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/worksans/OFL.txt"
+  }
+}
