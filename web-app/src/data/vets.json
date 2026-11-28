@@ -7831,7 +7831,13 @@
       ],
       "emergency_services": "24/7"
     },
-    "community_status": "Verified"
+    "community_status": "Verified",
+    "pending_community_confirmations": [
+      {
+        "date": "2026-09-17",
+        "source": "site_button"
+      }
+    ]
   },
   {
     "id": "berlin-tierarztpraxis-kiezfidel",

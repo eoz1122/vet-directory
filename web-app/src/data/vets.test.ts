@@ -976,6 +976,17 @@ describe('Frankfurt directory data quality', () => {
 });
 
 describe('public directory entry quality', () => {
+    it('preserves the Apelt site-button report as pending without refreshing authoritative evidence', () => {
+        const practice = vetsData.find(vet => vet.id === 'essen-tierklinik-apelt');
+        expect(practice?.pending_community_confirmations).toEqual([
+            { date: '2026-09-17', source: 'site_button' },
+        ]);
+        expect(practice?.community_status).toBe('Verified');
+        expect(practice?.verification.status).toBe('Verified');
+        expect(practice?.verification.evidence_type).toBe('official_website');
+        expect(practice?.verification.last_scanned).toBe('2026-07-25');
+    });
+
     it('retires the stale Rex duplicate and preserves its site confirmation on the active Friedrichshain listing', () => {
         const staleDuplicate = vetsData.find((vet) => vet.id === 'Berlin-3');
         const activeListing = vetsData.find((vet) => vet.id === 'Berlin-122');

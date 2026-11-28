@@ -2689,3 +2689,11 @@ All 32 audit IDs and 138 valid absolute source links remain in the backlog. No s
 
 M15 is fixed/tested/reviewed locally. Next is the bounded audit release-candidate preparation in docs/AUDIT_BACKLOG.md, not automatic L/A polish or deployment. The candidate still needs catalog reconciliation, preview approval and the stated Maps/edge/storage/notification operational gates. Obtain explicit deployment approval before pushing or changing live services. Preserve the recorded rollback boundary and private canonical/JSONL state.
 
+## 2026-11-28T19:31:53+01:00 - Approve the existing catalog delta for release preparation
+
+Ali explicitly chose to review/validate the previously uncommitted catalog edits for inclusion. Structural comparison against e86efdd finds 296 records and 296 unique IDs in both versions, no removed/added practices and one semantic change: essen-tierklinik-apelt gains one pending site_button confirmation dated 2026-09-17. The rest of the raw diff is line-ending/formatting churn. Preserve the exact user-owned blob 7bf308af1795fcba9dcb26f48460243d4909c5bb rather than silently rewriting it.
+
+No claim that this anonymous button event proves a real visit, language availability or practice ownership. It remains pending, with community_status Verified, verification.status Verified, evidence_type official_website and last_scanned 2026-07-25 unchanged from the committed record. No real private submission log was read or imported. A new regression fails against the pre-change committed catalog in a disposable clean export, then passes against the approved existing data; 164 focused catalog/active-list tests are green. The combined current frontend suite passes all 861 tests across 132 files on site-pinned Node 22.23.4, including the separately authorized compact-view work. Lint and TypeScript pass.
+
+This local data inclusion does not authorize a push or deployment. To exclude it later, revert this isolated catalog/test commit with Ali's direction; do not delete historical evidence or promote pending records. Existing audit runtime and backend safeguards are unchanged.
+
