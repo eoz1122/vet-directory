@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-28T19:31:53+01:00.
+Last status update: 2026-11-28T19:46:27+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -488,6 +488,37 @@ http://127.0.0.1:4173/. The failed-origin map fallback is readable; healthy Maps
 Places, real cluster selection and focus remain an explicit R3 gate. Do not
 confuse the corrected visibility control with provider authorization.
 
+Final corrected runtime: `8f477d77880a59713c6a1965ee53ab8118fe753b`. All 863 frontend
+tests in 132 files, 53 focused cases, lint, TypeScript and the complete build pass
+on Node 22.23.4. Output contains 316 prerendered pages, 153 sitemap URLs and ten
+real homepage cards. The active read-only preview is an identical 441-file copy,
+with aggregate path/content SHA-256
+`9f6567034ace9da812788156673ec1cdfeb433ecdc1f7218402093f933dfd081`.
+Unchanged backend/operations reuse the freshly green 214-test checkpoint.
+
+Final browser checks at 360/390/768/973/1280/1460px show one homepage H1, ten cards
+and no horizontal overflow. Compact controls measure 44px high and are available
+below 1280px; wide screens retain the split view. At 973x514, native Enter opens
+a 290px map panel with Map focused; returning to List retains the draft/Berlin
+query and focuses List. The rejected-origin fallback and empty-map/List/Clear
+filters recovery work without API submissions. Test drafts and query were cleared.
+
+The document extends only 112px beyond the footer at compact widths, reserved for
+bottom navigation, and zero pixels at 1280/1460px. A native end-of-page scroll at
+1460x900 reaches y=5136 with document height 6036 and footer bottom 899.75 in the
+viewport, not a blank tail. Newsletter form positioning is relative. About,
+Cologne and vet-costs at 390px each have one H1, no horizontal overflow or route
+recovery error. This is scoped browser evidence, not a WCAG/device certification.
+
+Both normal-config origins, http://127.0.0.1:4173/ and http://localhost:4173/,
+receive RefererNotAllowedMapError. No spoofed referrer or provider changes were
+used. Healthy Maps/Places/cluster/camera checks remain blocked. The localhost
+test tab was closed; the final 127.0.0.1 preview is left open at default sizing
+with blank draft and ten listings. Generic/scoped viewport overrides are cleared,
+the original user zoom is unchanged, and earlier production inspector changes
+were reverted. Native edge fixtures/containers are removed; no proof media or
+test records were added to the repository.
+
 Native edge verification: a temporary non-root, read-only, network-isolated
 Nginx 1.30.8 container used the unchanged API snippet and exact four rate-zone
 declarations. Official image digest was
@@ -514,9 +545,9 @@ These R labels track release work only; they do not renumber the original audit:
 
 | Gate | Current evidence | Remaining action |
 |---|---|---|
-| R1 Catalog inclusion | Approved, semantically reviewed, regression-tested and committed at 5862957 | Include that commit in the final immutable build/review |
-| R2 Blank scroll and compact map access | Live root cause confirmed; local containment already present; new switch and tests pass | Final browser/geometry/keyboard check and preview approval |
-| R3 Healthy Maps/Places integration | Normal-config local build reports RefererNotAllowedMapError for 127.0.0.1:4173; fallback and visibility controls are distinct | Authorize a narrowly scoped test origin or provide an approved staging origin, then verify healthy Maps/Places/clusters; do not weaken keys or CSP |
+| R1 Catalog inclusion | Approved, reviewed and included in final 8f477d7 build; exact blob retained | Complete locally; no trust promotion |
+| R2 Blank scroll and compact map access | Final 863-test build and browser/keyboard/geometry checks pass; review P2 corrected and self-verified | Ali's preview approval; live defect remains until authorized rollout |
+| R3 Healthy Maps/Places integration | Normal-config 127.0.0.1 and localhost both report RefererNotAllowedMapError; readable fallback verified | Authorize a narrowly scoped test origin or approved staging origin, then test healthy Maps/Places/clusters; do not weaken keys or CSP |
 | R4 Installed edge configuration | Native isolated snippet syntax/error behavior now passes | Operator validates actual root-owned VPS TLS/site/snippet using nginx -t before any reload |
 | R5 Storage and notification operations | 214 local tests; private-index/outbox controls reviewed | Approved backup/restore, budget cutover, permissions, timer/dry-run and designated synthetic delivery check; no historical replay |
 | R6 Live release and rollback attribution | Public UUID, remote SHA and health observed | Confirm actual VPS commit/release/rollback and current timer/kill-switch state through authorized access |
