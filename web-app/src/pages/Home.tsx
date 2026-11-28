@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, useCallback, lazy, Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { is24HourEmergency } from '../utils/emergency';
@@ -13,6 +13,7 @@ import { generateListingSchema } from '../utils/schema';
 import { VetCard } from '../components/vet/VetCard';
 import { VetFilters } from '../components/vet/VetFilters';
 import { CityDirectoryLinks } from '../components/vet/CityDirectoryLinks';
+import DirectoryViewSwitch, { type DirectoryView } from '../components/vet/DirectoryViewSwitch';
 import ReportIssueDialog from '../components/vet/ReportIssueDialog';
 import { Pagination } from '../components/ui/Pagination';
 import { useGoogleMapsActivation } from '../hooks/useGoogleMapsActivation';
@@ -70,7 +71,32 @@ const essentialGuideLinks = [
 const Home: React.FC = () => {
     const [mapApiError, setMapApiError] = useState(false);
     const handleMapsError = useCallback(() => setMapApiError(true), []);
-    const { mapsEnabled, placesEnabled, desktopMapVisible, enableMaps, prerendering } = useGoogleMapsActivation();
+    const { mapsEnabled, placesEnabled, desktopMapVisible, enableMaps, enableMapView, prerendering } = useGoogleMapsActivation();
+    const [compactView, setCompactView] = useState<DirectoryView>('list');
+    const viewSwitchRef = useRef<HTMLDivElement>(null);
+    const viewFocusRequest = useRef<DirectoryView | null>(null);
+    const listOffset = useRef(0);
+    const pendingViewScroll = useRef<DirectoryView | null>(null);
+    const compactMapOnly = compactView === 'map' && !desktopMapVisible;
+    const mapVisible = desktopMapVisible || compactView === 'map';
+    const changeView = (view: DirectoryView) => {
+        if (view === compactView) return;
+        viewFocusRequest.current = viewSwitchRef.current?.contains(document.activeElement) ? view : null;
+        if (view === 'map') {
+            listOffset.current = window.scrollY;
+            enableMapView();
+        }
+        pendingViewScroll.current = view;
+        setCompactView(view);
+    };
+    useLayoutEffect(() => {
+        const view = pendingViewScroll.current;
+        if (!view) return;
+        pendingViewScroll.current = null;
+        if (desktopMapVisible) return;
+        if (view === 'list') window.scrollTo({ top: listOffset.current, behavior: 'instant' });
+        else viewSwitchRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }, [compactView, desktopMapVisible]);
     const [searchParams, setSearchParams] = useSearchParams();
     const filters = readDirectoryFilters(searchParams, filterableCityNames);
     const [searchResetVersion, setSearchResetVersion] = useState(0);
@@ -203,7 +229,7 @@ const Home: React.FC = () => {
         scrollContainer.querySelector('[data-directory-results]')?.scrollIntoView({ block: 'start', behavior: 'instant' });
     }, [currentPage, scrollContainer]);
     useEffect(() => {
-        if (!selection?.reveal || !selectedVet || !scrollContainer) return;
+        if (compactMapOnly || !selection?.reveal || !selectedVet || !scrollContainer) return;
         if (lastRevealedCard.current?.node === scrollContainer && lastRevealedCard.current.revision === selection.revision) return;
         const card = Array.from(scrollContainer.querySelectorAll<HTMLElement>('[data-directory-card]'))
             .find(element => element.dataset.directoryCard === selectedVet.id);
@@ -211,7 +237,7 @@ const Home: React.FC = () => {
             card.scrollIntoView({ block: 'nearest', behavior: 'instant' });
             lastRevealedCard.current = { node: scrollContainer, revision: selection.revision };
         }
-    }, [selection, selectedVet, scrollContainer, currentPage]);
+    }, [selection, selectedVet, scrollContainer, currentPage, compactMapOnly]);
 
     const renderPage = (mapFeaturesEnabled: boolean) => (
         <>
@@ -269,7 +295,9 @@ const Home: React.FC = () => {
                     </header>
 
                 <main aria-labelledby="directory-title" className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-6 xl:px-6">
-                    <div data-directory-shell ref={setScrollContainer} className="min-w-0 p-4 space-y-5 bg-secondary/30 xl:p-0 xl:py-6">
+                    <DirectoryViewSwitch view={compactView} onChange={changeView} containerRef={viewSwitchRef} focusRequest={viewFocusRequest} />
+                    <div id="directory-list-view" data-directory-shell ref={setScrollContainer}
+                        className={`min-w-0 p-4 space-y-5 bg-secondary/30 xl:p-0 xl:py-6 ${compactView === 'map' ? 'hidden xl:block' : ''}`}>
                         <VetFilters
                             vets={vets}
                             selectedCity={selectedCity}
@@ -407,13 +435,17 @@ const Home: React.FC = () => {
                         </div>
                     </div>
 
-                <aside data-directory-map aria-label="Practice map" className="hidden xl:block xl:sticky xl:top-4 xl:self-start xl:my-6 h-[calc(100dvh-10rem)] min-h-80 rounded-2xl overflow-hidden border border-primary/10 bg-secondary/10">
+                {compactMapOnly && sortedVets.length === 0 && <p role="status" className="px-4 pt-3 text-sm text-primary">
+                    No practices match these filters. Switch to List to change or clear them.
+                </p>}
+                <aside id="directory-map-view" data-directory-map aria-label="Practice map"
+                    className={`${compactView === 'map' ? 'block' : 'hidden'} mx-4 my-4 xl:block xl:sticky xl:top-4 xl:self-start xl:mx-0 xl:my-6 h-[calc(100dvh-14rem)] min-h-64 xl:h-[calc(100dvh-10rem)] xl:min-h-80 rounded-2xl overflow-hidden border border-primary/10 bg-secondary/10`}>
                     <MapsErrorBoundary fallback={<MapUnavailable />} onError={handleMapsError}>
                     {prerendering ? (
                         <div data-prerender-map className="h-full min-h-80 flex items-center justify-center p-8 text-center text-sm text-primary/80">
                             Browse practices in the list. The interactive map loads on desktop.
                         </div>
-                    ) : !desktopMapVisible ? null : !mapFeaturesEnabled ? (
+                    ) : !mapVisible ? null : !mapFeaturesEnabled ? (
                         <MapLoadingState />
                     ) : mapApiError ? (
                         <MapUnavailable />

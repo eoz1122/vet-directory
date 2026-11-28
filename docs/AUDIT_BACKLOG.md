@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-28T17:45:48+01:00.
+Last status update: 2026-11-28T19:31:53+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -423,6 +423,95 @@ Browser evidence: both the real localhost key rejection and a temporarily blocke
 Remaining gates: authorized successful Maps/Places/camera/marker integration and further evidence about the original one-off cold blank load. The fix contains the reproduced optional-widget failure paths, not arbitrary page/provider-module faults or all global asynchronous exceptions. Do not weaken CSP, expose credentials or broaden key restrictions merely to make a preview pass.
 
 ## Release gates separate from issue closure
+
+### 2026-11-28 release preparation and newly reproduced desktop issues
+
+Preparation is local only. Source checkpoint e86efdd was exported without secrets
+to a disposable directory and passed 848 frontend tests, lint, TypeScript and
+316/316 prerenders with 153 sitemap URLs, including a repeat using Node 22.23.4.
+The exact Node archive was downloaded from nodejs.org and verified against its
+official SHA-256; no global runtime was replaced. Puppeteer's pinned Chrome
+156.0.8078.47 was missing and installed into its normal browser cache. These
+environment prerequisites were not application fixes.
+
+Ali subsequently approved the catalog review/inclusion. Commit 5862957 preserves
+the exact existing blob 7bf308af1795fcba9dcb26f48460243d4909c5bb. Structural review
+finds no added/removed practices and one semantic delta: one pending Apelt site
+confirmation, without changing authoritative evidence, status or date. The new
+regression fails against the prior committed data and passes with the approved
+catalog. Raw line-ending churn is not presented as hundreds of content changes.
+
+Ali then reported live blank scrolling and a missing local desktop map. The live
+site was reproduced at a measured 1280x720 CSS viewport: body/root are 720px tall,
+the outer document is 6227px tall and scrolling over the header reaches y=5507.5
+while the inner listing pane stays at scrollTop=0. Its footer's absolutely
+positioned hidden newsletter labels have no positioned ancestor inside that
+scroll pane. A temporary inspector stylesheet adding position:relative to the
+pane reduced document scrollHeight from 6227 to 720. Removing it restored 6227;
+the test tab was reloaded/closed with no server change. This is a confirmed live
+layout defect, not a new field-CLS or indexing claim. The local newsletter form
+already has relative containment and the approved H8 document-flow layout; add a
+regression and recheck actual document/footer geometry before release.
+
+The user's Chrome reports zoom=1.5 and a 973px CSS viewport, despite a 1460px outer
+window. At that width the local map has display:none because the xl breakpoint
+is 1280px. Do not blame the user or silently change browser zoom. Ali chose a
+List/Map switch rather than a permanently stacked map. The local implementation
+preserves wide split view and uses explicit compact Map activation without
+turning on Places. List drafts/query/page and list offset are retained; marker
+selection does not scroll to a hidden card. View controls are named native
+buttons with pressed state, valid panel relationships, focus rings and 44px
+minimum targets. New focus recovery handles provider reparenting without moving
+focus away from a different active element. Empty/error maps retain List recovery.
+
+Eleven initial switch/hook assertions failed before implementation; a further
+failing regression reproduced keyboard focus falling to body on provider mount.
+Current combined suite passes 861 frontend tests in 132 files, 51 focused
+switch/SDK/map/newsletter cases, lint and TypeScript on Node 22.23.4. A complete
+combined production build, browser checks and one frozen-head delta review follow.
+The supplemental React rule files were not bundled, so the available main skill
+and established application tests guided conditional SDK loading and cleanup.
+
+Native edge verification: a temporary non-root, read-only, network-isolated
+Nginx 1.30.8 container used the unchanged API snippet and exact four rate-zone
+declarations. Official image digest was
+sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3.
+No host ports were published. Both fixture configurations pass native nginx -t.
+All four unavailable endpoints return fixed 503 JSON/no-store; oversized input
+returns 413 JSON; edge throttling returns 429 JSON plus Retry-After:60; synthetic
+upstream 400, 429/Retry-After:7 and 503 JSON remain intact with interception off.
+The fixture adapts only the surrounding HTTP listener and synthetic upstream,
+not the API locations. It does not validate actual VPS TLS/includes, installed
+Nginx version or production ownership. Containers were removed automatically;
+remove temporary fixture sources after the final evidence is recorded.
+
+Fresh read-only public observations: origin/main remains a1f932380ccc45d99f05b37abbab27e10f0faf12;
+live release UUID remains df24bdb2fd834cb29123d7ef881a68bc; /api/health is OK,
+the homepage returns 200 and www redirects 301 to the canonical host. HEAD checks
+for Git/env/API source, JSONL, canonical/derived SQLite, lock and internal CSV
+paths return 404. No private bodies were downloaded, and no actual VPS Git SHA,
+backup or timer status is inferred from those checks. The 214 backend/deployment/
+maintenance tests pass with temporary synthetic data and mocked SMTP. npm audit
+reports zero known vulnerabilities at this check, not a security certification.
+
+These R labels track release work only; they do not renumber the original audit:
+
+| Gate | Current evidence | Remaining action |
+|---|---|---|
+| R1 Catalog inclusion | Approved, semantically reviewed, regression-tested and committed at 5862957 | Include that commit in the final immutable build/review |
+| R2 Blank scroll and compact map access | Live root cause confirmed; local containment already present; new switch and tests pass | Final browser/geometry/keyboard check and preview approval |
+| R3 Healthy Maps/Places integration | Provisional secret-free build reports ApiProjectMapError/NoApiKeys/InvalidKey; compact visibility is a separate issue | Rebuild with normal configuration and verify an authorized healthy origin; do not weaken keys or CSP |
+| R4 Installed edge configuration | Native isolated snippet syntax/error behavior now passes | Operator validates actual root-owned VPS TLS/site/snippet using nginx -t before any reload |
+| R5 Storage and notification operations | 214 local tests; private-index/outbox controls reviewed | Approved backup/restore, budget cutover, permissions, timer/dry-run and designated synthetic delivery check; no historical replay |
+| R6 Live release and rollback attribution | Public UUID, remote SHA and health observed | Confirm actual VPS commit/release/rollback and current timer/kill-switch state through authorized access |
+| R7 Indexing side effects | deploy.sh still unconditionally runs indexnow-submit.js | Explicitly skip that step in the approved rollout or obtain separate indexing approval; do not run deploy.sh unchanged under a no-indexing plan |
+| R8 Deployment authority | Preparation only | Local preview approval and explicit push/deployment approval remain required |
+
+No root-owned configuration, DNS, key restriction, billing, consent policy,
+live service, submission, notification or indexing state was changed. The local
+preview is read-only and deliberately rejects API writes rather than forwarding
+them to the unrelated macOS process on port 5000. No claim that local source
+changes have fixed the current production layout until rollout is verified.
 
 ### Next milestone: prepare one audit release candidate
 

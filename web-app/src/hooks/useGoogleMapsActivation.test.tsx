@@ -46,6 +46,15 @@ describe('useGoogleMapsActivation', () => {
         expect(result.current.desktopMapVisible).toBe(true);
     });
 
+    it('lets a compact Map request activate only the map SDK, not Places', () => {
+        mockMatchMedia(false);
+        const { result } = renderHook(() => useGoogleMapsActivation());
+        act(() => result.current.enableMapView());
+        expect(result.current.mapsEnabled).toBe(true);
+        expect(result.current.placesEnabled).toBe(false);
+        expect(result.current.desktopMapVisible).toBe(false);
+    });
+
     it('uses the same xl breakpoint as the visible map instead of loading a hidden tablet map', () => {
         mockMatchMedia(false);
         renderHook(() => useGoogleMapsActivation());
@@ -68,6 +77,7 @@ describe('useGoogleMapsActivation', () => {
         expect(result.current.mapsEnabled).toBe(false);
         expect(result.current.prerendering).toBe(true);
         act(() => result.current.enableMaps());
+        act(() => result.current.enableMapView());
         expect(result.current.mapsEnabled).toBe(false);
         expect(result.current.placesEnabled).toBe(false);
     });

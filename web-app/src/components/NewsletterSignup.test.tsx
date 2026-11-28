@@ -5,6 +5,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import NewsletterSignup from './NewsletterSignup';
 
 describe('NewsletterSignup', () => {
+    it('contains hidden labels within the form instead of leaking out of a scroll pane', () => {
+        render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
+        const form = screen.getByLabelText('Email address').closest('form')!;
+        expect(form.classList.contains('relative')).toBe(true);
+        expect(form.querySelector('label.sr-only')).toBeTruthy();
+        expect(form.querySelector('label[aria-hidden="true"].absolute')).toBeTruthy();
+    });
     it('does not submit a malformed email domain when native validation is bypassed', () => {
         render(<MemoryRouter><NewsletterSignup /></MemoryRouter>);
         const email = screen.getByLabelText('Email address');

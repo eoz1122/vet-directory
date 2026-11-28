@@ -44,5 +44,10 @@ export function useGoogleMapsActivation() {
         setMapsEnabled(true);
     }, []);
 
-    return { mapsEnabled, placesEnabled, desktopMapVisible, enableMaps, prerendering };
+    const enableMapView = useCallback(() => {
+        if (isPrerendering()) return;
+        setMapsEnabled(true);
+    }, []);
+
+    return { mapsEnabled, placesEnabled, desktopMapVisible, enableMaps, enableMapView, prerendering };
 }
