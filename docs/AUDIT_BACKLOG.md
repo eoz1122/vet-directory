@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-27T15:30:55+01:00.
+Last status update: 2026-11-28T01:46:21+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -30,6 +30,8 @@ M11 runtime `ce2a6905f742f47b698ed1d6a3d4ed1259616bc1` is fixed/previewed locall
 M12 final runtime `07f20fd16f983d6f83dd7c5613e3b00889a47126` passes 823 frontend tests, 35 focused autocomplete cases, lint and TypeScript. Its single independent review of `8f352ee` found one P2 stale-feedback case; the bounded correction is regression-tested, not independently re-reviewed. Local failure-state preview and final production-build evidence are recorded below. Healthy authorized SDK and actual GPS device validation remain distinct gates. No deployment.
 
 M13 final runtime `cef90d448e09a9c595e221ec309eb055b3f5c455` passes 841 frontend tests, 30 focused map/group/algorithm/camera cases, lint, TypeScript and 316/316 prerenders with 153 sitemap URLs. The single independent review of `a75a326` identified one P2 selection-focus gap; its bounded correction is self-verified and regression-tested, not independently re-reviewed. The visible synthetic component preview is distinct from the actual directory, whose localhost Maps integration remains referrer-blocked. No deployment or provider-restriction change.
+
+M14 and the authorized factual About rewrite are fixed/previewed locally at `2a919437d60d3d1d3a5373918d841c70ad8948ab`, with one CLEAN exact-head independent review, all 848 frontend tests, lint, TypeScript and 316/316 prerenders plus 153 sitemap URLs. Controlled delayed-asset lab checks measure the stated About/Quality improvements below, not live-user or Lighthouse scores. No personal biography was added; Ali asked to skip it for now. Nothing deployed.
 
 ## Status rules
 
@@ -138,7 +140,7 @@ All remaining fixes require regression tests before production code, browser che
 | M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Fixed locally; previewed; live SDK gate open | No |
 | M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Fixed locally; previewed; live SDK gate open | No |
 | M13 | Dense/co-located markers overlap | Implemented locally; component preview; live SDK gate open | No |
-| M14 | Large images and unmeasured font swaps increase loading/CLS risk | Open; measurement needed | No |
+| M14 | Large images and unmeasured font swaps increase loading/CLS risk | Fixed locally; measured and previewed | No |
 | M15 | JSONL deduplication scans grow while locks are held | Partial | No |
 
 ### M1: Map, search and paginated list selection disagree
@@ -277,11 +279,28 @@ Safety and rollback: exact-version dependency installation with lifecycle script
 
 ### M14: Large images and unmeasured font swaps increase loading/CLS risk
 
-Files: [About.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/About.tsx>); [QualityPromise.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/QualityPromise.tsx>); [index.html](</Users/aliemreozen/Documents/Vet Directory/web-app/index.html>); [index.css](</Users/aliemreozen/Documents/Vet Directory/web-app/src/index.css>).
+Files: [About.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/About.tsx>); [About regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/About.test.tsx>); [QualityPromise.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/QualityPromise.tsx>); [hero regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/QualityPromise.assets.test.tsx>); [index.html](</Users/aliemreozen/Documents/Vet Directory/web-app/index.html>); [font CSS](</Users/aliemreozen/Documents/Vet Directory/web-app/public/fonts/fonts-v1.css>); [font source/hash manifest](</Users/aliemreozen/Documents/Vet Directory/web-app/public/fonts/sources.json>); [asset regressions](</Users/aliemreozen/Documents/Vet Directory/web-app/src/performanceAssets.test.ts>).
 
-Remaining work: Reserve hero/image geometry, generate appropriately sized compressed responsive assets and lazy-load below-fold images. Measure font metrics/loading before choosing preload, self-hosting or adjusted fallbacks.
+Final runtime `2a919437d60d3d1d3a5373918d841c70ad8948ab` removes the About hero/team imagery from its current requests, keeps the original PNG URLs for backwards compatibility, and serves Quality's remaining hero as responsive 480/768/1024px WebP with explicit dimensions, eager loading, high fetch priority and asynchronous decoding. Its 400px CSS crop stays unchanged. The observed selected hero transfers 107,440 rather than 902,151 bytes; About no longer requests its two eager PNGs totalling 1,309,116 bytes. This is a targeted asset/copy change, not a general image pipeline or a claim that every existing site image was re-encoded.
 
-Closure checks: Use cold-cache mobile/desktop checks and reproducible performance evidence. Original large-PNG sizes were audit-time observations, not current field CLS values. Do not invent a Lighthouse or CrUX score.
+Inter and Work Sans remain the brand families. Same-origin, versioned CSS and unchanged official WOFF2 binaries preserve the original font scripts and weight/style coverage. Two normal Latin preloads total 98,956 bytes; other subsets/styles load as needed. The 13-font source/byte/SHA-256 manifest and both OFL licenses are included. Optional display avoids late metric swaps: very slow cold loads keep readable fallback text for that document; fast/cached fonts use the brand faces. This tradeoff was explained before implementation. No npm dependency, provider restriction, CSP or consent changes. Versioned font/CSS filenames must be bumped when changing bytes for long-lived caches. These are application-brand fonts, not a claim to control fonts inside third-party Maps/advertising widgets.
+
+Ali additionally asked to replace About's AI-like copy and then explicitly chose to skip personal background. The rewritten text explains directory search, evidence sources, limitations, funding and corrections without the unconfirmed dramatic vet visit, sofa-origin story, team biography or purported real-location photo caption. The /about URL, canonical/Open Graph metadata and AboutPage/Organization schema remain coherent. No personal story or medical/legal expertise is invented. Local copy approval remains with Ali.
+
+Measurement: an external-to-workspace loopback-only proxy injects an early PerformanceObserver into test responses, disables the test tab's cache, and applies the same artificial 1,500ms delay to images/fonts. Original Google font assets are proxied through fixed allowlisted font origins for that baseline; brand fonts are local after the change. CLS excludes recent-input shifts and uses the 1s-gap/5s-session maximum. No input/scroll during each load. These are limited browser lab observations on CSS viewports, not field p75, CrUX, Lighthouse, CPU-throttled or physical-device results. About includes the authorized copy/layout simplification, so its comparison is not an isolated image-only experiment. Quality's copy stays unchanged.
+
+| Page | CSS viewport | Baseline CLS | Updated CLS |
+|---|---|---|---|
+| About | 390x844 | 0.213477 | 0 |
+| About | 1440x900 | 0.155050 | 0 |
+| Quality | 390x844 | 0.019593 | 0 |
+| Quality | 1440x900 | 0.012279 | 0 |
+
+The earlier H8 near-footer clamp did not reproduce in the checked current case: page=2/Berlin returns from About at the exact 4,999px offset with 6,002px document height. This is one successful navigation case, not a universal history/CLS guarantee. LCP telemetry is not used for comparative claims because async image presentation may outlast the measurement snapshot.
+
+Verification: seven initial RED failures preceded production changes. All 848 frontend tests in 131 files, ten focused About/hero/font tests, lint and TypeScript pass. One CLEAN independent exact-head review confirms runtime `2a91943`, font hashes/licenses, image dimensions/encoding, metadata, links and the scoped behavior. Final exact-head build completes 316/316 prerenders and 153 sitemap URLs. Browser checks show one H1 and no horizontal overflow for About/Quality at 360/390/768/1440px, vet-costs at 390/1440px and Home at 390px. Blocked-brand-font and blocked-hero tests keep About readable and Quality's 400px layout reservation/alt text available. No real form submission, external conversion or GPS permission was used.
+
+Handoff: normal built previews are http://127.0.0.1:4173/about and http://127.0.0.1:4173/quality-promise, with About visibly selected. The measurement server, generator and raw reports were removed after recording evidence; no probe enters production HTML. Temporary blocking/cache/viewport overrides are cleared. Only current delivery screenshots live outside the workspace. Unchanged backend/operations reuse M4's 177-test checkpoint, not a new run. No push/deployment. Existing live Maps and operational gates remain open; verify static font/image delivery and cache behavior on release. Roll back M14/About to `b124c38` and rebuild, preserving private records and the user-owned catalog.
 
 ### M15: JSONL deduplication scans grow while locks are held
 
@@ -441,7 +460,7 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 1. H1-H3: local implementation complete; release gates remain.
 2. H4-H6: local implementation complete with the stated live-SDK limitation.
 3. H7-H9: local implementation complete and previewed; not deployed.
-4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M11 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. M12 is implemented/tested/previewed locally with its independent review checkpoint and live-SDK limits recorded above. Ali approved M13 option 1; its local implementation, component preview, review checkpoint and live integration limits are recorded above. Continue the original **M14-M15** queue next after preview feedback, starting with image/font loading measurements. Record any approved reprioritization instead of silently starting unrelated work.
+4. M1-M3 are implemented/tested/reviewed locally, with the live Maps/InfoWindow and edge configuration gates above. Ali approved addressing X1's reproduced desktop failure next; that containment is now fixed/tested/reviewed locally with the remaining investigation/integration gates recorded above. M4-M6 are fixed and previewed locally with their review outcomes and rollout limits recorded above. Ali then explicitly prioritized the H8 desktop scrolling refinement; its revised layout, readiness correction and final local preview are recorded above. M7-M11 subsequently received explicit approval and are now fixed/tested/reviewed/previewed locally. M12 is implemented/tested/previewed locally with its independent review checkpoint and live-SDK limits recorded above. Ali approved M13 option 1; its local implementation, component preview, review checkpoint and live integration limits are recorded above. M14 and the separately authorized factual About rewrite are now measured, tested, independently reviewed and previewed locally. Continue original **M15** next after preview feedback, using synthetic temporary records for JSONL benchmarks and preserving durability. Record any approved reprioritization instead of silently starting unrelated work.
 5. Address L1-L4 and explicitly schedule the supplemental A items and X1 investigation. Keep overlap/cross-references instead of deleting findings.
 
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
