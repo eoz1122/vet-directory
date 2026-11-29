@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/german-vet-survival-kit-phrases",
+    "title": "German Vet Survival Kit Phrases",
+    "emoji": "🩺",
+    "category": "Safety",
+    "desc": "Essential medical German for pet owners. From describing symptoms like 'Durchfall' to making emergency appointments.",
+    "topics": ["vet-care", "emergency", "language", "dog", "cat"],
+    "order": 33
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';

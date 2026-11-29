@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/moving-to-germany-with-restricted-dog",
+    "title": "Moving to Germany With a Pit Bull or Restricted Dog",
+    "emoji": "🧭",
+    "category": "Moving",
+    "desc": "Check the federal breed gate before booking, then verify exceptions, origin paperwork, transit, carrier acceptance and destination-state rules.",
+    "topics": ["moving", "travel", "legal", "dog"],
+    "order": 22
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

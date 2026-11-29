@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/cat-registration-germany",
+    "title": "Cat Registration (Tasso & Finds)",
+    "emoji": "🐱",
+    "category": "Safety",
+    "desc": "Germany has no dog tax for cats, but registration is vital. Learn about Tasso e.V., microchipping, and Findefix.",
+    "topics": ["cat", "registration", "safety", "moving"],
+    "order": 27
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-hannover",
+    "title": "Emergency Vet Hannover: TiHo 24-Hour Help",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "TiHo's current 24-hour dog-and-cat service, separate exotic-pet emergency access, triage guidance, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "hannover", "exotic-pets", "dog", "cat"],
+    "order": 9
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

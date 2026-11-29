@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-dresden",
+    "title": "Emergency Vet Dresden: Official Duty Service",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Saxony's official duty number, live practice lookup, current night and weekend coverage, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "dresden", "dog", "cat"],
+    "order": 12
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

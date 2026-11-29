@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/new-pet-checklist-germany",
+    "title": "✅ New Pet: First 30 Days Checklist",
+    "emoji": "✅",
+    "category": "New Pet",
+    "desc": "Everything to register, insure, and organize in the first month with a new dog or cat in Germany, in the right order.",
+    "topics": ["new-pet", "registration", "insurance", "vet-care", "dog", "cat"],
+    "order": 37
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

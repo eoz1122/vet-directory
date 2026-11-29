@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/public-transport-with-dogs-frankfurt",
+    "title": "Public Transport with Dogs: Frankfurt",
+    "emoji": "🚆",
+    "category": "Transport",
+    "desc": "RMV Guide: Navigating the 'muzzle gray zone' and utilizing the free travel rules in Germany's financial hub.",
+    "topics": ["dog", "transport", "legal", "frankfurt"],
+    "order": 32
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { extractBlogRoutes, resolveGuideCatalogPath } from './prerender-readiness.js';
+import { discoverGuides } from './guide-discovery.mjs';
 import {
     extractPageLastModified,
     renderSitemap,
@@ -14,7 +14,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_FILES = resolveSitemapOutputPaths(__dirname);
 const VETS_DATA_PATH = path.resolve(__dirname, '../src/data/vets.json');
 const reviewedAliases = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/listingAliases.json'), 'utf8'));
-const BLOG_FILE_PATH = resolveGuideCatalogPath(__dirname);
+const PAGES_DIRECTORY = path.resolve(__dirname, '../src/pages');
 const DIST_DIRECTORY = path.resolve(__dirname, '../dist');
 
 // Helper to sanitize slugs.
@@ -44,12 +44,7 @@ const staticRoutes = [
 
 function getBlogRoutes() {
     try {
-        if (!fs.existsSync(BLOG_FILE_PATH)) {
-            console.warn(`Blog file not found at ${BLOG_FILE_PATH}`);
-            return [];
-        }
-        const content = fs.readFileSync(BLOG_FILE_PATH, 'utf-8');
-        const routes = extractBlogRoutes(content).map((route) => {
+        const routes = discoverGuides(PAGES_DIRECTORY).map(({ metadata: { url: route } }) => {
             const prerenderedPath = path.join(DIST_DIRECTORY, route, 'index.html');
             if (!fs.existsSync(prerenderedPath)) {
                 throw new Error(`Prerendered guide is missing: ${prerenderedPath}`);

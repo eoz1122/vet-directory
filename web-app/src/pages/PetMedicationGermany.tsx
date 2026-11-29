@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/pet-medication-germany-guide",
+    "title": "💊 Pet Medication Guide",
+    "emoji": "💊",
+    "category": "Health",
+    "desc": "Where to buy, how prescriptions work, and why you can't have antibiotics shipped. Comparing vet prices vs. online pharmacies like Medpets.",
+    "topics": ["health", "vet-care", "costs", "dog", "cat"],
+    "order": 45
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/best-cat-food-germany",
+    "title": "🐈 Best Cat Food in Germany",
+    "emoji": "🐈",
+    "category": "Health",
+    "desc": "How to compare complete foods, wet and dry formats, taurine needs, kitten nutrition and manufacturer quality checks.",
+    "topics": ["cat", "nutrition", "health", "products"],
+    "order": 47
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';

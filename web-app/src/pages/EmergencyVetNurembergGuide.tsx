@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-nuremberg",
+    "title": "Emergency Vet Nuremberg: 24/7 Critical Care",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Tierklinik Nürnberg Hafen's 24/7 pathway for life-threatening cases, address, call limits, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "nuremberg", "dog", "cat"],
+    "order": 13
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

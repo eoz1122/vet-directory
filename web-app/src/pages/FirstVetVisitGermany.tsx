@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/first-vet-visit-germany",
+    "title": "🩺 First Vet Visit in Germany",
+    "emoji": "🩺",
+    "category": "Vet Care",
+    "desc": "What to bring, what to ask, how GOT billing and invoices work, and when pet-passport rules matter.",
+    "topics": ["vet-care", "new-pet", "costs", "language", "dog", "cat"],
+    "order": 49
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';

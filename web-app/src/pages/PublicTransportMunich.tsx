@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/public-transport-with-dogs-munich",
+    "title": "Dogs on Munich Public Transport",
+    "emoji": "🥨",
+    "category": "Transport",
+    "desc": "Current MVV rules for dog tickets, leads, muzzles, Deutschlandticket travel and the MVV FLEX exception.",
+    "topics": ["dog", "transport", "legal", "munich"],
+    "order": 28
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

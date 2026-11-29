@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/pet-friendly-apartments-germany",
+    "title": "Pet-Friendly Apartments in Berlin",
+    "emoji": "🏠",
+    "category": "Living",
+    "desc": "Official Berlin listings, WBS guidance, search steps, landlord consent, lease checks and a practical pet resume.",
+    "topics": ["living", "housing", "legal", "berlin", "dog", "cat"],
+    "order": 24
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';

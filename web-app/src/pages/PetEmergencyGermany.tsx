@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/pet-emergency-germany",
+    "title": "Emergency Vet Germany: Night & Weekend Help",
+    "emoji": "🚑",
+    "category": "Emergency",
+    "desc": "Find local night and weekend veterinary services, official warning signs, call-ahead steps, and the federal GOT emergency-fee rules.",
+    "topics": ["emergency", "vet-care", "costs", "dog", "cat"],
+    "order": 1
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

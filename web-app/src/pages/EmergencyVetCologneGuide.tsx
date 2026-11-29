@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-cologne",
+    "title": "Emergency Vet Cologne: Official Numbers and 24/7 Help",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Official Cologne duty line, two current 24/7 clinics, call-ahead steps, warning signs, English phrases and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "cologne", "dog", "cat"],
+    "order": 5
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

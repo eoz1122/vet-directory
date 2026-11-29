@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-bonn",
+    "title": "Emergency Vet Bonn: Official Duty Rota and Hours",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Bonn's current member-practice rota, exact duty hours, eligibility limits, Cologne 24-hour fallback, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "bonn", "cologne", "dog", "cat"],
+    "order": 15
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/english-speaking-vet-hamburg",
+    "title": "English-Speaking Vets in Hamburg: How to Find and Book",
+    "emoji": "🩺",
+    "category": "Vet Care",
+    "desc": "Compare current Hamburg listings, confirm English and new-patient availability, and keep the official veterinary emergency number ready.",
+    "topics": ["vet-care", "emergency", "hamburg", "dog", "cat"],
+    "order": 20
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 

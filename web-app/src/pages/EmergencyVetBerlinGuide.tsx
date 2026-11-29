@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-berlin",
+    "title": "24-Hour Emergency Vets in Berlin",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Five clinics from the current Berlin Veterinary Chamber list, verified phone numbers, warning signs, GOT fees, and English call phrases.",
+    "topics": ["emergency", "vet-care", "costs", "berlin", "dog", "cat"],
+    "order": 2
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

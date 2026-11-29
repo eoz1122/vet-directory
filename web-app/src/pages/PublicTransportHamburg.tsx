@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/public-transport-with-dogs-hamburg",
+    "title": "Public Transport with Dogs: Hamburg",
+    "emoji": "🚢",
+    "category": "Transport",
+    "desc": "HVV Guide: Why dogs travel free, taking the harbor ferries, and the relaxed leash policies of the North.",
+    "topics": ["dog", "transport", "legal", "hamburg"],
+    "order": 31
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

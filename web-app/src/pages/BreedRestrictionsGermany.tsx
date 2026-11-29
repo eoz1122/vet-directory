@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/breed-restrictions-germany",
+    "title": "Are Pit Bulls Banned in Germany? Breed Rules",
+    "emoji": "⚠️",
+    "category": "Bureaucracy",
+    "desc": "Check the federal import ban, its limited exceptions, and verified Berlin, Hamburg and Bavaria keeping rules before travelling.",
+    "topics": ["dog", "legal", "moving", "travel", "insurance"],
+    "order": 50
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

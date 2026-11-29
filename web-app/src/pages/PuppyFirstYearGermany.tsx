@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/puppy-first-year-germany",
+    "title": "🐶 Puppy's First Year in Germany",
+    "emoji": "🐶",
+    "category": "New Pet",
+    "desc": "Month-by-month timeline and a realistic 1,500-3,000 EUR budget: registrations, vaccinations, dog school, and the deadlines that matter.",
+    "topics": ["new-pet", "dog", "registration", "health", "costs"],
+    "order": 36
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';

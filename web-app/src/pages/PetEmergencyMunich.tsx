@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-munich",
+    "title": "24-Hour Emergency Vet Munich: LMU Guide",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Official LMU dog-and-cat emergency access, current service limits, location, phone guidance and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "munich", "dog", "cat"],
+    "order": 3
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';

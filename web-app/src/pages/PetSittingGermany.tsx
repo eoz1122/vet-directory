@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/pet-sitting-germany",
+    "title": "Pet Sitting in Germany (2026)",
+    "emoji": "🏡",
+    "category": "Living",
+    "desc": "Finding a safe home for your little friends. Comparing platforms like Pawshake vs. Pensions vs. Community Swaps.",
+    "topics": ["living", "travel", "dog", "cat"],
+    "order": 18
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';

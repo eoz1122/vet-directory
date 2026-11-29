@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/eu-pet-passport-germany",
+    "title": "The EU Pet Passport Guide",
+    "emoji": "🛂",
+    "category": "Bureaucracy",
+    "desc": "Why you need one, how to get it, and how much it costs. The golden ticket for travel within Europe.",
+    "topics": ["moving", "travel", "legal", "vet-care", "dog", "cat"],
+    "order": 25
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

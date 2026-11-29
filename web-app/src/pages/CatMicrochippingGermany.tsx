@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/cat-microchipping-germany",
+    "title": "Cat Microchipping in Germany 2026",
+    "emoji": "🐱",
+    "category": "Bureaucracy",
+    "desc": "Germany is tightening cat microchipping and registration rules. Here is what expat cat owners need to know, and what you must do before it affects you.",
+    "topics": ["cat", "registration", "safety", "moving", "legal"],
+    "order": 53
+}
+*/
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';

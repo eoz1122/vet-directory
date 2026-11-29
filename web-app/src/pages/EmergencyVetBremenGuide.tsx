@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-bremen",
+    "title": "Emergency Vet Bremen: Official Duty Number & Hours",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Bremen's official duty number and hours, mandatory call-ahead process, chamber-listed fallback clinics, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "bremen", "dog", "cat"],
+    "order": 10
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

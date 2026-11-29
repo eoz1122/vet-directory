@@ -1,6 +1,22 @@
 # Authoring a blog or guide article
 
-Register the canonical URL in `guideCatalog.ts` and `routes.tsx`. Use `ArticleLayout` for the reading column, masthead and sources rail. The layout automatically adds “More guides for expats” after the article body and selects up to four recommendations from the catalogue using the current route. Use `ArticleHeader` for the title and review information and `TableOfContents` for longer articles.
+Create one TSX file in `src/pages/` named, for example, `MyArticle.guide.tsx`. Start the file with a JSON listing block like this, then export the article component as its default export.
+
+```tsx
+/* @guide
+{
+    "url": "/guides/my-article",
+    "title": "My article",
+    "desc": "A short description for the Guides page.",
+    "category": "New Pet",
+    "topics": ["adoption", "dog"]
+}
+*/
+```
+
+Choose a category from `guideSections.json` and a unique canonical URL under `/blog/` or `/guides/`. Use that same URL in the page’s canonical tag and include the article’s real `dateModified` in its structured data for the sitemap. The development server and build discover the file. Its listing, route, related-guide eligibility, static page and sitemap entry follow automatically. New articles follow the existing editorial picks within their topic in URL order. An optional positive integer `order` sets an editorial position.
+
+Use `ArticleLayout` for the reading column, masthead and sources rail. The layout automatically adds “More guides for expats” after the article body and selects up to four recommendations from the catalogue using the current route. Use `ArticleHeader` for the title and review information and `TableOfContents` for longer articles.
 
 Write headings, paragraphs and real lists in document order. Give a new subject a new paragraph. Most sections only need a heading and text. For sections that need more structure, use the classes in `src/components/guide-patterns.css`.
 

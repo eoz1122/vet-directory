@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import {
     assertPrerenderComplete,
     canonicalForRoute,
-    extractBlogRoutes,
     isRouteMetadataReady,
     isRouteContentReady,
     markPrerenderRouteMetadata,
@@ -12,7 +11,6 @@ import {
     renderPrerenderRoutes,
     resolvePrerenderConcurrency,
     resolvePrerenderDistDir,
-    resolveGuideCatalogPath,
     resolveStaticRequestPath,
     shouldKeepModulePreload,
 } from './prerender-readiness.js';
@@ -168,12 +166,6 @@ describe('prerender readiness', () => {
         );
     });
 
-    it('uses the shared guide catalogue as the build route source', () => {
-        expect(resolveGuideCatalogPath('/project/scripts')).toBe(
-            '/project/src/content/guideCatalog.ts',
-        );
-    });
-
     it('uses the immutable SPA shell for routes that are not rendered yet', () => {
         const existingPaths = new Set([
             '/project/dist/assets/app.js',
@@ -196,20 +188,6 @@ describe('prerender readiness', () => {
         expect(resolveStaticRequestPath('/project/dist', '/../secret.txt', exists)).toBeNull();
         expect(resolveStaticRequestPath('/project/dist', '/%2e%2e/secret.txt', exists)).toBeNull();
         expect(resolveStaticRequestPath('/project/dist', '/%E0%A4%A', exists)).toBeNull();
-    });
-
-    it('extracts internal guide routes without treating schema URLs as routes', () => {
-        const source = `
-            const blogPosts = [
-                { url: '/blog/one' },
-                { url: "/guides/two" },
-            ];
-            const blogSchema = {
-                url: 'https://englishspeakinggermany.online/blog',
-            };
-        `;
-
-        expect(extractBlogRoutes(source)).toEqual(['/blog/one', '/guides/two']);
     });
 
     it('does not preload interactive map chunks before they are requested', () => {

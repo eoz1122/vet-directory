@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-frankfurt",
+    "title": "Emergency Vet Frankfurt Guide",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Emergency contacts, clinic details, call-ahead guidance, and what to expect from out-of-hours veterinary care in Frankfurt.",
+    "topics": ["emergency", "vet-care", "costs", "frankfurt", "dog", "cat"],
+    "order": 4
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-duesseldorf",
+    "title": "Emergency Vet Düsseldorf: 24/7 Clinic Help",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "A current 24/7 Düsseldorf clinic, the chamber's hotline status, warning signs, English phrases and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "düsseldorf", "duesseldorf", "dog", "cat"],
+    "order": 7
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

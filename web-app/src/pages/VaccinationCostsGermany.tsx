@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/pet-vaccination-costs-germany",
+    "title": "💉 Vaccination Schedule & Costs",
+    "emoji": "💉",
+    "category": "Health",
+    "desc": "The StIKo Vet puppy and kitten schedules, why rabies is now a travel vaccine, and what every jab costs under the GOT.",
+    "topics": ["health", "vet-care", "costs", "travel", "dog", "cat"],
+    "order": 40
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

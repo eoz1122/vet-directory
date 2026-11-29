@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import { guideCataloguePlugin } from './scripts/guide-catalogue-plugin'
 
 const cspReportOnly = [
   "default-src 'self'",
@@ -50,7 +51,7 @@ export default defineConfig({
     //   }
     // }
   },
-  plugins: [react()],
+  plugins: [guideCataloguePlugin(), react()],
   // Optimize dependencies
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'fast-deep-equal'],

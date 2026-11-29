@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/german-dog-etiquette-rules",
+    "title": "German Dog Etiquette and Useful Phrases",
+    "emoji": "🐕",
+    "category": "Living",
+    "desc": "How to greet dogs politely, read local leash signs, compare Berlin, Hamburg and Lower Saxony rules, and ask before entering venues.",
+    "topics": ["dog", "living", "legal", "language"],
+    "order": 44
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

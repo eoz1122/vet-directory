@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/public-transport-with-dogs-berlin",
+    "title": "Public Transport with Dogs: Berlin",
+    "emoji": "🚇",
+    "category": "Transport",
+    "desc": "The BVG survival guide. Ticket rules, muzzles, and safety tips for taking your dog on the U-Bahn and S-Bahn in the capital.",
+    "topics": ["dog", "transport", "legal", "berlin"],
+    "order": 30
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';

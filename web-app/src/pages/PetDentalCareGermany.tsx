@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/pet-dental-care-germany",
+    "title": "🦷 Dog & Cat Dental Care Costs",
+    "emoji": "🦷",
+    "category": "Health",
+    "desc": "Verified GOT fees for scaling, extractions and anaesthesia, two worked invoice examples, FORL in cats, and the insurance clauses to check.",
+    "topics": ["health", "vet-care", "costs", "insurance", "dog", "cat"],
+    "order": 41
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

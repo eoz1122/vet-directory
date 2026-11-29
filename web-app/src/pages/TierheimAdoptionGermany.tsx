@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/adopting-pet-tierheim-germany",
+    "title": "🏠 Adopting from a Tierheim",
+    "emoji": "🏠",
+    "category": "New Pet",
+    "desc": "The Schutzgebühr, the interview and home check, documents expats need, and what happens after you adopt from a German shelter.",
+    "topics": ["new-pet", "adoption", "costs", "dog", "cat"],
+    "order": 35
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

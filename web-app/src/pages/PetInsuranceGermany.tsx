@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/pet-insurance-germany",
+    "title": "Pet Insurance in Germany: Dog & Cat Guide",
+    "emoji": "💰",
+    "category": "Bureaucracy",
+    "desc": "Compare dog liability, cat and dog health cover, surgery policies, exclusions, GOT reimbursement and policy limits.",
+    "topics": ["insurance", "costs", "health", "dog", "cat"],
+    "order": 42
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

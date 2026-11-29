@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/english-speaking-vet-access-germany",
+    "title": "📊 Mapping English-Speaking Vets in Germany",
+    "emoji": "📊",
+    "category": "Report",
+    "desc": "A coverage snapshot of our directory: 240+ practices mapped across 38 cities, where coverage is strongest, and the cities we are still expanding into.",
+    "topics": ["vet-care", "directory", "data", "dog", "cat"],
+    "order": 48
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

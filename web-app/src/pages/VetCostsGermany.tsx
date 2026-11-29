@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/vet-costs-germany",
+    "title": "💶 Vet Costs in Germany: GOT Fees Explained",
+    "emoji": "💶",
+    "category": "Bureaucracy",
+    "desc": "Understand GOT base fees, ordinary 1x-3x rates, emergency 2x-4x billing, invoice items, VAT and estimates.",
+    "topics": ["vet-care", "costs", "insurance", "dog", "cat"],
+    "order": 38
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/dog-liability-insurance-germany",
+    "title": "Dog Liability Insurance in Germany",
+    "emoji": "🛡️",
+    "category": "Bureaucracy",
+    "desc": "Check where Hundehaftpflicht is mandatory, what it covers, and which policy terms matter.",
+    "topics": ["insurance", "dog", "legal", "registration", "costs"],
+    "order": 43
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 

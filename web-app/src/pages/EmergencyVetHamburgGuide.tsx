@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/emergency-vet-hamburg-english",
+    "title": "24-Hour Emergency Vet Hamburg: What to Call",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Use Hamburg’s rotating veterinary duty service, current call number, published hours, warning signs, and GOT fee rules.",
+    "topics": ["emergency", "vet-care", "costs", "hamburg", "dog", "cat"],
+    "order": 55
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';

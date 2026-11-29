@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/english-speaking-vet-berlin",
+    "title": "English-Speaking Vets in Berlin: How to Find and Book",
+    "emoji": "🩺",
+    "category": "Vet Care",
+    "desc": "Use current Berlin listings, evidence labels, booking questions and the official veterinary emergency number when you need care in English.",
+    "topics": ["vet-care", "emergency", "berlin", "dog", "cat"],
+    "order": 19
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 

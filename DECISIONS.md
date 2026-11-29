@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-29T22:26:20+01:00 - Discover guides from their article files
+
+Article metadata lives with the page component. The router, Guides index, related recommendations, prerenderer and sitemap use the same discovered articles. Existing ranks preserve the editorial order. Page modules load on navigation. Scope is the local design branch.
+
 ## 2026-11-29T22:11:24+01:00 - Article layout owns related guide recommendations
 
 Every catalogue article gets the shared recommendation list after its body. The layout uses the router pathname for the existing topic-based selection, including during prerendering and client navigation. The catalogue test checks that each article has exactly one list and excludes itself. This change applies to the local design branch.

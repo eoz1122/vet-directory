@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/best-dog-food-germany",
+    "title": "🐕 Best Dog Food in Germany",
+    "emoji": "🐕",
+    "category": "Health",
+    "desc": "How to compare complete foods, German label terms, dry and wet formats, raw-diet risks and manufacturer quality checks.",
+    "topics": ["dog", "nutrition", "health", "products"],
+    "order": 46
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

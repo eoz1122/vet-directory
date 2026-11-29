@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-muenster",
+    "title": "Emergency Vet Münster: Official 2026 Duty Rota",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "The chamber's current 2026 calendar, participating-practice lookup, 08:00 handover, call-ahead steps, transport rules and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "münster", "muenster", "dog", "cat"],
+    "order": 16
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/moving-to-germany-with-pet",
+    "title": "Moving to Germany With a Dog or Cat",
+    "emoji": "🐕",
+    "category": "Moving",
+    "desc": "Choose the correct EU or non-EU route, then check microchip, rabies, certificate, owner-travel and breed requirements.",
+    "topics": ["moving", "travel", "legal", "dog", "cat"],
+    "order": 21
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-mainz",
+    "title": "Emergency Vet Mainz: Live Daily Rota and 24/7 Fallback",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Mainz's city-linked daily rota, call-ahead workflow, Tierklinik Hofheim fallback instructions, live capacity, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "mainz", "hofheim", "dog", "cat"],
+    "order": 17
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

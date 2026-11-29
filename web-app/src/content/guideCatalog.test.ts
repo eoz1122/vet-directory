@@ -105,3 +105,12 @@ describe('guide catalogue', () => {
         ]));
     });
 });
+
+it('keeps article summaries out of the route registry and page loaders out of listing data', async () => {
+    const { ARTICLE_ROUTES } = await import('virtual:guide-routes');
+    expect(ARTICLE_ROUTES.map(route => route.path)).toEqual(GUIDE_CATALOG.map(guide => guide.url));
+    for (const route of ARTICLE_ROUTES) {
+        expect(Object.keys(route).sort()).toEqual(['loadPage', 'path']);
+    }
+    expect(GUIDE_CATALOG.every(guide => !('loadPage' in guide))).toBe(true);
+});

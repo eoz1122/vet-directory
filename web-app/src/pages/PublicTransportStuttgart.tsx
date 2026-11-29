@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/public-transport-with-dogs-stuttgart",
+    "title": "Public Transport with Dogs: Stuttgart",
+    "emoji": "🏎️",
+    "category": "Transport",
+    "desc": "VVS 2026 Guide: The 'Children's Ticket' rule, local Deutschlandticket bonuses, and the Zacke.",
+    "topics": ["dog", "transport", "legal", "stuttgart"],
+    "order": 29
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

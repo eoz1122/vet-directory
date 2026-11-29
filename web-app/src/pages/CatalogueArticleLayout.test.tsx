@@ -7,6 +7,8 @@ import { appRoutes } from '../routes';
 
 describe('catalogue article layout', () => {
     it('includes each canonical blog and guide route in the catalogue checked by the browser', () => {
+        const paths = appRoutes.map(route => route.path);
+        expect(new Set(paths).size).toBe(paths.length);
         const urls = GUIDE_CATALOG.map(guide => guide.url);
         for (const route of appRoutes) {
             if (/^\/(blog|guides)\//.test(route.path) && route.element.type !== Navigate) {

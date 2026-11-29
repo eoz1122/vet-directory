@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/pet-gps-tracker-germany",
+    "title": "📡 GPS Trackers for Pets in Germany",
+    "emoji": "📡",
+    "category": "Safety",
+    "desc": "Tractive vs Kippy vs AirTag: real subscription costs, what works for outdoor cats, and the breakaway-collar safety rules nobody mentions.",
+    "topics": ["safety", "products", "dog", "cat"],
+    "order": 34
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

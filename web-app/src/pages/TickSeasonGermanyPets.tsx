@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/tick-season-germany-pets",
+    "title": "Tick Season in Germany: Dog & Cat Safety",
+    "emoji": "🦟",
+    "category": "Health",
+    "desc": "When ticks are active, how to check and remove them safely, species-specific prevention and urgent warning signs.",
+    "topics": ["health", "safety", "vet-care", "dog", "cat"],
+    "order": 54
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { discoverGuides } from '../scripts/guide-discovery.mjs';
 
 const sourceRoot = path.resolve(process.cwd(), 'src');
 const publicRoot = path.resolve(process.cwd(), 'public');
@@ -35,9 +36,14 @@ function importsFrom(file: string): string[] {
     for (const pattern of patterns) {
         for (const match of source.matchAll(pattern)) specifiers.add(match[1]);
     }
-    return [...specifiers]
+    const files = [...specifiers]
         .map((specifier) => resolveLocalImport(file, specifier))
         .filter((resolved): resolved is string => resolved !== null);
+    if (specifiers.has('virtual:guide-routes')) {
+        const directory = path.join(sourceRoot, 'pages');
+        files.push(...discoverGuides(directory).map(({ file }) => path.join(directory, file)));
+    }
+    return files;
 }
 
 function reachableFrom(entryFile: string): Set<string> {

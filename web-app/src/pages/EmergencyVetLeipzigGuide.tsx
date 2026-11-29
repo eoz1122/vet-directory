@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-leipzig",
+    "title": "Emergency Vet Leipzig: Night & Weekend Help",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Current night and weekend care, Leipzig University's critical-patient service, the local duty ring, bird and reptile access, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "leipzig", "exotic-pets", "dog", "cat"],
+    "order": 11
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

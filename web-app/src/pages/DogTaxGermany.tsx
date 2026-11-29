@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/hundesteuer-dog-tax-germany",
+    "title": "Hundesteuer (Dog Tax) 101",
+    "emoji": "💶",
+    "category": "Bureaucracy",
+    "desc": "Everything you need to know about German Dog Tax. Costs by city, how to register, and who is exempt.",
+    "topics": ["dog", "legal", "registration", "costs"],
+    "order": 26
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';

@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/public-transport-with-dogs-cologne",
+    "title": "Dogs on Cologne Public Transport",
+    "emoji": "🚋",
+    "category": "Transport",
+    "desc": "Dogs travel free on KVB and VRS services. Check short-leash, muzzle, seat, carrier and assistance-dog rules.",
+    "topics": ["dog", "transport", "legal", "cologne"],
+    "order": 51
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

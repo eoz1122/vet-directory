@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/best-dog-parks-berlin",
+    "title": "Best Dog Parks in Berlin: Off-Leash Guide",
+    "emoji": "🌳",
+    "category": "City Living",
+    "desc": "The definitive guide to off-leash dog areas in Berlin. Hundeauslaufgebiete by neighbourhood, leash rules, and more.",
+    "topics": ["dog", "living", "berlin", "legal"],
+    "order": 52
+}
+*/
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';

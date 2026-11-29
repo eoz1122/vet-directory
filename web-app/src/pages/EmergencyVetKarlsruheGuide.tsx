@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-karlsruhe",
+    "title": "Emergency Vet Karlsruhe: Official 24-Hour Duty Line",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Karlsruhe's official 24-hour duty number, rotating-practice instructions, Durlach centre hours, warning signs and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "karlsruhe", "dog", "cat"],
+    "order": 14
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 

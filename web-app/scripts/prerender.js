@@ -9,12 +9,12 @@
  */
 
 import fs from 'fs';
+import { discoverGuides } from './guide-discovery.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
     assertPrerenderComplete,
     canonicalForRoute,
-    extractBlogRoutes,
     enablePrerenderMode,
     isDirectorySnapshotReady,
     isRouteMetadataReady,
@@ -22,7 +22,6 @@ import {
     markPrerenderRouteMetadata,
     PRERENDER_FALLBACK_SELECTOR,
     renderPrerenderRoutes,
-    resolveGuideCatalogPath,
     resolvePrerenderConcurrency,
     resolvePrerenderDistDir,
     resolveStaticRequestPath,
@@ -33,7 +32,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = resolvePrerenderDistDir(__dirname, process.env.PRERENDER_DIST_DIR);
 const VETS_DATA_PATH = path.resolve(__dirname, '../src/data/vets.json');
 const reviewedAliases = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/listingAliases.json'), 'utf8'));
-const BLOG_FILE_PATH = resolveGuideCatalogPath(__dirname);
+const PAGES_DIRECTORY = path.resolve(__dirname, '../src/pages');
 
 // Port for the local preview server
 const PREVIEW_PORT = 4174;
@@ -71,16 +70,7 @@ function getStaticRoutes() {
 }
 
 function getBlogRoutes() {
-    try {
-        if (!fs.existsSync(BLOG_FILE_PATH)) return [];
-        const content = fs.readFileSync(BLOG_FILE_PATH, 'utf-8');
-        const routes = extractBlogRoutes(content);
-        console.log(`  📝 Found ${routes.length} blog routes`);
-        return routes;
-    } catch (e) {
-        console.error('Error parsing blog routes:', e);
-        return [];
-    }
+    return discoverGuides(PAGES_DIRECTORY).map(({ metadata }) => metadata.url);
 }
 
 function getVetRoutes() {

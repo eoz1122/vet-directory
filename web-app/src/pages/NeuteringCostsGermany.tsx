@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/blog/neutering-cost-germany",
+    "title": "✂️ Neutering & Spaying Costs",
+    "emoji": "✂️",
+    "category": "Health",
+    "desc": "Realistic Kastration prices for cats and dogs, what quotes include, mandatory neutering rules for outdoor cats, and how to compare estimates.",
+    "topics": ["health", "vet-care", "costs", "dog", "cat"],
+    "order": 39
+}
+*/
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';

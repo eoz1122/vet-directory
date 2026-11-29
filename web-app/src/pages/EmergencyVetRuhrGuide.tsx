@@ -1,3 +1,14 @@
+/* @guide
+{
+    "url": "/guides/emergency-vets-ruhr",
+    "title": "Emergency Vet Essen & Ruhr Area: 24/7 Help",
+    "emoji": "🏥",
+    "category": "Emergency",
+    "desc": "Official Essen duty line, a verified 24-hour clinic, Dortmund's current duty schedule, warning signs, English phrases and GOT fees.",
+    "topics": ["emergency", "vet-care", "costs", "essen", "dortmund", "ruhr", "dog", "cat"],
+    "order": 6
+}
+*/
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 
