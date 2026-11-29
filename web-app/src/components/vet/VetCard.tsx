@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
-import { formatVerifiedLabel, isVetVerified } from '../../utils/verifiedLabel';
+import { DIRECTORY_LAST_CHECKED_YEAR, isVetVerified } from '../../utils/verifiedLabel';
 import { ConfirmEnglish } from './ConfirmEnglish';
 import { PracticeFocus } from './PracticeFocus';
 import ReportIssueLink from './ReportIssueLink';
@@ -254,7 +254,7 @@ export const VetCard: React.FC<VetCardProps> = ({
             <div className="mt-3 flex justify-between items-center gap-3 pt-2 border-t border-primary/10">
                 <span className="text-[10px] text-gray-600">
                     {isVetVerified(vet)
-                        ? `Evidence checked: ${formatVerifiedLabel(vet.verification?.last_scanned)}`
+                        ? `Last checked: ${DIRECTORY_LAST_CHECKED_YEAR}`
                         : 'English availability: confirm when booking'}
                 </span>
                 {onReportIssue ? (

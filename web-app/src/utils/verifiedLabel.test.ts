@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { Vet } from '../types/vet';
 import {
-    formatVerifiedLabel,
+    DIRECTORY_LAST_CHECKED_YEAR,
     getVerificationPresentation,
     isVetVerified,
 } from './verifiedLabel';
@@ -26,27 +26,9 @@ const makeVet = (
     community_status: communityStatus,
 });
 
-describe('formatVerifiedLabel', () => {
-    const NOW = new Date('2026-07-17');
-
-    it('shows month + year for recent verifications (under 6 months)', () => {
-        expect(formatVerifiedLabel('2026-07-03', NOW)).toBe('Jul 2026');
-        expect(formatVerifiedLabel('2026-03-15', NOW)).toBe('Mar 2026');
-    });
-
-    it('keeps the recorded year when older than 6 months', () => {
-        expect(formatVerifiedLabel('2025-12-26', NOW)).toBe('2025');
-        expect(formatVerifiedLabel('2025-01-01', NOW)).toBe('2025');
-    });
-
-    it.each([undefined, '', 'garbage', '2026-02-30', '2026-13-01', '2026-07-18', '2099-01-01'])(
-        'uses the owner-confirmed 2026 check year for an unusable date: %s', (value) => {
-            expect(formatVerifiedLabel(value, NOW)).toBe('2026');
-        },
-    );
-
-    it('does not advance the fallback year as the calendar changes', () => {
-        expect(formatVerifiedLabel(undefined, new Date('2028-01-01'))).toBe('2026');
+describe('directory check year', () => {
+    it('records the owner-confirmed 2026 review independently of source scan dates', () => {
+        expect(DIRECTORY_LAST_CHECKED_YEAR).toBe('2026');
     });
 });
 
