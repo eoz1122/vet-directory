@@ -96,7 +96,7 @@ export default function PetEmergencyGermany() {
                         </div>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <div className="bg-red-50 border border-red-200 p-6 rounded-2xl my-8 not-prose">
+                            <div className="guide-urgent my-8 not-prose">
                                 <p className="font-bold text-red-900 text-lg mb-2">
                                     If your pet may be in danger, call a veterinary practice or local duty service now.
                                 </p>
@@ -145,7 +145,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-berlin"
                                     aria-label="Berlin emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Berlin emergency vet guide</span>
                                     <span className="text-sm text-primary/70">Verified chamber-listed 24-hour providers and phone numbers.</span>
@@ -153,7 +153,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/blog/emergency-vet-hamburg-english"
                                     aria-label="Hamburg emergency duty guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Hamburg emergency duty guide</span>
                                     <span className="text-sm text-primary/70">Current duty-service workflow, hours, and central phone number.</span>
@@ -161,7 +161,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-cologne"
                                     aria-label="Cologne emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Cologne emergency vet guide</span>
                                     <span className="text-sm text-primary/70">Official duty line, two current 24/7 clinics, and GOT fees.</span>
@@ -169,7 +169,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-ruhr"
                                     aria-label="Ruhr emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Ruhr emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -179,7 +179,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-duesseldorf"
                                     aria-label="Düsseldorf emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Düsseldorf emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -189,7 +189,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-stuttgart"
                                     aria-label="Stuttgart emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Stuttgart emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -199,7 +199,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-munich"
                                     aria-label="Munich emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Munich emergency vet guide</span>
                                     <span className="text-sm text-primary/70">LMU&apos;s 24-hour dog-and-cat route, service limits, phone and arrival guidance.</span>
@@ -207,7 +207,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-hannover"
                                     aria-label="Hannover emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Hannover emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -217,7 +217,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-bremen"
                                     aria-label="Bremen emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Bremen emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -227,7 +227,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-leipzig"
                                     aria-label="Leipzig emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Leipzig emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -237,7 +237,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-dresden"
                                     aria-label="Dresden emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Dresden emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -247,7 +247,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-nuremberg"
                                     aria-label="Nuremberg emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Nuremberg emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -257,7 +257,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-karlsruhe"
                                     aria-label="Karlsruhe emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Karlsruhe emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -267,7 +267,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-bonn"
                                     aria-label="Bonn emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Bonn emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -277,7 +277,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-muenster"
                                     aria-label="Münster emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Münster emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -287,7 +287,7 @@ export default function PetEmergencyGermany() {
                                 <Link
                                     to="/guides/emergency-vets-mainz"
                                     aria-label="Mainz emergency vet guide"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Mainz emergency vet guide</span>
                                     <span className="text-sm text-primary/70">
@@ -299,7 +299,7 @@ export default function PetEmergencyGermany() {
                                     aria-label="German state veterinary chambers"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">German state veterinary chambers</span>
                                     <span className="text-sm text-primary/70">Official list covering every German chamber region.</span>
@@ -309,7 +309,7 @@ export default function PetEmergencyGermany() {
                                     aria-label="Official German veterinary emergency guide"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="block min-h-11 p-5 bg-white border border-primary/10 rounded-2xl hover:border-accent transition-colors"
+                                    className="guide-resource block min-h-11 transition-colors"
                                 >
                                     <span className="font-bold text-primary block mb-1">Official German veterinary emergency guide</span>
                                     <span className="text-sm text-primary/70">Warning signs, safe transport, and how emergency services work.</span>
@@ -323,7 +323,7 @@ export default function PetEmergencyGermany() {
                                 The German Federal Chamber of Veterinarians lists the following examples as signs of an
                                 emergency. This is not a complete diagnostic checklist.
                             </p>
-                            <div className="bg-white border border-primary/10 p-6 rounded-2xl my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-primary/80">
                                     {emergencySigns.map((sign) => (
                                         <li key={sign} className="flex gap-3">
@@ -349,7 +349,7 @@ export default function PetEmergencyGermany() {
                                 an older directory entry or search result says a clinic is open.
                             </p>
 
-                            <div className="bg-primary text-secondary p-6 md:p-8 rounded-2xl my-8 not-prose">
+                            <div className="guide-emphasis text-secondary my-8 not-prose">
                                 <p className="text-xs uppercase tracking-widest text-accent font-bold mb-3">
                                     Useful German phrase
                                 </p>
@@ -397,7 +397,7 @@ export default function PetEmergencyGermany() {
                             </p>
                             <Link
                                 to="/"
-                                className="inline-flex min-h-11 items-center bg-accent-ink text-white font-bold px-6 py-3 rounded-xl no-underline hover:bg-primary transition-colors"
+                                className="guide-action inline-flex min-h-11 items-center font-bold px-6 py-3 no-underline transition-colors"
                             >
                                 Find a regular English-speaking vet
                             </Link>
@@ -405,7 +405,7 @@ export default function PetEmergencyGermany() {
                             <h2 id="prepare" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Prepare before an emergency
                             </h2>
-                            <div className="bg-white p-6 rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <ul className="space-y-4 text-primary/80">
                                     {preparationItems.map((item) => (
                                         <li key={item} className="flex gap-3">

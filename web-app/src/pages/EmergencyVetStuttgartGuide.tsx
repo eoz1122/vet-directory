@@ -95,7 +95,7 @@ export default function EmergencyVetStuttgartGuide() {
                             Phone details, service hours, and fees checked against official sources on 25 July 2026.
                         </p>
 
-                        <section className="mb-8 rounded-2xl bg-primary p-6 text-secondary shadow-lg md:p-8">
+                        <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Call before you travel
                             </p>
@@ -106,7 +106,7 @@ export default function EmergencyVetStuttgartGuide() {
                                 <a
                                     href={CITY_DUTY_PHONE_HREF}
                                     aria-label="Call Stuttgart veterinary duty service"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center font-black text-primary transition-colors hover:bg-white"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
                                     Call duty service: {CITY_DUTY_PHONE}
                                 </a>
@@ -120,7 +120,7 @@ export default function EmergencyVetStuttgartGuide() {
                             </div>
                         </section>
 
-                        <div className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6">
+                        <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
                                 If your pet may be in danger, contact a veterinary professional now.
                             </p>
@@ -129,7 +129,7 @@ export default function EmergencyVetStuttgartGuide() {
                             </p>
                         </div>
 
-                        <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                        <div className="guide-caution mb-8">
                             <p className="font-bold text-amber-950">
                                 English availability is not guaranteed.
                             </p>
@@ -174,7 +174,7 @@ export default function EmergencyVetStuttgartGuide() {
                             <p>
                                 AniCura Tierklinik Stuttgart currently publishes a Monday to Sunday, 24-hour emergency service. Phone ahead when possible because capacity, waiting time, and species coverage can change.
                             </p>
-                            <section className="my-8 rounded-2xl border border-primary/10 bg-white p-5 shadow-sm not-prose sm:p-6">
+                            <section className="guide-entry my-8 not-prose">
                                 <p className="text-xs font-black uppercase tracking-widest text-red-700">
                                     Clinic-published 24-hour service
                                 </p>
@@ -187,7 +187,7 @@ export default function EmergencyVetStuttgartGuide() {
                                 <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     <a
                                         href={CLINIC_PHONE_HREF}
-                                        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                        className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                     >
                                         {CLINIC_PHONE}
                                     </a>
@@ -206,7 +206,7 @@ export default function EmergencyVetStuttgartGuide() {
                             <h2 id="municipal-service" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 The municipal animal emergency service has a different role
                             </h2>
-                            <div className="my-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 not-prose">
+                            <div className="guide-caution my-6 not-prose">
                                 <p className="font-bold text-amber-950">
                                     Stuttgart&apos;s municipal animal emergency service is a separate service for injured stray pets and wildlife.
                                 </p>
@@ -221,7 +221,7 @@ export default function EmergencyVetStuttgartGuide() {
                             <p>
                                 These examples need urgent professional assessment. The list is not a diagnosis and is not complete.
                             </p>
-                            <ul className="my-6 grid gap-2 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 md:grid-cols-2">
+                            <ul className="guide-urgent my-6 grid gap-2 text-red-900 md:grid-cols-2">
                                 {WARNING_SIGNS.map((sign) => (
                                     <li key={sign}>{sign}</li>
                                 ))}
@@ -230,7 +230,7 @@ export default function EmergencyVetStuttgartGuide() {
                             <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 What to say when you call
                             </h2>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 space-y-3 not-prose">
                                 {CALL_DETAILS.map(([label, detail], index) => (
                                     <div key={label} className="flex items-start gap-3">
                                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
@@ -243,7 +243,7 @@ export default function EmergencyVetStuttgartGuide() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-primary/5 p-6 not-prose">
+                            <div className="guide-note my-6 space-y-3 not-prose">
                                 {GERMAN_PHRASES.map(([german, english]) => (
                                     <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                                         <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
@@ -258,7 +258,7 @@ export default function EmergencyVetStuttgartGuide() {
                             <p>
                                 Section 4 of Germany&apos;s federal veterinary fee schedule applies to qualifying out-of-hours emergency work.
                             </p>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -284,7 +284,7 @@ export default function EmergencyVetStuttgartGuide() {
                                 <Link
                                     to="/vets/stuttgart"
                                     aria-label="Browse English-speaking vets in Stuttgart"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center text-sm font-bold transition-colors"
                                 >
                                     English-speaking vets in Stuttgart
                                 </Link>

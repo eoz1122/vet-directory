@@ -119,7 +119,7 @@ export default function EmergencyVetBerlinGuide() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 It's 11pm. Your dog just ate something off the street and won't stop retching. Your cat is breathing oddly. Your rabbit hasn't moved in an hour.
                             </p>
                             <p>
@@ -133,7 +133,7 @@ export default function EmergencyVetBerlinGuide() {
                             <p>Some symptoms require urgent professional assessment. Call a clinic while preparing to travel whenever it is safe to do so.</p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="bg-red-50 border border-red-200 p-6 rounded-xl">
+                                <div className="guide-urgent">
                                     <h3 className="font-bold text-red-700 mb-3">🚨 Go now - do not wait</h3>
                                     <ul className="space-y-1.5 text-sm text-red-800">
                                         {[
@@ -147,7 +147,7 @@ export default function EmergencyVetBerlinGuide() {
                                         ].map(s => <li key={s} className="flex items-start gap-1.5"><span className="text-red-500 mt-0.5">•</span>{s}</li>)}
                                     </ul>
                                 </div>
-                                <div className="bg-yellow-50 border border-yellow-200 p-6 rounded-xl">
+                                <div className="guide-caution">
                                     <h3 className="font-bold text-yellow-700 mb-3">📞 Call for professional triage</h3>
                                     <p className="text-sm text-yellow-800">
                                         Do not use this page to decide whether a symptom can safely wait. If you are unsure, call a clinic and describe the symptoms, duration, species, age, and medications.
@@ -170,8 +170,7 @@ export default function EmergencyVetBerlinGuide() {
 
                             <div className="space-y-3 my-6 not-prose">
                                 {EMERGENCY_CLINICS.map(clinic => (
-                                    <div key={clinic.name} className="bg-white p-5 rounded-xl border border-primary/10 flex items-start gap-4">
-                                        <span className="text-2xl mt-0.5">🏥</span>
+                                    <div key={clinic.name} className="guide-entry flex items-start gap-4">
                                         <div className="flex-1">
                                             <h3 className="font-bold text-primary text-sm">{clinic.name}</h3>
                                             <p className="text-primary/60 text-xs mt-0.5">{clinic.district}</p>
@@ -188,17 +187,17 @@ export default function EmergencyVetBerlinGuide() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-5 rounded-xl border border-accent/20 my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <p className="text-sm font-bold text-primary mb-1">Berlin Veterinary Emergency Network</p>
                                 <p className="text-sm text-primary/70">Not every practice outside this list operates around the clock. Your regular vet may provide separate out-of-hours instructions, so listen to its full voicemail.</p>
-                                <Link to="/vets/berlin" aria-label="Browse English-speaking vets in Berlin" className="inline-flex min-h-11 items-center gap-2 mt-3 bg-accent text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-primary transition-colors">
+                                <Link to="/vets/berlin" aria-label="Browse English-speaking vets in Berlin" className="guide-action inline-flex min-h-11 items-center gap-2 mt-3 px-5 py-2.5 font-bold text-sm transition-colors">
                                     Browse English-speaking vets in Berlin →
                                 </Link>
                             </div>
 
                             <h2 id="what-to-say" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">📞 3. What to Say When You Call</h2>
                             <p>Having this information ready will help the clinic triage your pet:</p>
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose space-y-3">
+                            <div className="guide-entry my-6 not-prose space-y-3">
                                 {[
                                     ['Species and breed', '"I have a 4-year-old male golden retriever"'],
                                     ['Weight', 'Helpful for dosing if medication is needed immediately'],
@@ -217,7 +216,7 @@ export default function EmergencyVetBerlinGuide() {
                                 ))}
                             </div>
 
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <h3 className="font-bold text-primary mb-3">Key German phrases to understand on the phone</h3>
                                 <div className="space-y-2">
                                     {[
@@ -237,12 +236,11 @@ export default function EmergencyVetBerlinGuide() {
                             <h2 id="getting-there" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">🚗 4. Getting There</h2>
                             <div className="grid md:grid-cols-3 gap-4 my-6 not-prose">
                                 {[
-                                    { icon: '🚗', mode: 'By car', desc: 'Choose the nearest clinic that confirms it can receive your pet. Secure the animal safely and have another person drive when possible.' },
-                                    { icon: '🚕', mode: 'By taxi or rideshare', desc: 'Tell the driver that you are travelling with an animal before pickup. Use a carrier or another safe restraint and keep the clinic address ready.' },
-                                    { icon: '🚇', mode: 'By public transport', desc: 'Check the operator\'s current animal and ticket rules before travelling. For a critical emergency, ask the clinic about the quickest safe option from your location.' },
+                                    { mode: 'By car', desc: 'Choose the nearest clinic that confirms it can receive your pet. Secure the animal safely and have another person drive when possible.' },
+                                    { mode: 'By taxi or rideshare', desc: 'Tell the driver that you are travelling with an animal before pickup. Use a carrier or another safe restraint and keep the clinic address ready.' },
+                                    { mode: 'By public transport', desc: 'Check the operator\'s current animal and ticket rules before travelling. For a critical emergency, ask the clinic about the quickest safe option from your location.' },
                                 ].map(item => (
-                                    <div key={item.mode} className="bg-white p-5 rounded-xl border border-primary/10">
-                                        <p className="text-2xl mb-2">{item.icon}</p>
+                                    <div key={item.mode} className="guide-entry">
                                         <h3 className="font-bold text-primary text-sm mb-1">{item.mode}</h3>
                                         <p className="text-primary/70 text-sm">{item.desc}</p>
                                     </div>
@@ -251,7 +249,7 @@ export default function EmergencyVetBerlinGuide() {
 
                             <h2 id="costs" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">💶 5. What Emergency Vet Care Costs in Berlin</h2>
                             <p>German veterinary fees are regulated by the <em>Gebührenordnung für Tierärztinnen und Tierärzte</em> (GOT). Emergency treatment uses specific statutory fee rules rather than a fixed package price.</p>
-                            <div className="my-6 not-prose rounded-xl border border-primary/10 bg-white p-6">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net) during the GOT emergency-service period.</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -265,7 +263,7 @@ export default function EmergencyVetBerlinGuide() {
                                 Ask the clinic which payment methods it accepts. Once your pet is medically stable, you can also ask for an estimate of the likely next steps. If you have pet insurance, request an itemised invoice and check the claim process with your insurer.
                             </p>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-12 not-prose">
+                            <div className="guide-emphasis text-secondary my-12 not-prose">
                                 <h2 className="text-2xl font-bold text-accent mb-3 mt-0">Prevention: The Best Emergency Plan</h2>
                                 <p className="opacity-90 leading-relaxed">
                                     The single best thing you can do right now, before any emergency, is to identify your nearest 24-hour vet clinic and save the number in your phone as "Emergency Vet Berlin."
@@ -275,7 +273,7 @@ export default function EmergencyVetBerlinGuide() {
                                     And if you haven't yet found a regular vet who speaks English, establishing that relationship is your next step. Your regular vet knows your pet's history, which matters enormously in an emergency. Even if you end up at a different clinic, being able to share records speeds up treatment.
                                 </p>
                                 <div className="mt-6 pt-6 border-t border-white/20">
-                                    <Link to="/vets/berlin" className="inline-flex min-h-11 items-center gap-2 bg-accent text-primary px-6 py-3 rounded-xl font-bold hover:bg-white transition-colors shadow-lg">
+                                    <Link to="/vets/berlin" className="guide-action inline-flex min-h-11 items-center gap-2 px-6 py-3 font-bold transition-colors">
                                         Find a verified English-speaking vet in Berlin →
                                     </Link>
                                 </div>

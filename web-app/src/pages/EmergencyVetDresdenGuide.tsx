@@ -96,7 +96,7 @@ export default function EmergencyVetDresdenGuide() {
                             Duty-service access, hours, warning signs, and fees checked against official sources on 26 July 2026.
                         </p>
 
-                        <section className="mb-8 rounded-2xl bg-primary p-6 text-secondary shadow-lg md:p-8">
+                        <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Call before travelling
                             </p>
@@ -107,7 +107,7 @@ export default function EmergencyVetDresdenGuide() {
                                 <a
                                     href={DUTY_PHONE_HREF}
                                     aria-label="Call the Saxony veterinary duty service"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center font-black text-primary transition-colors hover:bg-white"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
                                     Call {DUTY_PHONE}
                                 </a>
@@ -123,7 +123,7 @@ export default function EmergencyVetDresdenGuide() {
                             </div>
                         </section>
 
-                        <div className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6">
+                        <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
                                 If your animal may be in danger, contact a veterinary professional now.
                             </p>
@@ -132,7 +132,7 @@ export default function EmergencyVetDresdenGuide() {
                             </p>
                         </div>
 
-                        <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                        <div className="guide-caution mb-8">
                             <p className="font-bold text-amber-950">
                                 English availability is not guaranteed.
                             </p>
@@ -178,19 +178,19 @@ export default function EmergencyVetDresdenGuide() {
                                 Current Dresden duty-service hours
                             </h2>
                             <div className="my-6 grid gap-4 not-prose sm:grid-cols-2">
-                                <div className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm">
+                                <div className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink">
                                         Monday to Friday
                                     </p>
                                     <p className="mt-2 text-2xl font-black text-primary">18:00 to 08:00</p>
                                 </div>
-                                <div className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm">
+                                <div className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink">
                                         Weekend
                                     </p>
                                     <p className="mt-2 text-2xl font-black text-primary">Friday 18:00 to Monday 08:00</p>
                                 </div>
-                                <div className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:col-span-2">
+                                <div className="guide-entry sm:col-span-2">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink">
                                         Public holidays
                                     </p>
@@ -204,7 +204,7 @@ export default function EmergencyVetDresdenGuide() {
                             <h2 id="use-service" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 How to use the Saxony service
                             </h2>
-                            <ol className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6">
+                            <ol className="guide-entry my-6 space-y-3">
                                 <li>Call <strong>{DUTY_PHONE}</strong> or open the live practice map.</li>
                                 <li>Listen to the complete recorded announcement before ending the call.</li>
                                 <li>Contact the announced practice and describe the emergency.</li>
@@ -220,7 +220,7 @@ export default function EmergencyVetDresdenGuide() {
                             <p>
                                 The German Federal Chamber of Veterinarians publishes these examples of veterinary emergencies. This list is not a diagnosis and is not complete.
                             </p>
-                            <ul className="my-6 grid gap-2 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 md:grid-cols-2">
+                            <ul className="guide-urgent my-6 grid gap-2 text-red-900 md:grid-cols-2">
                                 {WARNING_SIGNS.map((sign) => (
                                     <li key={sign}>{sign}</li>
                                 ))}
@@ -238,7 +238,7 @@ export default function EmergencyVetDresdenGuide() {
                             <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 What to say when you call
                             </h2>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 space-y-3 not-prose">
                                 {CALL_DETAILS.map(([label, detail], index) => (
                                     <div key={label} className="flex items-start gap-3">
                                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
@@ -251,7 +251,7 @@ export default function EmergencyVetDresdenGuide() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-primary/5 p-6 not-prose">
+                            <div className="guide-note my-6 space-y-3 not-prose">
                                 {GERMAN_PHRASES.map(([german, english]) => (
                                     <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                                         <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
@@ -266,7 +266,7 @@ export default function EmergencyVetDresdenGuide() {
                             <p>
                                 Qualifying out-of-hours treatment is billed under section 4 of Germany&apos;s federal veterinary fee schedule.
                             </p>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -294,7 +294,7 @@ export default function EmergencyVetDresdenGuide() {
                                 <Link
                                     to="/vets/dresden"
                                     aria-label="Browse English-speaking vets in Dresden"
-                                    className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                    className="guide-action flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold transition-colors"
                                 >
                                     English-speaking vets in Dresden
                                 </Link>

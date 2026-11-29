@@ -49,7 +49,7 @@ describe('CatFoodGermany conversion structure', () => {
         renderPage();
 
         const disclosure = screen.getByRole('region', { name: 'Commercial disclosure' });
-        expect(disclosure.className).toContain('bg-secondary/40');
+        expect(disclosure.className).toContain('guide-note');
         expect(within(disclosure).getByText(/not independently laboratory-tested/i)).toBeTruthy();
         expect(within(disclosure).getByRole('link', { name: 'Zooplus cat-food affiliate link' })).toBeTruthy();
     });

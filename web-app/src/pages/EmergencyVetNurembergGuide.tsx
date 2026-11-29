@@ -96,7 +96,7 @@ export default function EmergencyVetNurembergGuide() {
                             Access rules, contact details, warning signs, and fees checked against first-party sources on 26 July 2026.
                         </p>
 
-                        <section className="mb-8 rounded-2xl bg-primary p-6 text-secondary shadow-lg md:p-8">
+                        <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Acutely life-threatening emergency
                             </p>
@@ -112,7 +112,7 @@ export default function EmergencyVetNurembergGuide() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Directions to Tierklinik Nürnberg Hafen"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center font-black text-primary transition-colors hover:bg-white"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
                                     Directions to the clinic
                                 </a>
@@ -128,7 +128,7 @@ export default function EmergencyVetNurembergGuide() {
                             </div>
                         </section>
 
-                        <div className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6">
+                        <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
                                 The 24/7 pathway is restricted to critical cases.
                             </p>
@@ -137,7 +137,7 @@ export default function EmergencyVetNurembergGuide() {
                             </p>
                         </div>
 
-                        <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                        <div className="guide-caution mb-8">
                             <p className="font-bold text-amber-950">
                                 English availability is not guaranteed.
                             </p>
@@ -187,7 +187,7 @@ export default function EmergencyVetNurembergGuide() {
                                 Regular opening hours and emergency access
                             </h2>
                             <div className="my-6 grid gap-4 not-prose sm:grid-cols-2">
-                                <div className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm">
+                                <div className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink">
                                         Monday to Friday
                                     </p>
@@ -195,7 +195,7 @@ export default function EmergencyVetNurembergGuide() {
                                     <p className="text-xl font-black text-primary">14:00 to 19:00</p>
                                     <p className="mt-3 text-sm text-primary/65">Appointments are requested.</p>
                                 </div>
-                                <div className="rounded-2xl border border-red-200 bg-red-50 p-6 shadow-sm">
+                                <div className="guide-urgent">
                                     <p className="text-xs font-black uppercase tracking-widest text-red-700">
                                         Outside regular opening hours
                                     </p>
@@ -209,7 +209,7 @@ export default function EmergencyVetNurembergGuide() {
                             <a
                                 href={CLINIC_PHONE_HREF}
                                 aria-label="Call Tierklinik Nürnberg Hafen during regular opening hours"
-                                className="my-5 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-3 text-center font-bold text-secondary no-underline transition-colors hover:bg-accent hover:text-primary"
+                                className="guide-action my-5 inline-flex min-h-11 items-center px-5 py-3 text-center font-bold no-underline transition-colors"
                             >
                                 Call {CLINIC_PHONE} during regular hours
                             </a>
@@ -217,7 +217,7 @@ export default function EmergencyVetNurembergGuide() {
                             <h2 id="arrival" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 What to expect before and after arrival
                             </h2>
-                            <ul className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6">
+                            <ul className="guide-entry my-6 space-y-3">
                                 <li>For an acute, life-threatening emergency, the clinic says you may go directly to the clinic.</li>
                                 <li>The duty veterinarian decides whether the animal is admitted during emergency-service hours.</li>
                                 <li>Staffing levels vary during the day, so longer waiting times can occur.</li>
@@ -231,7 +231,7 @@ export default function EmergencyVetNurembergGuide() {
                             <p>
                                 The German Federal Chamber of Veterinarians publishes these examples of veterinary emergencies. This list is not a diagnosis and is not complete.
                             </p>
-                            <ul className="my-6 grid gap-2 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 md:grid-cols-2">
+                            <ul className="guide-urgent my-6 grid gap-2 text-red-900 md:grid-cols-2">
                                 {WARNING_SIGNS.map((sign) => (
                                     <li key={sign}>{sign}</li>
                                 ))}
@@ -249,7 +249,7 @@ export default function EmergencyVetNurembergGuide() {
                             <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Information to prepare
                             </h2>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 space-y-3 not-prose">
                                 {CALL_DETAILS.map(([label, detail], index) => (
                                     <div key={label} className="flex items-start gap-3">
                                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
@@ -262,7 +262,7 @@ export default function EmergencyVetNurembergGuide() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-primary/5 p-6 not-prose">
+                            <div className="guide-note my-6 space-y-3 not-prose">
                                 {GERMAN_PHRASES.map(([german, english]) => (
                                     <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                                         <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
@@ -277,7 +277,7 @@ export default function EmergencyVetNurembergGuide() {
                             <p>
                                 The clinic warns that a higher fee rate applies at night, on weekends, and on public holidays. Qualifying out-of-hours treatment is governed by section 4 of Germany&apos;s federal veterinary fee schedule.
                             </p>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -305,7 +305,7 @@ export default function EmergencyVetNurembergGuide() {
                                 <Link
                                     to="/vets/nuremberg"
                                     aria-label="Browse English-speaking vets in Nuremberg"
-                                    className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                    className="guide-action flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold transition-colors"
                                 >
                                     English-speaking vets in Nuremberg
                                 </Link>

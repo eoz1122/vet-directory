@@ -1,0 +1,20 @@
+# Authoring a blog or guide article
+
+Register the canonical URL in `guideCatalog.ts` and `routes.tsx`. Use `ArticleLayout` for the reading column, masthead and sources rail. Use `ArticleHeader` for the title and review information, `TableOfContents` for longer articles, and `RelatedPosts` for recommendations. These components also serve existing articles.
+
+Write headings, paragraphs and real lists in document order. Give a new subject a new paragraph. Most sections only need a heading and text. For sections that need more structure, use the classes in `src/components/guide-patterns.css`.
+
+| Content | Pattern |
+| --- | --- |
+| Checklist or ordinary grouped entry | `guide-entry` on each list item |
+| Source or next-step link with a description | `guide-resource` on the link, with the title in `strong` |
+| Frequently asked question | `guide-faq` on native `details`, with the question in `summary` |
+| Supporting note or comparison | `guide-note` or `guide-comparison` |
+| Caution or urgent instruction | `guide-caution` or `guide-urgent`, with a visible heading explaining the warning |
+| Prominent contact information | `guide-emphasis` |
+| Main, secondary or urgent action | `guide-action`, `guide-secondary-action` or `guide-urgent-action` |
+| Wide data table | `guide-table overflow-x-auto` on the wrapper, with a table caption and header cells |
+
+For an advertising placement, use `AffiliateCallout` or `AffiliateBanner` and retain the disclosure. For a new design requirement, update the shared pattern and its browser check in the same change. Keep article-specific CSS for layout or data presentation.
+
+From `web-app`, run `npm test`, `npm run build` and `npm run test:guide-design`. The browser check discovers articles from the Guides index, expands disclosures and checks colours, reading contrast, card styling, and reflow at 390 and 1440 px. It checks hover and focus on representative controls of each style on every page. Open the affected section at both widths to judge spacing and hierarchy.

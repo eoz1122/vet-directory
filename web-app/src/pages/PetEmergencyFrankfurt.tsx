@@ -45,7 +45,7 @@ export default function PetEmergencyFrankfurt() {
 
                         <div className="space-y-8 not-prose">
                             {/* Tierklinik Hofheim */}
-                            <div className="bg-white border border-primary/5 rounded-2xl p-8 shadow-sm">
+                            <div className="guide-entry">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Tierklinik Hofheim</h3>
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <div className="space-y-3">
@@ -62,7 +62,7 @@ export default function PetEmergencyFrankfurt() {
                                             <span className="px-3 py-1 guide-badge text-[10px] font-black rounded-full uppercase tracking-widest border border-primary/10">Specialist Clinic</span>
                                         </p>
                                     </div>
-                                    <div className="bg-primary/5 p-4 rounded-xl">
+                                    <div className="guide-note">
                                         <h4 className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-2">Clinic Services</h4>
                                         <ul className="text-xs space-y-1 font-medium text-primary/70">
                                             <li>• One of Germany's largest clinics</li>
@@ -74,7 +74,7 @@ export default function PetEmergencyFrankfurt() {
                             </div>
 
                             {/* Tierklinik Kalbach */}
-                            <div className="bg-white border border-primary/5 rounded-2xl p-8 shadow-sm">
+                            <div className="guide-entry">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Tierklinik Kalbach</h3>
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <div className="space-y-3">
@@ -90,7 +90,7 @@ export default function PetEmergencyFrankfurt() {
                                             <span className="px-3 py-1 bg-green-50 text-green-700 text-[10px] font-black rounded-full uppercase tracking-widest border border-green-100">24/7 Emergency</span>
                                         </p>
                                     </div>
-                                    <div className="bg-primary/5 p-4 rounded-xl">
+                                    <div className="guide-note">
                                         <h4 className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-2">Clinic Services</h4>
                                         <ul className="text-xs space-y-1 font-medium text-primary/70">
                                             <li>• 24-Hour Emergency Service</li>
@@ -102,7 +102,7 @@ export default function PetEmergencyFrankfurt() {
                             </div>
                         </div>
 
-                        <div className="bg-white border border-red-100 p-8 rounded-2xl my-12 not-prose">
+                        <div className="guide-entry my-12 not-prose">
                             <h4 className="text-red-600 font-bold mb-3 uppercase tracking-widest text-xs">💰 Emergency Costs</h4>
                             <p className="text-sm opacity-70 mb-4 font-medium leading-relaxed">
                                 Emergency visits in Germany incur a mandatory <strong>€50 "Notdienstgebühr"</strong> plus higher billing rates (up to 4x).
@@ -110,14 +110,14 @@ export default function PetEmergencyFrankfurt() {
                             <Link to="/blog/pet-insurance-germany" className="text-accent hover:underline text-xs font-bold uppercase tracking-widest">Learn about Insurance Coverage →</Link>
                         </div>
 
-                        <div className="bg-accent/10 p-8 rounded-2xl my-16 text-center shadow-lg border border-accent/20 not-prose">
+                        <div className="guide-note my-16 text-center not-prose">
                             <h3 className="text-2xl font-bold text-primary mb-4">View All Frankfurt Vets</h3>
                             <p className="mb-8 text-primary/80 italic font-medium">
                                 For non-emergencies, vaccinations, or routine checkups, browse our complete list of verified English-speaking vets in Frankfurt.
                             </p>
                             <Link
                                 to="/vets/frankfurt"
-                                className="inline-block bg-accent hover:bg-primary text-primary hover:text-white font-black py-4 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(251,133,0,0.3)]"
+                                className="guide-action inline-block font-black py-4 px-10 transition-all"
                             >
                                 Find a Frankfurt Vet →
                             </Link>

@@ -95,7 +95,7 @@ export default function EmergencyVetMuensterGuide() {
                             Calendar workflow, hours, warning signs, transport, and fees checked against official chamber sources on 26 July 2026.
                         </p>
 
-                        <section className="mb-8 rounded-2xl bg-primary p-6 text-secondary shadow-lg md:p-8">
+                        <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Match the date, then call
                             </p>
@@ -110,13 +110,13 @@ export default function EmergencyVetMuensterGuide() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Open the official Münster 2026 veterinary duty calendar"
-                                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-accent px-5 py-3 text-center font-black text-primary transition-colors hover:bg-white sm:w-auto"
+                                className="guide-action inline-flex min-h-11 w-full items-center justify-center px-5 py-3 text-center font-black transition-colors sm:w-auto"
                             >
                                 Open the official 2026 calendar
                             </a>
                         </section>
 
-                        <div className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6">
+                        <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
                                 Do not travel using only the practice abbreviation.
                             </p>
@@ -125,7 +125,7 @@ export default function EmergencyVetMuensterGuide() {
                             </p>
                         </div>
 
-                        <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                        <div className="guide-caution mb-8">
                             <p className="font-bold text-amber-950">
                                 English availability is not guaranteed.
                             </p>
@@ -143,7 +143,7 @@ export default function EmergencyVetMuensterGuide() {
                             <p>
                                 The chamber&apos;s Münster entry does not publish a central citywide number. Instead, it links the calendar and a separate list of participating practices with their phone numbers and addresses. The current 2026 calendar was updated on 4 June 2026.
                             </p>
-                            <ol className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6">
+                            <ol className="guide-entry my-6 space-y-3">
                                 <li>Open the 2026 calendar and find the abbreviation or name for today&apos;s date.</li>
                                 <li>Open the chamber-linked participating-practice list and match that entry.</li>
                                 <li>Call the listed practice before leaving home.</li>
@@ -177,7 +177,7 @@ export default function EmergencyVetMuensterGuide() {
                             <h2 id="hours" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Duty hours and telephone registration
                             </h2>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <p className="text-xs font-black uppercase tracking-widest text-accent-ink">
                                     Published duty-day coverage
                                 </p>
@@ -207,7 +207,7 @@ export default function EmergencyVetMuensterGuide() {
                             <p>
                                 The Münster instructions state that house visits are not available during the emergency service. You must organise transport and bring the animal to the receiving practice.
                             </p>
-                            <ul className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6">
+                            <ul className="guide-entry my-6 space-y-3">
                                 <li>Ask for the exact entrance and parking instructions when calling.</li>
                                 <li>Bring the pet&apos;s medication, vaccination record, and relevant medical documents when available.</li>
                                 <li>Use a secure carrier, lead, blanket, or other restraint appropriate for the animal.</li>
@@ -220,7 +220,7 @@ export default function EmergencyVetMuensterGuide() {
                             <p>
                                 German veterinary chambers publish these examples of veterinary emergencies. This list is not a diagnosis and is not complete.
                             </p>
-                            <ul className="my-6 grid gap-2 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 md:grid-cols-2">
+                            <ul className="guide-urgent my-6 grid gap-2 text-red-900 md:grid-cols-2">
                                 {WARNING_SIGNS.map((sign) => (
                                     <li key={sign}>{sign}</li>
                                 ))}
@@ -229,7 +229,7 @@ export default function EmergencyVetMuensterGuide() {
                             <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Information to prepare
                             </h2>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 space-y-3 not-prose">
                                 {CALL_DETAILS.map(([label, detail], index) => (
                                     <div key={label} className="flex items-start gap-3">
                                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
@@ -242,7 +242,7 @@ export default function EmergencyVetMuensterGuide() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-primary/5 p-6 not-prose">
+                            <div className="guide-note my-6 space-y-3 not-prose">
                                 {GERMAN_PHRASES.map(([german, english]) => (
                                     <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                                         <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
@@ -257,7 +257,7 @@ export default function EmergencyVetMuensterGuide() {
                             <p>
                                 Münster&apos;s instructions say payment is usually made immediately and in cash. Ask the assigned practice about accepted payment methods before travelling.
                             </p>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -285,7 +285,7 @@ export default function EmergencyVetMuensterGuide() {
                                 <Link
                                     to="/vets/münster"
                                     aria-label="Browse English-speaking vets in Münster"
-                                    className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                    className="guide-action flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold transition-colors"
                                 >
                                     English-speaking vets in Münster
                                 </Link>

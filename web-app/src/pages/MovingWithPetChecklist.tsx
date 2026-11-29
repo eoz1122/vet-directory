@@ -174,7 +174,7 @@ export default function MovingWithPetChecklist() {
                             Rules below cover non-commercial movement of dogs, cats and ferrets.
                         </p>
 
-                        <section aria-labelledby="move-plan-heading" className="mb-8 rounded-2xl border border-primary/10 bg-white p-5 sm:p-6">
+                        <section aria-labelledby="move-plan-heading" className="guide-entry mb-8">
                             <h2 id="move-plan-heading" className="text-xl font-bold text-primary">Plan your move in the right order</h2>
                             <ol className="mt-4 grid gap-4 sm:grid-cols-2">
                                 {preparationSteps.map((step, index) => (
@@ -190,11 +190,11 @@ export default function MovingWithPetChecklist() {
                         <TableOfContents items={tableOfContents} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-3 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 The correct checklist depends on where the journey starts. An EU passport route, a listed non-EU route and a rabies-titration route are not interchangeable.
                             </p>
 
-                            <div className="bg-white p-5 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <p className="font-bold text-primary mb-3">Current official guidance</p>
                                 <div className="grid sm:grid-cols-2 gap-3">
                                     {officialSources.map((source) => (
@@ -220,7 +220,7 @@ export default function MovingWithPetChecklist() {
 
                             <div className="space-y-5 my-6 not-prose">
                                 {routeCards.map((route) => (
-                                    <section key={route.title} className="guide-comparison p-5 md:p-6 rounded-xl border">
+                                    <section key={route.title} className="guide-comparison">
                                         <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-4">
                                             <h3 className="font-bold text-xl text-primary">{route.title}</h3>
                                             <span className="guide-badge self-start text-xs font-bold px-2 py-1 rounded-full">
@@ -240,14 +240,14 @@ export default function MovingWithPetChecklist() {
                                 2. Microchip and rabies timing
                             </h2>
                             <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="bg-white border border-primary/10 p-6 rounded-xl">
+                                <div className="guide-entry">
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Identification first</p>
                                     <h3 className="font-bold text-primary mb-2">Match the vaccine to the pet</h3>
                                     <p className="text-sm text-primary/75">
                                         The rabies vaccination date must not precede the microchip implantation or reading date. A clearly readable tattoo applied before 3 July 2011 is the limited legacy alternative.
                                     </p>
                                 </div>
-                                <div className="bg-white border border-primary/10 p-6 rounded-xl">
+                                <div className="guide-entry">
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Primary vaccination</p>
                                     <h3 className="font-bold text-primary mb-2">Allow at least 21 days</h3>
                                     <p className="text-sm text-primary/75">
@@ -256,7 +256,7 @@ export default function MovingWithPetChecklist() {
                                 </div>
                             </div>
 
-                            <div className="bg-red-50 border border-red-200 p-5 rounded-xl my-6 not-prose">
+                            <div className="guide-urgent my-6 not-prose">
                                 <p className="font-bold text-red-900 mb-2">Germany’s young-animal rule</p>
                                 <p className="text-sm text-red-900/80">
                                     Germany does not accept a young dog, cat or ferret that is not yet fully protected against rabies. The 12-week vaccination age plus the primary 21-day wait produces an approximate earliest travel age of 15 weeks, but the exact record and vaccine validity still need to be checked.
@@ -266,7 +266,7 @@ export default function MovingWithPetChecklist() {
                             <h2 id="documents" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 3. Use the correct passport or health certificate
                             </h2>
-                            <div className="overflow-x-auto my-6 not-prose rounded-xl border border-primary/10 bg-white">
+                            <div className="guide-table overflow-x-auto my-6 not-prose">
                                 <table className="min-w-[640px] w-full text-sm">
                                     <thead>
                                         <tr className="bg-primary text-secondary">
@@ -321,7 +321,7 @@ export default function MovingWithPetChecklist() {
                             <h2 id="owner-number" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 5. Owner travel, authorised persons and pet numbers
                             </h2>
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose space-y-4">
+                            <div className="guide-entry my-6 not-prose space-y-4">
                                 <div>
                                     <h3 className="font-bold text-primary mb-1">The owner can travel separately within five days</h3>
                                     <p className="text-sm text-primary/75">
@@ -345,7 +345,7 @@ export default function MovingWithPetChecklist() {
                             <h2 id="germany-checks" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 6. Germany-specific checks before booking
                             </h2>
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose space-y-5">
+                            <div className="guide-entry my-6 not-prose space-y-5">
                                 {checklist.map((step, index) => (
                                     <div key={step.title} className="flex items-start gap-4">
                                         <span className="bg-accent text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
@@ -360,7 +360,7 @@ export default function MovingWithPetChecklist() {
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
-                                <div className="guide-comparison border p-6 rounded-xl">
+                                <div className="guide-comparison">
                                     <h3 className="font-bold text-primary mb-2">Travellers’ point of entry</h3>
                                     <p className="text-sm text-primary/75 mb-3">
                                         A pet arriving from a non-EU origin generally needs the designated entry and identity-check route, subject to defined country exceptions.
@@ -374,7 +374,7 @@ export default function MovingWithPetChecklist() {
                                         EU travellers’ points of entry
                                     </a>
                                 </div>
-                                <div className="bg-red-50 border border-red-200 p-6 rounded-xl">
+                                <div className="guide-urgent">
                                     <h3 className="font-bold text-primary mb-2">Dangerous-dog restrictions</h3>
                                     <p className="text-sm text-primary/75 mb-3">
                                         Germany has a separate federal import restriction for specific breeds and crosses, plus destination-state keeping rules.
@@ -402,21 +402,21 @@ export default function MovingWithPetChecklist() {
                                 </div>
                             </div>
 
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Birds, rabbits, reptiles and other pets</h3>
                                 <p className="text-sm text-primary/80">
                                     The passport and rabies workflow above is specific to dogs, cats and ferrets. Other species follow national and species-specific conditions, so check Germany’s current rules and any transit-country requirements separately.
                                 </p>
                             </div>
 
-                            <div className="bg-white border-l-4 border-primary/30 p-6 rounded-xl my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Entry-information notice</h3>
                                 <p className="text-sm text-primary/70">
                                     This guide is general information, not an entry clearance. Origin, transit, ownership transfer, animal count, vaccination history and species can change the applicable route. Confirm the final checklist with the competent authority and official veterinarian before travel.
                                 </p>
                             </div>
 
-                            <div className="bg-accent/10 border border-accent/25 p-6 rounded-xl my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Moving into rented housing?</h3>
                                 <p className="text-sm text-primary/75 mb-3">
                                     Pet entry documents do not replace a landlord or lease decision. Prepare for the housing search separately and get any required consent for the specific animal in writing.
@@ -429,7 +429,7 @@ export default function MovingWithPetChecklist() {
                                 </Link>
                             </div>
 
-                            <section aria-labelledby="arrival-care-heading" className="not-prose my-8 rounded-2xl border border-primary/10 bg-white p-5 sm:p-6">
+                            <section aria-labelledby="arrival-care-heading" className="guide-entry not-prose my-8">
                                 <h2 id="arrival-care-heading" className="text-xl font-bold text-primary">After arrival: organise everyday care</h2>
                                 <p className="mt-2 text-sm leading-relaxed text-primary/75">These tasks do not replace border-entry requirements. Arrange a local vet, bring existing medical records, check dog registration and tax where you live, and confirm any housing consent separately.</p>
                                 <nav aria-label="Care after moving" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold text-accent-ink">
@@ -455,7 +455,7 @@ export default function MovingWithPetChecklist() {
                             <div className="not-prose">
                                 <Link
                                     to="/"
-                                    className="inline-flex min-h-11 items-center justify-center bg-accent text-white px-6 py-3 rounded-lg font-bold hover:bg-primary transition-colors"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-6 py-3 font-bold transition-colors"
                                 >
                                     Find an English-speaking vet in Germany
                                 </Link>
@@ -465,7 +465,7 @@ export default function MovingWithPetChecklist() {
                         <h2 className="text-2xl font-bold text-primary mt-16 mb-6">Frequently Asked Questions</h2>
                         <div className="space-y-4 my-8 not-prose">
                             {faqSchema.mainEntity.map((question) => (
-                                <details key={question.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                <details key={question.name} className="guide-faq group">
                                     <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                         {question.name}
                                         <span className="text-accent transition-transform group-open:rotate-45 shrink-0" aria-hidden="true">+</span>

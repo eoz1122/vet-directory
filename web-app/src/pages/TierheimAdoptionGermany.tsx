@@ -93,7 +93,7 @@ export default function TierheimAdoptionGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl mb-8">
+                            <p className="guide-note italic text-xl mb-8">
                                 German animal shelters take rehoming seriously: expect an application, an interview, and possibly a home visit before you take anyone home. It can feel bureaucratic, but it exists so animals do not bounce back. Here is exactly what to expect as an international adopter.
                             </p>
 
@@ -107,7 +107,7 @@ export default function TierheimAdoptionGermany() {
                                 The adoption fee is called the <strong>Schutzgebühr</strong>, literally "protection fee". It partially covers the shelter's costs and deliberately signals that an animal is a commitment, not a free impulse.
                             </p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -146,7 +146,7 @@ export default function TierheimAdoptionGermany() {
                                     ['4', 'The Vorkontrolle (home check)', 'Many shelters visit your home before handover: secure windows for cats, a quick reality check of what you described. Friendly, not forensic.'],
                                     ['5', 'The Schutzvertrag and handover', 'You sign an adoption contract (German), pay the Schutzgebühr, and receive the vaccination booklet (Impfpass) and chip documents. Some contracts include a follow-up visit clause.'],
                                 ].map(([n, title, desc]) => (
-                                    <div key={n as string} className="p-5 bg-white rounded-xl border border-primary/5 shadow-sm flex items-start gap-4">
+                                    <div key={n as string} className="guide-entry flex items-start gap-4">
                                         <div className="w-8 h-8 bg-accent/15 text-accent font-black rounded-full flex items-center justify-center shrink-0">{n}</div>
                                         <div>
                                             <p className="font-bold text-primary leading-tight">{title}</p>
@@ -176,7 +176,7 @@ export default function TierheimAdoptionGermany() {
                             <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Tierheim Adoption</h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                    <details key={q.name} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {q.name}
                                             <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
@@ -186,14 +186,14 @@ export default function TierheimAdoptionGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-16 text-center shadow-lg border border-accent/20 not-prose">
+                            <div className="guide-note my-16 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Adopted? Line up your English-speaking vet now</h3>
                                 <p className="mb-8 text-primary/80">
                                     The best time to find a vet you can talk to is before the first hairball, limp, or 2am worry.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="inline-block bg-accent hover:bg-primary text-primary hover:text-white font-black py-4 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(251,133,0,0.3)]"
+                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
                                 >
                                     Browse English-Speaking Vets →
                                 </Link>

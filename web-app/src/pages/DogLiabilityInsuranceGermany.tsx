@@ -128,11 +128,11 @@ export default function DogLiabilityInsuranceGermany() {
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg max-w-none text-primary/80">
-                            <p className="mb-8 rounded-r-xl border-l-4 border-accent bg-accent/5 py-3 pl-6 text-xl">
+                            <p className="guide-note mb-8 text-xl">
                                 Dog-owner liability insurance is called <strong>Hundehalterhaftpflicht</strong>, <strong>Hundehaftpflicht</strong> or <strong>Tierhalterhaftpflicht</strong>. It protects against eligible third-party claims caused by the insured dog. It does not pay your own dog&apos;s veterinary bill.
                             </p>
 
-                            <aside className="not-prose my-8 rounded-2xl border border-primary/10 bg-white p-6">
+                            <aside className="guide-entry not-prose my-8">
                                 <p className="mb-2 font-bold text-primary">Scope of this guide</p>
                                 <p className="text-sm leading-relaxed text-primary/70">
                                     This is general information, not individualized legal or insurance advice. State rules, municipal requirements and policy wording can change. Verify the current rule with the authority responsible for the dog&apos;s place of keeping and read the full insurance documents before buying.
@@ -170,7 +170,7 @@ export default function DogLiabilityInsuranceGermany() {
                             <h2 id="state-rules" className="mt-16 mb-6 scroll-mt-24 text-3xl font-bold text-primary">
                                 Where is Hundehaftpflicht mandatory?
                             </h2>
-                            <div className="not-prose my-8 overflow-x-auto rounded-2xl border border-primary/10 bg-white">
+                            <div className="guide-table not-prose my-8 overflow-x-auto">
                                 <table className="min-w-[680px] w-full border-collapse text-left text-sm">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -242,7 +242,7 @@ export default function DogLiabilityInsuranceGermany() {
                             </h2>
                             <div className="not-prose my-8 grid gap-4 md:grid-cols-2">
                                 {POLICY_CHECKS.map((item) => (
-                                    <section key={item.title} className="rounded-2xl border border-primary/10 bg-white p-6">
+                                    <section key={item.title} className="guide-entry">
                                         <h3 className="mb-2 text-lg font-bold text-primary">{item.title}</h3>
                                         <p className="text-sm leading-relaxed text-primary/70">{item.text}</p>
                                     </section>
@@ -288,13 +288,13 @@ export default function DogLiabilityInsuranceGermany() {
                                 Complete the related owner tasks
                             </h2>
                             <div className="not-prose my-8 grid gap-4 md:grid-cols-3">
-                                <Link to="/blog/pet-insurance-germany" className="rounded-2xl border border-primary/10 bg-white p-5 font-bold text-primary hover:border-accent hover:text-accent">
+                                <Link to="/blog/pet-insurance-germany" className="guide-secondary-action p-5 font-bold">
                                     Compare health and surgery insurance
                                 </Link>
-                                <Link to="/blog/hundesteuer-dog-tax-germany" className="rounded-2xl border border-primary/10 bg-white p-5 font-bold text-primary hover:border-accent hover:text-accent">
+                                <Link to="/blog/hundesteuer-dog-tax-germany" className="guide-secondary-action p-5 font-bold">
                                     Register for dog tax
                                 </Link>
-                                <Link to="/blog/new-pet-checklist-germany" className="rounded-2xl border border-primary/10 bg-white p-5 font-bold text-primary hover:border-accent hover:text-accent">
+                                <Link to="/blog/new-pet-checklist-germany" className="guide-secondary-action p-5 font-bold">
                                     Use the first-30-days checklist
                                 </Link>
                             </div>

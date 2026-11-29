@@ -44,7 +44,7 @@ export default function PublicTransportHamburg() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 If Berlin is Germany’s dog capital, <strong>Hamburg is undoubtedly its most dog-friendly transit city</strong>. For many expats moving to the "Gateway to the World," the local transport rules are a breath of fresh air.
                             </p>
 
@@ -63,7 +63,7 @@ export default function PublicTransportHamburg() {
                                 The most striking difference between Hamburg and cities like Berlin or Munich is the cost. Hamburg’s public transport network—covering everything from the inner-city U-Bahn to regional trains in the surrounding countryside—treats dogs as welcome guests rather than paying passengers.
                             </p>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-8 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-8 relative overflow-hidden not-prose">
                                 <h3 className="text-xl font-bold text-accent mb-2 mt-0">🐕 Do Dogs Need a Ticket? No.</h3>
                                 <p className="font-medium text-lg mb-4">All dogs travel completely FREE on HVV transport.</p>
                                 <ul className="space-y-2 list-none pl-0">
@@ -84,20 +84,20 @@ export default function PublicTransportHamburg() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="bg-white p-6 rounded-xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-lg mb-2 text-primary">🦮 Leash: REQUIRED</h3>
                                     <p className="text-sm text-primary/80">
                                         All dogs must be kept on a leash while on public transport.
                                     </p>
                                 </div>
-                                <div className="bg-white p-6 rounded-xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-lg mb-2 text-primary">The "Muzzle Reality"</h3>
                                     <p className="text-sm text-primary/80">
                                         Unlike Berlin, where a muzzle is technically mandatory for all large dogs, <strong>Hamburg has no general muzzle requirement for standard breeds</strong>. As long as your dog is well-behaved and kept on a short lead, they can breathe freely.
                                     </p>
                                 </div>
                             </div>
-                            <p className="bg-accent/10 p-4 rounded-lg border-l-4 border-accent text-sm text-primary/80">
+                            <p className="guide-note text-sm text-primary/80">
                                 <strong>Exemption:</strong> If your dog is classified as a "Dangerous Breed" (see below), the muzzle requirement is absolute and strictly enforced.
                             </p>
 
@@ -123,14 +123,12 @@ export default function PublicTransportHamburg() {
                                 One of the most unique perks of living in Hamburg is the <strong>HADAG Ferries</strong>. These aren't just for tourists; they are a core part of the HVV network (Lines 61–75).
                             </p>
 
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <ul className="space-y-3">
                                     <li className="flex items-start gap-2">
-                                        <span className="text-accent text-xl">🌊</span>
                                         <span className="text-primary/80"><strong>Scenic & Free:</strong> Your dog can board the ferries at Landungsbrücken and travel across the Elbe for free.</span>
                                     </li>
                                     <li className="flex items-start gap-2">
-                                        <span className="text-accent text-xl">🌬️</span>
                                         <span className="text-primary/80"><strong>Fresh Air:</strong> Unlike a stuffy U-Bahn tunnel, the ferries offer fresh sea air and plenty of space on the outdoor decks. It is arguably the most stress-free way to travel with a pet in any major German city.</span>
                                     </li>
                                 </ul>
@@ -153,21 +151,21 @@ export default function PublicTransportHamburg() {
                             <h2 id="navigation" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">6. Navigation Tips for a Smooth Ride</h2>
 
                             <div className="space-y-4 my-6 not-prose">
-                                <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-base mb-1 text-primary">⚠️ The "Yellow Line"</h3>
                                     <p className="text-sm mb-0 text-primary/80">Always keep your dog behind the safety line on the platform. Hamburg's S-Bahn doors can be aggressive; ensure your dog's tail and leash are clear before the doors hiss shut.</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-base mb-1 text-primary">⏰ Peak Hours</h3>
                                     <p className="text-sm mb-0 text-primary/80">Try to avoid the <strong>07:30–09:00 rush</strong>. While Hamburg is less "sardine-like" than Berlin, the S-Bahn can still get very cramped.</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-primary">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-base mb-1 text-primary">🛗 Escalators: A Reminder</h3>
                                     <p className="text-sm mb-0 text-primary/80">Never take a dog on an escalator. The metal teeth at the top and bottom are a major injury risk for paws. Every HVV station has elevators (<em>Aufzüge</em>). Use them!</p>
                                 </div>
                             </div>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-12 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-12 relative overflow-hidden not-prose">
                                 <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🏠 A Note from the Sofa</h2>
                                 <p className="text-lg leading-relaxed opacity-90">
                                     When I first brought my dog onto a Hamburg ferry, I kept waiting for someone to tell me I needed a ticket or a muzzle. It never happened. Hamburgers have a quiet, respectful "dog culture." As long as your dog isn't blocking the aisle or jumping on seats, you'll find that people are incredibly welcoming. It’s one of the few places in Germany where the bureaucracy actually takes a backseat to common sense.

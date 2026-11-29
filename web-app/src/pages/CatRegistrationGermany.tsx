@@ -45,7 +45,7 @@ export default function CatRegistrationGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 You've just moved to Germany with your cat. Between the Anmeldung paperwork and getting your tax ID sorted, you've got one more question nagging at you: Do I need to register my cat?
                             </p>
                             <p>
@@ -55,7 +55,7 @@ export default function CatRegistrationGermany() {
                                 I've watched countless expats panic over this, so let's cut through the confusion with the real facts about cat ownership in Germany for 2026.
                             </p>
 
-                            <div className="bg-primary/5 p-8 rounded-2xl shadow-sm my-8 border border-primary/10 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <h2 id="no-tax" className="text-2xl font-bold text-primary mb-4 mt-0 scroll-mt-24">✅ The Good News: No Cat Tax</h2>
                                 <p className="text-primary/80 mb-4">
                                     Let's start with the relief. There is <strong>no Hundesteuer for cats in Germany</strong>. Not in Berlin. Not in Hamburg. Not in Frankfurt or Munich.
@@ -75,7 +75,7 @@ export default function CatRegistrationGermany() {
                             </ul>
 
                             <h3 className="text-lg font-bold mt-6 mb-2">Who Does This Apply To?</h3>
-                            <div className="bg-primary/5 p-6 rounded-xl my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <p className="mb-3 text-primary/80">
                                     <strong>Indoor-only cats:</strong> You're in the clear. If your cat never goes outside, these legal ordinances don't apply to you. Keep your windows secure and enjoy your bureaucracy-free life!
                                 </p>
@@ -88,7 +88,7 @@ export default function CatRegistrationGermany() {
                             <p>Germany is a fan of local ordinances. Here's the 2026 status for the big hubs:</p>
 
                             <div className="space-y-4 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-xl border-l-4 border-accent shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">
                                         <Link to="/vets/berlin" className="text-primary hover:text-accent">Berlin</Link> ✅ MANDATORY
                                     </h3>
@@ -97,7 +97,7 @@ export default function CatRegistrationGermany() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl border-l-4 border-primary shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">
                                         <Link to="/vets/hamburg" className="text-primary hover:text-accent">Hamburg</Link> ✅ MANDATORY (Starting Jan 2026)
                                     </h3>
@@ -106,7 +106,7 @@ export default function CatRegistrationGermany() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl border-l-4 border-accent shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">
                                         <Link to="/vets/frankfurt" className="text-primary hover:text-accent">Frankfurt</Link> & Hesse ⚠️ VARIES
                                     </h3>
@@ -115,7 +115,7 @@ export default function CatRegistrationGermany() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl border-l-4 border-primary shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">NRW (Cologne/Düsseldorf) ⚠️ VARIES</h3>
                                     <p className="text-sm mb-0 text-primary/70">
                                         Over 100 cities in NRW have these laws.
@@ -123,7 +123,7 @@ export default function CatRegistrationGermany() {
                                 </div>
                             </div>
 
-                            <div className="bg-accent/10 p-4 rounded-lg border-l-4 border-accent text-sm text-primary/80 mb-8">
+                            <div className="guide-note text-sm text-primary/80 mb-8">
                                 <strong>The takeaway:</strong> Don't assume. Search for "Katzenschutzverordnung + [Your City]" to be 100% sure.
                             </div>
 
@@ -140,7 +140,7 @@ export default function CatRegistrationGermany() {
                             <p>Both are excellent, free, and non-profit.</p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/5">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0 text-primary">TASSO e.V.</h3>
                                     <p className="text-sm mb-3">
                                         <a href="https://www.tasso.net" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">www.tasso.net</a>
@@ -150,7 +150,7 @@ export default function CatRegistrationGermany() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/5">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0 text-primary">FINDEFIX</h3>
                                     <p className="text-sm mb-3">
                                         <a href="https://www.findefix.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">www.findefix.com</a>
@@ -161,7 +161,7 @@ export default function CatRegistrationGermany() {
                                 </div>
                             </div>
 
-                            <p className="bg-primary/5 p-4 rounded-lg text-sm mb-8">
+                            <p className="guide-note text-sm mb-8">
                                 <strong>Pro-tip:</strong> Many owners register with both. It's free and doubles the safety net.
                             </p>
 
@@ -175,21 +175,21 @@ export default function CatRegistrationGermany() {
 
                             <h2 id="faq" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">❓ Quick Answers for Expats</h2>
                             <div className="space-y-4 not-prose">
-                                <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/5">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0 text-primary">Do I tell my landlord?</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         Check your lease (<em>Mietvertrag</em>). Most allow cats "subject to permission," and while they can't usually ban them without a good reason, it's best to keep them informed.
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/5">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0 text-primary">Can cats go on the U-Bahn?</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         Yes! In a carrier, they travel for free in Berlin, Hamburg, and Frankfurt.
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/5">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0 text-primary">What if I move?</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         Just log in to TASSO/FINDEFIX and update your address. It's much easier than the <em>Ummeldung</em>!
@@ -197,7 +197,7 @@ export default function CatRegistrationGermany() {
                                 </div>
                             </div>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-16 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-16 relative overflow-hidden not-prose">
                                 <div className="relative z-10">
                                     <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🐾 The Bottom Line</h2>
                                     <p className="text-lg leading-relaxed opacity-90">
@@ -206,13 +206,13 @@ export default function CatRegistrationGermany() {
                                     <div className="mt-8 pt-6 border-t border-white/20">
                                         <p className="font-bold mb-2">Need a vet for microchipping?</p>
                                         <div className="flex flex-wrap gap-2 mt-4">
-                                            <Link to="/vets/berlin" className="text-sm px-3 py-1 bg-secondary text-primary hover:bg-white rounded-full transition-colors">
+                                            <Link to="/vets/berlin" className="guide-secondary-action text-sm px-3 py-1 transition-colors">
                                                 English-Speaking Vets in Berlin
                                             </Link>
-                                            <Link to="/vets/hamburg" className="text-sm px-3 py-1 bg-secondary text-primary hover:bg-white rounded-full transition-colors">
+                                            <Link to="/vets/hamburg" className="guide-secondary-action text-sm px-3 py-1 transition-colors">
                                                 English-Speaking Vets in Hamburg
                                             </Link>
-                                            <Link to="/vets/frankfurt" className="text-sm px-3 py-1 bg-secondary text-primary hover:bg-white rounded-full transition-colors">
+                                            <Link to="/vets/frankfurt" className="guide-secondary-action text-sm px-3 py-1 transition-colors">
                                                 English-Speaking Vets in Frankfurt
                                             </Link>
                                         </div>

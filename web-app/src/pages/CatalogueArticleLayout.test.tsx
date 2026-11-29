@@ -1,11 +1,20 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { HelmetProvider } from 'react-helmet-async';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Navigate } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { GUIDE_CATALOG } from '../content/guideCatalog';
 import { appRoutes } from '../routes';
 
 describe('catalogue article layout', () => {
+    it('includes each canonical blog and guide route in the catalogue checked by the browser', () => {
+        const urls = GUIDE_CATALOG.map(guide => guide.url);
+        for (const route of appRoutes) {
+            if (/^\/(blog|guides)\//.test(route.path) && route.element.type !== Navigate) {
+                expect(urls, route.path).toContain(route.path);
+            }
+        }
+    });
+
     it.each(GUIDE_CATALOG.map(guide => guide.url))('%s uses the guide frame and valid section links', async url => {
         const route = appRoutes.find(entry => entry.path === url)!;
         await route.prepare();

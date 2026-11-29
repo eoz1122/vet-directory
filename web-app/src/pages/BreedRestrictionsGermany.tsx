@@ -57,7 +57,7 @@ const destinationRules = [
     {
         name: 'Berlin',
         label: 'REGULATED',
-        panelClass: 'bg-yellow-50 border-yellow-200',
+        panelClass: 'guide-caution',
         badgeClass: 'bg-yellow-200 text-yellow-900',
         sourceHref: BERLIN_RULES_URL,
         sourceLabel: 'Berlin dangerous-dog rules',
@@ -71,8 +71,8 @@ const destinationRules = [
     {
         name: 'Hamburg',
         label: 'EXCEPTIONAL PERMIT',
-        panelClass: 'bg-red-50 border-red-200',
-        badgeClass: 'bg-red-200 text-red-900',
+        panelClass: 'guide-urgent',
+        badgeClass: 'bg-red-50 border border-red-200 text-red-900',
         sourceHref: HAMBURG_PERMIT_URL,
         sourceLabel: 'Hamburg dangerous-dog permit',
         secondarySourceHref: HAMBURG_RULES_URL,
@@ -86,7 +86,7 @@ const destinationRules = [
     {
         name: 'Bavaria',
         label: 'TWO CATEGORIES',
-        panelClass: 'bg-orange-50 border-orange-200',
+        panelClass: 'guide-caution',
         badgeClass: 'bg-orange-200 text-orange-900',
         sourceHref: BAVARIA_BREED_RULES_URL,
         sourceLabel: 'Bavaria breed regulation',
@@ -200,7 +200,7 @@ export default function BreedRestrictionsGermany() {
                             )}
                         />
 
-                        <p className="border-l-4 border-accent pl-6 py-3 mb-8 bg-accent/5 rounded-r-lg text-xl text-primary/80">
+                        <p className="guide-note mb-8 text-xl text-primary/80">
                             Yes, for import. Federal law generally prohibits bringing Pit Bull Terriers, American Staffordshire Terriers, Staffordshire Bull Terriers, Bull Terriers, and their crosses into Germany. Keeping a dog already in Germany is governed separately by state and local rules, and limited federal exceptions exist.
                         </p>
 
@@ -213,19 +213,19 @@ export default function BreedRestrictionsGermany() {
                             <span className="text-sm font-bold text-primary mr-1">Next checks:</span>
                             <Link
                                 to="/blog/moving-to-germany-with-restricted-dog"
-                                className="inline-flex min-h-11 items-center rounded-lg border border-primary/10 bg-white px-3 py-2 text-sm font-bold text-accent-ink hover:border-accent/40"
+                                className="guide-secondary-action inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-accent-ink"
                             >
                                 Moving to Germany with a restricted dog
                             </Link>
                             <Link
                                 to="/blog/restricted-dog-laws-by-country"
-                                className="inline-flex min-h-11 items-center rounded-lg border border-primary/10 bg-white px-3 py-2 text-sm font-bold text-accent-ink hover:border-accent/40"
+                                className="guide-secondary-action inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-accent-ink"
                             >
                                 Compare restricted-dog laws by country
                             </Link>
                             <Link
                                 to="/blog/english-speaking-vet-berlin"
-                                className="inline-flex min-h-11 items-center rounded-lg border border-primary/10 bg-white px-3 py-2 text-sm font-bold text-accent-ink hover:border-accent/40"
+                                className="guide-secondary-action inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-accent-ink"
                             >
                                 Find an English-speaking vet in Berlin
                             </Link>
@@ -234,21 +234,21 @@ export default function BreedRestrictionsGermany() {
                         <section
                             id="quick-answer"
                             aria-labelledby="quick-answer-heading"
-                            className="not-prose mb-8 scroll-mt-24 rounded-xl border border-primary/10 bg-primary/5 p-5 md:p-6"
+                            className="guide-note not-prose mb-8 scroll-mt-24"
                         >
                             <h2 id="quick-answer-heading" className="text-2xl font-bold text-primary mb-4">
                                 1. Quick answer: import vs keeping
                             </h2>
                             <dl className="grid gap-4 md:grid-cols-3">
-                                <div className="rounded-lg bg-white p-4">
+                                <div className="guide-entry">
                                     <dt className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Federal import gate</dt>
                                     <dd className="text-sm text-primary/80">Pit Bull, American Staffordshire Terrier, Staffordshire Bull Terrier and Bull Terrier are generally prohibited for import, including named crosses.</dd>
                                 </div>
-                                <div className="rounded-lg bg-white p-4">
+                                <div className="guide-entry">
                                     <dt className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Rottweiler</dt>
                                     <dd className="text-sm text-primary/80">A Rottweiler is not one of the four federal import breeds, but state rules can require permits, tests or exemptions.</dd>
                                 </div>
-                                <div className="rounded-lg bg-white p-4">
+                                <div className="guide-entry">
                                     <dt className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Keeping in Germany</dt>
                                     <dd className="text-sm text-primary/80">The destination state and municipality apply separate keeping rules after the border-import question is answered.</dd>
                                 </div>
@@ -256,14 +256,14 @@ export default function BreedRestrictionsGermany() {
                         </section>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <div className="bg-red-50 border border-red-200 p-5 rounded-xl my-6 not-prose">
+                            <div className="guide-urgent my-6 not-prose">
                                 <p className="font-bold text-red-900 mb-2">Do not travel on an assumption</p>
                                 <p className="text-sm text-red-900/80">
                                     A state permit, a positive Wesenstest, or lawful ownership abroad does not automatically make a federally restricted import legal. Confirm the individual case with German Customs and the authority at the destination before travel.
                                 </p>
                             </div>
 
-                            <div className="bg-white p-5 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <p className="font-bold text-primary mb-3">Official federal sources</p>
                                 <div className="grid sm:grid-cols-2 gap-3">
                                     {officialSources.map((source) => (
@@ -284,14 +284,14 @@ export default function BreedRestrictionsGermany() {
                                 2. Federal import rules and state keeping rules are separate
                             </h2>
                             <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="bg-white border border-primary/10 p-6 rounded-xl">
+                                <div className="guide-entry">
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Crossing into Germany</p>
                                     <h3 className="font-bold text-primary mb-2">Federal law comes first</h3>
                                     <p className="text-sm text-primary/75">
                                         The federal HundVerbrEinfG controls import and movement into Germany. Its restriction applies at the national border, including movement from another EU country.
                                     </p>
                                 </div>
-                                <div className="bg-white border border-primary/10 p-6 rounded-xl">
+                                <div className="guide-entry">
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Keeping the dog</p>
                                     <h3 className="font-bold text-primary mb-2">The destination state comes next</h3>
                                     <p className="text-sm text-primary/75">
@@ -312,7 +312,7 @@ export default function BreedRestrictionsGermany() {
                             </p>
                             <div className="grid sm:grid-cols-2 gap-3 my-6 not-prose">
                                 {federalImportBreeds.map((breed) => (
-                                    <div key={breed} className="flex min-h-12 items-center gap-3 bg-red-50 border border-red-100 px-4 py-3 rounded-lg">
+                                    <div key={breed} className="guide-urgent flex min-h-12 items-center gap-3">
                                         <span aria-hidden="true">⚠️</span>
                                         <span className="font-bold text-sm text-red-900">{breed}</span>
                                     </div>
@@ -346,7 +346,7 @@ export default function BreedRestrictionsGermany() {
                                 {destinationRules.map((destination) => (
                                     <section
                                         key={destination.name}
-                                        className={`p-5 md:p-6 rounded-xl border ${destination.panelClass}`}
+                                        className={destination.panelClass}
                                     >
                                         <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-4">
                                             <h3 className="font-bold text-xl text-primary">{destination.name}</h3>
@@ -386,7 +386,7 @@ export default function BreedRestrictionsGermany() {
                             <h2 id="moving-checklist" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 6. What to do before moving or travelling
                             </h2>
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose space-y-5">
+                            <div className="guide-entry my-6 not-prose space-y-5">
                                 {movingChecklist.map((step, index) => (
                                     <div key={step.title} className="flex items-start gap-4">
                                         <span className="bg-accent text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
@@ -400,14 +400,14 @@ export default function BreedRestrictionsGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">What a local vet can and cannot do</h3>
                                 <p className="text-sm text-primary/80">
                                     A vet can help with identification records, microchip details and health documents. The vet does not replace Customs, the Ordnungsamt, or written legal permission for import or keeping.
                                 </p>
                             </div>
 
-                            <div className="bg-accent/10 border border-accent/25 p-6 rounded-xl my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Planning a permanent move?</h3>
                                 <p className="text-sm text-primary/75 mb-3">
                                     Work through the federal decision, origin-country paperwork, transit, carrier and destination authority in the correct order before paying for transport.
@@ -427,18 +427,18 @@ export default function BreedRestrictionsGermany() {
                             </div>
 
                             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 not-prose">
-                                <Link to="/vets/berlin" className="inline-flex min-h-11 items-center justify-center bg-accent text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-primary transition-colors">
+                                <Link to="/vets/berlin" className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     English-speaking vets in Berlin
                                 </Link>
-                                <Link to="/vets/hamburg" className="inline-flex min-h-11 items-center justify-center bg-accent text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-primary transition-colors">
+                                <Link to="/vets/hamburg" className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     English-speaking vets in Hamburg
                                 </Link>
-                                <Link to="/vets/munich" className="inline-flex min-h-11 items-center justify-center bg-accent text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-primary transition-colors">
+                                <Link to="/vets/munich" className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     English-speaking vets in Munich
                                 </Link>
                             </div>
 
-                            <div className="bg-white border-l-4 border-primary/30 p-6 rounded-xl my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Legal information notice</h3>
                                 <p className="text-sm text-primary/70">
                                     This guide is general information, not legal advice or an individual clearance decision. Breed identification, crossbreed status, journey type, destination and permit history can change the result. Confirm your case with German Customs and the competent destination authority before travelling or acquiring a dog.
@@ -449,7 +449,7 @@ export default function BreedRestrictionsGermany() {
                         <h2 className="text-2xl font-bold text-primary mt-16 mb-6">Frequently Asked Questions</h2>
                         <div className="space-y-4 my-8 not-prose">
                             {faqSchema.mainEntity.map((question) => (
-                                <details key={question.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                <details key={question.name} className="guide-faq group">
                                     <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                         {question.name}
                                         <span className="text-accent transition-transform group-open:rotate-45 shrink-0" aria-hidden="true">+</span>

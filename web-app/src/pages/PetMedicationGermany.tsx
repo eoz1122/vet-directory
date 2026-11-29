@@ -68,20 +68,20 @@ export default function PetMedicationGermany() {
                             </p>
 
                             <div className="grid md:grid-cols-3 gap-6 my-12 not-prose">
-                                <div className="bg-white p-6 rounded-2xl border border-red-100 shadow-sm">
+                                <div className="guide-entry">
                                     <h4 className="font-bold text-red-600 mb-2 uppercase text-xs tracking-widest">Prescription-Only</h4>
                                     <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Verschreibungspflichtig</p>
-                                    <p className="text-sm opacity-70">Antibiotics, strong pain meds, heart meds. <strong>MUST be picked up in person.</strong> Shipping is prohibited.</p>
+                                    <p className="text-sm text-primary/70">Antibiotics, strong pain meds, heart meds. <strong>MUST be picked up in person.</strong> Shipping is prohibited.</p>
                                 </div>
-                                <div className="bg-white p-6 rounded-2xl border border-accent/20 shadow-sm">
+                                <div className="guide-entry">
                                     <h4 className="font-bold text-accent mb-2 uppercase text-xs tracking-widest">Pharmacy-Only</h4>
                                     <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Apothekenpflichtig</p>
-                                    <p className="text-sm opacity-70">Flea/tick (Frontline), dewormers. No prescription needed, but <strong>only sold by pharmacies or vets.</strong></p>
+                                    <p className="text-sm text-primary/70">Flea/tick (Frontline), dewormers. No prescription needed, but <strong>only sold by pharmacies or vets.</strong></p>
                                 </div>
-                                <div className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                <div className="guide-entry">
                                     <h4 className="font-bold text-primary mb-2 uppercase text-xs tracking-widest">Over-the-Counter</h4>
                                     <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Freiverkäuflich</p>
-                                    <p className="text-sm opacity-70">Shampoos, basic supplements, grooming. <strong>Available everywhere</strong> (pet stores, DM, Amazon).</p>
+                                    <p className="text-sm text-primary/70">Shampoos, basic supplements, grooming. <strong>Available everywhere</strong> (pet stores, DM, Amazon).</p>
                                 </div>
                             </div>
 
@@ -90,7 +90,7 @@ export default function PetMedicationGermany() {
                                 This is the most common way to get pet medication in Germany. Your vet examines your pet, prescribes treatment, and sells you the medication on the spot.
                             </p>
 
-                            <div className="bg-white p-8 rounded-2xl border border-primary/5 shadow-sm my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <div className="grid md:grid-cols-2 gap-8 font-medium">
                                     <div>
                                         <h4 className="text-green-600 font-bold mb-4 uppercase text-xs tracking-widest">✅ The Pros</h4>
@@ -117,20 +117,20 @@ export default function PetMedicationGermany() {
                                 If you want to order medication online to save money, you'll need a written prescription from your vet.
                             </p>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-10 not-prose">
+                            <div className="guide-emphasis text-secondary my-10 not-prose">
                                 <h3 className="text-xl font-bold text-accent mb-6 flex items-center gap-2">
-                                    <span className="text-2xl">🗣️</span> How to ask (The "Rezept" Phrase)
+                                    How to ask (The "Rezept" Phrase)
                                 </h3>
                                 <div className="space-y-6 italic">
                                     <div>
-                                        <p className="text-xs uppercase tracking-widest opacity-40 font-bold mb-1">In German:</p>
+                                        <p className="text-xs uppercase tracking-widest text-primary/70 font-bold mb-1">In German:</p>
                                         <p className="text-lg font-bold">"Kann ich bitte ein Rezept für [Medikamentenname] haben? Ich möchte es online bestellen."</p>
-                                        <p className="text-xs opacity-60">Pronounced: kahn ikh BIT-tuh ine reh-TSEPT foor... HAH-ben? Ikh MÖKH-tuh es online buh-SHTELL-en.</p>
+                                        <p className="text-xs text-primary/70">Pronounced: kahn ikh BIT-tuh ine reh-TSEPT foor... HAH-ben? Ikh MÖKH-tuh es online buh-SHTELL-en.</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <p className="bg-accent/5 p-6 rounded-xl border border-accent/20 mb-8 font-bold text-primary">
+                            <p className="guide-note mb-8 font-bold text-primary">
                                 💡 <strong>Cost Tip:</strong> German vets are legally allowed to charge a small fee (€5-15) for writing a prescription. It's still usually cheaper than buying the meds directly if the treatment is long-term.
                             </p>
 
@@ -139,7 +139,7 @@ export default function PetMedicationGermany() {
                                 Online pet pharmacies (Tierapotheken) in Germany can offer lower prices than vets for <strong>pharmacy-only (non-prescription) medications</strong>—often 20-40% cheaper!
                             </p>
 
-                            <div className="bg-white border border-red-200 p-6 rounded-2xl mb-12 not-prose">
+                            <div className="guide-entry mb-12 not-prose">
                                 <h4 className="text-red-700 font-bold mb-3 flex items-center gap-2 uppercase tracking-widest text-xs">
                                     ⚠️ THE 1% EXCEPTION
                                 </h4>
@@ -149,25 +149,25 @@ export default function PetMedicationGermany() {
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-6 my-12 not-prose">
-                                <a href={AFFILIATE_LINKS.medpets.medicationGuide} onClick={() => trackAffiliateClick('Medpets', 'PetMedication_Page')} target="_blank" rel="noopener noreferrer sponsored" className="bg-white p-6 rounded-2xl border-l-4 border-accent shadow-sm hover:translate-y-[-4px] transition-all group">
+                                <a href={AFFILIATE_LINKS.medpets.medicationGuide} onClick={() => trackAffiliateClick('Medpets', 'PetMedication_Page')} target="_blank" rel="noopener noreferrer sponsored" className="guide-resource block transition-all group">
                                     <h4 className="font-bold text-primary text-xl group-hover:text-accent transition-colors">Medpets.de</h4>
                                     <p className="text-xs font-bold text-accent-ink mb-4">Affiliate link</p>
                                     <p className="text-sm text-primary/80 mb-4 leading-relaxed">Browse pet-care products. Check suitability, availability and delivery terms before ordering.</p>
                                     <span className="text-accent text-[10px] font-black uppercase tracking-widest">Visit Site →</span>
                                 </a>
-                                <a href={appendUTM("https://www.shop-apotheke.com")} onClick={() => trackAffiliateClick('ShopApotheke', 'PetMedication_Page')} target="_blank" rel="noopener" className="bg-white p-6 rounded-2xl border-l-4 border-primary shadow-sm hover:translate-y-[-4px] transition-all group">
+                                <a href={appendUTM("https://www.shop-apotheke.com")} onClick={() => trackAffiliateClick('ShopApotheke', 'PetMedication_Page')} target="_blank" rel="noopener" className="guide-resource block transition-all group">
                                     <h4 className="font-bold text-primary text-xl group-hover:text-accent transition-colors">Shop-Apotheke</h4>
-                                    <p className="text-xs opacity-50 mb-4">Fastest Delivery (App available)</p>
-                                    <p className="text-sm opacity-70 mb-4 leading-relaxed">Wide selection of OTC and Pharmacy-only products. Often offers massive discounts for bulk orders.</p>
+                                    <p className="text-xs text-primary/70 mb-4">Fastest Delivery (App available)</p>
+                                    <p className="text-sm text-primary/70 mb-4 leading-relaxed">Wide selection of OTC and Pharmacy-only products. Often offers massive discounts for bulk orders.</p>
                                     <span className="text-accent text-[10px] font-black uppercase tracking-widest">Visit Site →</span>
                                 </a>
                             </div>
 
                             <h2 id="categories" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">What You Can vs. Cannot Order</h2>
-                            <p className="text-center font-bold text-lg mb-8 italic opacity-60">"Just because it doesn't need a prescription doesn't mean it's sold at your local pet shop."</p>
+                            <p className="text-center font-bold text-lg mb-8 italic text-primary/70">"Just because it doesn't need a prescription doesn't mean it's sold at your local pet shop."</p>
 
                             <div className="grid md:grid-cols-2 gap-8 my-10 not-prose">
-                                <div className="bg-green-50/50 p-6 rounded-2xl border border-green-100">
+                                <div className="guide-note">
                                     <h4 className="font-black text-green-700 mb-4 uppercase tracking-tighter text-sm flex items-center gap-2">
                                         🚀 OK TO SHIP
                                     </h4>
@@ -179,7 +179,7 @@ export default function PetMedicationGermany() {
                                         <li>✅ Non-medicated ear cleaners</li>
                                     </ul>
                                 </div>
-                                <div className="bg-red-50/50 p-6 rounded-2xl border border-red-100">
+                                <div className="guide-urgent">
                                     <h4 className="font-black text-red-700 mb-4 uppercase tracking-tighter text-sm flex items-center gap-2">
                                         📦 PROHIBITED TO SHIP
                                     </h4>
@@ -197,27 +197,27 @@ export default function PetMedicationGermany() {
                             <p>
                                 If your pet is on long-term medication (arthritis, thyroid, heart disease), the costs add up fast.
                             </p>
-                            <div className="bg-white border border-primary/10 rounded-2xl overflow-hidden my-8 not-prose">
+                            <div className="guide-entry overflow-hidden my-8 not-prose">
                                 <div className="p-8 space-y-6">
                                     <div className="flex gap-4">
-                                        <div className="w-10 h-10 bg-accent/10 rounded-xl flex items-center justify-center text-accent text-xl shrink-0 font-black">1</div>
+                                        <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">1</div>
                                         <div>
                                             <p className="font-bold text-primary italic leading-tight text-lg underline mb-1">Ask for Generic</p>
-                                            <p className="text-sm opacity-70">Ask your vet if there is a generic version (Generika) available. These are identical in active ingredients but often much cheaper.</p>
+                                            <p className="text-sm text-primary/70">Ask your vet if there is a generic version (Generika) available. These are identical in active ingredients but often much cheaper.</p>
                                         </div>
                                     </div>
                                     <div className="flex gap-4 border-t border-primary/5 pt-6">
-                                        <div className="w-10 h-10 bg-accent/10 rounded-xl flex items-center justify-center text-accent text-xl shrink-0 font-black">2</div>
+                                        <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">2</div>
                                         <div>
                                             <p className="font-bold text-primary text-lg italic mb-1">The "Bulk" Request</p>
-                                            <p className="text-sm opacity-70">Ask for a larger pack size if the condition is chronic. The price per unit usually drops drastically for 3-month or 6-month supplies.</p>
+                                            <p className="text-sm text-primary/70">Ask for a larger pack size if the condition is chronic. The price per unit usually drops drastically for 3-month or 6-month supplies.</p>
                                         </div>
                                     </div>
                                     <div className="flex gap-4 border-t border-primary/5 pt-6">
-                                        <div className="w-10 h-10 bg-accent/10 rounded-xl flex items-center justify-center text-accent text-xl shrink-0 font-black">3</div>
+                                        <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">3</div>
                                         <div>
                                             <p className="font-bold text-primary text-lg italic mb-1">Check Your Insurance</p>
-                                            <p className="text-sm opacity-70">Many German pet insurance policies (like HanseMerkur or Allianz) cover up to 100% of prescribed medication. Always submit your invoices.</p>
+                                            <p className="text-sm text-primary/70">Many German pet insurance policies (like HanseMerkur or Allianz) cover up to 100% of prescribed medication. Always submit your invoices.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -228,24 +228,24 @@ export default function PetMedicationGermany() {
                                 If your pet needs medication outside of normal vet hours, you have two real options:
                             </p>
                             <div className="grid md:grid-cols-2 gap-6 my-10 not-prose">
-                                <div className="bg-primary p-6 rounded-2xl text-secondary">
+                                <div className="guide-emphasis text-secondary">
                                     <h4 className="font-bold text-accent mb-2 flex items-center gap-2">🏪 Emergency Clinics</h4>
-                                    <p className="text-xs opacity-70 leading-relaxed italic">They dispense immediately on the spot. Expect to pay a €50 emergency fee + a higher multiplier for the meds.</p>
+                                    <p className="text-xs text-primary/70 leading-relaxed italic">They dispense immediately on the spot. Expect to pay a €50 emergency fee + a higher multiplier for the meds.</p>
                                 </div>
-                                <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+                                <div className="guide-note">
                                     <h4 id="apotheke" className="font-bold text-primary mb-2 flex items-center gap-2">💊 Human Notdienst</h4>
-                                    <p className="text-xs opacity-70 leading-relaxed italic">Apotheke Notdienst can fill vet prescriptions IF the med is also used for humans (e.g. certain antibiotics). Call ahead first!</p>
+                                    <p className="text-xs text-primary/70 leading-relaxed italic">Apotheke Notdienst can fill vet prescriptions IF the med is also used for humans (e.g. certain antibiotics). Call ahead first!</p>
                                 </div>
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-16 text-center shadow-lg border border-accent/20 not-prose">
+                            <div className="guide-note my-16 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Need a new prescription?</h3>
                                 <p className="mb-8 text-primary/80 italic font-medium">
                                     Whether you need a refill for chronic meds or a one-time script for online savings, our network of English-speaking vets can help you navigate the paperwork.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="inline-block bg-accent hover:bg-primary text-primary hover:text-white font-black py-4 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(251,133,0,0.3)]"
+                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
                                 >
                                     Find a Vet for Prescriptions →
                                 </Link>

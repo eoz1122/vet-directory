@@ -46,14 +46,14 @@ export default function PublicTransportStuttgart() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 Stuttgart is a green, dog-friendly city where seeing a well-behaved German Shepherd on the U-Bahn or a Dachshund riding the bus is completely normal. The VVS (Verkehrs- und Tarifverbund Stuttgart) makes traveling with dogs straightforward—but there's one key difference from other German cities that catches many expats off guard.
                             </p>
 
                             <h2 id="ticket-rules" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">The Ticket: Dogs Need Children's Tickets</h2>
                             <p>Unlike Munich (where the first dog travels free) or Hamburg (where all dogs travel free), <strong>Stuttgart requires a children's ticket for every dog</strong> traveling on public transport.</p>
 
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/5 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <h3 className="text-lg font-bold text-primary mt-0">Children's Ticket (Kinderfahrkarte):</h3>
                                 <ul className="list-disc pl-5 mt-2 mb-0 text-primary/80">
                                     <li>Costs roughly half the price of an adult ticket</li>
@@ -65,13 +65,13 @@ export default function PublicTransportStuttgart() {
                             <h3 className="text-lg font-bold mt-6 mb-2">Special Cases:</h3>
 
                             <div className="grid md:grid-cols-2 gap-6 mb-8 not-prose">
-                                <div className="bg-primary/5 p-6 rounded-xl border border-primary/10">
+                                <div className="guide-note">
                                     <h4 className="font-bold text-primary mt-0">Small Pets in Carriers: FREE</h4>
                                     <p className="text-sm text-primary/80 mb-0">
                                         Small pets (cats, rabbits, small dogs) in closed carriers or bags are considered "hand luggage" and travel for free.
                                     </p>
                                 </div>
-                                <div className="bg-primary/5 p-6 rounded-xl border border-primary/10">
+                                <div className="guide-note">
                                     <h4 className="font-bold text-primary mt-0">Service Dogs: FREE</h4>
                                     <p className="text-sm text-primary/80 mb-0">
                                         Guide dogs for the blind, police dogs, and official service dogs travel free and are exempt from ticket/muzzle rules.
@@ -79,14 +79,14 @@ export default function PublicTransportStuttgart() {
                                 </div>
                             </div>
 
-                            <p className="bg-accent/10 p-4 rounded-lg text-sm mb-8 text-primary/80 not-prose">
+                            <p className="guide-note text-sm mb-8 text-primary/80 not-prose">
                                 <strong>Group Day Ticket Perk:</strong> If you're traveling with a Group Day Ticket (Gruppentageskarte), your dog counts as one of the five passengers allowed. This is a great deal for groups!
                             </p>
 
                             <h2 id="ticket-prices" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">Ticket Prices (Updated for 2026)</h2>
                             <p>Prices were last adjusted in January 2026. Here is the breakdown for <strong>Zone 1 (Stuttgart City Center)</strong>:</p>
 
-                            <div className="overflow-x-auto bg-white rounded-xl shadow-sm border border-primary/10 p-4 not-prose">
+                            <div className="guide-table overflow-x-auto not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="border-b border-primary/10">
@@ -130,7 +130,7 @@ export default function PublicTransportStuttgart() {
 
                             <h2 id="deutschlandticket" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">Deutschlandticket: The Stuttgart Bonus</h2>
 
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <h3 className="text-xl font-bold text-primary mt-0 mb-3">Important: The local exemption</h3>
                                 <p className="mb-4 text-primary/80">
                                     If you have a <strong>Deutschlandticket</strong> (€63/month in 2026), traveling with your dog in Stuttgart has a very specific "local vs. visitor" rule:
@@ -144,14 +144,14 @@ export default function PublicTransportStuttgart() {
                             <h2 id="leash-muzzle" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">Leash & Muzzle Requirements</h2>
 
                             <div className="space-y-4 not-prose">
-                                <div className="bg-white p-6 rounded-xl border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mt-0 mb-2 text-primary">Leash: Mandatory</h3>
                                     <p className="mb-0 text-primary/80">
                                         Mandatory at all times in vehicles and stations. No exceptions. Even the calmest dog must be on a leash.
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl border-l-4 border-primary">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mt-0 mb-2 text-primary">Muzzle: "Risk-Based"</h3>
                                     <p className="mb-2 text-primary/80">Stuttgart does not have a blanket muzzle requirement, but they are mandatory for:</p>
                                     <ul className="list-disc pl-5 text-sm mb-0 text-primary/80">
@@ -175,26 +175,26 @@ export default function PublicTransportStuttgart() {
                             <h2 id="practical-tips" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">Practical Tips</h2>
 
                             <div className="grid md:grid-cols-2 gap-6 not-prose">
-                                <div className="bg-white p-5 rounded-lg shadow-sm">
+                                <div className="guide-entry">
                                     <h4 className="font-bold text-primary mb-2">1. Avoid Rush Hour</h4>
                                     <p className="text-sm mb-0 text-primary/80">Trains between 7-9am and 5-7pm are packed. It stresses everyone out.</p>
                                 </div>
-                                <div className="bg-white p-5 rounded-lg shadow-sm">
+                                <div className="guide-entry">
                                     <h4 className="font-bold text-primary mb-2">2. Use the Apps</h4>
                                     <p className="text-sm mb-0 text-primary/80">Use VVS Mobil or SSB Move to buy tickets. It's cheaper and easier than machines.</p>
                                 </div>
-                                <div className="bg-white p-5 rounded-lg shadow-sm">
+                                <div className="guide-entry">
                                     <h4 className="font-bold text-primary mb-2">3. Monthly Dog Pass</h4>
                                     <p className="text-sm mb-0 text-primary/80">If you commute daily, buy a monthly children's ticket (~€60). It saves a fortune.</p>
                                 </div>
-                                <div className="bg-white p-5 rounded-lg shadow-sm">
+                                <div className="guide-entry">
                                     <h4 className="font-bold text-primary mb-2">4. Bring Water</h4>
                                     <p className="text-sm mb-0 text-primary/80">Stuttgart summers are hot. Always bring a collapsible bowl and water.</p>
                                 </div>
                             </div>
 
                             <h2 id="summary-table" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">🐾 Quick Summary Table (2026)</h2>
-                            <div className="overflow-x-auto bg-white rounded-xl shadow-sm border border-primary/10 p-4 not-prose">
+                            <div className="guide-table overflow-x-auto not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="border-b border-primary/10">
@@ -247,7 +247,7 @@ export default function PublicTransportStuttgart() {
                                 </div>
                             </div>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-16 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-16 relative overflow-hidden not-prose">
                                 <div className="relative z-10">
                                     <h2 className="text-3xl font-bold text-accent mb-4 mt-0">The Bottom Line</h2>
                                     <p className="text-lg leading-relaxed opacity-90">
@@ -255,7 +255,7 @@ export default function PublicTransportStuttgart() {
                                     </p>
                                     <div className="mt-8 pt-6 border-t border-white/20">
                                         <p className="font-bold mb-2">Need a vet in Stuttgart?</p>
-                                        <Link to="/vets/stuttgart" className="inline-block px-6 py-2 bg-accent text-primary font-bold rounded-lg hover:bg-secondary hover:text-accent transition-colors">
+                                        <Link to="/vets/stuttgart" className="guide-action inline-block px-6 py-2 font-bold transition-colors">
                                             Browse Stuttgart Vets
                                         </Link>
                                     </div>

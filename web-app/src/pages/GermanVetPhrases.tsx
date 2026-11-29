@@ -58,7 +58,7 @@ export default function GermanVetPhrases() {
                                 That day, I realized something important: I didn’t need to be fluent in German — I just needed a survival kit of words.
                             </p>
 
-                            <p className="bg-white p-6 rounded-xl border-l-4 border-accent shadow-sm italic my-8 text-primary/80">
+                            <p className="guide-entry italic my-8 text-primary/80">
                                 Knowing how to say “He won’t eat” or “She’s limping” is the difference between a panicked 10-minute struggle and getting your pet the help they need right now.
                             </p>
 
@@ -71,13 +71,13 @@ export default function GermanVetPhrases() {
                             <p>
                                 Most German vet practices prefer you to call ahead — even for urgent visits.
                             </p>
-                            <ul className="bg-white p-6 rounded-xl list-none space-y-4 border border-primary/5 shadow-sm not-prose">
+                            <ul className="guide-entry list-none space-y-4 not-prose">
                                 <li><strong>Ich möchte einen Termin vereinbaren.</strong><br /><span className="text-sm opacity-70">(I would like to make an appointment.)</span></li>
                                 <li><strong>Es ist ein Notfall!</strong><br /><span className="text-sm opacity-70">(It’s an emergency!)</span></li>
                                 <li><strong>Mein Hund / Meine Katze ist krank.</strong><br /><span className="text-sm opacity-70">(My dog / my cat is sick.)</span></li>
                                 <li><strong>Wann können wir vorbeikommen?</strong><br /><span className="text-sm opacity-70">(When can we come by?)</span></li>
                             </ul>
-                            <div className="my-6 p-4 bg-white rounded-lg border border-primary/10 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <p className="m-0 text-sm">💡 <strong>Optional but helpful:</strong> <em>Sprechen Sie Englisch?</em> (Do you speak English?) Even if the answer is “a little,” vets will usually try.</p>
                             </div>
 
@@ -86,31 +86,31 @@ export default function GermanVetPhrases() {
                                 When the vet asks „Was fehlt dem Kleinen?“ (What’s wrong with the little one?) use these simple building blocks:
                             </p>
                             <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
-                                <div className="bg-white p-4 rounded-lg border border-primary/5 hover:border-accent/30 transition-colors">
+                                <div className="guide-entry transition-colors">
                                     <p className="font-bold mb-1 text-primary">Fieber (fever)</p>
                                     <p className="text-sm opacity-70 italic">→ „Er hat Fieber.“</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg border border-primary/5 hover:border-accent/30 transition-colors">
+                                <div className="guide-entry transition-colors">
                                     <p className="font-bold mb-1 text-primary">Durchfall (diarrhea)</p>
                                     <p className="text-sm opacity-70 italic">→ Pronounced: DOORKH-fall</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg border border-primary/5 hover:border-accent/30 transition-colors">
+                                <div className="guide-entry transition-colors">
                                     <p className="font-bold mb-1 text-primary">Erbrechen (vomiting)</p>
                                     <p className="text-sm opacity-70 italic">→ „Er hat erbrochen.“</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg border border-primary/5 hover:border-accent/30 transition-colors">
+                                <div className="guide-entry transition-colors">
                                     <p className="font-bold mb-1 text-primary">Appetitlosigkeit (loss of appetite)</p>
                                     <p className="text-sm opacity-70 italic">→ „Sie frisst nicht.“ (She isn’t eating.)</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg border border-primary/5 hover:border-accent/30 transition-colors">
+                                <div className="guide-entry transition-colors">
                                     <p className="font-bold mb-1 text-primary">Humpeln / Hinken (limping)</p>
                                     <p className="text-sm opacity-70 italic">→ „Er hinkt seit gestern.“</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg border border-primary/5 hover:border-accent/30 transition-colors">
+                                <div className="guide-entry transition-colors">
                                     <p className="font-bold mb-1 text-primary">Juckreiz (itching)</p>
                                     <p className="text-sm opacity-70 italic">→ „Sie kratzt sich viel.“</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg border border-primary/5 hover:border-accent/30 transition-colors">
+                                <div className="guide-entry transition-colors">
                                     <p className="font-bold mb-1 text-accent">Lethargisch / Schlapp</p>
                                     <p className="text-sm opacity-70 italic">→ „Er ist sehr schlapp.“</p>
                                 </div>
@@ -130,30 +130,30 @@ export default function GermanVetPhrases() {
                             <h3 id="questions" className="text-xl font-bold text-primary mt-8 mb-4 scroll-mt-24">4. Essential Questions to Ask the Vet</h3>
                             <p>These are the questions that matter after the panic settles.</p>
                             <div className="space-y-4 not-prose">
-                                <div className="p-4 bg-white rounded-lg border border-primary/5">
+                                <div className="guide-entry">
                                     <p className="font-bold m-0 italic text-primary">Ist es ansteckend?</p>
                                     <p className="text-sm m-0 opacity-70">(Is it contagious?)</p>
                                 </div>
-                                <div className="p-4 bg-white rounded-lg border border-primary/5">
+                                <div className="guide-entry">
                                     <p className="font-bold m-0 italic text-primary">Braucht er eine Impfung?</p>
                                     <p className="text-sm m-0 opacity-70">(Does he need a vaccination?)</p>
                                 </div>
-                                <div className="p-4 bg-white rounded-lg border border-primary/5">
+                                <div className="guide-entry">
                                     <p className="font-bold m-0 italic text-primary">Muss sie nüchtern bleiben?</p>
                                     <p className="text-sm m-0 opacity-70">(Does she need to stay fasted / no food?)</p>
                                 </div>
-                                <div className="p-4 bg-white rounded-lg text-accent border border-accent/20">
+                                <div className="guide-entry text-accent">
                                     <p className="font-bold m-0">Nehmen Sie Kartenzahlung an?</p>
                                     <p className="text-sm m-0">(Do you accept card payment?)</p>
                                 </div>
                             </div>
-                            <p className="mt-6 text-sm bg-accent/10 p-4 border border-accent/20 rounded-lg text-primary not-prose">
+                            <p className="guide-note mt-6 text-sm text-primary not-prose">
                                 <strong>⚠️ Important:</strong> Many German vets accept only Girocard (EC-Karte) — not credit cards. Asking this early avoids an extra wave of stress.
                             </p>
 
                             <h3 id="emergency-note" className="text-xl font-bold text-primary mt-8 mb-4 scroll-mt-24">💡 Pro Tip: The “Emergency Note”</h3>
                             <p>If your hands are shaking, write down just three things before you leave the house:</p>
-                            <ol className="bg-white p-6 rounded-xl border border-primary/5 space-y-4 not-prose">
+                            <ol className="guide-entry space-y-4 not-prose">
                                 <li><strong>Seit wann? (Since when?)</strong><br />→ „Seit zwei Tagen.“</li>
                                 <li><strong>Was ist passiert? (What happened?)</strong><br />→ „Er hat Schokolade gefressen.“ (He ate chocolate.)</li>
                                 <li><strong>Medikamente? (Current meds?)</strong><br />→ List anything your pet is already taking.</li>

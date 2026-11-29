@@ -119,7 +119,7 @@ export default function TickSeasonGermanyPets() {
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 Germany has no single nationwide tick season. Risk varies with weather, region, habitat, travel, and the individual animal, so prevention should be based on real exposure rather than a fixed calendar.
                             </p>
                             <p className="mt-6">
@@ -135,7 +135,7 @@ export default function TickSeasonGermanyPets() {
                             <p>
                                 Ticks are commonly encountered in grass, undergrowth, woodland edges, gardens, and urban green spaces. Dogs and outdoor cats can be exposed when they brush vegetation. Inspect your pet after outdoor exposure, paying particular attention to the head, ears, neck, armpits, groin, legs, and between the toes.
                             </p>
-                            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">What the RKI map means</p>
                                 <p className="text-sm text-primary/70 leading-relaxed">
                                     The RKI 2026 map reports human TBE risk districts. It is not a pet tick-density map and should not be used to declare other German areas tick-free.
@@ -161,7 +161,7 @@ export default function TickSeasonGermanyPets() {
                             <h2 id="cats" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 3. Permethrin Warning for Cats
                             </h2>
-                            <div className="bg-red-50 border border-red-200 p-6 rounded-2xl my-8 not-prose">
+                            <div className="guide-urgent my-8 not-prose">
                                 <p className="font-bold text-red-900 mb-2">Dog-only products can be dangerous to cats</p>
                                 <p className="text-sm text-red-900/80 leading-relaxed">
                                     Permethrin in some dog products can cause severe, potentially fatal poisoning in cats. Never apply a dog-only product to a cat. Prevent a cat from licking a recently treated dog, and follow the product instructions about contact between animals.
@@ -177,7 +177,7 @@ export default function TickSeasonGermanyPets() {
                             <p>
                                 Remove visible ticks as soon as possible. Use a purpose-designed tick-removal tool or suitable fine-tipped tweezers and follow the instructions for that tool. With tweezers, grasp the tick close to the skin without crushing its body, then remove it with a controlled, steady motion.
                             </p>
-                            <div className="bg-accent/5 p-6 rounded-2xl border border-accent/20 my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <p className="font-bold text-primary mb-3">Safe removal rules</p>
                                 <ul className="space-y-2 text-sm text-primary/75">
                                     <li>Do not squeeze the tick body or handle it with bare fingers.</li>
@@ -200,7 +200,7 @@ export default function TickSeasonGermanyPets() {
                                 Depending on the tick species, location, and travel history, dogs in Germany may be exposed to pathogens associated with borreliosis, anaplasmosis, or babesiosis. Clinically apparent tick-borne disease is less commonly documented in cats, but a cat with symptoms still needs veterinary assessment.
                             </p>
                             <div className="grid md:grid-cols-2 gap-6 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-3">Call a veterinarian</h3>
                                     <ul className="space-y-2 text-sm text-primary/70">
                                         <li>Fever or marked lethargy</li>
@@ -210,7 +210,7 @@ export default function TickSeasonGermanyPets() {
                                         <li>A worsening bite-site reaction</li>
                                     </ul>
                                 </div>
-                                <div className="bg-red-50 p-6 rounded-2xl border border-red-200">
+                                <div className="guide-urgent">
                                     <h3 className="font-bold text-red-900 mb-3">Seek urgent help</h3>
                                     <ul className="space-y-2 text-sm text-red-900/80">
                                         <li>Collapse or severe weakness</li>
@@ -225,7 +225,7 @@ export default function TickSeasonGermanyPets() {
                             </p>
                             <Link
                                 to="/"
-                                className="not-prose inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-3 font-bold text-secondary transition-colors hover:bg-black"
+                                className="guide-action not-prose inline-flex min-h-11 items-center justify-center px-6 py-3 font-bold transition-colors"
                             >
                                 English-speaking vets in Germany for tick prevention
                             </Link>
@@ -233,7 +233,7 @@ export default function TickSeasonGermanyPets() {
                             <h2 id="checklist" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 6. After a Tick Bite
                             </h2>
-                            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <ol className="space-y-3 text-primary/75">
                                     <li><strong>1.</strong> Remove the tick promptly with a suitable tool.</li>
                                     <li><strong>2.</strong> Note the date, location, and likely exposure area.</li>
@@ -278,7 +278,7 @@ export default function TickSeasonGermanyPets() {
                             </h2>
                             <div className="space-y-5 not-prose">
                                 {FAQS.map((faq) => (
-                                    <section key={faq.q} className="bg-white p-6 rounded-2xl border border-primary/10">
+                                    <section key={faq.q} className="guide-entry">
                                         <h3 className="font-bold text-primary mb-2">{faq.q}</h3>
                                         <p className="text-sm text-primary/70 leading-relaxed">{faq.a}</p>
                                     </section>

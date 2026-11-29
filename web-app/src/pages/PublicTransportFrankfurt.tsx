@@ -43,7 +43,7 @@ export default function PublicTransportFrankfurt() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 Frankfurt may be known as Germany’s towering financial capital, but for pet owners, it’s a surprisingly accessible city. Beyond the skyscrapers, the Rhine-Main region offers an extensive transit network that makes it easy to escape to the riverside paths of the Main or the green slopes of the Taunus mountains.
                             </p>
 
@@ -62,7 +62,7 @@ export default function PublicTransportFrankfurt() {
                                 In Frankfurt and the surrounding RMV region, the rule is refreshingly simple: <strong>Dogs ride for free.</strong>
                             </p>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-8 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-8 relative overflow-hidden not-prose">
                                 <h3 className="text-xl font-bold text-accent mb-2 mt-0">🐕 Do Dogs Need a Ticket? No.</h3>
                                 <p className="font-medium text-lg mb-4">Whether your dog is a tiny Terrier or a massive Mastiff, they do not need their own ticket on RMV public transport.</p>
                                 <ul className="space-y-2 list-none pl-0">
@@ -83,13 +83,13 @@ export default function PublicTransportFrankfurt() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="bg-white p-6 rounded-xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-lg mb-2 text-primary">🦮 Leash: REQUIRED</h3>
                                     <p className="text-sm text-primary/80">
                                         This is non-negotiable. All dogs must be kept on a lead and under control at all times.
                                     </p>
                                 </div>
-                                <div className="bg-white p-6 rounded-xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-lg mb-2 text-primary">😬 The Muzzle Rule</h3>
                                     <p className="text-sm text-primary/80">
                                         RMV’s official wording states that dogs "which could endanger passengers" must wear a muzzle.
@@ -101,7 +101,7 @@ export default function PublicTransportFrankfurt() {
                                 <strong>What does this mean?</strong> There is no specific weight limit or breed list mentioned in the transport rules. It is largely up to the <strong>discretion of the transport staff</strong> (drivers and ticket inspectors).
                             </p>
 
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <h3 className="text-lg font-bold mb-2 text-primary">🧠 Reality Check</h3>
                                 <p className="mb-4 text-primary/80">
                                     In daily life, most well-behaved dogs in Frankfurt travel without a muzzle. However, if a train is extremely crowded or your dog is acting nervous/agitated, an inspector has the right to ask you to put one on.
@@ -124,15 +124,15 @@ export default function PublicTransportFrankfurt() {
                             <h2 id="navigation" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">4. Navigation Tips for Frankfurt Commuters</h2>
 
                             <div className="space-y-4 my-6 not-prose">
-                                <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-base mb-1 text-primary">⏰ The "Main" Rush Hour</h3>
                                     <p className="text-sm mb-0 text-primary/80">Frankfurt is a business city, and the S-Bahn gets incredibly packed between <strong>07:30–09:00</strong> and <strong>16:30–18:30</strong>. Large dogs are much safer in the "multi-purpose" areas (usually marked with a bicycle or stroller icon) where there is more floor space.</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-primary">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-base mb-1 text-primary">🛗 Elevators vs. Escalators</h3>
                                     <p className="text-sm mb-0 text-primary/80">Frankfurt’s deeper U-Bahn stations have long escalators. Never take your dog on these. Paw injuries from the metal "teeth" are common. Stick to the <em>Aufzüge</em> (elevators).</p>
                                 </div>
-                                <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-base mb-1 text-primary">🚌 Bus Boarding</h3>
                                     <p className="text-sm mb-0 text-primary/80">On Frankfurt buses, it is customary to board at the front so the driver can see your dog. If the bus is dangerously full, the driver is legally allowed to refuse a large dog to ensure passenger safety.</p>
                                 </div>
@@ -145,7 +145,7 @@ export default function PublicTransportFrankfurt() {
                                 <li><strong>Free Travel:</strong> Small pets in carriers always travel for free and do not need a ticket.</li>
                             </ul>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-12 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-12 relative overflow-hidden not-prose">
                                 <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🏠 A Note from the Sofa</h2>
                                 <p className="text-lg leading-relaxed opacity-90">
                                     Frankfurt's transit system is one of the most practical I’ve used. There’s something great about being able to hop on the S-Bahn at Hauptwache and be walking in the forest in 20 minutes without ever reaching for your wallet to buy a "dog ticket."

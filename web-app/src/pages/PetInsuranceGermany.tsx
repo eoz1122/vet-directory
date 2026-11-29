@@ -143,11 +143,11 @@ export default function PetInsuranceGermany() {
 
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 
-                            <p className="border-l-4 border-accent pl-6 py-3 bg-accent/5 rounded-r-xl text-xl mb-8">
+                            <p className="guide-note text-xl mb-8">
                                 Dog liability insurance is separate from pet health insurance. Liability pays eligible claims when a dog harms another person or their property. Health insurance helps with eligible veterinary treatment for your own dog or cat.
                             </p>
 
-                            <aside className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-entry my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">Important</p>
                                 <p className="text-sm leading-relaxed text-primary/70">
                                     This independent guide explains common policy features. It is not legal, financial, or insurance advice. Laws and product terms change, so verify the current state rule and the insurer&apos;s full policy wording before buying.
@@ -159,21 +159,21 @@ export default function PetInsuranceGermany() {
                             </h2>
 
                             <div className="grid md:grid-cols-3 gap-4 my-8 not-prose">
-                                <section className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Dogs</p>
                                     <h3 className="text-lg font-bold text-primary mb-3">Liability first</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
                                         The requirement varies by federal state, dog classification, and local permit rules. Check before registering or moving with a dog.
                                     </p>
                                 </section>
-                                <section className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Dogs and cats</p>
                                     <h3 className="text-lg font-bold text-primary mb-3">Health cover is optional</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
                                         Choose between narrower OP-only cover and fuller health cover, or fund eligible and ineligible treatment yourself.
                                     </p>
                                 </section>
-                                <section className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Cats</p>
                                     <h3 className="text-lg font-bold text-primary mb-3">Check household liability</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
@@ -210,7 +210,7 @@ export default function PetInsuranceGermany() {
                                 sets out animal-keeper liability. The statute also contains an exception for certain domestic animals serving an occupation, gainful activity, or maintenance when the keeper proves the required care or that the damage would have occurred anyway. Liability therefore depends on the law and facts, not a slogan.
                             </p>
 
-                            <div className="bg-primary text-secondary rounded-2xl p-7 my-8 not-prose">
+                            <div className="guide-emphasis text-secondary my-8 not-prose">
                                 <h3 className="text-xl font-bold text-accent mb-3">Is it mandatory?</h3>
                                 <p className="text-sm leading-relaxed text-secondary/85 mb-4">
                                     There is no single nationwide rule for every dog. State laws can distinguish between all dogs, specified breeds, dogs assessed as dangerous, and permit situations.
@@ -264,14 +264,14 @@ export default function PetInsuranceGermany() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
-                                <section className="bg-white border-t-4 border-primary p-7 rounded-2xl shadow-sm">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-primary/50 mb-2">Narrower scope</p>
                                     <h3 className="text-xl font-bold text-primary mb-3">OP-only insurance</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
                                         Focuses on operations that meet the contract definition and may include specified diagnostics, anaesthesia, medication, hospital care, and follow-up around the procedure.
                                     </p>
                                 </section>
-                                <section className="bg-white border-t-4 border-accent p-7 rounded-2xl shadow-sm">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Broader scope</p>
                                     <h3 className="text-xl font-bold text-primary mb-3">Fuller health insurance</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
@@ -319,7 +319,7 @@ export default function PetInsuranceGermany() {
                             </p>
 
                             <div
-                                className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose"
+                                className="guide-table overflow-x-auto my-8 not-prose"
                                 role="region"
                                 aria-label="GOT reimbursement comparison"
                                 tabIndex={0}
@@ -378,7 +378,7 @@ export default function PetInsuranceGermany() {
 
                             <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
                                 {POLICY_CHECKS.map((item, index) => (
-                                    <section key={item.title} className="bg-white rounded-2xl border border-primary/10 p-6">
+                                    <section key={item.title} className="guide-entry">
                                         <p className="text-xs font-black text-accent-ink mb-2">
                                             {String(index + 1).padStart(2, '0')}
                                         </p>
@@ -388,7 +388,7 @@ export default function PetInsuranceGermany() {
                                 ))}
                             </div>
 
-                            <aside className="bg-amber-50 border border-amber-200 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-caution my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-3">Before you sign</h3>
                                 <ul className="space-y-2 text-sm text-primary/75">
                                     <li>Save the quotation, product information document, policy wording, and health declaration.</li>
@@ -406,7 +406,7 @@ export default function PetInsuranceGermany() {
                                 There is no universal best policy and no answer that fits every household. Liability and health risks should be considered separately.
                             </p>
 
-                            <div className="bg-primary text-secondary p-7 rounded-2xl my-8 not-prose">
+                            <div className="guide-emphasis text-secondary my-8 not-prose">
                                 <ol className="space-y-5">
                                     <li>
                                         <p className="font-bold text-white">1. Resolve dog liability first</p>
@@ -439,7 +439,7 @@ export default function PetInsuranceGermany() {
                             <section
                                 role="region"
                                 aria-label="Commercial insurance links"
-                                className="bg-white border border-primary/10 rounded-2xl p-7 my-8 not-prose"
+                                className="guide-entry my-8 not-prose"
                             >
                                 <p className="text-sm leading-relaxed text-primary/75 mb-6">
                                     The links below are advertising or affiliate destinations, not provider rankings. We have not independently audited their policy wording, claim outcomes, pricing, exclusions, or language support. Check current documents and compare alternatives before buying. We may earn a commission at no extra cost to you.
@@ -451,7 +451,7 @@ export default function PetInsuranceGermany() {
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
                                         aria-label="Helden commercial dog liability link"
-                                        className="min-h-11 inline-flex items-center justify-center text-center bg-primary text-white font-bold px-4 py-3 rounded-xl hover:bg-primary/90"
+                                        className="guide-action min-h-11 inline-flex items-center justify-center text-center font-bold px-4 py-3"
                                     >
                                         Helden liability link
                                     </a>
@@ -461,7 +461,7 @@ export default function PetInsuranceGermany() {
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
                                         aria-label="Feather commercial pet health link"
-                                        className="min-h-11 inline-flex items-center justify-center text-center bg-primary text-white font-bold px-4 py-3 rounded-xl hover:bg-primary/90"
+                                        className="guide-action min-h-11 inline-flex items-center justify-center text-center font-bold px-4 py-3"
                                     >
                                         Feather health link
                                     </a>
@@ -471,7 +471,7 @@ export default function PetInsuranceGermany() {
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
                                         aria-label="Figo commercial pet health link"
-                                        className="min-h-11 inline-flex items-center justify-center text-center bg-primary text-white font-bold px-4 py-3 rounded-xl hover:bg-primary/90"
+                                        className="guide-action min-h-11 inline-flex items-center justify-center text-center font-bold px-4 py-3"
                                     >
                                         Figo health link
                                     </a>
@@ -481,7 +481,7 @@ export default function PetInsuranceGermany() {
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
                                         aria-label="AGILA commercial pet insurance link"
-                                        className="min-h-11 inline-flex items-center justify-center text-center bg-primary text-white font-bold px-4 py-3 rounded-xl hover:bg-primary/90"
+                                        className="guide-action min-h-11 inline-flex items-center justify-center text-center font-bold px-4 py-3"
                                     >
                                         AGILA insurance link
                                     </a>
@@ -490,15 +490,15 @@ export default function PetInsuranceGermany() {
 
                             <section className="grid gap-4 md:grid-cols-3 my-10 not-prose" aria-labelledby="insurance-next-steps-heading">
                                 <h2 id="insurance-next-steps-heading" className="sr-only">Insurance next steps</h2>
-                                <Link to="/blog/vet-costs-germany" aria-label="Read the vet-cost guide" className="bg-white rounded-2xl border border-primary/10 p-5 hover:border-accent transition-colors">
+                                <Link to="/blog/vet-costs-germany" aria-label="Read the vet-cost guide" className="guide-secondary-action p-5 transition-colors">
                                     <span className="font-bold text-primary">Read the vet-cost guide</span>
                                     <span className="block text-sm text-primary/70 mt-2">Understand GOT rates and what a German invoice can include.</span>
                                 </Link>
-                                <Link to="/blog/dog-liability-insurance-germany" aria-label="Review dog liability rules" className="bg-white rounded-2xl border border-primary/10 p-5 hover:border-accent transition-colors">
+                                <Link to="/blog/dog-liability-insurance-germany" aria-label="Review dog liability rules" className="guide-secondary-action p-5 transition-colors">
                                     <span className="font-bold text-primary">Review dog liability rules</span>
                                     <span className="block text-sm text-primary/70 mt-2">Check state requirements separately from health cover.</span>
                                 </Link>
-                                <Link to="/" aria-label="Browse the Germany vet directory" className="bg-white rounded-2xl border border-primary/10 p-5 hover:border-accent transition-colors">
+                                <Link to="/" aria-label="Browse the Germany vet directory" className="guide-secondary-action p-5 transition-colors">
                                     <span className="font-bold text-primary">Browse the Germany vet directory</span>
                                     <span className="block text-sm text-primary/70 mt-2">Find English-language signals and confirm availability before booking.</span>
                                 </Link>
@@ -537,14 +537,14 @@ export default function PetInsuranceGermany() {
                                 </li>
                             </ul>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-12 text-center border border-accent/20 not-prose">
+                            <div className="guide-note my-12 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-3">Need a clinic before choosing cover?</h3>
                                 <p className="mb-6 text-primary/75">
                                     Ask a clinic what payment methods it accepts, whether it settles directly with insurers, and which documents it can provide for claims.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="min-h-11 inline-flex items-center justify-center bg-accent-ink hover:bg-primary text-white font-bold py-3 px-7 rounded-xl transition-colors"
+                                    className="guide-action min-h-11 inline-flex items-center justify-center font-bold py-3 px-7 transition-colors"
                                 >
                                     English-speaking vets in Germany
                                 </Link>
@@ -556,7 +556,7 @@ export default function PetInsuranceGermany() {
                         </h2>
                         <div className="space-y-4 my-8 not-prose">
                             {FAQ_ITEMS.map((item) => (
-                                <details key={item.question} className="bg-white rounded-xl border border-primary/10 shadow-sm p-5 group">
+                                <details key={item.question} className="guide-faq group">
                                     <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                         {item.question}
                                         <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>

@@ -60,17 +60,14 @@ const GERMAN_PHRASES = [
 
 const TRAVEL_OPTIONS = [
     {
-        icon: '🚗',
         title: 'Car',
         description: 'Confirm the destination first. Secure your pet safely and have another person drive when possible.',
     },
     {
-        icon: '🚕',
         title: 'Taxi or rideshare',
         description: 'Tell the driver about the animal before pickup and use a carrier or another safe restraint.',
     },
     {
-        icon: '🚇',
         title: 'Public transport',
         description: 'Check the operator\'s current animal rules. Ask the duty practice about the quickest safe route from your location.',
     },
@@ -102,7 +99,7 @@ export default function EmergencyVetHamburgGuide() {
                             Duty number, hours, and fees reviewed periodically against official sources on 10 September 2026.
                         </p>
 
-                        <div className="bg-primary text-secondary rounded-2xl p-6 md:p-8 mb-10 shadow-lg">
+                        <div className="guide-emphasis text-secondary mb-10">
                             <p className="text-xs font-black uppercase tracking-widest text-accent mb-2">Official Hamburg duty line</p>
                             <p className="text-lg leading-relaxed mb-5">
                                 At night, on weekends, and on public holidays, call the central service to learn which practice is currently on duty. The assigned practice changes.
@@ -111,7 +108,7 @@ export default function EmergencyVetHamburgGuide() {
                                 <a
                                     href={DUTY_PHONE_HREF}
                                     aria-label="Call Hamburg veterinary duty service"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-6 py-3 font-black text-primary hover:bg-white transition-colors"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-6 py-3 font-black transition-colors"
                                 >
                                     📞 Call {DUTY_PHONE}
                                 </a>
@@ -130,7 +127,7 @@ export default function EmergencyVetHamburgGuide() {
                             <strong>Need an emergency vet in Hamburg?</strong> Call the official duty number first. The assigned practice rotates, so confirm the current location, opening status, species accepted, and safest route before travelling.
                         </p>
 
-                        <div className="bg-secondary/30 p-6 rounded-2xl mb-12 border border-primary/10">
+                        <div className="guide-note mb-12">
                             <TableOfContents items={[
                                 { id: 'official-service', label: '1. The Official Hamburg Emergency Service' },
                                 { id: 'warning-signs', label: '2. Emergency Warning Signs' },
@@ -142,7 +139,7 @@ export default function EmergencyVetHamburgGuide() {
                         </div>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 Hamburg does not publish a fixed list of permanent 24/7 clinics. The Veterinary Chamber operates a rotating duty service and publishes the currently assigned practice.
                             </p>
 
@@ -153,11 +150,11 @@ export default function EmergencyVetHamburgGuide() {
                                 The central veterinary duty number is <strong>{DUTY_PHONE}</strong>. Call before travelling so the service can direct you to the current duty practice and that practice can prepare for your arrival.
                             </p>
                             <div className="grid md:grid-cols-2 gap-4 my-6 not-prose">
-                                <div className="rounded-xl border border-primary/10 bg-white p-5">
+                                <div className="guide-entry">
                                     <p className="font-bold text-primary">Weekday duty hours</p>
                                     <p className="mt-2 text-sm text-primary/70">Monday to Friday: 20:00 to 08:00 the following morning.</p>
                                 </div>
-                                <div className="rounded-xl border border-primary/10 bg-white p-5">
+                                <div className="guide-entry">
                                     <p className="font-bold text-primary">Weekend and holiday duty hours</p>
                                     <p className="mt-2 text-sm text-primary/70">Weekends and public holidays: 08:00 to 08:00 the following morning.</p>
                                 </div>
@@ -170,7 +167,7 @@ export default function EmergencyVetHamburgGuide() {
                                 🚨 2. Emergency Warning Signs
                             </h2>
                             <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="bg-red-50 border border-red-200 p-6 rounded-xl">
+                                <div className="guide-urgent">
                                     <h3 className="font-bold text-red-700 mb-3">Seek urgent veterinary help</h3>
                                     <ul className="space-y-1.5 text-sm text-red-800">
                                         {URGENT_WARNING_SIGNS.map((sign) => (
@@ -181,7 +178,7 @@ export default function EmergencyVetHamburgGuide() {
                                         ))}
                                     </ul>
                                 </div>
-                                <div className="bg-yellow-50 border border-yellow-200 p-6 rounded-xl">
+                                <div className="guide-caution">
                                     <h3 className="font-bold text-yellow-700 mb-3">Call for professional triage</h3>
                                     <p className="text-sm text-yellow-800">
                                         Do not use this page to decide whether a symptom can safely wait. If you are unsure, call a veterinary practice or the duty service and describe the symptoms and duration.
@@ -200,7 +197,7 @@ export default function EmergencyVetHamburgGuide() {
                             <h2 id="before-travel" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 🚗 3. Before You Travel
                             </h2>
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose space-y-3">
+                            <div className="guide-entry my-6 not-prose space-y-3">
                                 {CALL_DETAILS.map(([label, detail], index) => (
                                     <div key={label} className="flex items-start gap-3">
                                         <span className="bg-accent text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">
@@ -215,8 +212,7 @@ export default function EmergencyVetHamburgGuide() {
                             </div>
                             <div className="grid md:grid-cols-3 gap-4 my-6 not-prose">
                                 {TRAVEL_OPTIONS.map((option) => (
-                                    <div key={option.title} className="bg-white p-5 rounded-xl border border-primary/10">
-                                        <p className="text-2xl mb-2">{option.icon}</p>
+                                    <div key={option.title} className="guide-entry">
                                         <h3 className="font-bold text-primary text-sm mb-1">{option.title}</h3>
                                         <p className="text-primary/70 text-sm">{option.description}</p>
                                     </div>
@@ -226,7 +222,7 @@ export default function EmergencyVetHamburgGuide() {
                             <h2 id="what-to-say" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 💬 4. What to Say When You Call
                             </h2>
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <div className="space-y-3">
                                     {GERMAN_PHRASES.map(([german, english]) => (
                                         <div key={german} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
@@ -243,7 +239,7 @@ export default function EmergencyVetHamburgGuide() {
                             <p>
                                 Germany's veterinary fee schedule, the <em>Gebührenordnung für Tierärztinnen und Tierärzte</em> (GOT), applies to emergency treatment. Total costs depend on the examination, diagnostics, medication, materials, and treatment required.
                             </p>
-                            <div className="my-6 not-prose rounded-xl border border-primary/10 bg-white p-6">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net) during official duty periods.</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -268,11 +264,11 @@ export default function EmergencyVetHamburgGuide() {
                             <p>
                                 A regular practice can handle daytime concerns, maintain your pet's records, and tell you what to do when it is closed. Save both your regular vet's number and the Hamburg duty number before an emergency.
                             </p>
-                            <div className="bg-accent/10 p-5 rounded-xl border border-accent/20 my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <Link
                                     to="/vets/hamburg"
                                     aria-label="Browse English-speaking vets in Hamburg"
-                                    className="inline-flex min-h-11 items-center justify-center gap-2 bg-accent text-white px-5 py-3 rounded-lg font-bold text-sm hover:bg-primary transition-colors"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 font-bold text-sm transition-colors"
                                 >
                                     Browse English-speaking vets in Hamburg →
                                 </Link>

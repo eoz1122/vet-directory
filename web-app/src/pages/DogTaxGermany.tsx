@@ -74,7 +74,7 @@ export default function DogTaxGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 Welcome to Germany, where your dog needs to be registered, insured, chipped — and taxed.
                             </p>
                             <p>
@@ -92,7 +92,7 @@ export default function DogTaxGermany() {
                                 Although the money goes into the city's general budget, it's commonly associated with dog infrastructure like parks, waste bins, and public cleaning services.
                             </p>
 
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <p className="text-sm text-primary/80 mb-0">
                                     <strong>The good news:</strong> Cats, rabbits, birds, and other pets are tax-free. Only dogs are taxed.
                                 </p>
@@ -109,7 +109,7 @@ export default function DogTaxGermany() {
 
                             <h3 className="text-lg font-bold mb-4 mt-8">Typical Annual Rates (approximate)</h3>
                             <div className="overflow-x-auto my-6 not-prose">
-                                <table className="min-w-full bg-white rounded-xl shadow-sm border border-primary/10">
+                                <table className="min-w-full guide-table">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
                                             <th className="px-4 py-3 text-left text-sm font-bold">City</th>
@@ -163,7 +163,7 @@ export default function DogTaxGermany() {
                                 </table>
                             </div>
 
-                            <div className="bg-accent/10 p-4 rounded-lg border-l-4 border-accent text-sm text-primary/80">
+                            <div className="guide-note text-sm text-primary/80">
                                 <strong>⚠️ Note:</strong> Rates can change annually and may differ slightly by district. Always check your official city website.
                             </div>
 
@@ -181,7 +181,7 @@ export default function DogTaxGermany() {
                                 <li><strong>Berlin:</strong> As of 2024, physical tags are no longer required. Compliance is checked via microchip and registration.</li>
                                 <li><strong>Other cities:</strong> Some still issue or require tags, while others are transitioning away from them.</li>
                             </ul>
-                            <div className="bg-primary/5 p-4 rounded-lg text-sm mt-4 text-primary/80">
+                            <div className="guide-note text-sm mt-4 text-primary/80">
                                 <strong>👉 Check your local rules</strong> — in some cities, the tag may still be required or recommended in public.
                             </div>
 
@@ -191,7 +191,7 @@ export default function DogTaxGermany() {
                             </p>
 
                             <div className="space-y-6 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">Step 1: Microchip First</h3>
                                     <p className="text-sm mb-3 text-primary/80">
                                         Your dog must have an ISO-compliant 15-digit microchip before registration.
@@ -201,7 +201,7 @@ export default function DogTaxGermany() {
                                     </Link>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">Step 2: Register in the Hunderegister</h3>
                                     <p className="text-sm mb-3 text-primary/80">
                                         In many states (including Berlin and Hamburg), you must first register your dog in a central <em>Hunderegister</em>.
@@ -212,7 +212,7 @@ export default function DogTaxGermany() {
                                     </ul>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">Step 3: The Tax Bill</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         You'll receive a <em>Steuerbescheid</em> (tax notice) by post with payment instructions.
@@ -237,16 +237,16 @@ export default function DogTaxGermany() {
                             <p>
                                 Even where it's optional, skipping it is risky. Under German law, dog owners can be <strong>liable</strong> for damage their dog causes, including accidental damage.
                             </p>
-                            <div className="bg-white p-6 rounded-xl shadow-sm my-6 not-prose border border-primary/5">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="list-none pl-0 space-y-2 mb-0">
                                     <li><strong>Typical cost:</strong> €40–€60 per year</li>
                                     <li><strong>Recommended coverage:</strong> at least €5 million</li>
                                 </ul>
                             </div>
 
-                            <div className="bg-white p-6 rounded-xl shadow-md border-2 border-accent/20 my-8">
+                            <div className="guide-entry my-8">
                                 <h3 className="font-bold text-lg mb-2 text-primary flex items-center gap-2">
-                                    <span>🛡️</span> Recommended for Expats: Feather Insurance
+                                    Recommended for Expats: Feather Insurance
                                 </h3>
                                 <p className="text-sm opacity-80 mb-4">
                                     Bureaucracy-free, 100% digital, and fully in English. Feather is designed specifically for expats in Germany.
@@ -256,7 +256,7 @@ export default function DogTaxGermany() {
                                     onClick={() => trackAffiliateClick('Feather', 'DogTax_Page')}
                                     target="_blank"
                                     rel="noopener noreferrer sponsored"
-                                    className="inline-block bg-accent-ink text-white font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition-all text-sm shadow-md"
+                                    className="guide-action inline-block font-bold py-3 px-6 transition-all text-sm"
                                 >
                                     Get an English Quote →
                                 </a>
@@ -265,7 +265,7 @@ export default function DogTaxGermany() {
                                 </p>
                             </div>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-16 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-16 relative overflow-hidden not-prose">
                                 <div className="relative z-10">
                                     <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🏠 A Note From the Sofa</h2>
                                     <p className="text-lg leading-relaxed opacity-90">
@@ -302,7 +302,7 @@ export default function DogTaxGermany() {
                         <h2 className="text-2xl font-bold text-primary mt-16 mb-6">Frequently Asked Questions</h2>
                         <div className="space-y-4 my-8 not-prose">
                             {faqSchema.mainEntity.map((q) => (
-                                <details key={q.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                <details key={q.name} className="guide-faq group">
                                     <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                         {q.name}
                                         <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>

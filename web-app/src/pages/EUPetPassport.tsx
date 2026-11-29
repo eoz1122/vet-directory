@@ -44,7 +44,7 @@ export default function EUPetPassport() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 You've made it to Germany. You cleared customs with your pet's health certificate, survived the flight, and finally collapsed on your new sofa with your furry companion. Congratulations!
                             </p>
                             <p>
@@ -57,7 +57,7 @@ export default function EUPetPassport() {
                                 Trust me: you want this little blue book. It's the ultimate freedom pass for expat pet owners.
                             </p>
 
-                            <div className="bg-primary/5 p-8 rounded-2xl shadow-sm my-8 border border-primary/10 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <h2 id="what-is-it" className="text-2xl font-bold text-primary mb-4 mt-0 scroll-mt-24">What Is an EU Pet Passport?</h2>
                                 <p className="text-primary/80">
                                     The EU Pet Passport is your pet's official travel document for movement within the European Union and certain neighbouring countries.
@@ -82,14 +82,14 @@ export default function EUPetPassport() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-8 not-prose">
-                                <div className="bg-accent/10 p-6 rounded-xl border border-accent/20">
+                                <div className="guide-note">
                                     <h3 className="text-lg font-bold text-primary mb-2 mt-0">❌ With a Health Certificate:</h3>
                                     <p className="text-sm text-primary/80 mb-0">
                                         You'd need a vet appointment, pay €100+, and obtain a new certificate issued within 10 days of travel — <strong>every single time</strong>.
                                     </p>
                                 </div>
 
-                                <div className="bg-primary/5 p-6 rounded-xl border border-primary/10">
+                                <div className="guide-note">
                                     <h3 className="text-lg font-bold text-primary mb-2 mt-0">✅ With an EU Pet Passport:</h3>
                                     <p className="text-sm text-primary/80 mb-0">
                                         You grab the leash, pack some kibble, and go.
@@ -106,7 +106,7 @@ export default function EUPetPassport() {
 
                             <h2 id="cost" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">How Much Does It Cost?</h2>
                             <p>In 2026, expect to pay approximately:</p>
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/5 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="list-none pl-0 space-y-2 mb-4 text-primary/80">
                                     <li><strong>Passport booklet:</strong> €30–€50</li>
                                     <li><strong>Mandatory exam:</strong> €20–€40</li>
@@ -119,21 +119,21 @@ export default function EUPetPassport() {
                             <h2 id="how-to" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">How to Get an EU Pet Passport (Step by Step)</h2>
 
                             <div className="space-y-6 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">Step 1: Check the Microchip</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         Your pet must have an ISO-compliant 15-digit microchip. The vet will scan it to confirm it matches your entry paperwork.
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">Step 2: The Rabies Rule</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         Your pet must have a valid rabies vaccination given <strong>after</strong> microchipping. If your entry health certificate is still valid, the vet can usually transfer that information directly into the passport.
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">Step 3: Find a Local Vet</h3>
                                     <p className="text-sm mb-3 text-primary/80">
                                         You'll need to explain your pet's history and documents, so working with a vet who speaks your language makes the process much easier.
@@ -143,7 +143,7 @@ export default function EUPetPassport() {
                                     </Link>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-accent">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">Step 4: The Appointment</h3>
                                     <p className="text-sm mb-3"><strong>Bring:</strong></p>
                                     <ul className="list-disc pl-5 text-sm space-y-1 mb-3 text-primary/80">
@@ -162,21 +162,21 @@ export default function EUPetPassport() {
                             <p>
                                 Some countries have additional rules even with a passport.
                             </p>
-                            <p className="bg-accent/10 p-4 rounded-lg border-l-4 border-accent text-sm text-primary/80">
+                            <p className="guide-note text-sm text-primary/80">
                                 If you're traveling with a dog to <strong>Ireland, Malta, Finland, or Norway</strong>, your dog must receive a tapeworm treatment from a vet <strong>1–5 days before entry</strong>. This treatment must be recorded and stamped in the passport.
                             </p>
 
                             <h2 id="travel-back" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">Can I Travel Back to the UK or the US with an EU Pet Passport?</h2>
 
                             <div className="space-y-6 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-xl shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">🇺🇸 To the United States</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         <strong>Yes</strong> — the EU Pet Passport is accepted as valid proof of rabies vaccination for non-commercial entry. However, US CDC rules still apply, and additional documentation may be required depending on origin and species.
                                     </p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-xl shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="text-lg font-bold mb-2 mt-0">🇬🇧 To the United Kingdom</h3>
                                     <p className="text-sm mb-0 text-primary/80">
                                         <strong>Yes</strong>. The UK accepts EU-issued pet passports for entry from the EU. Dogs must still receive a tapeworm treatment 1–5 days before entry, recorded by an EU vet.
@@ -184,7 +184,7 @@ export default function EUPetPassport() {
                                 </div>
                             </div>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-16 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-16 relative overflow-hidden not-prose">
                                 <div className="relative z-10">
                                     <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🐾 The Bottom Line</h2>
                                     <p className="text-lg leading-relaxed opacity-90">
@@ -194,13 +194,13 @@ export default function EUPetPassport() {
                                         <p className="font-bold mb-2">Need a vet to issue your passport?</p>
                                         <p className="text-sm opacity-80 mb-4">Browse our city guides to find an expat-friendly clinic today:</p>
                                         <div className="flex flex-wrap gap-2">
-                                            <Link to="/vets/berlin" className="text-sm px-3 py-1 bg-secondary text-primary hover:bg-white rounded-full transition-colors">
+                                            <Link to="/vets/berlin" className="guide-secondary-action text-sm px-3 py-1 transition-colors">
                                                 English-Speaking Vets in Berlin
                                             </Link>
-                                            <Link to="/vets/hamburg" className="text-sm px-3 py-1 bg-secondary text-primary hover:bg-white rounded-full transition-colors">
+                                            <Link to="/vets/hamburg" className="guide-secondary-action text-sm px-3 py-1 transition-colors">
                                                 English-Speaking Vets in Hamburg
                                             </Link>
-                                            <Link to="/vets/frankfurt" className="text-sm px-3 py-1 bg-secondary text-primary hover:bg-white rounded-full transition-colors">
+                                            <Link to="/vets/frankfurt" className="guide-secondary-action text-sm px-3 py-1 transition-colors">
                                                 English-Speaking Vets in Frankfurt
                                             </Link>
                                         </div>

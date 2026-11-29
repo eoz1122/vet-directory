@@ -172,7 +172,7 @@ export default function PetFoodGermany() {
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 There is no single best dog food or best format for every dog. A useful comparison starts with whether the food is complete, whether it matches the dog&apos;s life stage and health needs, and whether the manufacturer can explain how the diet is formulated and tested.
                             </p>
 
@@ -186,7 +186,7 @@ export default function PetFoodGermany() {
 
                             <nav
                                 aria-label="Related dog-care guides"
-                                className="not-prose mb-12 rounded-2xl border border-primary/10 bg-secondary/60 p-5"
+                                className="guide-note not-prose mb-12"
                             >
                                 <p className="text-xs font-black uppercase tracking-[0.16em] text-accent-ink">
                                     Planning the wider care budget?
@@ -194,19 +194,19 @@ export default function PetFoodGermany() {
                                 <div className="mt-3 flex flex-wrap gap-2">
                                     <Link
                                         to="/blog/vet-costs-germany"
-                                        className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition hover:border-accent hover:text-accent-ink"
+                                        className="guide-secondary-action px-4 py-2 text-sm font-bold transition hover:text-accent-ink"
                                     >
                                         Vet costs
                                     </Link>
                                     <Link
                                         to="/blog/pet-insurance-germany"
-                                        className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition hover:border-accent hover:text-accent-ink"
+                                        className="guide-secondary-action px-4 py-2 text-sm font-bold transition hover:text-accent-ink"
                                     >
                                         Pet insurance
                                     </Link>
                                     <Link
                                         to="/blog/first-vet-visit-germany"
-                                        className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition hover:border-accent hover:text-accent-ink"
+                                        className="guide-secondary-action px-4 py-2 text-sm font-bold transition hover:text-accent-ink"
                                     >
                                         First vet visit
                                     </Link>
@@ -220,7 +220,7 @@ export default function PetFoodGermany() {
                                 {QUICK_CHECKS.map((check, index) => (
                                     <li
                                         key={check.label}
-                                        className="flex gap-4 rounded-2xl border border-primary/10 bg-white p-5 shadow-sm"
+                                        className="guide-entry flex gap-4"
                                     >
                                         <span
                                             aria-hidden="true"
@@ -251,7 +251,7 @@ export default function PetFoodGermany() {
                                 <li><strong>Composition and analytical constituents:</strong> useful information, but the ingredient list alone does not determine nutritional adequacy or manufacturing quality.</li>
                                 <li><strong>Traceability:</strong> responsible business, batch or lot number, net quantity and contact details.</li>
                             </ul>
-                            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">Marketing words are not a nutrition standard</p>
                                 <p className="text-sm text-primary/70 leading-relaxed">
                                     Terms such as &quot;premium&quot; or &quot;holistic&quot; do not show whether a diet is complete or whether the company uses qualified nutrition expertise and robust quality control. Check the evidence behind the label instead.
@@ -265,7 +265,7 @@ export default function PetFoodGermany() {
                             <p>
                                 There is no single best format. Dry, wet and commercially cooked foods can all be suitable if they are complete for the correct life stage and produced with appropriate controls. Compare calorie density, moisture, portioning, storage, cost and the dog&apos;s needs rather than assuming one format is inherently superior.
                             </p>
-                            <div id="format-comparison" className="my-10 overflow-x-auto rounded-2xl border border-primary/10 bg-white not-prose shadow-sm scroll-mt-24">
+                            <div id="format-comparison" className="guide-table my-10 overflow-x-auto not-prose scroll-mt-24">
                                 <table className="w-full min-w-[640px] text-left text-sm">
                                     <caption className="sr-only">Dog food format comparison</caption>
                                     <thead className="bg-primary text-secondary">
@@ -287,25 +287,25 @@ export default function PetFoodGermany() {
                                 </table>
                             </div>
                             <div className="grid md:grid-cols-2 gap-6 my-10 not-prose">
-                                <div className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Dry food (Trockenfutter)</h3>
                                     <p className="text-sm text-primary/70">
                                         Compact, easy to portion and often economical. Check calories carefully because a small-looking portion can be energy dense.
                                     </p>
                                 </div>
-                                <div className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Wet food (Nassfutter)</h3>
                                     <p className="text-sm text-primary/70">
                                         Higher moisture than kibble and available in cans, trays or pouches. Confirm that the specific product is complete rather than complementary.
                                     </p>
                                 </div>
-                                <div className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Commercial cooked or fresh food</h3>
                                     <p className="text-sm text-primary/70">
                                         May be chilled, frozen or shelf stable. Delivery and a higher price do not prove nutritional adequacy, so apply the same label and manufacturer checks.
                                     </p>
                                 </div>
-                                <div className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Raw or homemade food</h3>
                                     <p className="text-sm text-primary/70">
                                         Requires careful formulation and food-hygiene controls. It carries risks that a simple meat, organ and bone formula does not solve.
@@ -323,7 +323,7 @@ export default function PetFoodGermany() {
                                 Price per kilogram alone can be misleading because foods differ in calorie density and recommended portions. Recalculate with the amount your dog actually needs after monitoring weight and body condition. Ask a veterinarian before adjusting a medical diet or feeding a dog with poor growth, unintended weight change or another health concern.
                             </p>
 
-                            <div className="my-10 rounded-2xl border border-primary/10 bg-primary/5 p-6 not-prose">
+                            <div className="guide-note my-10 not-prose">
                                 <h3 className="text-xl font-bold text-primary">Germany shopping checklist</h3>
                                 <p className="mt-2 text-sm leading-relaxed text-primary/75">
                                     Before you add a product to your basket, confirm the German label says Alleinfuttermittel, check the life stage and calorie guidance, and save the manufacturer contact details. For related decisions, compare our <Link to="/blog/vet-costs-germany" className="font-bold text-accent-ink hover:underline">vet-cost guide</Link>, <Link to="/blog/pet-insurance-germany" className="font-bold text-accent-ink hover:underline">pet-insurance guide</Link> and <Link to="/blog/pet-dental-care-germany" className="font-bold text-accent-ink hover:underline">dental-care guide</Link>.
@@ -398,7 +398,7 @@ export default function PetFoodGermany() {
                             <div
                                 role="region"
                                 aria-label="Commercial disclosure"
-                                className="my-10 rounded-2xl border border-primary/10 bg-secondary/40 p-5 not-prose md:p-6"
+                                className="guide-note my-10 not-prose"
                             >
                                 <div className="flex items-start gap-3">
                                     <span aria-hidden="true" className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-sm text-primary/70">↗</span>
@@ -417,7 +417,7 @@ export default function PetFoodGermany() {
                                         onClick={() => trackAffiliateClick('Zooplus', 'PetFood_WhereToBuy')}
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
-                                        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-secondary transition-colors hover:bg-black"
+                                        className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-sm font-bold transition-colors"
                                     >
                                         Compare complete dog food at Zooplus
                                     </a>
@@ -480,7 +480,7 @@ export default function PetFoodGermany() {
                             </h2>
                             <div className="space-y-4 not-prose">
                                 {FAQS.map((faq) => (
-                                    <details key={faq.q} className="group bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                    <details key={faq.q} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             <span>{faq.q}</span>
                                             <span className="text-accent text-xl transition-transform group-open:rotate-45 shrink-0">+</span>

@@ -93,7 +93,7 @@ export default function VaccinationCostsGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl mb-8">
+                            <p className="guide-note italic text-xl mb-8">
                                 German vaccination advice may differ from what you knew at home, starting with the fact that rabies is no longer considered a core vaccine here. This guide covers what dogs and cats in Germany actually need, when, and what each visit will cost you.
                             </p>
 
@@ -105,7 +105,7 @@ export default function VaccinationCostsGermany() {
                             <h2 id="dog-schedule" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Dog Schedule (Puppy to Adult)</h2>
                             <p>Core for dogs: <strong>distemper (Staupe), parvovirus, hepatitis (HCC), leptospirosis</strong>. The standard puppy series:</p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -129,7 +129,7 @@ export default function VaccinationCostsGermany() {
                             <h2 id="cat-schedule" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Cat Schedule (Kitten to Adult)</h2>
                             <p>Core for cats: <strong>panleukopenia (Katzenseuche)</strong> and the <strong>cat flu complex (Katzenschnupfen: herpesvirus + calicivirus)</strong>. Outdoor cats usually add feline leukemia (FeLV).</p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -151,7 +151,7 @@ export default function VaccinationCostsGermany() {
                             </p>
 
                             <h2 id="rabies" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Rabies Surprise</h2>
-                            <div className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <p className="text-primary/80 text-sm leading-relaxed">
                                     Germany has been officially free of terrestrial rabies since 2008, so the StIKo Vet <strong>no longer lists rabies as a core vaccine</strong> for pets that never leave the country.
                                 </p>
@@ -172,7 +172,7 @@ export default function VaccinationCostsGermany() {
                                     ['Kitten primary series', '150-250 EUR', 'RCP series; add FeLV for outdoor cats'],
                                     ['Adult yearly booster visit', '50-100 EUR', 'Combined components, one appointment per year'],
                                 ].map(([label, price, note]) => (
-                                    <div key={label as string} className="bg-white p-5 rounded-xl border border-primary/5 shadow-sm">
+                                    <div key={label as string} className="guide-entry">
                                         <div className="flex justify-between items-center mb-1 gap-3">
                                             <span className="font-bold text-primary text-sm">{label}</span>
                                             <span className="text-accent font-bold whitespace-nowrap">{price}</span>
@@ -188,7 +188,7 @@ export default function VaccinationCostsGermany() {
                             <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Pet Vaccinations in Germany</h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                    <details key={q.name} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {q.name}
                                             <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
@@ -198,14 +198,14 @@ export default function VaccinationCostsGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-16 text-center shadow-lg border border-accent/20 not-prose">
+                            <div className="guide-note my-16 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Get the schedule right, in a language you understand</h3>
                                 <p className="mb-8 text-primary/80">
                                     Which non-core vaccines make sense for YOUR pet is a judgment call. Have that conversation with a vet who speaks English.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="inline-block bg-accent hover:bg-primary text-primary hover:text-white font-black py-4 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(251,133,0,0.3)]"
+                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
                                 >
                                     Browse English-Speaking Vets →
                                 </Link>

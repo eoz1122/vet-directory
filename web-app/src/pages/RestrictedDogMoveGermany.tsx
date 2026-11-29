@@ -173,14 +173,14 @@ export default function RestrictedDogMoveGermany() {
                             <span className="italic">Reviewed periodically. Reconfirm every authority before booking.</span>
                         </div>
 
-                        <p className="border-l-4 border-accent pl-6 py-4 mb-8 bg-accent/5 rounded-r-lg text-xl text-primary/85">
+                        <p className="guide-note mb-8 text-xl text-primary/85">
                             If your dog is a Pit Bull Terrier, American Staffordshire Terrier, Staffordshire Bull Terrier, Bull Terrier, or a cross, moving one of the four federally named breeds permanently to Germany is generally prohibited. Normal pet paperwork, airline acceptance, or a temperament test does not override the federal rule. Limited statutory exceptions exist, but the four-week visitor exception is not a permanent relocation route.
                         </p>
 
                         <TableOfContents items={tableOfContents} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <div className="bg-red-50 border border-red-200 p-6 rounded-xl my-8 not-prose">
+                            <div className="guide-urgent my-8 not-prose">
                                 <h2 className="font-bold text-red-950 text-xl mb-2">Do not book non-refundable transport yet</h2>
                                 <p className="text-sm text-red-950/80">
                                     Resolve the federal breed question first. Then check the destination state, every transit country, the operating carrier, and the separate animal-health route. Approval at one gate does not approve the others.
@@ -201,21 +201,21 @@ export default function RestrictedDogMoveGermany() {
                             </p>
 
                             <div className="grid sm:grid-cols-2 gap-4 my-6 not-prose">
-                                <a href={FEDERAL_IMPORT_LAW_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center bg-white border border-primary/10 rounded-xl px-4 font-bold text-accent-ink underline underline-offset-4">
+                                <a href={FEDERAL_IMPORT_LAW_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action inline-flex min-h-11 items-center px-4 font-bold text-accent-ink underline underline-offset-4">
                                     Federal import restriction law
                                 </a>
-                                <a href={FEDERAL_EXCEPTIONS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center bg-white border border-primary/10 rounded-xl px-4 font-bold text-accent-ink underline underline-offset-4">
+                                <a href={FEDERAL_EXCEPTIONS_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action inline-flex min-h-11 items-center px-4 font-bold text-accent-ink underline underline-offset-4">
                                     Federal exceptions regulation
                                 </a>
-                                <a href={CUSTOMS_GUIDANCE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center bg-white border border-primary/10 rounded-xl px-4 font-bold text-accent-ink underline underline-offset-4">
+                                <a href={CUSTOMS_GUIDANCE_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action inline-flex min-h-11 items-center px-4 font-bold text-accent-ink underline underline-offset-4">
                                     German Customs breed guidance
                                 </a>
-                                <a href={CUSTOMS_STATE_RULES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center bg-white border border-primary/10 rounded-xl px-4 font-bold text-accent-ink underline underline-offset-4">
+                                <a href={CUSTOMS_STATE_RULES_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action inline-flex min-h-11 items-center px-4 font-bold text-accent-ink underline underline-offset-4">
                                     German Customs state overview
                                 </a>
                             </div>
 
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Rottweilers require a destination check</h3>
                                 <p className="text-sm text-primary/80">
                                     A Rottweiler is not one of the four breeds named in the first federal prohibition. State classification can still bring the second federal rule into play. Get the competent destination authority's answer before treating the dog as eligible.
@@ -231,7 +231,7 @@ export default function RestrictedDogMoveGermany() {
 
                             <div className="grid md:grid-cols-2 gap-5 my-6 not-prose">
                                 {originRoutes.map((route) => (
-                                    <section key={route.title} className="guide-comparison p-5 rounded-xl border">
+                                    <section key={route.title} className="guide-comparison">
                                         <h3 className="font-bold text-primary text-lg mb-2">{route.title}</h3>
                                         <p className="text-sm text-primary/80 mb-4">{route.summary}</p>
                                         <a href={route.linkHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-accent-ink underline underline-offset-4">
@@ -242,10 +242,10 @@ export default function RestrictedDogMoveGermany() {
                             </div>
 
                             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 my-8 not-prose">
-                                <Link to="/blog/moving-to-germany-with-pet" className="inline-flex min-h-11 items-center justify-center bg-primary text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-accent transition-colors">
+                                <Link to="/blog/moving-to-germany-with-pet" className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     Germany pet entry checklist
                                 </Link>
-                                <a href={EU_ENTRY_POINTS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center bg-white border border-primary/15 text-primary px-5 py-2.5 rounded-lg font-bold text-sm hover:border-accent transition-colors">
+                                <a href={EU_ENTRY_POINTS_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     EU travellers’ points of entry
                                 </a>
                             </div>
@@ -274,16 +274,16 @@ export default function RestrictedDogMoveGermany() {
                             </p>
 
                             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 my-8 not-prose">
-                                <Link to="/blog/breed-restrictions-germany" className="inline-flex min-h-11 items-center justify-center bg-accent text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-primary transition-colors">
+                                <Link to="/blog/breed-restrictions-germany" className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     German breed rules explained
                                 </Link>
-                                <Link to="/vets/berlin" className="inline-flex min-h-11 items-center justify-center bg-white border border-primary/15 px-5 py-2.5 rounded-lg font-bold text-sm hover:border-accent transition-colors">
+                                <Link to="/vets/berlin" className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     English-speaking vets in Berlin
                                 </Link>
-                                <Link to="/vets/hamburg" className="inline-flex min-h-11 items-center justify-center bg-white border border-primary/15 px-5 py-2.5 rounded-lg font-bold text-sm hover:border-accent transition-colors">
+                                <Link to="/vets/hamburg" className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     English-speaking vets in Hamburg
                                 </Link>
-                                <Link to="/vets/munich" className="inline-flex min-h-11 items-center justify-center bg-white border border-primary/15 px-5 py-2.5 rounded-lg font-bold text-sm hover:border-accent transition-colors">
+                                <Link to="/vets/munich" className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
                                     English-speaking vets in Munich
                                 </Link>
                             </div>
@@ -291,7 +291,7 @@ export default function RestrictedDogMoveGermany() {
                             <h2 id="go-no-go" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 5. Build the final go or no-go file
                             </h2>
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose space-y-5">
+                            <div className="guide-entry my-6 not-prose space-y-5">
                                 {decisionFile.map((step, index) => (
                                     <div key={step.title} className="flex items-start gap-4">
                                         <span className="bg-accent text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
@@ -305,7 +305,7 @@ export default function RestrictedDogMoveGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-white border-l-4 border-primary/30 p-6 rounded-xl my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Entry-information notice</h3>
                                 <p className="text-sm text-primary/70">
                                     This guide is general information, not an entry clearance or individual legal advice. Origin, transit, ownership transfer, animal count, health history, breed evidence and destination can change the result. Confirm the final route with German Customs, the destination authority and the official veterinarian before travel.
@@ -316,7 +316,7 @@ export default function RestrictedDogMoveGermany() {
                         <h2 className="text-2xl font-bold text-primary mt-16 mb-6">Frequently Asked Questions</h2>
                         <div className="space-y-4 my-8 not-prose">
                             {faqSchema.mainEntity.map((question) => (
-                                <details key={question.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                <details key={question.name} className="guide-faq group">
                                     <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                         {question.name}
                                         <span className="text-accent transition-transform group-open:rotate-45 shrink-0" aria-hidden="true">+</span>

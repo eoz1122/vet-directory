@@ -1,6 +1,6 @@
 export default function GuideDisclaimer() {
     return (
-        <div className="bg-primary/5 border-l-4 border-primary/20 p-6 rounded-lg my-12">
+        <div className="guide-note my-12">
             <h4 className="text-xs font-black uppercase tracking-widest text-primary/60 mb-3">
                 ⚠️ Important Disclaimer
             </h4>

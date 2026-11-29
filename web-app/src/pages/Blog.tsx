@@ -3,6 +3,7 @@ import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { Helmet } from 'react-helmet-async';
 import { DirectoryMasthead } from '../components/DirectoryMasthead';
+import '../components/guide-patterns.css';
 import './Guides.css';
 import Footer from '../components/Footer';
 import { GUIDE_CATALOG } from '../content/guideCatalog';

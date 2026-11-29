@@ -92,7 +92,7 @@ export default function PetGpsTrackerGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl mb-8">
+                            <p className="guide-note italic text-xl mb-8">
                                 A pet that just moved to Germany does not know the neighborhood, the smells, or the way home yet. The first months after a relocation are statistically when cats and dogs go missing, which makes a tracker most valuable exactly when everything else about your move is also chaos.
                             </p>
 
@@ -110,7 +110,7 @@ export default function PetGpsTrackerGermany() {
                             </p>
 
                             <h2 id="comparison" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Comparison Table</h2>
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -181,7 +181,7 @@ export default function PetGpsTrackerGermany() {
                             <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Pet GPS Trackers in Germany</h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                    <details key={q.name} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {q.name}
                                             <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
@@ -191,14 +191,14 @@ export default function PetGpsTrackerGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-16 text-center shadow-lg border border-accent/20 not-prose">
+                            <div className="guide-note my-16 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Lost-pet prevention starts at the vet</h3>
                                 <p className="mb-8 text-primary/80">
                                     Chip implantation and registration take one short visit. Find a practice where you can discuss it in English.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="inline-block bg-accent hover:bg-primary text-primary hover:text-white font-black py-4 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(251,133,0,0.3)]"
+                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
                                 >
                                     Browse English-Speaking Vets →
                                 </Link>

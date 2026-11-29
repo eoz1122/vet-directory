@@ -95,7 +95,7 @@ export default function NewsletterSignup({
     };
 
     const isDark = tone === 'dark';
-    const sectionClass = isDark ? 'border-secondary/20 bg-secondary/5' : 'border-accent/20 bg-accent/5';
+    const sectionClass = isDark ? 'rounded-2xl border border-secondary/20 bg-secondary/5' : 'guide-note';
     const headingClass = isDark ? 'text-secondary' : 'text-primary';
     const bodyClass = isDark ? 'text-secondary/80' : 'text-primary/75';
     const finePrintClass = isDark ? 'text-secondary/70' : 'text-primary/60';
@@ -106,7 +106,7 @@ export default function NewsletterSignup({
     return (
         <section
             aria-labelledby={`${inputId}-title`}
-            className={`not-prose rounded-2xl border ${sectionClass} ${compact ? 'p-5' : 'p-6 md:p-8'}`}
+            className={`not-prose ${sectionClass} ${compact ? 'p-5' : 'p-6 md:p-8'}`}
         >
             <p className={`text-xs font-black uppercase tracking-[0.16em] ${accentClass}`}>Periodic updates</p>
             <h2 id={`${inputId}-title`} className={`mt-2 text-xl font-bold ${headingClass}`}>

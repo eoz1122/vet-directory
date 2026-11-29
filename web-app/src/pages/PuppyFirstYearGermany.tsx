@@ -86,20 +86,20 @@ export default function PuppyFirstYearGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl mb-8">
+                            <p className="guide-note italic text-xl mb-8">
                                 Raising a puppy in Germany comes with a uniquely German twist: alongside the chewed shoes and 6am walks, there is a tax office that wants to know about your dog. This is the full first-year map, from the week-one paperwork sprint to the 15-month booster.
                             </p>
 
                             <h2 id="first-week" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">The First Week: Paperwork Sprint</h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {[
-                                    ['🏛️', 'Register for Hundesteuer', 'The dog tax, at your city or town hall, usually due within 2-4 weeks of getting the dog. 50-200 EUR per year depending on the city. You get a tag (Hundemarke) for the collar.'],
-                                    ['🛡️', 'Get liability insurance', 'Hundehaftpflicht is legally required in Berlin, Hamburg, Lower Saxony, Thuringia, and Saxony-Anhalt, and a very good idea everywhere else. 40-150 EUR per year.'],
-                                    ['📡', 'Register the microchip with TASSO', 'Free, takes 5 minutes online, and is what actually reunites you with a lost dog. The chip alone does nothing without registration.'],
-                                    ['🩺', 'Book the first vet visit', 'Within the first week. Chip check, vaccination status, weight baseline, and your questions answered.'],
-                                ].map(([emoji, title, desc]) => (
-                                    <div key={title as string} className="p-5 bg-white rounded-xl border border-primary/5 shadow-sm flex items-start gap-4">
-                                        <span className="text-2xl shrink-0">{emoji}</span>
+                                    ['Register for Hundesteuer', 'The dog tax, at your city or town hall, usually due within 2-4 weeks of getting the dog. 50-200 EUR per year depending on the city. You get a tag (Hundemarke) for the collar.'],
+                                    ['Get liability insurance', 'Hundehaftpflicht is legally required in Berlin, Hamburg, Lower Saxony, Thuringia, and Saxony-Anhalt, and a very good idea everywhere else. 40-150 EUR per year.'],
+                                    ['Register the microchip with TASSO', 'Free, takes 5 minutes online, and is what actually reunites you with a lost dog. The chip alone does nothing without registration.'],
+                                    ['Book the first vet visit', 'Within the first week. Chip check, vaccination status, weight baseline, and your questions answered.'],
+                                ].map(([title, desc]) => (
+                                    <div key={title as string} className="guide-entry flex items-start gap-4">
+
                                         <div>
                                             <p className="font-bold text-primary leading-tight">{title}</p>
                                             <p className="text-sm text-primary/60 mt-1">{desc}</p>
@@ -110,7 +110,7 @@ export default function PuppyFirstYearGermany() {
                             <p>
                                 Deep dives: <Link to="/blog/hundesteuer-dog-tax-germany" className="text-accent-ink font-bold hover:underline">Hundesteuer guide</Link>, <Link to="/blog/pet-insurance-germany" className="text-accent-ink font-bold hover:underline">insurance guide</Link>, and <Link to="/blog/first-vet-visit-germany" className="text-accent-ink font-bold hover:underline">what the first vet visit looks like</Link>.
                             </p>
-                            <div className="bg-white border-l-4 border-accent p-6 rounded-xl shadow-sm my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <h3 className="text-lg font-bold text-primary mb-2">🛡️ Need Hundehaftpflicht?</h3>
                                 <p className="text-sm text-primary/70 mb-4">It is item two on the week-one list, and puppies are precisely when accidents happen. Coverage from around 5 EUR/month; the site is in German, but sign-up is a short digital form.</p>
                                 <a
@@ -118,7 +118,7 @@ export default function PuppyFirstYearGermany() {
                                     onClick={() => trackAffiliateClick('Helden', 'PuppyFirstYear_Week1')}
                                     target="_blank"
                                     rel="noopener noreferrer sponsored"
-                                    className="inline-block bg-accent-ink text-white font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition-all text-sm shadow-md"
+                                    className="guide-action inline-block font-bold py-3 px-6 transition-all text-sm"
                                 >
                                     Compare Dog Liability Cover at helden.de →
                                 </a>
@@ -127,7 +127,7 @@ export default function PuppyFirstYearGermany() {
 
 
                             <h2 id="timeline" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Month-by-Month Timeline</h2>
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -152,7 +152,7 @@ export default function PuppyFirstYearGermany() {
                             <h2 id="budget" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The First-Year Budget</h2>
                             <p>Realistic ranges, excluding the purchase price or <Link to="/blog/adopting-pet-tierheim-germany" className="text-accent-ink font-bold hover:underline">adoption fee</Link>:</p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -187,7 +187,7 @@ export default function PuppyFirstYearGermany() {
                             <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Puppies in Germany</h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                    <details key={q.name} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {q.name}
                                             <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
@@ -197,14 +197,14 @@ export default function PuppyFirstYearGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-16 text-center shadow-lg border border-accent/20 not-prose">
+                            <div className="guide-note my-16 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-4">A first year full of questions deserves a vet who speaks your language</h3>
                                 <p className="mb-8 text-primary/80">
                                     From "is this poop normal?" to neutering timing, you will call your vet a lot this year. Make sure you can understand the answers.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="inline-block bg-accent hover:bg-primary text-primary hover:text-white font-black py-4 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(251,133,0,0.3)]"
+                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
                                 >
                                     Browse English-Speaking Vets →
                                 </Link>

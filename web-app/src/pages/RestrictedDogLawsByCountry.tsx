@@ -185,11 +185,11 @@ export default function RestrictedDogLawsByCountry() {
                             review="Reviewed periodically. Last checked September 15, 2026"
                         />
 
-                        <p className="border-l-4 border-accent pl-6 py-4 mb-8 bg-accent/5 rounded-r-lg text-xl text-primary/85">
+                        <p className="guide-note mb-8 text-xl text-primary/85">
                             There is no single global banned-breed list. Germany, the United Kingdom and the United States use different legal tests, definitions and authority layers. Check the destination and every transit country in writing before you book a restricted dog’s journey.
                         </p>
 
-                        <nav aria-label="Related restricted-dog guides" className="mb-8 rounded-xl border border-primary/10 bg-white p-4">
+                        <nav aria-label="Related restricted-dog guides" className="guide-entry mb-8">
                             <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Continue with a Germany-specific guide</p>
                             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                                 <Link className="underline decoration-accent/50 underline-offset-4" to="/blog/breed-restrictions-germany">
@@ -210,7 +210,7 @@ export default function RestrictedDogLawsByCountry() {
                                 </h2>
                                 <div className="grid gap-3 sm:grid-cols-3 not-prose">
                                     {quickAnswerCards.map((card) => (
-                                        <div key={card.title} className="guide-comparison rounded-xl border p-4">
+                                        <div key={card.title} className="guide-comparison">
                                             <h3 className="font-bold text-primary text-lg mb-2">{card.title}</h3>
                                             <p className="text-sm text-primary/80">{card.text}</p>
                                         </div>
@@ -240,7 +240,7 @@ export default function RestrictedDogLawsByCountry() {
                                 <p>
                                     The exceptions regulation is narrow. It includes working, guide, assistance, rescue and certain returning dogs, a limited temporary stay for a non-German resident, and a route for dogs covered by the state-law provision when lawful keeping in that Land can be shown. A normal move is not automatically approved by a passport, health certificate or temperament test.
                                 </p>
-                                <div className="guide-comparison border p-6 rounded-xl my-6 not-prose">
+                                <div className="guide-comparison my-6 not-prose">
                                     <h3 className="font-bold text-primary text-xl mb-2">Germany decision to save</h3>
                                     <p className="text-sm text-primary/80">Ask Customs and the destination authority for written answers about the exact dog, route, exception and address. Keep those answers beside the health and carrier file.</p>
                                     <SourceLinks links={comparisonCards[0].links} />
@@ -257,7 +257,7 @@ export default function RestrictedDogLawsByCountry() {
                                 <p>
                                     A banned dog needs a valid Certificate of Exemption before entry, and the pet-travel document and approved-route rules still apply separately. Northern Ireland follows separate guidance for pet travel, so do not apply the Great Britain route to an NI journey.
                                 </p>
-                                <div className="guide-comparison border p-6 rounded-xl my-6 not-prose">
+                                <div className="guide-comparison my-6 not-prose">
                                     <h3 className="font-bold text-primary text-xl mb-2">Great Britain decision to save</h3>
                                     <p className="text-sm text-primary/80">Check the banned-type rules first. If an exemption exists, carry the certificate and confirm the current Great Britain pet-entry route before travel.</p>
                                     <SourceLinks links={comparisonCards[1].links} />
@@ -274,7 +274,7 @@ export default function RestrictedDogLawsByCountry() {
                                 <p>
                                     That means there is no safe one-line national answer for a Pit Bull or another restricted dog travelling to the United States. Check the destination state, county and city, plus state or local rules for housing and insurance, before treating the federal health pathway as permission to keep the dog.
                                 </p>
-                                <div className="guide-comparison border p-6 rounded-xl my-6 not-prose">
+                                <div className="guide-comparison my-6 not-prose">
                                     <h3 className="font-bold text-primary text-xl mb-2">US decision to save</h3>
                                     <p className="text-sm text-primary/80">Save the CDC entry result, the USDA or veterinarian paperwork, and written state or local answers for the exact destination address.</p>
                                     <SourceLinks links={comparisonCards[2].links} />
@@ -287,7 +287,7 @@ export default function RestrictedDogLawsByCountry() {
                                 </h2>
                                 <div className="grid gap-4 not-prose">
                                     {workflow.map((step) => (
-                                        <div key={step.title} className="bg-white border border-primary/10 rounded-xl p-5 shadow-sm">
+                                        <div key={step.title} className="guide-entry">
                                             <h3 className="font-bold text-primary text-lg mb-2">{step.title}</h3>
                                             <p className="text-sm text-primary/80">{step.text}</p>
                                         </div>
@@ -298,7 +298,7 @@ export default function RestrictedDogLawsByCountry() {
                                 </p>
                             </section>
 
-                            <div className="bg-amber-50 border border-amber-200 p-6 rounded-xl my-10 not-prose">
+                            <div className="guide-caution my-10 not-prose">
                                 <h2 className="font-bold text-amber-950 text-xl mb-2">Important: rules change</h2>
                                 <p className="text-sm text-amber-950/80">This comparison is an orientation tool, not personalised legal advice. Laws and guidance can change. Recheck the official source and obtain written confirmation before you pay for transport or move the dog.</p>
                             </div>

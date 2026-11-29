@@ -4,6 +4,8 @@
 A mobile-first directory for English-speaking veterinarians across Germany.
 The public application reads its directory from a unified JSON dataset.
 
+For new articles, follow the [guide authoring patterns and browser checks](src/content/GUIDE-AUTHORING.md).
+
 ## 2. Quick Start
 ```bash
 # Install dependencies

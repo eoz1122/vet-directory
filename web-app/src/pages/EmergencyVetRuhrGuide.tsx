@@ -103,7 +103,7 @@ export default function EmergencyVetRuhrGuide() {
                             Duty services, clinic details, hours, and fees checked against official sources on 25 July 2026.
                         </p>
 
-                        <section className="mb-8 rounded-2xl bg-primary p-6 text-secondary shadow-lg md:p-8">
+                        <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Call before you travel
                             </p>
@@ -114,7 +114,7 @@ export default function EmergencyVetRuhrGuide() {
                                 <a
                                     href={ESSEN_DUTY_PHONE_HREF}
                                     aria-label="Call Essen veterinary duty service"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center font-black text-primary transition-colors hover:bg-white"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
                                     📞 Essen duty: {ESSEN_DUTY_PHONE}
                                 </a>
@@ -129,7 +129,7 @@ export default function EmergencyVetRuhrGuide() {
                             </div>
                         </section>
 
-                        <div className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6">
+                        <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
                                 If your pet may be in danger, contact a veterinary professional now.
                             </p>
@@ -138,7 +138,7 @@ export default function EmergencyVetRuhrGuide() {
                             </p>
                         </div>
 
-                        <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                        <div className="guide-caution mb-8">
                             <p className="font-bold text-amber-950">
                                 English availability is not guaranteed.
                             </p>
@@ -157,7 +157,7 @@ export default function EmergencyVetRuhrGuide() {
                                 The Nordrhein Veterinary Chamber lists a regional Essen duty number. It is a paid phone number, with the exact cost depending on the network provider. Call it for the current duty arrangement.
                             </p>
                             <div className="my-8 grid gap-5 not-prose">
-                                <section className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm sm:p-6">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent">
                                         Official regional duty service
                                     </p>
@@ -170,7 +170,7 @@ export default function EmergencyVetRuhrGuide() {
                                     <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                                         <a
                                             href={ESSEN_DUTY_PHONE_HREF}
-                                            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                            className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                         >
                                             📞 {ESSEN_DUTY_PHONE}
                                         </a>
@@ -185,7 +185,7 @@ export default function EmergencyVetRuhrGuide() {
                                     </div>
                                 </section>
 
-                                <section className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm sm:p-6">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-red-700">
                                         Practice-published 24h service
                                     </p>
@@ -202,7 +202,7 @@ export default function EmergencyVetRuhrGuide() {
                                         <a
                                             href={ESSEN_CLINIC_PHONE_HREF}
                                             aria-label="Call Essen 24-hour clinic"
-                                            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                            className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                         >
                                             📞 {ESSEN_CLINIC_PHONE}
                                         </a>
@@ -225,11 +225,11 @@ export default function EmergencyVetRuhrGuide() {
                                 The Westfalen-Lippe Veterinary Chamber links to Dortmund&apos;s rotating duty schedule. Because the responsible practice changes, use the live schedule rather than saving one practice as the permanent emergency destination.
                             </p>
                             <div className="my-6 grid gap-4 md:grid-cols-2 not-prose">
-                                <div className="rounded-xl border border-primary/10 bg-white p-5">
+                                <div className="guide-entry">
                                     <p className="font-bold text-primary">Weekdays</p>
                                     <p className="mt-2 text-sm text-primary/70">Monday to Friday: 18:00 to 22:00.</p>
                                 </div>
-                                <div className="rounded-xl border border-primary/10 bg-white p-5">
+                                <div className="guide-entry">
                                     <p className="font-bold text-primary">Weekends and public holidays</p>
                                     <p className="mt-2 text-sm text-primary/70">Weekends and public holidays: 10:00 to 18:00.</p>
                                 </div>
@@ -242,7 +242,7 @@ export default function EmergencyVetRuhrGuide() {
                                     href={DORTMUND_DUTY_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold transition-colors"
                                 >
                                     Official Dortmund duty schedule
                                 </a>
@@ -262,7 +262,7 @@ export default function EmergencyVetRuhrGuide() {
                             <p>
                                 The Nordrhein Veterinary Chamber lists examples that require urgent professional assessment. This list is not a diagnosis and is not complete.
                             </p>
-                            <ul className="my-6 grid gap-2 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 md:grid-cols-2">
+                            <ul className="guide-urgent my-6 grid gap-2 text-red-900 md:grid-cols-2">
                                 {WARNING_SIGNS.map((sign) => (
                                     <li key={sign}>{sign}</li>
                                 ))}
@@ -271,7 +271,7 @@ export default function EmergencyVetRuhrGuide() {
                             <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 What to say when you call
                             </h2>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 space-y-3 not-prose">
                                 {CALL_DETAILS.map(([label, detail], index) => (
                                     <div key={label} className="flex items-start gap-3">
                                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
@@ -284,7 +284,7 @@ export default function EmergencyVetRuhrGuide() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-primary/5 p-6 not-prose">
+                            <div className="guide-note my-6 space-y-3 not-prose">
                                 {GERMAN_PHRASES.map(([german, english]) => (
                                     <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                                         <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
@@ -299,7 +299,7 @@ export default function EmergencyVetRuhrGuide() {
                             <p>
                                 The Nordrhein Veterinary Chamber explains that qualifying out-of-hours emergency work is billed under section 4 of the federal GOT fee schedule. The emergency periods include nights from 18:00 to 08:00, Friday 18:00 to Monday 08:00, and public holidays.
                             </p>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -325,14 +325,14 @@ export default function EmergencyVetRuhrGuide() {
                                 <Link
                                     to="/vets/essen"
                                     aria-label="Browse English-speaking vets in Essen"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center text-sm font-bold transition-colors"
                                 >
                                     English-speaking vets in Essen
                                 </Link>
                                 <Link
                                     to="/vets/dortmund"
                                     aria-label="Browse English-speaking vets in Dortmund"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center text-sm font-bold transition-colors"
                                 >
                                     English-speaking vets in Dortmund
                                 </Link>

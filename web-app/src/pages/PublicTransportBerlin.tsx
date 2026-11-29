@@ -48,7 +48,7 @@ export default function PublicTransportBerlin() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 Berlin is often called the <strong className="text-primary">Dog Capital of Germany</strong> — and for good reason. From the sprawling off-leash areas of Grunewald to the dog-friendly cafés of Prenzlauer Berg, the city is built for four-legged life.
                             </p>
                             <p>
@@ -69,7 +69,7 @@ export default function PublicTransportBerlin() {
                                 Unless your dog is very small, they usually require their own ticket.
                             </p>
 
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/10 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <h3 className="text-lg font-bold mb-2 mt-0 text-primary">🐕 Small Dogs – The “Carrier Rule”</h3>
                                 <p className="mb-2 text-primary/80">
                                     If your dog fits into a closed carrier, bag, or crate (roughly the size of a house cat), they are treated as <strong>hand luggage</strong> and travel <strong>free of charge</strong>.
@@ -81,7 +81,7 @@ export default function PublicTransportBerlin() {
                                 </ul>
                             </div>
 
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-primary/10 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <h3 className="text-lg font-bold mb-2 mt-0 text-primary">🐕 Larger Dogs – The “Reduced Fare”</h3>
                                 <p className="mb-2 text-primary/80">
                                     If your dog is not in a carrier:
@@ -93,7 +93,7 @@ export default function PublicTransportBerlin() {
                                 </ul>
                             </div>
 
-                            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 mt-8 not-prose">
+                            <div className="guide-note mt-8 not-prose">
                                 <h3 className="text-lg font-bold text-primary mb-2 mt-0">🎟️ The “Monthly Pass” Bonus</h3>
                                 <p className="text-primary/80 mb-2">
                                     If you hold a VBB time-based ticket, you may bring <strong>one dog for free</strong>, including:
@@ -109,15 +109,15 @@ export default function PublicTransportBerlin() {
                             <h2 id="deutschland-ticket" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">2. Does the Deutschland-Ticket (€63) Include Dogs?</h2>
                             <p>This is the number-one expat question.</p>
 
-                            <div className="bg-white p-8 rounded-2xl border border-primary/10 text-center my-6 not-prose">
-                                <p className="text-sm uppercase tracking-wider font-bold opacity-60">Short Answer</p>
+                            <div className="guide-entry text-center my-6 not-prose">
+                                <p className="text-sm uppercase tracking-wider font-bold text-primary/70">Short Answer</p>
                                 <p className="text-2xl font-bold text-accent mt-2 mb-2">👉 Yes — but only within Berlin & Brandenburg.</p>
                             </div>
 
                             <p>
                                 The Deutschland-Ticket itself <strong>does not include dogs nationwide</strong>. However, the regional transport authority VBB allows one dog to travel free <strong>within the VBB area</strong>.
                             </p>
-                            <p className="bg-accent/10 p-4 rounded-lg border-l-4 border-accent text-sm text-primary/80">
+                            <p className="guide-note text-sm text-primary/80">
                                 <strong>⚠️ Important:</strong> If you leave the VBB region (e.g., take a regional train toward Hamburg or Munich), you will need to buy a separate dog ticket as soon as you cross the state border.
                             </p>
 
@@ -131,7 +131,7 @@ export default function PublicTransportBerlin() {
                                 This requirement comes from BVG’s official conditions of carriage. <strong>Yes — even if your dog is the friendliest Golden Retriever in Neukölln.</strong>
                             </p>
 
-                            <div className="bg-primary/5 p-6 rounded-xl my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <h3 className="text-lg font-bold mb-2">🧠 Reality Check</h3>
                                 <p className="mb-4 text-primary/80">
                                     Enforcement varies, and many locals ignore the muzzle rule. However, ticket inspectors (<em>Kontrolleure</em>) can fine you or ask you to leave if your dog is not muzzled.
@@ -157,7 +157,7 @@ export default function PublicTransportBerlin() {
                             <h2 id="etiquette" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">5. Etiquette: Being a Good “Dog Guest”</h2>
 
                             <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="bg-white p-6 rounded-xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold mb-2 text-primary">⏰ Rush Hour Warning</h3>
                                     <p className="text-sm mb-2 text-primary/80">Avoid traveling with large dogs during peak times:</p>
                                     <ul className="list-disc pl-5 text-sm font-semibold text-primary/80">
@@ -166,14 +166,14 @@ export default function PublicTransportBerlin() {
                                     </ul>
                                     <p className="text-sm mt-2 text-primary/80">Crowded trains = stress for you and your dog.</p>
                                 </div>
-                                <div className="bg-white p-6 rounded-xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold mb-2 text-primary">🚌 Buses & Trams</h3>
                                     <p className="text-sm text-primary/80">Board where the driver can clearly see your dog.</p>
                                     <p className="text-sm mt-2 italic text-primary/80">Note: If the bus is very full, drivers may refuse entry for safety reasons. This is rare, but legal.</p>
                                 </div>
                             </div>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-12 relative overflow-hidden not-prose">
+                            <div className="guide-emphasis text-secondary my-12 relative overflow-hidden not-prose">
                                 <h2 className="text-2xl font-bold text-accent mb-4 mt-0">✅ Berlin Dog Transport Checklist</h2>
                                 <ul className="space-y-3">
                                     <li className="flex items-center gap-3">
@@ -198,8 +198,8 @@ export default function PublicTransportBerlin() {
                                     <p className="mb-4 text-sm opacity-80">
                                         Navigating Berlin with your dog is one of the best ways to explore the city’s forests, lakes, and neighborhoods. By following these rules, you’re not just avoiding fines — you’re helping protect the dog-friendly culture Berlin is known for.
                                     </p>
-                                    <Link to="/vets/berlin" className="inline-flex items-center gap-2 bg-white text-primary px-6 py-3 rounded-xl font-bold hover:bg-secondary transition-colors shadow-lg">
-                                        <span>🐾</span> Find a Vet in Berlin
+                                    <Link to="/vets/berlin" className="guide-secondary-action inline-flex items-center gap-2 px-6 py-3 font-bold transition-colors">
+                                        Find a Vet in Berlin
                                     </Link>
                                 </div>
                             </div>
@@ -214,7 +214,7 @@ export default function PublicTransportBerlin() {
                                 trackingLocation="HundUnterwegs_TransportGuide"
                             />
 
-                            <p className="text-sm italic opacity-70 not-prose">
+                            <p className="text-sm italic text-primary/70 not-prose">
                                 🔗 Heading north? Hamburg’s rules are completely different (and much cheaper).
                                 <Link to="/blog/public-transport-with-dogs-hamburg" className="text-accent underline ml-1 hover:text-primary">Check out our Hamburg Dog Transport Guide next.</Link>
                             </p>

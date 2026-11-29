@@ -43,7 +43,7 @@ const BestDogParksBerlin: React.FC = () => {
                             </span>
                         </div>
 
-                        <div className="bg-secondary/30 p-6 rounded-2xl mb-12 hidden md:block border border-primary/10">
+                        <div className="guide-note mb-12 hidden md:block">
                             <TableOfContents items={[
                                 { id: 'rules', label: '1. The Ground Rules: Leash Laws in Berlin' },
                                 { id: 'mitte-prenzlauer', label: '2. Mitte & Prenzlauer Berg' },
@@ -56,7 +56,7 @@ const BestDogParksBerlin: React.FC = () => {
                         </div>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 Berlin is by any measure one of the best cities in the world to have a dog. The ratio of dog-friendly cafes to humans, the vast urban forests, and the accepted dog culture all add up to a place where life with a dog works.
                             </p>
                             <p>
@@ -73,7 +73,7 @@ const BestDogParksBerlin: React.FC = () => {
                                 <li><strong>The fine:</strong> €35 if caught off-leash in non-designated zones. Ordnungsamt wardens actively patrol popular parks.</li>
                             </ul>
                             
-                            <div className="bg-accent/10 border border-accent/20 p-5 rounded-xl my-6 not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <h3 className="font-bold text-accent mb-1">What about Tempelhofer Feld?</h3>
                                 <p className="text-sm text-primary/80">The famous former airfield is a special case. Dogs are allowed on the runways and fields, but must be on a leash except in the small designated off-leash zones near the edges. Great for a long walk, but do not let your dog roam completely free on the main field.</p>
                             </div>
@@ -140,7 +140,7 @@ const BestDogParksBerlin: React.FC = () => {
                             <p>Injuries from off-leash play (cut paws, collisions, swallowing weird things) are the most common reasons for unscheduled vet visits. Make sure you already have a verified English-speaking vet so you can be seen quickly rather than arriving as a stranger.</p>
 
                             <div className="mt-8">
-                                <Link to="/vets/berlin" className="inline-flex items-center gap-2 bg-accent text-white px-6 py-3 rounded-xl font-bold hover:bg-primary transition-colors">
+                                <Link to="/vets/berlin" className="guide-action inline-flex items-center gap-2 px-6 py-3 font-bold transition-colors">
                                     Find a verified English-speaking vet in your Kiez →
                                 </Link>
                             </div>

@@ -23,7 +23,7 @@ export default function AffiliateCallout({
         <section
             role="region"
             aria-label={ariaLabel}
-            className="not-prose my-10 rounded-2xl border border-accent/20 bg-secondary/60 p-5 md:p-6"
+            className="guide-note not-prose my-10"
         >
             <p className="inline-flex rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[0.68rem] font-black uppercase tracking-[0.16em] text-accent-ink">
                 Sponsored option
@@ -39,7 +39,7 @@ export default function AffiliateCallout({
                     onClick={() => trackAffiliateClick(provider, trackingLocation)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center text-sm font-bold text-secondary transition-colors hover:bg-black sm:w-auto"
+                    className="guide-action inline-flex min-h-11 shrink-0 items-center justify-center px-5 py-3 text-center text-sm font-bold transition-colors sm:w-auto"
                 >
                     {linkLabel}
                 </a>

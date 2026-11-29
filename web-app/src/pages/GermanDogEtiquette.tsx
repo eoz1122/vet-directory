@@ -124,12 +124,12 @@ export default function GermanDogEtiquette() {
                         </h1>
                         <p className="text-sm text-primary/60 mb-10">Last verified: 24 July 2026</p>
 
-                        <div className="bg-white/70 p-6 rounded-2xl mb-10 hidden md:block border border-primary/10">
+                        <div className="guide-entry mb-10 hidden md:block">
                             <TableOfContents items={TABLE_OF_CONTENTS} />
                         </div>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 Dog etiquette becomes much easier when you separate courtesy from law.
                                 Germany does not have one nationwide public-space leash rule. State law,
                                 municipal rules, park signs, transport conditions and venue policies can
@@ -139,7 +139,7 @@ export default function GermanDogEtiquette() {
                             <h2 id="quick-phrase" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 1. How to Ask “Can I Pet Your Dog?” in German
                             </h2>
-                            <div className="not-prose bg-white p-6 rounded-2xl border border-primary/10 shadow-sm">
+                            <div className="guide-entry not-prose">
                                 <p className="text-2xl font-bold text-primary">Darf ich Ihren Hund streicheln?</p>
                                 <p className="mt-2 text-primary/75">
                                     This is the polite form to use with someone you do not know. Ask the owner,
@@ -168,7 +168,7 @@ export default function GermanDogEtiquette() {
                                     ['Municipality', 'Parks, seasonal protection, waste and local restrictions'],
                                     ['Place or operator', 'Signs, transport conditions and venue policy'],
                                 ].map(([level, scope]) => (
-                                    <div key={level} className="bg-white p-5 rounded-xl border border-primary/10">
+                                    <div key={level} className="guide-entry">
                                         <p className="font-bold text-primary">{level}</p>
                                         <p className="mt-1 text-sm text-primary/70">{scope}</p>
                                     </div>
@@ -184,7 +184,7 @@ export default function GermanDogEtiquette() {
                             </h2>
                             <div className="not-prose space-y-5">
                                 {LOCAL_RULE_EXAMPLES.map((example) => (
-                                    <section key={example.place} className="bg-white p-6 rounded-2xl border border-primary/10">
+                                    <section key={example.place} className="guide-entry">
                                         <h3 className="text-xl font-bold text-primary">{example.place}</h3>
                                         <p className="mt-2 text-primary/75">{example.summary}</p>
                                         <a
@@ -213,7 +213,7 @@ export default function GermanDogEtiquette() {
                                 <li>Do not block gates, paths, entrances or cycle lanes while dogs greet.</li>
                                 <li>Carry waste bags and remove waste even when no bin is immediately available.</li>
                             </ul>
-                            <div className="not-prose bg-amber-50 border border-amber-200 p-5 rounded-xl my-6">
+                            <div className="guide-caution not-prose my-6">
                                 <p className="font-bold text-amber-900">Seasonal wildlife rules are local</p>
                                 <p className="mt-1 text-sm text-amber-900">
                                     Germany does not have one nationwide 1 April to 15 July leash season.
@@ -237,13 +237,13 @@ export default function GermanDogEtiquette() {
                             <div className="not-prose flex flex-col sm:flex-row sm:flex-wrap gap-3 my-6">
                                 <Link
                                     to="/blog/public-transport-with-dogs-munich"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary hover:border-accent"
+                                    className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-4 py-2 text-sm font-bold"
                                 >
                                     Munich dog-transport guide
                                 </Link>
                                 <Link
                                     to="/blog/public-transport-with-dogs-cologne"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary hover:border-accent"
+                                    className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-4 py-2 text-sm font-bold"
                                 >
                                     Cologne dog-transport guide
                                 </Link>
@@ -252,7 +252,7 @@ export default function GermanDogEtiquette() {
                             <h2 id="phrases" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 6. Useful German Dog Phrases
                             </h2>
-                            <div className="not-prose overflow-x-auto rounded-2xl border border-primary/10 my-6">
+                            <div className="guide-table not-prose overflow-x-auto my-6">
                                 <table className="w-full min-w-[620px] border-collapse bg-white">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -293,7 +293,7 @@ export default function GermanDogEtiquette() {
                             <h2 id="checklist" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 8. Before You Go Out
                             </h2>
-                            <div className="not-prose bg-white p-6 rounded-2xl border border-primary/10">
+                            <div className="guide-entry not-prose">
                                 <ol className="space-y-4">
                                     {BEFORE_YOU_GO.map((item, index) => (
                                         <li key={item} className="flex gap-3">
@@ -306,7 +306,7 @@ export default function GermanDogEtiquette() {
                                 </ol>
                             </div>
 
-                            <div className="not-prose bg-accent/10 p-6 rounded-2xl border border-accent/20 mt-10">
+                            <div className="guide-note not-prose mt-10">
                                 <p className="font-bold text-primary">Breed rules are a separate check</p>
                                 <p className="mt-1 text-primary/75">
                                     Federal import restrictions and state keeping rules are not answered by
@@ -323,7 +323,7 @@ export default function GermanDogEtiquette() {
                             <div className="not-prose mt-8">
                                 <Link
                                     to="/"
-                                    className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 py-3 font-bold text-white hover:bg-primary"
+                                    className="guide-action inline-flex min-h-12 items-center justify-center px-6 py-3 font-bold"
                                 >
                                     Find an English-speaking vet
                                 </Link>

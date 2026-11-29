@@ -2874,3 +2874,9 @@ The rules belong to the shared article stylesheet and the existing guide compone
 ## 2026-11-29T21:37:24+01:00 Related reading in guide articles
 
 Use a single labelled list for the recommendations at the end of an article. Each row links its existing title and summary as one target with a sage hover and visible keyboard focus. Preserve topic-based selection, link order and destinations. The Quality Promise page uses this component as well. To revert the local presentation, revert this commit and rebuild the preview.
+
+## 2026-11-29T22:03:03+01:00 Shared visual patterns for guide authors
+
+Use one editorial palette and semantic reading patterns for every blog and guide. Source links, checklist entries and FAQs have a flat reading layout. Warnings, comparisons, urgent actions and advertising disclosures keep distinct roles. The existing quality workflow opens the catalogue and its articles at 390 and 1440 px after building. The authoring instructions live in `web-app/src/content/GUIDE-AUTHORING.md`.
+
+The local preview includes the separately updated medication shipping copy and private form handling. Roll back the design by reverting this design commit and rebuilding the local preview. The previous design commit is `3daae33`.

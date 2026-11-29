@@ -93,7 +93,7 @@ export default function NeuteringCostsGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl mb-8">
+                            <p className="guide-note italic text-xl mb-8">
                                 Neutering is usually the first big planned vet bill an expat pet owner faces in Germany, and the quotes can vary confusingly between practices. Here is what the surgery really costs, why the numbers differ, and the one German word mix-up that trips up almost every English speaker.
                             </p>
 
@@ -102,7 +102,7 @@ export default function NeuteringCostsGermany() {
                                 All German vets bill from the <Link to="/blog/vet-costs-germany" className="text-accent-ink font-bold hover:underline">GOT fee schedule</Link>, so prices move within a regulated band rather than being freely set. Realistic all-in ranges (surgery, anesthesia, materials, VAT):
                             </p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -163,7 +163,7 @@ export default function NeuteringCostsGermany() {
                             </p>
 
                             <h2 id="kastration-vs" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">Kastration vs Sterilisation: A Language Trap</h2>
-                            <div className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <p className="text-primary/80 text-sm leading-relaxed">
                                     In English, "neutering" is for males and "spaying" for females. German splits differently: <strong>Kastration</strong> means removing the gonads (testicles OR ovaries, so it applies to both sexes), while <strong>Sterilisation</strong> means only cutting the ducts, leaving hormones intact, and is rarely performed. When a German vet says your female cat needs a Kastration, that is the normal spay, not a mistranslation.
                                 </p>
@@ -180,7 +180,7 @@ export default function NeuteringCostsGermany() {
                             <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Neutering in Germany</h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                    <details key={q.name} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {q.name}
                                             <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
@@ -190,14 +190,14 @@ export default function NeuteringCostsGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-16 text-center shadow-lg border border-accent/20 not-prose">
+                            <div className="guide-note my-16 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Discuss it in English, decide with confidence</h3>
                                 <p className="mb-8 text-primary/80">
                                     Timing, risks, aftercare: neutering raises real questions. Find a vet who can answer them in English near you.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="inline-block bg-accent hover:bg-primary text-primary hover:text-white font-black py-4 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(251,133,0,0.3)]"
+                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
                                 >
                                     Browse English-Speaking Vets →
                                 </Link>

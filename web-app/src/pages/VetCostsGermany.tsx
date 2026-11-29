@@ -212,7 +212,7 @@ export default function VetCostsGermany() {
                                 </h2>
                                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                                     {QUICK_ANSWER_CARDS.map((card) => (
-                                        <div key={card.title} className="guide-comparison rounded-xl border p-4">
+                                        <div key={card.title} className="guide-comparison">
                                             <h3 className="text-base font-bold text-primary mb-2">{card.title}</h3>
                                             <p className="text-sm leading-relaxed text-primary/70">{card.text}</p>
                                         </div>
@@ -220,7 +220,7 @@ export default function VetCostsGermany() {
                                 </div>
                             </section>
 
-                            <nav aria-label="Related vet-cost guides" className="mb-8 rounded-xl border border-primary/10 bg-white p-4 not-prose">
+                            <nav aria-label="Related vet-cost guides" className="guide-entry mb-8 not-prose">
                                 <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Plan for the cost and the visit</p>
                                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                                     <Link to="/blog/pet-insurance-germany" className="text-accent-ink hover:underline">Compare pet insurance</Link>
@@ -233,11 +233,11 @@ export default function VetCostsGermany() {
 
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 
-                            <p className="border-l-4 border-accent pl-6 py-3 bg-accent/5 rounded-r-xl text-xl mb-8">
+                            <p className="guide-note text-xl mb-8">
                                 The German veterinary fee schedule gives each service a base fee, but that is only one part of the invoice. GOT base fees are not fixed total prices.
                             </p>
 
-                            <aside className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-entry my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">Quick calculation</p>
                                 <p className="text-sm leading-relaxed text-primary/75">
                                     GOT service fee × selected rate, plus other billable services, medicine, materials, expenses and VAT = final invoice.
@@ -254,7 +254,7 @@ export default function VetCostsGermany() {
                                 The current regulation took effect on 22 November 2022 and was amended in March 2023. Listed GOT amounts exclude VAT. They also do not automatically include every medicine, material, diagnostic step, external expense, house visit, or travel cost that may be necessary.
                             </p>
 
-                            <div className="bg-primary text-secondary p-7 rounded-2xl my-8 not-prose">
+                            <div className="guide-emphasis text-secondary my-8 not-prose">
                                 <h3 className="text-xl font-bold text-accent mb-3">Why two similar visits can cost different amounts</h3>
                                 <p className="text-sm leading-relaxed text-secondary/85">
                                     The fee schedule regulates the calculation, not one national package price. The animal&apos;s condition, the work performed, the rate applied to each service, and separately billable items determine the total.
@@ -272,17 +272,17 @@ export default function VetCostsGermany() {
                             </p>
 
                             <div className="grid md:grid-cols-3 gap-4 my-8 not-prose">
-                                <section className="bg-white rounded-2xl border border-primary/10 p-6">
+                                <section className="guide-entry">
                                     <p className="text-2xl font-black text-accent-ink mb-2">1x</p>
                                     <p className="font-bold text-primary mb-2">Base rate</p>
                                     <p className="text-sm text-primary/65">The amount printed in the GOT schedule before VAT.</p>
                                 </section>
-                                <section className="bg-white rounded-2xl border border-primary/10 p-6">
+                                <section className="guide-entry">
                                     <p className="text-2xl font-black text-accent-ink mb-2">1x to 3x</p>
                                     <p className="font-bold text-primary mb-2">Ordinary range</p>
                                     <p className="text-sm text-primary/65">Selected for each service using the statutory case factors.</p>
                                 </section>
-                                <section className="bg-white rounded-2xl border border-primary/10 p-6">
+                                <section className="guide-entry">
                                     <p className="text-2xl font-black text-accent-ink mb-2">Not a package</p>
                                     <p className="font-bold text-primary mb-2">Several line items</p>
                                     <p className="text-sm text-primary/65">An examination, imaging, laboratory work and treatment are separate services.</p>
@@ -297,7 +297,7 @@ export default function VetCostsGermany() {
                             </p>
 
                             <div
-                                className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose"
+                                className="guide-table overflow-x-auto my-8 not-prose"
                                 role="region"
                                 aria-label="GOT examination fee example"
                                 tabIndex={0}
@@ -343,7 +343,7 @@ export default function VetCostsGermany() {
                                 The statutory time windows cover nights from 18:00 to 08:00, weekends from Friday 18:00 to Monday 08:00, and public holidays. However, timing alone does not make every appointment an emergency. A regular scheduled consultation during a practice&apos;s regular opening hours is not automatically emergency service.
                             </p>
 
-                            <aside className="bg-red-50 border border-red-200 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-urgent my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Do not delay urgent care because of cost</h3>
                                 <p className="text-sm leading-relaxed text-primary/75">
                                     If you are unsure whether your pet needs immediate treatment, call the veterinary provider for instructions. Use our{' '}
@@ -363,7 +363,7 @@ export default function VetCostsGermany() {
 
                             <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
                                 {INVOICE_ITEMS.map((item) => (
-                                    <section key={item.title} className="bg-white rounded-2xl border border-primary/10 p-6">
+                                    <section key={item.title} className="guide-entry">
                                         <h3 className="text-lg font-bold text-primary mb-2">{item.title}</h3>
                                         <p className="text-sm leading-relaxed text-primary/70">{item.text}</p>
                                     </section>
@@ -396,7 +396,7 @@ export default function VetCostsGermany() {
 
                             <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
                                 {COST_CONTROLS.map((item) => (
-                                    <section key={item.number} className="bg-white rounded-2xl border border-primary/10 p-6">
+                                    <section key={item.number} className="guide-entry">
                                         <p className="text-xs font-black text-accent-ink mb-2">{item.number}</p>
                                         <h3 className="text-lg font-bold text-primary mb-2">{item.title}</h3>
                                         <p className="text-sm leading-relaxed text-primary/70">{item.text}</p>
@@ -422,15 +422,15 @@ export default function VetCostsGermany() {
 
                             <section className="grid gap-4 md:grid-cols-3 my-10 not-prose" aria-labelledby="next-steps-heading">
                                 <h2 id="next-steps-heading" className="sr-only">Next steps</h2>
-                                <Link to="/blog/pet-insurance-germany" aria-label="Compare pet insurance" className="bg-white rounded-2xl border border-primary/10 p-5 hover:border-accent transition-colors">
+                                <Link to="/blog/pet-insurance-germany" aria-label="Compare pet insurance" className="guide-secondary-action p-5 transition-colors">
                                     <span className="font-bold text-primary">Compare pet insurance</span>
                                     <span className="block text-sm text-primary/70 mt-2">Review GOT limits, exclusions and deductibles before choosing cover.</span>
                                 </Link>
-                                <Link to="/guides/pet-emergency-germany" aria-label="Prepare for a pet emergency" className="bg-white rounded-2xl border border-primary/10 p-5 hover:border-accent transition-colors">
+                                <Link to="/guides/pet-emergency-germany" aria-label="Prepare for a pet emergency" className="guide-secondary-action p-5 transition-colors">
                                     <span className="font-bold text-primary">Prepare for a pet emergency</span>
                                     <span className="block text-sm text-primary/70 mt-2">Save warning signs, duty-service guidance and emergency questions.</span>
                                 </Link>
-                                <Link to="/" aria-label="Browse the Germany vet directory" className="bg-white rounded-2xl border border-primary/10 p-5 hover:border-accent transition-colors">
+                                <Link to="/" aria-label="Browse the Germany vet directory" className="guide-secondary-action p-5 transition-colors">
                                     <span className="font-bold text-primary">Browse the Germany vet directory</span>
                                     <span className="block text-sm text-primary/70 mt-2">Find English-language signals and confirm availability before booking.</span>
                                 </Link>
@@ -492,7 +492,7 @@ export default function VetCostsGermany() {
                             </h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {FAQ_ITEMS.map((item) => (
-                                    <details key={item.question} className="bg-white rounded-xl border border-primary/10 shadow-sm p-5 group">
+                                    <details key={item.question} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {item.question}
                                             <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
@@ -502,14 +502,14 @@ export default function VetCostsGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-12 text-center border border-accent/20 not-prose">
+                            <div className="guide-note my-12 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-3">Ask about the plan before the bill</h3>
                                 <p className="mb-6 text-primary/75">
                                     Clear communication helps you understand the proposed work, alternatives, estimated range, and payment process.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="min-h-11 inline-flex items-center justify-center bg-accent-ink hover:bg-primary text-white font-bold py-3 px-7 rounded-xl transition-colors"
+                                    className="guide-action min-h-11 inline-flex items-center justify-center font-bold py-3 px-7 transition-colors"
                                 >
                                     English-speaking vets in Germany
                                 </Link>

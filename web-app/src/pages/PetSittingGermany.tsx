@@ -45,7 +45,7 @@ export default function PetSittingGermany() {
                         ]} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 italic bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note italic text-xl">
                                 You've finally booked that long-awaited trip home. Or maybe a spontaneous weekend in the Alps. The suitcase is out, the to-do list is shrinking... and then you feel it. Those big eyes. Watching you from the sofa. Judging you. Just a little.
                             </p>
 
@@ -56,8 +56,7 @@ export default function PetSittingGermany() {
                             <h2 id="options" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">1. The Three Ways to Settle Your Pet</h2>
 
                             <div className="grid md:grid-cols-3 gap-6 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-xl border border-primary/10 shadow-sm">
-                                    <div className="text-4xl mb-4">📱</div>
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-lg mb-2 text-primary">The Apps</h3>
                                     <p className="text-sm text-primary/70 mb-4">Pawshake, Rover, Cat in a Flat.</p>
                                     <ul className="text-xs space-y-2 text-primary/60">
@@ -66,8 +65,7 @@ export default function PetSittingGermany() {
                                         <li className="flex gap-2">❌ Quality varies widely</li>
                                     </ul>
                                 </div>
-                                <div className="bg-white p-6 rounded-xl border border-primary/10 shadow-sm">
-                                    <div className="text-4xl mb-4">🏨</div>
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-lg mb-2 text-primary">Professional Pensions</h3>
                                     <p className="text-sm text-primary/70 mb-4">"Hundepensionen" or "Katzenhotels".</p>
                                     <ul className="text-xs space-y-2 text-primary/60">
@@ -76,8 +74,7 @@ export default function PetSittingGermany() {
                                         <li className="flex gap-2">❌ Expensive & Kennel-like</li>
                                     </ul>
                                 </div>
-                                <div className="bg-white p-6 rounded-xl border border-primary/10 shadow-sm">
-                                    <div className="text-4xl mb-4">🤝</div>
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-lg mb-2 text-primary">Community Swap</h3>
                                     <p className="text-sm text-primary/70 mb-4">TrustedHousesitters or FB Groups.</p>
                                     <ul className="text-xs space-y-2 text-primary/60">
@@ -100,19 +97,19 @@ export default function PetSittingGermany() {
                             <p>Prices have risen significantly in major cities like Berlin and Munich. Here are the realistic averages you should budget for:</p>
 
                             <ul className="space-y-4 my-6 list-none pl-0">
-                                <li className="flex items-center justify-between p-4 bg-white rounded-lg border border-primary/5">
+                                <li className="guide-entry flex items-center justify-between gap-3">
                                     <span className="font-bold text-primary">Dog Day Care (Gassigehen)</span>
                                     <span className="font-mono text-accent font-bold">€15 - €25 / walk</span>
                                 </li>
-                                <li className="flex items-center justify-between p-4 bg-white rounded-lg border border-primary/5">
+                                <li className="guide-entry flex items-center justify-between gap-3">
                                     <span className="font-bold text-primary">Overnight Dog Sitting (Sitter's Home)</span>
                                     <span className="font-mono text-accent font-bold">€35 - €60 / night</span>
                                 </li>
-                                <li className="flex items-center justify-between p-4 bg-white rounded-lg border border-primary/5">
+                                <li className="guide-entry flex items-center justify-between gap-3">
                                     <span className="font-bold text-primary">Cat Visit (1x daily, 30 min)</span>
                                     <span className="font-mono text-accent font-bold">€15 - €20 / visit</span>
                                 </li>
-                                <li className="flex items-center justify-between p-4 bg-white rounded-lg border border-primary/5">
+                                <li className="guide-entry flex items-center justify-between gap-3">
                                     <span className="font-bold text-primary">Professional Hundepension</span>
                                     <span className="font-mono text-accent font-bold">€40 - €80 / night</span>
                                 </li>
@@ -122,7 +119,7 @@ export default function PetSittingGermany() {
                             <p>
                                 German liability law (§ 833 BGB) states that YOU, the owner, are liable for damages caused by your animal, even if you are not there.
                             </p>
-                            <div className="bg-accent/10 border-l-4 border-accent p-6 my-6 rounded-r-lg not-prose">
+                            <div className="guide-note my-6 not-prose">
                                 <h4 className="font-bold text-primary mb-2">Scenario:</h4>
                                 <p className="text-primary/80 text-sm">
                                     Your dog pulls the leash out of the sitter's hand and causes a cyclist to fall. The cyclist breaks an arm. <strong>Your</strong> "Hundehaftpflichtversicherung" (Dog Liability Insurance) must cover this.
@@ -142,14 +139,14 @@ export default function PetSittingGermany() {
                                 <li><strong>Passport:</strong> Leave the EU Pet Passport visible on the table.</li>
                             </ul>
 
-                            <div className="mt-12 p-8 bg-primary text-secondary rounded-2xl text-center not-prose">
+                            <div className="guide-emphasis mt-12 text-secondary text-center not-prose">
                                 <h3 className="text-2xl font-bold text-accent mb-4">Need a Vet while you're away?</h3>
                                 <p className="mb-6 opacity-90">
                                     Make sure your sitter knows where to go. Find a verified English-speaking vet near you.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="inline-block bg-accent hover:bg-white hover:text-accent text-primary font-bold py-3 px-8 rounded-full transition-all hover:scale-105 shadow-lg hover:shadow-xl"
+                                    className="guide-action inline-block font-bold py-3 px-8 transition-all"
                                 >
                                     Search Vet Directory
                                 </Link>

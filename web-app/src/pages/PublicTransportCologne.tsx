@@ -128,7 +128,7 @@ export default function PublicTransportCologne() {
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 Dogs travel free on KVB and throughout the VRS. You need a valid ticket for yourself, but there is no separate dog ticket for Cologne buses, trams, or Stadtbahn services.
                             </p>
                             <p className="mt-6">
@@ -142,11 +142,11 @@ export default function PublicTransportCologne() {
                                 KVB&apos;s current FAQ states that dogs are carried free of charge. The NRW conditions that apply in the VRS likewise allow animals to travel without charge when their carriage does not endanger safety or order and does not bother other passengers.
                             </p>
                             <div className="grid sm:grid-cols-2 gap-4 my-8 not-prose">
-                                <div className="bg-white p-5 rounded-2xl border border-primary/10">
+                                <div className="guide-entry">
                                     <p className="text-xs font-bold uppercase tracking-wider text-primary/50 mb-2">Passenger</p>
                                     <p className="font-bold text-primary">Valid ticket required</p>
                                 </div>
-                                <div className="bg-accent/5 p-5 rounded-2xl border border-accent/20">
+                                <div className="guide-note">
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Dog</p>
                                     <p className="font-bold text-primary">No separate dog ticket</p>
                                 </div>
@@ -173,7 +173,7 @@ export default function PublicTransportCologne() {
                             <h2 id="muzzle" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 3. When a Muzzle Is Required
                             </h2>
-                            <div className="bg-yellow-50 border border-yellow-200 p-6 rounded-2xl my-8 not-prose">
+                            <div className="guide-caution my-8 not-prose">
                                 <p className="font-bold text-yellow-900 mb-2">The transport rule is based on risk</p>
                                 <p className="text-sm text-yellow-900/80 leading-relaxed">
                                     The NRW conditions require a muzzle when a dog could endanger other passengers. Size alone does not create a KVB muzzle requirement.
@@ -196,19 +196,19 @@ export default function PublicTransportCologne() {
                                 4. Seats, Other Animals and Assistance Dogs
                             </h2>
                             <div className="space-y-4 my-8 not-prose">
-                                <div className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Dogs stay off seats</h3>
                                     <p className="text-sm text-primary/70">
                                         Dogs must not occupy seats. Position the dog safely on the floor without blocking the aisle or doors.
                                     </p>
                                 </div>
-                                <div className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Cats and other animals</h3>
                                     <p className="text-sm text-primary/70">
                                         Other animals may travel only in suitable containers, and the containers must not occupy seats.
                                     </p>
                                 </div>
-                                <div className="bg-accent/5 p-6 rounded-2xl border border-accent/20">
+                                <div className="guide-note">
                                     <h3 className="font-bold text-primary mb-2">Assistance dogs</h3>
                                     <p className="text-sm text-primary/70">
                                         Assistance dogs accompanying a disabled person, including guide dogs, are always admitted under the NRW transport conditions.
@@ -242,7 +242,7 @@ export default function PublicTransportCologne() {
                             <p>
                                 Plan the route and transfers before leaving, and confirm that your dog can board, stand, and travel without worsening an injury or illness. Use a suitable secure carrier for cats and other small animals. For an unstable animal or urgent symptoms, call the clinic before travelling and follow its transport advice.
                             </p>
-                            <div className="bg-red-50 border border-red-200 p-6 rounded-2xl my-8 not-prose">
+                            <div className="guide-urgent my-8 not-prose">
                                 <p className="font-bold text-red-900 mb-2">Public transport is not emergency transport</p>
                                 <p className="text-sm text-red-900/80 leading-relaxed">
                                     Collapse, severe breathing difficulty, uncontrolled bleeding, seizures, or rapid deterioration require immediate veterinary triage. Tell the clinic your location and ask how to transport the animal safely.
@@ -250,7 +250,7 @@ export default function PublicTransportCologne() {
                             </div>
                             <Link
                                 to="/vets/cologne"
-                                className="not-prose inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-3 font-bold text-secondary transition-colors hover:bg-black"
+                                className="guide-action not-prose inline-flex min-h-11 items-center justify-center px-6 py-3 font-bold transition-colors"
                             >
                                 English-speaking vets in Cologne
                             </Link>
@@ -290,7 +290,7 @@ export default function PublicTransportCologne() {
                             </h2>
                             <div className="space-y-5 not-prose">
                                 {FAQS.map((faq) => (
-                                    <section key={faq.q} className="bg-white p-6 rounded-2xl border border-primary/10">
+                                    <section key={faq.q} className="guide-entry">
                                         <h3 className="font-bold text-primary mb-2">{faq.q}</h3>
                                         <p className="text-sm text-primary/70 leading-relaxed">{faq.a}</p>
                                     </section>

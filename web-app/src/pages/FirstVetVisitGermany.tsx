@@ -85,7 +85,7 @@ export default function FirstVetVisitGermany() {
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-3 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 A useful first appointment starts before you enter the consulting room. Confirm the
                                 practice, language, urgency, records, likely payment method and questions in advance.
                             </p>
@@ -117,14 +117,14 @@ export default function FirstVetVisitGermany() {
                                 practice again.
                             </p>
 
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <p className="font-bold text-primary mb-4">Browse by city, then verify the listing:</p>
                                 <div className="flex flex-wrap gap-3">
                                     {CITY_LINKS.map(([city, path]) => (
                                         <Link
                                             key={path}
                                             to={path}
-                                            className="min-h-11 inline-flex items-center px-4 py-2 bg-secondary rounded-lg border border-primary/10 text-accent font-bold text-sm hover:bg-accent hover:text-white transition-colors"
+                                            className="guide-secondary-action min-h-11 inline-flex items-center px-4 py-2 font-bold text-sm transition-colors"
                                         >
                                             {city}
                                         </Link>
@@ -242,7 +242,7 @@ export default function FirstVetVisitGermany() {
                                 explains which GOT items can appear and which questions to ask about anaesthesia,
                                 imaging, extractions and follow-up.
                             </p>
-                            <div className="bg-white p-6 rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <h3 className="font-bold text-primary mb-3">What a GOT invoice must show</h3>
                                 <p className="text-primary/75 leading-relaxed">
                                     The invoice must include the date, species, diagnosis or reason for consultation,
@@ -289,7 +289,7 @@ export default function FirstVetVisitGermany() {
                             <h2 id="phrases" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 Useful German phrases
                             </h2>
-                            <div className="overflow-x-auto rounded-xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-table overflow-x-auto my-6 not-prose">
                                 <table className="w-full min-w-[640px] bg-white text-left">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -308,7 +308,7 @@ export default function FirstVetVisitGermany() {
                                 </table>
                             </div>
 
-                            <div className="bg-primary text-secondary p-8 rounded-2xl my-12 not-prose">
+                            <div className="guide-emphasis text-secondary my-12 not-prose">
                                 <h2 className="text-2xl font-bold text-accent mb-4 mt-0">
                                     Prepare the routine relationship, but plan emergencies separately
                                 </h2>
@@ -319,7 +319,7 @@ export default function FirstVetVisitGermany() {
                                 </p>
                                 <Link
                                     to="/"
-                                    className="mt-6 min-h-12 inline-flex items-center gap-2 bg-accent text-primary px-6 py-3 rounded-xl font-bold hover:bg-white transition-colors"
+                                    className="guide-action mt-6 min-h-12 inline-flex items-center gap-2 px-6 py-3 font-bold transition-colors"
                                 >
                                     Find an English-speaking vet
                                 </Link>

@@ -77,7 +77,7 @@ export default function EnglishSpeakingVetHamburg() {
                     review="Published 9 November 2026 · Reviewed periodically as directory evidence changes"
                 />
 
-                <p className="border-l-4 border-accent pl-6 py-3 mb-8 bg-accent/5 rounded-r-lg text-xl text-primary/80">
+                <p className="guide-note mb-8 text-xl text-primary/80">
                     Start with a current Hamburg listing, then confirm English support and new-patient acceptance before you travel. Community confirmation is evidence, not a guarantee, so the final booking call still matters.
                 </p>
 
@@ -90,15 +90,15 @@ export default function EnglishSpeakingVetHamburg() {
                             Our directory currently lists {hamburgVets.length} displayable practices in Hamburg, including {hamburgCommunityVerified} community-verified listings. Across Germany, it maps {directoryCounts.mapped} practices in {directoryCounts.cities} cities. These are directory figures, not a complete census of every practice in Hamburg.
                         </p>
                         <div className="not-prose grid gap-4 sm:grid-cols-3 my-8">
-                            <div className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm">
+                            <div className="guide-entry">
                                 <p className="text-3xl font-black text-accent">{hamburgVets.length}</p>
                                 <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary/55">Hamburg listings</p>
                             </div>
-                            <div className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm">
+                            <div className="guide-entry">
                                 <p className="text-3xl font-black text-accent">{hamburgCommunityVerified}</p>
                                 <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary/55">Community verified</p>
                             </div>
-                            <div className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm">
+                            <div className="guide-entry">
                                 <p className="text-3xl font-black text-accent">{HAMBURG_EMERGENCY_NUMBER}</p>
                                 <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary/55">Hamburg emergency line</p>
                             </div>
@@ -111,10 +111,10 @@ export default function EnglishSpeakingVetHamburg() {
                             Filter by district, emergency information and evidence labels, then open the practice website or call before you book. The directory keeps public listing data separate from English-language confirmation so you can see what is known and what still needs checking.
                         </p>
                         <div className="not-prose my-6 flex flex-wrap gap-3">
-                            <Link to="/vets/hamburg" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-secondary transition hover:bg-primary/90">
+                            <Link to="/vets/hamburg" className="guide-action inline-flex min-h-11 items-center px-5 py-3 text-sm font-bold transition">
                                 Browse all Hamburg listings
                             </Link>
-                            <Link to="/quality-promise" className="inline-flex min-h-11 items-center rounded-xl border border-primary/15 bg-white px-5 py-3 text-sm font-bold text-primary transition hover:border-accent hover:text-accent-ink">
+                            <Link to="/quality-promise" className="guide-secondary-action inline-flex min-h-11 items-center px-5 py-3 text-sm font-bold transition hover:text-accent-ink">
                                 See how evidence is reviewed
                             </Link>
                         </div>
@@ -124,7 +124,7 @@ export default function EnglishSpeakingVetHamburg() {
                         <h2>Ask these questions before booking</h2>
                         <div className="not-prose grid gap-4 sm:grid-cols-2 my-8">
                             {bookingChecks.map((check) => (
-                                <div key={check.title} className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm">
+                                <div key={check.title} className="guide-entry">
                                     <h3 className="text-lg font-bold text-primary">{check.title}</h3>
                                     <p className="mt-2 text-sm leading-relaxed text-primary/70">{check.text}</p>
                                 </div>
@@ -150,16 +150,16 @@ export default function EnglishSpeakingVetHamburg() {
                         <p>
                             The Hamburg Veterinary Chamber publishes the current duty rota and provides the official veterinary emergency number {HAMBURG_EMERGENCY_NUMBER}. The rota changes, so check the chamber page and call before travelling.
                         </p>
-                        <div className="not-prose my-6 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-950">
+                        <div className="guide-urgent not-prose my-6 text-red-950">
                             <p className="font-bold">Keep the official route ready</p>
                             <p className="mt-2 text-sm leading-relaxed">
                                 Hamburg&apos;s veterinary duty service generally covers weekday nights from 20:00 to 08:00 and weekends or public holidays from 08:00 to 08:00 the following day. A directory listing is not a substitute for emergency triage.
                             </p>
                             <div className="mt-4 flex flex-wrap gap-3">
-                                <a href={HAMBURG_EMERGENCY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800">
+                                <a href={HAMBURG_EMERGENCY_URL} target="_blank" rel="noopener noreferrer" className="guide-urgent-action inline-flex min-h-11 items-center px-4 py-2 text-sm font-bold">
                                     Hamburg veterinary emergency service
                                 </a>
-                                <a href={HAMBURG_DUTY_ROTA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-red-300 bg-white px-4 py-2 text-sm font-bold text-red-900 hover:border-red-500">
+                                <a href={HAMBURG_DUTY_ROTA_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action inline-flex min-h-11 items-center px-4 py-2 text-sm font-bold text-red-900">
                                     Hamburg current duty rota
                                 </a>
                             </div>
@@ -169,12 +169,12 @@ export default function EnglishSpeakingVetHamburg() {
                         </p>
                     </section>
 
-                    <section className="not-prose my-10 rounded-2xl border border-primary/10 bg-secondary p-6">
+                    <section className="guide-note not-prose my-10">
                         <h2 className="text-2xl font-bold text-primary">Need another city or want to help?</h2>
                         <p className="mt-3 text-primary/70">Browse the full directory for Berlin, Munich, Frankfurt and other German cities, or send us a practice we should review.</p>
                         <div className="mt-5 flex flex-wrap gap-3">
-                            <Link to="/" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-secondary">Find a vet near you</Link>
-                            <Link to="/contact?topic=submit_vet" className="inline-flex min-h-11 items-center rounded-xl border border-primary/15 bg-white px-5 py-3 text-sm font-bold text-primary">Submit an English-speaking vet</Link>
+                            <Link to="/" className="guide-action inline-flex min-h-11 items-center px-5 py-3 text-sm font-bold">Find a vet near you</Link>
+                            <Link to="/contact?topic=submit_vet" className="guide-secondary-action inline-flex min-h-11 items-center px-5 py-3 text-sm font-bold">Submit an English-speaking vet</Link>
                         </div>
                     </section>
                 </div>

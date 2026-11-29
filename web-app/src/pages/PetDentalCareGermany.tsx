@@ -171,11 +171,11 @@ export default function PetDentalCareGermany() {
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-3 bg-accent/5 rounded-r-xl text-xl mb-8">
+                            <p className="guide-note text-xl mb-8">
                                 A German vet who recommends a &quot;Zahnsanierung&quot; is not upselling. Dental disease is one of the most commonly diagnosed problems in adult dogs and cats, and the German fee schedule prices the work in a way most expats find surprising the first time.
                             </p>
 
-                            <aside className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-entry my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">The short version</p>
                                 <p className="text-sm leading-relaxed text-primary/75">
                                     A cleaning is never one line on the invoice. Examination, anaesthesia, the cleaning itself, radiographs and any extractions are separate GOT services, each multiplied by the selected rate, plus medicine, materials and 19% VAT.
@@ -192,7 +192,7 @@ export default function PetDentalCareGermany() {
                                 The <a href="https://wsava.org/global-guidelines/dental-guidelines/" target="_blank" rel="noopener noreferrer">WSAVA Global Dental Guidelines</a> set out the international standard your German vet is most likely working to: a full oral examination under anaesthesia, dental radiographs to see the two thirds of each tooth that is buried, treatment of what is found, and home care afterwards. That standard is why the estimate is longer than you expect.
                             </p>
 
-                            <div className="bg-primary text-secondary p-7 rounded-2xl my-8 not-prose">
+                            <div className="guide-emphasis text-secondary my-8 not-prose">
                                 <h3 className="text-xl font-bold text-accent mb-3">What a &quot;simple cleaning&quot; cannot tell you</h3>
                                 <p className="text-sm leading-relaxed text-secondary/85">
                                     Scaling the visible crown leaves the disease under the gumline untouched. The mouth looks better and the pain stays. This is the core reason a German clinic will not quote you a flat descaling price over the phone.
@@ -206,7 +206,7 @@ export default function PetDentalCareGermany() {
                                 Veterinary charges in Germany follow the <strong>Gebührenordnung für Tierärztinnen und Tierärzte</strong> (GOT). Dental work sits in section <strong>14. Stomatologie</strong> of the fee schedule, items 921 to 979. Every amount below is the <strong>1x rate, net of VAT</strong>, taken from the current official schedule.
                             </p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="min-w-[640px] w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -233,7 +233,7 @@ export default function PetDentalCareGermany() {
                                 Those items never appear alone. The examination, the anaesthesia and any imaging are billed from other chapters of the same schedule:
                             </p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="min-w-[640px] w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -256,7 +256,7 @@ export default function PetDentalCareGermany() {
                                 </table>
                             </div>
 
-                            <aside className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-entry my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">A detail worth knowing</p>
                                 <p className="text-sm leading-relaxed text-primary/75">
                                     The schedule contains <strong>no separate dental radiograph item</strong>. Dental images are billed under the general radiography numbers 166 and 167, one charge per image. A full-mouth series in a cat can be eight to twelve images, so imaging alone becomes a meaningful part of the invoice.
@@ -279,7 +279,7 @@ export default function PetDentalCareGermany() {
                             </p>
 
                             <h3 className="text-2xl font-bold text-primary mt-10 mb-4">Example A: a straightforward dog cleaning</h3>
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-table overflow-x-auto my-6 not-prose">
                                 <table className="min-w-[560px] w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -322,7 +322,7 @@ export default function PetDentalCareGermany() {
                             </p>
 
                             <h3 className="text-2xl font-bold text-primary mt-10 mb-4">Example B: a cat with resorptive lesions</h3>
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-6 not-prose">
+                            <div className="guide-table overflow-x-auto my-6 not-prose">
                                 <table className="min-w-[560px] w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -390,17 +390,17 @@ export default function PetDentalCareGermany() {
                             </p>
 
                             <div className="grid md:grid-cols-3 gap-4 my-8 not-prose">
-                                <section className="bg-white rounded-2xl border border-primary/10 p-6">
+                                <section className="guide-entry">
                                     <p className="text-2xl font-black text-accent-ink mb-2">0.05%</p>
                                     <p className="font-bold text-primary mb-2">Healthy dogs</p>
                                     <p className="text-sm text-primary/65">Anaesthetic-related death risk in the CEPSAF cohort study.</p>
                                 </section>
-                                <section className="bg-white rounded-2xl border border-primary/10 p-6">
+                                <section className="guide-entry">
                                     <p className="text-2xl font-black text-accent-ink mb-2">0.11%</p>
                                     <p className="font-bold text-primary mb-2">Healthy cats</p>
                                     <p className="text-sm text-primary/65">Same study. Overall rates including sick animals were 0.17% and 0.24%.</p>
                                 </section>
-                                <section className="bg-white rounded-2xl border border-primary/10 p-6">
+                                <section className="guide-entry">
                                     <p className="text-2xl font-black text-accent-ink mb-2">Ask</p>
                                     <p className="font-bold text-primary mb-2">About monitoring</p>
                                     <p className="text-sm text-primary/65">Pre-anaesthetic blood work, a dedicated monitoring nurse, warming and fluids all reduce risk.</p>
@@ -427,7 +427,7 @@ export default function PetDentalCareGermany() {
                                 Reported prevalence varies a great deal with the age of the population and the diagnostic method used, with published estimates for adult cats spanning roughly a quarter to three quarters of animals. What matters practically is simpler: many lesions sit below the gumline and are invisible on a visual inspection, so the diagnosis depends on dental radiographs taken under anaesthesia.
                             </p>
 
-                            <aside className="bg-accent/5 border border-accent/20 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-note my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Signs worth an appointment</h3>
                                 <p className="text-sm leading-relaxed text-primary/75">
                                     Chattering of the jaw when the mouth is touched, dropping food, chewing on one side, drooling, sudden preference for wet food, or a red line where the gum meets the tooth. A cat that still eats is not a cat without dental pain.
@@ -463,7 +463,7 @@ export default function PetDentalCareGermany() {
 
                             <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
                                 {PREVENTION_STEPS.map((item) => (
-                                    <section key={item.number} className="bg-white rounded-2xl border border-primary/10 p-6">
+                                    <section key={item.number} className="guide-entry">
                                         <p className="text-xs font-black text-accent-ink mb-2">{item.number}</p>
                                         <h3 className="text-lg font-bold text-primary mb-2">{item.title}</h3>
                                         <p className="text-sm leading-relaxed text-primary/70">{item.text}</p>
@@ -494,7 +494,7 @@ export default function PetDentalCareGermany() {
                                 Estimates and invoices are written in German even in practices where the consultation is in English. These are the words that carry the cost.
                             </p>
 
-                            <div className="overflow-x-auto rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-table overflow-x-auto my-8 not-prose">
                                 <table className="min-w-[480px] w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
                                         <tr>
@@ -597,7 +597,7 @@ export default function PetDentalCareGermany() {
                             </h2>
                             <div className="space-y-4 my-8 not-prose">
                                 {FAQ_ITEMS.map((item) => (
-                                    <details key={item.question} className="bg-white rounded-xl border border-primary/10 shadow-sm p-5 group">
+                                    <details key={item.question} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {item.question}
                                             <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
@@ -607,14 +607,14 @@ export default function PetDentalCareGermany() {
                                 ))}
                             </div>
 
-                            <div className="bg-accent/10 p-8 rounded-2xl my-12 text-center border border-accent/20 not-prose">
+                            <div className="guide-note my-12 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-3">Discuss the mouth before it becomes an extraction</h3>
                                 <p className="mb-6 text-primary/75">
                                     A dental plan is easier to agree when you and the vet share a language. Find a practice near you that consults in English.
                                 </p>
                                 <Link
                                     to="/"
-                                    className="min-h-11 inline-flex items-center justify-center bg-accent-ink hover:bg-primary text-white font-bold py-3 px-7 rounded-xl transition-colors"
+                                    className="guide-action min-h-11 inline-flex items-center justify-center font-bold py-3 px-7 transition-colors"
                                 >
                                     English-speaking vets in Germany
                                 </Link>

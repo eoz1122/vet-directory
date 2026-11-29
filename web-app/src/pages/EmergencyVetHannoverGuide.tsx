@@ -99,7 +99,7 @@ export default function EmergencyVetHannoverGuide() {
                             Clinic access, phone details, warning signs, and fees checked against official sources on 25 July 2026.
                         </p>
 
-                        <section className="mb-8 rounded-2xl bg-primary p-6 text-secondary shadow-lg md:p-8">
+                        <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Call first when it is safe
                             </p>
@@ -110,7 +110,7 @@ export default function EmergencyVetHannoverGuide() {
                                 <a
                                     href={SMALL_ANIMAL_PHONE_HREF}
                                     aria-label="Call TiHo Hannover Small Animal Clinic"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center font-black text-primary transition-colors hover:bg-white"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
                                     Dogs and cats: {SMALL_ANIMAL_PHONE}
                                 </a>
@@ -124,7 +124,7 @@ export default function EmergencyVetHannoverGuide() {
                             </div>
                         </section>
 
-                        <div className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6">
+                        <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
                                 If your animal may be in danger, contact a veterinary professional now.
                             </p>
@@ -133,7 +133,7 @@ export default function EmergencyVetHannoverGuide() {
                             </p>
                         </div>
 
-                        <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                        <div className="guide-caution mb-8">
                             <p className="font-bold text-amber-950">
                                 English availability is not guaranteed.
                             </p>
@@ -151,7 +151,7 @@ export default function EmergencyVetHannoverGuide() {
                             <p>
                                 The University of Veterinary Medicine Hannover&apos;s Small Animal Clinic publishes a 24-hour emergency service at Bünteweg 9, 30559 Hannover. Its emergency number is <strong>{SMALL_ANIMAL_PHONE}</strong>.
                             </p>
-                            <section className="my-8 rounded-2xl border border-primary/10 bg-white p-5 shadow-sm not-prose sm:p-6">
+                            <section className="guide-entry my-8 not-prose">
                                 <p className="text-xs font-black uppercase tracking-widest text-red-700">
                                     Official 24-hour service
                                 </p>
@@ -164,7 +164,7 @@ export default function EmergencyVetHannoverGuide() {
                                 <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     <a
                                         href={SMALL_ANIMAL_PHONE_HREF}
-                                        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                        className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                     >
                                         {SMALL_ANIMAL_PHONE}
                                     </a>
@@ -204,7 +204,7 @@ export default function EmergencyVetHannoverGuide() {
                             <p>
                                 TiHo has a separate clinic for rabbits, small mammals, birds, reptiles, and amphibians at the same Bünteweg 9 campus. Its official page states that staff are on site 24 hours a day.
                             </p>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <p className="font-bold text-primary">
                                     Klinik für Heimtiere, Reptilien und Vögel
                                 </p>
@@ -214,7 +214,7 @@ export default function EmergencyVetHannoverGuide() {
                                 <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     <a
                                         href={EXOTIC_PHONE_HREF}
-                                        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 font-bold text-secondary transition-colors hover:bg-accent hover:text-primary"
+                                        className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                     >
                                         {EXOTIC_PHONE}
                                     </a>
@@ -255,7 +255,7 @@ export default function EmergencyVetHannoverGuide() {
                             <p>
                                 TiHo republishes these examples from the German Federal Chamber of Veterinarians. This list is not a diagnosis and is not complete.
                             </p>
-                            <ul className="my-6 grid gap-2 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 md:grid-cols-2">
+                            <ul className="guide-urgent my-6 grid gap-2 text-red-900 md:grid-cols-2">
                                 {WARNING_SIGNS.map((sign) => (
                                     <li key={sign}>{sign}</li>
                                 ))}
@@ -264,7 +264,7 @@ export default function EmergencyVetHannoverGuide() {
                             <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 What to say when you call
                             </h2>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 space-y-3 not-prose">
                                 {CALL_DETAILS.map(([label, detail], index) => (
                                     <div key={label} className="flex items-start gap-3">
                                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
@@ -277,7 +277,7 @@ export default function EmergencyVetHannoverGuide() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="my-6 space-y-3 rounded-2xl border border-primary/10 bg-primary/5 p-6 not-prose">
+                            <div className="guide-note my-6 space-y-3 not-prose">
                                 {GERMAN_PHRASES.map(([german, english]) => (
                                     <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                                         <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
@@ -292,7 +292,7 @@ export default function EmergencyVetHannoverGuide() {
                             <p>
                                 Qualifying out-of-hours treatment is billed under section 4 of Germany&apos;s federal veterinary fee schedule. TiHo&apos;s exotic-pet clinic also publishes its emergency surcharge and higher treatment rate.
                             </p>
-                            <div className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-prose">
+                            <div className="guide-entry my-6 not-prose">
                                 <ul className="space-y-3 text-sm text-primary/80">
                                     <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
                                     <li>Emergency treatment is billed at two to four times the GOT rate.</li>
@@ -319,7 +319,7 @@ export default function EmergencyVetHannoverGuide() {
                                 <Link
                                     to="/vets/hannover"
                                     aria-label="Browse English-speaking vets in Hannover"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center text-sm font-bold transition-colors"
                                 >
                                     English-speaking vets in Hannover
                                 </Link>

@@ -1,0 +1,136 @@
+/* Editorial tokens are scoped to the Guides index and article shell. */
+.guide-page, .guides-page {
+    --guide-green: #214936;
+    --guide-ink: #263f31;
+    --guide-muted: #4d6b57;
+    --guide-dark: #153525;
+    --guide-paper: #f3f5ef;
+    --guide-cover: #f7f4ed;
+    --guide-rule: #cbd6c9;
+    --guide-label: #dce7da;
+    --guide-caution: #faf3e8;
+    --guide-caution-rule: #d3b78f;
+    --guide-caution-ink: #67421a;
+    --guide-urgent: #fff2ef;
+    --guide-urgent-rule: #d69a91;
+    --guide-urgent-ink: #872e26;
+
+    /* Existing utility classes inherit the same palette, including their interaction states. */
+    --color-accent: var(--guide-green);
+    --color-accent-ink: var(--guide-green);
+    --color-secondary: var(--guide-paper);
+    --color-on-dark-accent: var(--guide-label);
+    --color-on-dark-muted: var(--guide-label);
+    --color-green-50: var(--guide-paper);
+    --color-green-100: var(--guide-label);
+    --color-green-200: var(--guide-rule);
+    --color-green-600: var(--guide-green);
+    --color-green-700: var(--guide-green);
+    --color-green-800: var(--guide-green);
+    --color-red-50: var(--guide-urgent);
+    --color-red-100: var(--guide-urgent-rule);
+    --color-red-200: var(--guide-urgent-rule);
+    --color-red-300: var(--guide-urgent-rule);
+    --color-red-500: var(--guide-urgent-ink);
+    --color-red-600: var(--guide-urgent-ink);
+    --color-red-700: var(--guide-urgent-ink);
+    --color-red-800: var(--guide-urgent-ink);
+    --color-red-900: var(--guide-urgent-ink);
+    --color-red-950: var(--guide-urgent-ink);
+    --color-yellow-50: var(--guide-caution);
+    --color-yellow-200: var(--guide-caution-rule);
+    --color-yellow-700: var(--guide-caution-ink);
+    --color-yellow-800: var(--guide-caution-ink);
+    --color-yellow-900: var(--guide-caution-ink);
+    --color-amber-50: var(--guide-caution);
+    --color-amber-200: var(--guide-caution-rule);
+    --color-amber-700: var(--guide-caution-ink);
+    --color-amber-900: var(--guide-caution-ink);
+    --color-amber-950: var(--guide-caution-ink);
+    --color-orange-50: var(--guide-caution);
+    --color-orange-200: var(--guide-caution-rule);
+    --color-orange-900: var(--guide-caution-ink);
+    --surface-accent: var(--guide-green);
+}
+
+.guide-article .grid:has(> .guide-comparison) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.guide-resource:not(.flex) { display: block; }
+.guide-entry, .guide-resource, .guide-faq {
+    border-block-end: 1px solid var(--guide-rule);
+    padding-block: .85rem;
+}
+.guide-resource {
+    min-block-size: 44px;
+    padding-inline: .6rem;
+    color: var(--guide-green);
+}
+.guide-resource :is(strong, h3, h4, .font-bold):first-child {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+.guide-resource:is(:hover, :focus-visible), .guide-faq summary:is(:hover, :focus-visible) {
+    background-color: var(--guide-paper);
+}
+.guide-faq { margin-block: 0; padding-block: 0; }
+.guide-faq summary { min-block-size: 44px; padding: .75rem .6rem; color: var(--guide-green); }
+.guide-faq > p { margin: 0; padding: 0 .6rem 1rem; }
+
+.guide-note, .guide-caution, .guide-urgent, .guide-emphasis, .guide-comparison {
+    padding: clamp(1rem, 2vw, 1.4rem);
+}
+.guide-note, .guide-comparison { background: var(--guide-paper); }
+.guide-note { border-inline-start: 3px solid var(--guide-rule); }
+.guide-comparison { border: 1px solid var(--guide-rule); border-radius: .375rem; }
+.guide-caution { background: var(--guide-caution); border-inline-start: 3px solid var(--guide-caution-rule); }
+.guide-urgent { background: var(--guide-urgent); border-inline-start: 3px solid var(--guide-urgent-ink); }
+.guide-emphasis {
+    background: var(--color-primary); color: var(--guide-paper);
+    --surface-muted: var(--guide-label);
+    --surface-accent: var(--guide-label);
+}
+.guide-emphasis :is(h2, h3, h4) { color: white; }
+.guide-table { border-block: 1px solid var(--guide-rule); }
+.guide-action, .guide-secondary-action, .guide-urgent-action {
+    min-block-size: 44px;
+    padding: .65rem 1rem;
+    align-content: center;
+    border-radius: .25rem;
+    background: var(--guide-green);
+    color: white;
+}
+.guide-article :is(.guide-action, .guide-secondary-action, .guide-urgent-action):not(.flex, .block) {
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.guide-action:is(:hover, :focus-visible) { background: var(--guide-dark); color: white; }
+.guide-secondary-action, .guide-emphasis .guide-action {
+    background: white; border: 1px solid var(--guide-rule); color: var(--guide-green);
+}
+.guide-secondary-action:is(:hover, :focus-visible), .guide-emphasis .guide-action:is(:hover, :focus-visible) {
+    background: var(--guide-label); color: var(--guide-dark);
+}
+.guide-urgent-action { background: var(--guide-urgent-ink); }
+.guide-urgent-action:is(:hover, :focus-visible) { text-decoration: underline; }
+
+:is(.guide-page, .guides-page) footer :is(.text-accent, .text-on-dark-accent) { color: var(--guide-label); }
+:is(.guide-page, .guides-page) footer .bg-accent-ink { background: var(--guide-label); color: var(--guide-green); }
+:is(.guide-page, .guides-page) footer .bg-accent-ink:is(:hover, :focus-visible) { background: white; color: var(--guide-dark); }
+:is(.guide-page, .guides-page) footer section[aria-labelledby] { border-radius: 0; border-width: 1px 0 0; background: transparent; }
+.guide-article p.guide-note.text-xl {
+    font-size: 1.125rem;
+    font-style: normal;
+    line-height: 1.55;
+}
+.guide-sponsor-banner { padding: 0; }
+.guide-article .cost-rates thead { background: var(--guide-paper); }
+.guide-page .guide-rail { border-color: var(--color-primary); }
+
+.guide-article :is(.cost-jumps, .cost-rates th, .cost-rates td) { border-color: var(--guide-rule); }
+.guide-article .guide-badge, .guide-article span.bg-accent { background: var(--guide-label); color: var(--guide-green); }
+.guide-article .guide-emphasis :is(h2, h3, h4),
+.guide-emphasis a.text-accent-ink { color: var(--guide-paper); }
+.guide-article :is(.text-primary\/45, .text-primary\/55, .text-primary\/65) { color: var(--surface-muted); }
+.guide-article :is(.text-red-900\/75, .text-red-800\/70) { color: var(--guide-urgent-ink); }
+.guide-article .text-amber-900\/75 { color: var(--guide-caution-ink); }
+.guide-article .text-green-800\/70 { color: var(--guide-green); }

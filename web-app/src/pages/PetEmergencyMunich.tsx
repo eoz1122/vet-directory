@@ -92,7 +92,7 @@ export default function PetEmergencyMunich() {
                             <strong>Need an emergency vet in Munich?</strong> For a life-threatening case, follow LMU&apos;s direct-arrival guidance. When it is safe, give short notice, confirm the current service limits, and bring your animal to the Small Animal Clinic.
                         </p>
 
-                        <div className="bg-red-50 border border-red-200 p-6 rounded-2xl my-8 not-prose">
+                        <div className="guide-urgent my-8 not-prose">
                             <p className="font-bold text-red-900 text-lg mb-2">
                                 Life-threatening emergency: go directly to the LMU Small Animal Clinic.
                             </p>
@@ -102,7 +102,7 @@ export default function PetEmergencyMunich() {
                             </p>
                         </div>
 
-                        <div className="bg-white border border-primary/10 rounded-2xl p-6 md:p-8 my-8 not-prose">
+                        <div className="guide-entry my-8 not-prose">
                             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
                                 <div>
                                     <p className="text-xs uppercase tracking-widest text-green-700 font-bold mb-2">
@@ -116,13 +116,13 @@ export default function PetEmergencyMunich() {
                                 </div>
                                 <a
                                     href="tel:+498921802650"
-                                    className="inline-flex min-h-11 items-center justify-center bg-red-700 text-white font-bold px-5 py-3 rounded-xl"
+                                    className="guide-urgent-action inline-flex min-h-11 items-center justify-center font-bold px-5 py-3"
                                 >
                                     Call LMU Small Animal Clinic
                                 </a>
                             </div>
 
-                            <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-xl">
+                            <div className="guide-caution mt-6">
                                 <p className="font-bold text-amber-900 mb-2">Current service limits</p>
                                 <p className="text-sm text-amber-900/80 mb-0">
                                     This clinic treats dogs and cats only. Its current German emergency page says it cannot
@@ -156,14 +156,14 @@ export default function PetEmergencyMunich() {
                         </h2>
                         <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
                             {arrivalSteps.map((step) => (
-                                <section key={step.title} className="bg-white border border-primary/10 p-5 rounded-2xl">
+                                <section key={step.title} className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">{step.title}</h3>
                                     <p className="text-sm text-primary/75 mb-0">{step.text}</p>
                                 </section>
                             ))}
                         </div>
 
-                        <div className="bg-white border border-primary/10 p-6 md:p-8 rounded-2xl my-10 not-prose">
+                        <div className="guide-entry my-10 not-prose">
                             <h2 className="text-2xl font-bold text-primary mb-4">LMU emergency fees</h2>
                             <p className="text-primary/75 mb-4">
                                 During the statutory emergency-service periods, LMU publishes a €50 net fixed fee,
@@ -177,7 +177,7 @@ export default function PetEmergencyMunich() {
                             </p>
                         </div>
 
-                        <div className="bg-accent/10 p-6 md:p-8 rounded-2xl my-12 text-center border border-accent/20 not-prose">
+                        <div className="guide-note my-12 text-center not-prose">
                             <h2 className="text-2xl font-bold text-primary mb-3">Need regular veterinary care?</h2>
                             <p className="mb-6 text-primary/75">
                                 For appointments, vaccinations, follow-up care, or another Munich practice, use the
@@ -186,7 +186,7 @@ export default function PetEmergencyMunich() {
                             <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
                                 <Link
                                     to="/vets/munich"
-                                    className="inline-flex min-h-11 items-center justify-center bg-accent-ink text-white font-bold py-3 px-6 rounded-xl"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center font-bold py-3 px-6"
                                 >
                                     Browse English-speaking vets in Munich
                                 </Link>

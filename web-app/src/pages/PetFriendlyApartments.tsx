@@ -175,11 +175,11 @@ export default function PetFriendlyApartments() {
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-3 bg-accent/5 rounded-r-xl text-xl mb-8">
+                            <p className="guide-note text-xl mb-8">
                                 Berlin&apos;s official welcome centre describes the housing search as difficult and often lengthy. A pet adds another question, but the practical answer is not to hunt for a supposedly pet-friendly district.
                             </p>
 
-                            <aside className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-entry my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">Important legal limit</p>
                                 <p className="text-sm leading-relaxed text-primary/70">
                                     This guide explains general German and Berlin sources. It is not individualized legal advice. Lease wording and facts matter. Use a tenant-advice service or qualified lawyer before acting on a disputed clause, refusal, warning, surcharge, or termination notice.
@@ -190,21 +190,21 @@ export default function PetFriendlyApartments() {
                                 The quick answer
                             </h2>
                             <div className="grid md:grid-cols-3 gap-4 my-8 not-prose">
-                                <section className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Search</p>
                                     <h3 className="text-lg font-bold text-primary mb-3">Do not rely on one filter</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
                                         Search widely and ask about the exact animal. Listings that say nothing about pets still need a lease-level answer.
                                     </p>
                                 </section>
-                                <section className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Law</p>
                                     <h3 className="text-lg font-bold text-primary mb-3">No automatic yes or no</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
                                         The BGH rejected a categorical standard dog-and-cat ban. It did not approve every animal in every home.
                                     </p>
                                 </section>
-                                <section className="bg-white p-6 rounded-2xl border border-primary/10">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Record</p>
                                     <h3 className="text-lg font-bold text-primary mb-3">Put consent in writing</h3>
                                     <p className="text-sm leading-relaxed text-primary/70">
@@ -230,7 +230,7 @@ export default function PetFriendlyApartments() {
                             </p>
                             <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
                                 {SEARCH_STEPS.map((step, index) => (
-                                    <section key={step.title} className="bg-white border border-primary/10 rounded-2xl p-6">
+                                    <section key={step.title} className="guide-entry">
                                         <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">
                                             Step {index + 1}
                                         </p>
@@ -247,7 +247,7 @@ export default function PetFriendlyApartments() {
                                 Berlin&apos;s Welcome Centre recommends searching through several channels at the same time. It specifically points to state-owned providers, private platforms, social networks, housing cooperatives, local property managers, neighbourhood notices, and personal contacts. Set alerts where available and keep the same complete application file ready for each suitable listing.
                             </p>
                             <div className="grid md:grid-cols-3 gap-5 my-8 not-prose">
-                                <section className="bg-white border border-primary/10 rounded-2xl p-6">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">
                                         Official listings
                                     </p>
@@ -266,7 +266,7 @@ export default function PetFriendlyApartments() {
                                         Search Berlin state-owned apartment listings
                                     </a>
                                 </section>
-                                <section className="bg-white border border-primary/10 rounded-2xl p-6">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">
                                         Wider search
                                     </p>
@@ -277,7 +277,7 @@ export default function PetFriendlyApartments() {
                                         Use private portals, housing cooperatives, local property managers, neighbourhood groups and personal contacts in parallel. A missing pet filter is not an approval or a refusal, so ask about the specific animal.
                                     </p>
                                 </section>
-                                <section className="bg-white border border-primary/10 rounded-2xl p-6">
+                                <section className="guide-entry">
                                     <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">
                                         Subsidised housing
                                     </p>
@@ -297,7 +297,7 @@ export default function PetFriendlyApartments() {
                                     </a>
                                 </section>
                             </div>
-                            <aside className="bg-accent/10 border border-accent/25 rounded-2xl p-6 my-8 not-prose">
+                            <aside className="guide-note my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">Pet-friendly is a lease question</p>
                                 <p className="text-sm leading-relaxed text-primary/75">
                                     A portal, provider or neighbourhood cannot guarantee permission for a dog or cat. Check the individual listing, read the proposed lease, identify the animal accurately, and obtain any required consent in writing before relying on it.
@@ -319,7 +319,7 @@ export default function PetFriendlyApartments() {
                                 </a>
                                 , the Bundesgerichtshof held that a pre-formulated residential lease clause categorically banning dogs and cats unfairly disadvantaged the tenant and was invalid.
                             </p>
-                            <div className="bg-primary text-secondary rounded-2xl p-7 my-8 not-prose">
+                            <div className="guide-emphasis text-secondary my-8 not-prose">
                                 <h3 className="text-xl font-bold text-accent mb-3">The limit matters</h3>
                                 <p className="text-sm leading-relaxed text-secondary/85 mb-4">
                                     The ruling does not create an automatic right to keep any dog or cat. The court required an individual balancing of the relevant circumstances and interests.
@@ -374,7 +374,7 @@ export default function PetFriendlyApartments() {
                             <p>
                                 A pet resume is not a legal requirement and does not guarantee approval. Its purpose is narrower: help the landlord assess the actual request instead of imagining an unknown risk.
                             </p>
-                            <div className="bg-white border border-primary/10 rounded-2xl p-7 my-8 not-prose">
+                            <div className="guide-entry my-8 not-prose">
                                 <h3 className="text-xl font-bold text-primary mb-4">Keep it to one page</h3>
                                 <ul className="space-y-3 text-sm leading-relaxed text-primary/70">
                                     {PET_RESUME_ITEMS.map((item) => (
@@ -403,14 +403,14 @@ export default function PetFriendlyApartments() {
                                 <li>Read the listing and lease individually even when another tenant in the building has a pet.</li>
                             </ul>
 
-                            <div className="bg-primary text-secondary rounded-2xl p-8 my-12 not-prose">
+                            <div className="guide-emphasis text-secondary my-12 not-prose">
                                 <h3 className="text-2xl font-bold text-accent mb-3">Planning veterinary access in Berlin?</h3>
                                 <p className="text-secondary/80 mb-6">
                                     Compare community-listed practices by district and confirm English availability when booking.
                                 </p>
                                 <Link
                                     to="/vets/berlin"
-                                    className="inline-flex min-h-12 items-center justify-center px-6 py-3 bg-accent text-primary rounded-xl font-bold hover:bg-white transition-colors"
+                                    className="guide-action inline-flex min-h-12 items-center justify-center px-6 py-3 font-bold transition-colors"
                                 >
                                     Browse English-speaking vets in Berlin
                                 </Link>
@@ -426,7 +426,7 @@ export default function PetFriendlyApartments() {
                                         href={source.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="block bg-white border border-primary/10 rounded-2xl p-6 hover:border-accent/40 transition-colors"
+                                        className="guide-resource block transition-colors"
                                     >
                                         <span className="font-bold text-accent-ink">{source.name}</span>
                                         <span className="block text-sm text-primary/65 mt-2">{source.note}</span>
@@ -440,7 +440,7 @@ export default function PetFriendlyApartments() {
                         </h2>
                         <div className="space-y-4 my-8 not-prose">
                             {FAQ_SCHEMA.mainEntity.map((question) => (
-                                <details key={question.name} className="bg-white rounded-xl border border-primary/5 shadow-sm p-5 group">
+                                <details key={question.name} className="guide-faq group">
                                     <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                         {question.name}
                                         <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>

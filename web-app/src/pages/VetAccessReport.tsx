@@ -75,7 +75,7 @@ export default function VetAccessReport() {
                     Mapping English-Speaking Vets Across Germany
                 </h1>
 
-                <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-8 text-sm text-amber-900 not-prose">
+                <div className="guide-caution mb-8 text-sm text-amber-900 not-prose">
                     <strong>What this is:</strong> a snapshot of <em>our directory's</em> coverage so far, built from expat recommendations and research focused on Germany's biggest international-community cities. It is <strong>not</strong> a census of every English-speaking vet in the country. Where a city shows a low or zero count, it usually means <strong>we have not mapped it yet</strong>, not that English-speaking care is unavailable there.
                 </div>
 
@@ -98,7 +98,7 @@ export default function VetAccessReport() {
                         { n: s.cityCount, l: 'Cities so far' },
                         { n: s.districtCount, l: 'Districts mapped' },
                     ].map((x) => (
-                        <div key={x.l} className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm text-center">
+                        <div key={x.l} className="guide-entry text-center">
                             <div className="text-3xl md:text-4xl font-black text-accent">{x.n}</div>
                             <div className="text-[11px] font-bold uppercase tracking-widest text-primary/50 mt-1">{x.l}</div>
                         </div>
@@ -142,7 +142,7 @@ export default function VetAccessReport() {
                 <h2 id="reach" className="text-2xl font-bold text-primary mt-14 mb-4">How far we have reached</h2>
                 <p className="text-primary/70 mb-6">Our coverage across Germany's twelve largest cities. The thin and blank rows are simply where our mapping has not reached yet, our priority list for expansion:</p>
                 <div className="overflow-x-auto not-prose">
-                    <table className="w-full text-left border-collapse bg-white rounded-xl shadow-sm border border-primary/10">
+                    <table className="w-full text-left border-collapse guide-table">
                         <thead className="bg-primary text-secondary text-sm">
                             <tr>
                                 <th className="px-4 py-3 font-bold">City</th>
@@ -174,12 +174,12 @@ export default function VetAccessReport() {
                 </p>
 
                 {/* CTA */}
-                <div className="bg-accent/10 p-8 md:p-10 rounded-3xl mt-14 border border-accent/20 text-center not-prose">
+                <div className="guide-note mt-14 text-center not-prose">
                     <h3 className="text-2xl font-black text-primary mb-3">Help us fill in the map</h3>
                     <p className="text-primary/70 mb-6 max-w-xl mx-auto">Know an English-speaking vet we are missing, especially in a city we have not reached yet? Every submission makes the map more accurate for the next expat.</p>
                     <div className="flex flex-wrap gap-3 justify-center">
-                        <Link to="/" className="inline-block bg-primary text-secondary font-bold py-3 px-8 rounded-2xl hover:bg-black transition-all">Browse the directory</Link>
-                        <Link to="/contact?topic=submit_vet" className="inline-block bg-white text-primary font-bold py-3 px-8 rounded-2xl border border-primary/10 hover:border-accent/40 transition-all">Submit a vet</Link>
+                        <Link to="/" className="guide-action inline-block font-bold py-3 px-8 transition-all">Browse the directory</Link>
+                        <Link to="/contact?topic=submit_vet" className="guide-secondary-action inline-block font-bold py-3 px-8 transition-all">Submit a vet</Link>
                     </div>
                 </div>
 

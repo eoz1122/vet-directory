@@ -29,7 +29,7 @@ export default function AffiliateBanner({
             aria-label={ariaLabel}
             data-testid="affiliate-banner"
             id={id}
-            className="not-prose my-10 overflow-hidden rounded-2xl border border-accent/30 bg-primary text-secondary shadow-sm"
+            className="guide-emphasis not-prose my-10 overflow-hidden text-secondary guide-sponsor-banner"
         >
             <a
                 href={href}

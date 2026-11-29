@@ -100,7 +100,7 @@ export default function PublicTransportMunich() {
                         <TableOfContents items={tableOfContents} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 The main Munich rule is simple: your first dog is included with your own valid ticket. Extra dogs, safety requirements and travel outside the MVV fare area need more attention.
                             </p>
 
@@ -115,7 +115,7 @@ export default function PublicTransportMunich() {
                             </p>
 
                             <div className="overflow-x-auto not-prose my-6">
-                                <table className="w-full min-w-[34rem] text-left border-collapse bg-white rounded-xl shadow-sm border border-primary/10">
+                                <table className="w-full min-w-[34rem] text-left border-collapse guide-table">
                                     <thead>
                                         <tr className="bg-primary/5">
                                             <th className="p-4 border border-primary/10">Situation</th>
@@ -139,7 +139,7 @@ export default function PublicTransportMunich() {
                                 </table>
                             </div>
 
-                            <p className="not-prose bg-white p-5 rounded-xl border border-primary/10 text-sm text-primary/80">
+                            <p className="guide-entry not-prose text-sm text-primary/80">
                                 <strong>Source:</strong>{' '}
                                 <a href={MVV_RULES_URL} target="_blank" rel="noopener noreferrer" className="text-accent-ink font-bold hover:underline">
                                     Read the official MVV rule
@@ -155,7 +155,7 @@ export default function PublicTransportMunich() {
                             <p>
                                 MVV excludes dogs classified as dangerous from its vehicles. If your dog may fall under Bavaria's fighting-dog categories, check the official Munich classification before travelling.
                             </p>
-                            <p className="not-prose bg-amber-50 border border-amber-200 p-5 rounded-xl text-sm text-amber-950">
+                            <p className="guide-caution not-prose text-sm text-amber-950">
                                 <strong>Practical precaution:</strong> Bring a suitable muzzle even when you do not expect to use it. Staff can respond to the circumstances on board, and avoiding a dispute is safer for your dog and other passengers.
                             </p>
                             <p>
@@ -192,10 +192,10 @@ export default function PublicTransportMunich() {
                                 On DB trains, small dogs and other small pets up to the size of a domestic cat can travel free in a suitable closed carrier. Larger dogs generally need a dog ticket and must be leashed and muzzled. Check the specific connection because regional offers and other operators can differ.
                             </p>
                             <div className="not-prose flex flex-col sm:flex-row gap-3 my-6">
-                                <a href={DB_DEUTSCHLANDTICKET_URL} target="_blank" rel="noopener noreferrer" className="min-h-11 inline-flex items-center justify-center px-5 py-3 rounded-xl border border-primary/15 bg-white text-primary font-bold hover:border-accent transition-colors">
+                                <a href={DB_DEUTSCHLANDTICKET_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action min-h-11 inline-flex items-center justify-center px-5 py-3 font-bold transition-colors">
                                     Deutschlandticket dog limits
                                 </a>
-                                <a href={DB_DOG_RULES_URL} target="_blank" rel="noopener noreferrer" className="min-h-11 inline-flex items-center justify-center px-5 py-3 rounded-xl border border-primary/15 bg-white text-primary font-bold hover:border-accent transition-colors">
+                                <a href={DB_DOG_RULES_URL} target="_blank" rel="noopener noreferrer" className="guide-secondary-action min-h-11 inline-flex items-center justify-center px-5 py-3 font-bold transition-colors">
                                     Check DB dog ticket and carrier rules
                                 </a>
                             </div>
@@ -228,7 +228,7 @@ export default function PublicTransportMunich() {
                             </h2>
                             <div className="space-y-4 not-prose">
                                 {faqSchema.mainEntity.map((item) => (
-                                    <details key={item.name} className="bg-white rounded-xl border border-primary/10 shadow-sm p-5 group">
+                                    <details key={item.name} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             {item.name}
                                             <span className="text-accent group-open:rotate-45 transition-transform shrink-0">+</span>
@@ -238,7 +238,7 @@ export default function PublicTransportMunich() {
                                 ))}
                             </div>
 
-                            <section className="not-prose bg-primary text-secondary p-8 rounded-2xl my-14">
+                            <section className="guide-emphasis not-prose text-secondary my-14">
                                 <h2 className="text-3xl font-bold text-accent mt-0 mb-4">Need veterinary care in Munich?</h2>
                                 <p className="text-lg leading-relaxed mb-6">
                                     Browse local practices with community-confirmed English support, then confirm language availability when booking.
@@ -246,7 +246,7 @@ export default function PublicTransportMunich() {
                                 <Link
                                     to="/vets/munich"
                                     aria-label="English-speaking vets in Munich"
-                                    className="min-h-11 inline-flex items-center justify-center px-6 py-3 bg-accent text-primary font-bold rounded-xl hover:bg-secondary hover:text-accent transition-colors"
+                                    className="guide-action min-h-11 inline-flex items-center justify-center px-6 py-3 font-bold transition-colors"
                                 >
                                     Browse Munich vets
                                 </Link>

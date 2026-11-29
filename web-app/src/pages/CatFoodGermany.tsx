@@ -163,7 +163,7 @@ export default function CatFoodGermany() {
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="border-l-4 border-accent pl-6 py-2 bg-accent/5 rounded-r-lg text-xl">
+                            <p className="guide-note text-xl">
                                 There is no single best brand or format for every cat. Start with a complete food for the correct life stage, then assess the manufacturer, calories, feeding plan, water intake, and your cat&apos;s individual health.
                             </p>
                             <p className="mt-6">
@@ -176,7 +176,7 @@ export default function CatFoodGermany() {
 
                             <nav
                                 aria-label="Related cat-care guides"
-                                className="not-prose mb-12 rounded-2xl border border-primary/10 bg-secondary/60 p-5"
+                                className="guide-note not-prose mb-12"
                             >
                                 <p className="text-xs font-black uppercase tracking-[0.16em] text-accent-ink">
                                     Planning the wider care budget?
@@ -184,19 +184,19 @@ export default function CatFoodGermany() {
                                 <div className="mt-3 flex flex-wrap gap-2">
                                     <Link
                                         to="/blog/vet-costs-germany"
-                                        className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition hover:border-accent hover:text-accent-ink"
+                                        className="guide-secondary-action px-4 py-2 text-sm font-bold transition hover:text-accent-ink"
                                     >
                                         Vet costs
                                     </Link>
                                     <Link
                                         to="/blog/pet-insurance-germany"
-                                        className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition hover:border-accent hover:text-accent-ink"
+                                        className="guide-secondary-action px-4 py-2 text-sm font-bold transition hover:text-accent-ink"
                                     >
                                         Pet insurance
                                     </Link>
                                     <Link
                                         to="/blog/first-vet-visit-germany"
-                                        className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition hover:border-accent hover:text-accent-ink"
+                                        className="guide-secondary-action px-4 py-2 text-sm font-bold transition hover:text-accent-ink"
                                     >
                                         First vet visit
                                     </Link>
@@ -209,7 +209,7 @@ export default function CatFoodGermany() {
                                 </h2>
                                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                                     {QUICK_ANSWER_CARDS.map((card) => (
-                                        <div key={card.title} className="guide-comparison rounded-xl border p-4">
+                                        <div key={card.title} className="guide-comparison">
                                             <h3 className="text-base font-bold text-primary mb-2">{card.title}</h3>
                                             <p className="text-sm leading-relaxed text-primary/70">{card.text}</p>
                                         </div>
@@ -240,7 +240,7 @@ export default function CatFoodGermany() {
                             <p>
                                 Do not judge the entire diet by whether &quot;Taurin&quot; appears as one additive line. Taurine can be supplied through the complete formulation, and one highlighted nutrient does not confirm that all other requirements are met. The complete-food statement and the manufacturer&apos;s formulation and testing practices provide more useful context.
                             </p>
-                            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10 my-8 not-prose">
+                            <div className="guide-note my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">Do not substitute dog food</p>
                                 <p className="text-sm text-primary/70 leading-relaxed">
                                     Dog food is formulated for a different species and should not be used as a cat&apos;s regular main diet. Choose food identified as complete for cats and for the relevant life stage.
@@ -254,13 +254,13 @@ export default function CatFoodGermany() {
                                 <strong>Both wet and dry foods can be nutritionally complete.</strong> Format changes water content, calorie density, storage, portioning, and palatability, but it does not by itself establish overall nutritional quality.
                             </p>
                             <div className="grid md:grid-cols-2 gap-6 my-10 not-prose">
-                                <div className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Wet food (Nassfutter)</h3>
                                     <p className="text-sm text-primary/70">
                                         Typically contains much more water and can contribute meaningfully to total water intake. Check that the individual pouch, can, or tray is complete rather than complementary.
                                     </p>
                                 </div>
-                                <div className="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                <div className="guide-entry">
                                     <h3 className="font-bold text-primary mb-2">Dry food (Trockenfutter)</h3>
                                     <p className="text-sm text-primary/70">
                                         Compact, convenient, and often more calorie dense by weight. Measure portions, store it correctly, and provide clean fresh water at all times.
@@ -271,7 +271,7 @@ export default function CatFoodGermany() {
                                 Some cats eat one format and others eat a combination. Consider the cat&apos;s willingness to eat, total calorie intake, water intake, dental or medical needs, storage, and your veterinarian&apos;s advice rather than applying one rule to every cat.
                             </p>
 
-                            <div id="format-comparison" className="my-10 overflow-x-auto rounded-2xl border border-primary/10 bg-white not-prose shadow-sm scroll-mt-24">
+                            <div id="format-comparison" className="guide-table my-10 overflow-x-auto not-prose scroll-mt-24">
                                 <table className="w-full min-w-[640px] text-left text-sm" aria-label="Cat food format comparison">
                                     <caption className="sr-only">Cat food format comparison</caption>
                                     <thead className="bg-primary text-secondary">
@@ -333,7 +333,7 @@ export default function CatFoodGermany() {
                             <h2 id="urinary" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 6. Urinary Signs and Medical Diets
                             </h2>
-                            <div className="bg-red-50 border border-red-200 p-6 rounded-2xl my-8 not-prose">
+                            <div className="guide-urgent my-8 not-prose">
                                 <p className="font-bold text-red-900 mb-2">Urinary blockage warning</p>
                                 <p className="text-sm text-red-900/80 leading-relaxed">
                                     A cat repeatedly straining to urinate, passing little or no urine, crying in the litter box, vomiting, or becoming weak needs immediate veterinary assessment. Urethral obstruction is a medical emergency.
@@ -344,7 +344,7 @@ export default function CatFoodGermany() {
                             </p>
                             <Link
                                 to="/"
-                                className="not-prose inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-3 font-bold text-secondary transition-colors hover:bg-black"
+                                className="guide-action not-prose inline-flex min-h-11 items-center justify-center px-6 py-3 font-bold transition-colors"
                             >
                                 English-speaking vets in Germany for cat nutrition advice
                             </Link>
@@ -358,7 +358,7 @@ export default function CatFoodGermany() {
                             <div
                                 role="region"
                                 aria-label="Commercial disclosure"
-                                className="my-10 rounded-2xl border border-primary/10 bg-secondary/40 p-5 not-prose md:p-6"
+                                className="guide-note my-10 not-prose"
                             >
                                 <div className="flex items-start gap-3">
                                     <span aria-hidden="true" className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-sm text-primary/70">↗</span>
@@ -376,7 +376,7 @@ export default function CatFoodGermany() {
                                             onClick={() => trackAffiliateClick('Zooplus', 'CatFood_WhereToBuy')}
                                             target="_blank"
                                             rel="noopener noreferrer sponsored"
-                                            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-secondary transition-colors hover:bg-black"
+                                            className="guide-action mt-4 inline-flex min-h-11 items-center justify-center px-5 py-3 text-sm font-bold transition-colors"
                                         >
                                             Browse cat food on Zooplus
                                         </a>
@@ -423,7 +423,7 @@ export default function CatFoodGermany() {
                             </h2>
                             <div className="space-y-4 not-prose">
                                 {FAQS.map((faq) => (
-                                    <details key={faq.q} className="group bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                                    <details key={faq.q} className="guide-faq group">
                                         <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
                                             <span>{faq.q}</span>
                                             <span className="text-accent text-xl transition-transform group-open:rotate-45 shrink-0">+</span>
