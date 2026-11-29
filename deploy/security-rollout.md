@@ -65,6 +65,15 @@ reverting its header does not immediately remove an already cached policy.
 
 ## Operational boundaries
 
+- IndexNow submission is disabled by default. Only the exact process environment
+  value `ESV_SUBMIT_INDEXNOW=1` opts an approved deployment into submission after
+  live checks pass. Unset, empty and other values skip it. Do not add the opt-in
+  to the deployment service or timer as part of a no-indexing rollout. Set
+  `ESV_SUBMIT_INDEXNOW=0` explicitly in an approved manual no-indexing invocation
+  if the calling environment may contain a previous opt-in. IndexNow failure is
+  non-fatal; build/publication/health failure still prevents success recording.
+  Directly running `web-app/scripts/indexnow-submit.js` is a separate provider
+  action and is not authorized by deployment approval alone.
 - Nginx is the shared per-IP rate limiter; Flask's memory limiter is a second,
   worker-local layer. The audit candidate's canonical SQLite store transactionally
   coordinates notification budgets, deduplication and leases across workers.

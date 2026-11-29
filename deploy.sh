@@ -105,9 +105,13 @@ else
     exit 1
 fi
 
-# 8. Notify IndexNow (Bing/Yandex/Seznam) of the current URL set. Non-fatal.
-echo "🔔 Submitting URLs to IndexNow..."
-node web-app/scripts/indexnow-submit.js || echo "IndexNow submit skipped (non-fatal)"
+# 8. Indexing is a separate, explicit opt-in, never a deployment side effect.
+if [ "${ESV_SUBMIT_INDEXNOW:-0}" = "1" ]; then
+    echo "🔔 Submitting URLs to IndexNow..."
+    node web-app/scripts/indexnow-submit.js || echo "IndexNow submission failed (non-fatal)"
+else
+    echo "IndexNow submission skipped (requires separately approved ESV_SUBMIT_INDEXNOW=1)."
+fi
 
 # 9. Record success only after the build, copy and live health check complete.
 echo "📝 Recording successful deployment..."
