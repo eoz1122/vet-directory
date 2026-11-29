@@ -2864,3 +2864,9 @@ Use the shared masthead and editorial typography at `/blog`. Put the topic index
 ## 2026-11-29T20:09:26+01:00 Shared reading layout for all catalogue articles
 
 Use the cost guide’s reading column, masthead and resource column for every article in the Guides catalogue, including the directory coverage report. Reuse each article’s section anchors and link to sources where the article collects them. Keep the directory topic and full catalogue available from the resource column. Use pet-friendly apartments as the local review example at 390 and 1440 px.
+
+## 2026-11-29T20:24:26+01:00 Reading styles inside directory guides
+
+Use the cost guide’s forest text and pale sage surfaces for informational panels and comparisons. Reserve warm caution and red urgent panels for labelled warnings. Article paragraphs use a common reading measure, line height and visible separation. Editors can split a paragraph at a change of subject while preserving the original words, links and structured data. Inline references stay underlined, and the standalone country reference links have 44 px targets.
+
+The rules belong to the shared article stylesheet and the existing guide components. The previous local design is at `6087f62`. To roll back this change, revert its commit, rebuild the local preview and recheck the two viewport widths.

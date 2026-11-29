@@ -59,7 +59,7 @@ export default function PetEmergencyFrankfurt() {
                                         </p>
                                         <p className="flex items-start gap-4 mt-4">
                                             <span className="px-3 py-1 bg-green-50 text-green-700 text-[10px] font-black rounded-full uppercase tracking-widest border border-green-100">24/7 Emergency</span>
-                                            <span className="px-3 py-1 bg-blue-50 text-blue-700 text-[10px] font-black rounded-full uppercase tracking-widest border border-blue-100">Specialist Clinic</span>
+                                            <span className="px-3 py-1 guide-badge text-[10px] font-black rounded-full uppercase tracking-widest border border-primary/10">Specialist Clinic</span>
                                         </p>
                                     </div>
                                     <div className="bg-primary/5 p-4 rounded-xl">

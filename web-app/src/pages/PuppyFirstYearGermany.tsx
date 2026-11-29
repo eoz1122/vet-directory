@@ -178,7 +178,10 @@ export default function PuppyFirstYearGermany() {
 
                             <h2 id="hundeschule" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">Dog School: The German Way</h2>
                             <p>
-                                Germany takes dog training seriously. A <strong>Welpenspielstunde</strong> (puppy social hour, from about 12 weeks) followed by basic obedience classes is the standard path, roughly 10-25 EUR per session. In <strong>Lower Saxony</strong>, first-time owners must pass a competence test (Sachkundenachweis); in Berlin, passing an exam can earn leash-freedom privileges. Beyond rules, a well-socialized dog simply has a better life in a country where dogs ride the U-Bahn and sit under restaurant tables; our <Link to="/blog/german-dog-etiquette-rules" className="text-accent-ink font-bold hover:underline">dog etiquette guide</Link> explains the unwritten rules.
+                                Germany takes dog training seriously. A <strong>Welpenspielstunde</strong> (puppy social hour, from about 12 weeks) followed by basic obedience classes is the standard path, roughly 10-25 EUR per session.
+                            </p>
+                            <p>
+                                In <strong>Lower Saxony</strong>, first-time owners must pass a competence test (Sachkundenachweis); in Berlin, passing an exam can earn leash-freedom privileges. Beyond rules, a well-socialized dog simply has a better life in a country where dogs ride the U-Bahn and sit under restaurant tables; our <Link to="/blog/german-dog-etiquette-rules" className="text-accent-ink font-bold hover:underline">dog etiquette guide</Link> explains the unwritten rules.
                             </p>
 
                             <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Puppies in Germany</h2>

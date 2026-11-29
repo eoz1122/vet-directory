@@ -48,7 +48,10 @@ export default function EUPetPassport() {
                                 You've made it to Germany. You cleared customs with your pet's health certificate, survived the flight, and finally collapsed on your new sofa with your furry companion. Congratulations!
                             </p>
                             <p>
-                                But here's what many people don't realize during the move: that expensive health certificate you used to enter the EU is <strong>only valid for 10 days for entry</strong>, and up to 4 months for onward travel within the EU (or until the rabies vaccination expires — whichever comes first). If you want to travel freely around Europe — weekend trips to Paris, Christmas markets in Austria, or summer holidays in Spain — you'll need an <strong>EU Pet Passport</strong>.
+                                But here's what many people don't realize during the move: that expensive health certificate you used to enter the EU is <strong>only valid for 10 days for entry</strong>, and up to 4 months for onward travel within the EU (or until the rabies vaccination expires — whichever comes first).
+                            </p>
+                            <p>
+                                If you want to travel freely around Europe — weekend trips to Paris, Christmas markets in Austria, or summer holidays in Spain — you'll need an <strong>EU Pet Passport</strong>.
                             </p>
                             <p>
                                 Trust me: you want this little blue book. It's the ultimate freedom pass for expat pet owners.

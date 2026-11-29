@@ -10,6 +10,91 @@
 .guide-article :where(h2, h3) { text-wrap: pretty; }
 .guide-article :is(.rounded-2xl, .rounded-3xl) { border-radius: .5rem; }
 .guide-article :is(.shadow-sm, .shadow-xl) { box-shadow: none; }
+/* Reading styles are scoped so the directory, navigation and map keep their own palette. */
+.guide-article {
+    --guide-ink: #263f31;
+    --guide-green: #214936;
+    --guide-paper: #f3f5ef;
+    --guide-rule: #cbd6c9;
+    --guide-label: #dce7da;
+    --guide-caution: #faf3e8;
+    --guide-caution-rule: #d3b78f;
+    --guide-urgent: #fff2ef;
+    --guide-urgent-rule: #d69a91;
+}
+
+.guide-article .prose { color: var(--guide-ink); }
+.guide-article :where(.prose, .prose > section) > p:not(.not-prose, .text-xs, .text-sm, .text-xl),
+.guide-article > p.leading-relaxed:not(.text-xl, .text-xs, .text-sm) {
+    max-inline-size: 65ch;
+    font-size: clamp(1rem, .97rem + .2vw, 1.1rem);
+    line-height: 1.65;
+}
+.guide-article :where(div, section, aside, article):not(.flex, .grid) > p + p:not(.font-bold, .font-black, .text-xs, .uppercase),
+.guide-article > p + p:not(.text-xs, .text-xl, .text-lg) {
+    margin-block-start: .85rem;
+}
+.guide-article :where(p, li) > a:not(.inline-flex, .block, .flex) {
+    text-decoration-line: underline;
+    text-decoration-thickness: .075em;
+    text-underline-offset: .17em;
+}
+.guide-article a.underline { text-decoration-color: currentColor; }
+.guide-article :where(.prose, section) > :is(ul, ol):not([class]) {
+    margin-block: .8rem 1.15rem;
+    padding-inline-start: 1.45em;
+    line-height: 1.65;
+}
+.guide-article :where(.prose, section) > ul:not([class]) { list-style-type: disc; }
+.guide-article :where(.prose, section) > ol:not([class]) { list-style-type: decimal; }
+.guide-article :where(.prose, section) > :is(ul, ol):not([class]) > li + li { margin-block-start: .4rem; }
+.guide-article > h2, .guide-article :where(.prose, .prose > section) > h2 {
+    color: var(--guide-green);
+    margin-block: clamp(2rem, 5vw, 3rem) .8rem;
+    font-size: clamp(1.45rem, 1.22rem + .8vw, 1.95rem);
+    line-height: 1.23;
+    letter-spacing: -.022em;
+}
+.guide-article :where(.prose, .prose > section) > h3 {
+    margin-block: 1.75rem .55rem;
+    font-size: 1.22rem;
+    line-height: 1.35;
+}
+.guide-article p.border-l-4.border-accent {
+    background-color: var(--guide-paper);
+    color: var(--guide-ink);
+    border-color: #72947e;
+    border-radius: 0 .5rem .5rem 0;
+    padding: .9rem 1.1rem;
+    font-size: 1.125rem;
+    font-style: normal;
+    line-height: 1.55;
+}
+
+.guide-article .guide-comparison,
+.guide-article :is(.bg-accent\/5, .bg-accent\/10, .bg-accent\/15, .bg-primary\/5):not(a, button, span, tr, th, td) {
+    background-color: var(--guide-paper);
+    border-color: var(--guide-rule);
+}
+.guide-article .grid:has(> .guide-comparison) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.guide-article .guide-badge, .guide-article span.bg-accent {
+    background-color: var(--guide-label);
+    color: var(--guide-green);
+}
+.guide-article :is(div, section, aside).bg-primary :is(h2, h3, h4).text-accent { color: #fff; }
+.guide-article :is(.bg-yellow-50, .bg-amber-50, .bg-orange-50) {
+    background-color: var(--guide-caution);
+    border-color: var(--guide-caution-rule);
+}
+.guide-article .bg-red-50 {
+    background-color: var(--guide-urgent);
+    border-color: var(--guide-urgent-rule);
+}
+.guide-article :is(a, button).bg-accent { background-color: var(--guide-green); color: white; }
+.guide-article :is(a, button).bg-accent:hover { background-color: #153525; color: white; }
+
 .guide-rail h2, .guide-sections > p { font-size: 1rem; font-weight: 650; }
 .guide-rail ul, .guide-sections ul { list-style: none; margin: 0; padding: 0; }
 .guide-rail > ul + nav { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid #cfdbd0; }

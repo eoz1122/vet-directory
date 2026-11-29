@@ -167,7 +167,10 @@ export default function VetAccessReport() {
                 {/* Methodology */}
                 <h2 id="methodology" className="text-2xl font-bold text-primary mt-14 mb-4">Methodology & limits</h2>
                 <p className="text-primary/70 leading-relaxed">
-                    Figures come from the EnglishSpeakingVets directory, a community-sourced list of veterinary practices in Germany identified as English-speaking. Practices are added through expat recommendations and research, then checked for English-language signals such as an English website, English-language reviews, or international staff. Importantly, our research has so far concentrated on the cities with the largest international communities, so the map is densest there by design. A low or zero count for any city reflects how much we have mapped it, not how much English-speaking care exists there. These numbers therefore undercount true availability, particularly in cities we have not yet focused on.
+                    Figures come from the EnglishSpeakingVets directory, a community-sourced list of veterinary practices in Germany identified as English-speaking. Practices are added through expat recommendations and research, then checked for English-language signals such as an English website, English-language reviews, or international staff.
+                </p>
+                <p className="text-primary/70 leading-relaxed">
+                    Importantly, our research has so far concentrated on the cities with the largest international communities, so the map is densest there by design. A low or zero count for any city reflects how much we have mapped it, not how much English-speaking care exists there. These numbers therefore undercount true availability, particularly in cities we have not yet focused on.
                 </p>
 
                 {/* CTA */}

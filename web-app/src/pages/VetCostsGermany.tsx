@@ -81,22 +81,18 @@ const QUICK_ANSWER_CARDS = [
     {
         title: 'Standard consultation',
         text: 'GOT schedule number 16 lists a 1x base fee of €23.62 net for a general examination with consultation for a dog, cat or ferret.',
-        tone: 'border-green-200 bg-green-50',
     },
     {
         title: 'Ordinary care',
         text: 'Ordinary services generally use 1x to 3x the GOT base fee, selected per service and case factors.',
-        tone: 'border-blue-200 bg-blue-50',
     },
     {
         title: 'Emergency care',
         text: 'Qualifying emergency service generally uses 2x to 4x the rate and adds a €50 net emergency-service fee.',
-        tone: 'border-orange-200 bg-orange-50',
     },
     {
         title: 'Final invoice',
         text: 'VAT, medicine, materials, laboratory work and other expenses can sit outside the base fee.',
-        tone: 'border-primary/10 bg-white',
     },
 ];
 
@@ -216,7 +212,7 @@ export default function VetCostsGermany() {
                                 </h2>
                                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                                     {QUICK_ANSWER_CARDS.map((card) => (
-                                        <div key={card.title} className={`rounded-xl border p-4 ${card.tone}`}>
+                                        <div key={card.title} className="guide-comparison rounded-xl border p-4">
                                             <h3 className="text-base font-bold text-primary mb-2">{card.title}</h3>
                                             <p className="text-sm leading-relaxed text-primary/70">{card.text}</p>
                                         </div>

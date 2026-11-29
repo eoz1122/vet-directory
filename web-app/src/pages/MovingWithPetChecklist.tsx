@@ -40,9 +40,7 @@ const tableOfContents = [
 const routeCards = [
     {
         title: 'EU country or Northern Ireland',
-        tone: 'bg-green-50 border-green-200',
         badge: 'EU ROUTE',
-        badgeClass: 'bg-green-200 text-green-900',
         points: [
             'Use a valid European pet passport for a dog, cat or ferret.',
             'The passport must identify the animal and document a valid rabies vaccination.',
@@ -51,9 +49,7 @@ const routeCards = [
     },
     {
         title: 'Listed non-EU country or territory',
-        tone: 'bg-blue-50 border-blue-200',
         badge: 'NO TITRATION ROUTE',
-        badgeClass: 'bg-blue-200 text-blue-900',
         points: [
             'Check the current European Commission list before relying on this route.',
             'A compliant animal health certificate is normally required, unless a specific passport exception applies.',
@@ -62,9 +58,7 @@ const routeCards = [
     },
     {
         title: 'Other non-EU country or territory',
-        tone: 'bg-orange-50 border-orange-200',
         badge: 'TITRATION ROUTE',
-        badgeClass: 'bg-orange-200 text-orange-900',
         points: [
             'The pet needs the identification, rabies vaccination and certificate requirements that apply to non-EU entry.',
             'A rabies antibody titration test from a designated laboratory is also required.',
@@ -226,10 +220,10 @@ export default function MovingWithPetChecklist() {
 
                             <div className="space-y-5 my-6 not-prose">
                                 {routeCards.map((route) => (
-                                    <section key={route.title} className={`p-5 md:p-6 rounded-xl border ${route.tone}`}>
+                                    <section key={route.title} className="guide-comparison p-5 md:p-6 rounded-xl border">
                                         <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-4">
                                             <h3 className="font-bold text-xl text-primary">{route.title}</h3>
-                                            <span className={`self-start text-xs font-bold px-2 py-1 rounded-full ${route.badgeClass}`}>
+                                            <span className="guide-badge self-start text-xs font-bold px-2 py-1 rounded-full">
                                                 {route.badge}
                                             </span>
                                         </div>
@@ -366,7 +360,7 @@ export default function MovingWithPetChecklist() {
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
-                                <div className="bg-orange-50 border border-orange-200 p-6 rounded-xl">
+                                <div className="guide-comparison border p-6 rounded-xl">
                                     <h3 className="font-bold text-primary mb-2">Travellers’ point of entry</h3>
                                     <p className="text-sm text-primary/75 mb-3">
                                         A pet arriving from a non-EU origin generally needs the designated entry and identity-check route, subject to defined country exceptions.

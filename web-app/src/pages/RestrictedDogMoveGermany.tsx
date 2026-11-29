@@ -48,28 +48,24 @@ const namedFederalBreeds = [
 const originRoutes = [
     {
         title: 'EU country or Northern Ireland',
-        tone: 'bg-green-50 border-green-200',
         summary: 'Use the current EU pet-passport route and verify the microchip and rabies entries. Passing the animal-health check does not override Germany’s separate breed restriction.',
         linkHref: EU_PET_TRAVEL_URL,
         linkLabel: 'EU pet travel rules',
     },
     {
         title: 'Great Britain',
-        tone: 'bg-blue-50 border-blue-200',
         summary: 'A resident travelling from England, Scotland or Wales normally needs a new animal health certificate for each EU entry. The official veterinarian, certificate timing and owner-travel conditions still sit behind the German breed gate.',
         linkHref: UK_HEALTH_CERTIFICATE_URL,
         linkLabel: 'Great Britain animal health certificate',
     },
     {
         title: 'United States',
-        tone: 'bg-orange-50 border-orange-200',
         summary: 'Follow the current APHIS Germany workflow. It ordinarily involves an accredited veterinarian and USDA endorsement of the applicable EU health certificate. Do not begin that paid process until German breed eligibility is clear.',
         linkHref: USDA_GERMANY_URL,
         linkLabel: 'USDA Germany pet travel steps',
     },
     {
         title: 'Other non-EU country',
-        tone: 'bg-purple-50 border-purple-200',
         summary: 'Check the Commission’s current country list to determine whether rabies titration applies, obtain the correct health certificate, and use a designated travellers’ point of entry when required.',
         linkHref: EU_COUNTRY_LIST_URL,
         linkLabel: 'EU non-EU country list',
@@ -235,7 +231,7 @@ export default function RestrictedDogMoveGermany() {
 
                             <div className="grid md:grid-cols-2 gap-5 my-6 not-prose">
                                 {originRoutes.map((route) => (
-                                    <section key={route.title} className={`p-5 rounded-xl border ${route.tone}`}>
+                                    <section key={route.title} className="guide-comparison p-5 rounded-xl border">
                                         <h3 className="font-bold text-primary text-lg mb-2">{route.title}</h3>
                                         <p className="text-sm text-primary/80 mb-4">{route.summary}</p>
                                         <a href={route.linkHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-accent-ink underline underline-offset-4">

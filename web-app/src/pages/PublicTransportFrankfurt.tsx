@@ -148,7 +148,10 @@ export default function PublicTransportFrankfurt() {
                             <div className="bg-primary text-secondary p-8 rounded-2xl my-12 relative overflow-hidden not-prose">
                                 <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🏠 A Note from the Sofa</h2>
                                 <p className="text-lg leading-relaxed opacity-90">
-                                    Frankfurt's transit system is one of the most practical I’ve used. There’s something great about being able to hop on the S-Bahn at Hauptwache and be walking in the forest in 20 minutes without ever reaching for your wallet to buy a "dog ticket." Just remember that Frankfurt commuters can be a bit more "business-focused" than the relaxed crowds in Hamburg. Keep your dog close, carry a muzzle just in case, and you’ll find the RMV is a fantastic way to explore Hessen with your best friend.
+                                    Frankfurt's transit system is one of the most practical I’ve used. There’s something great about being able to hop on the S-Bahn at Hauptwache and be walking in the forest in 20 minutes without ever reaching for your wallet to buy a "dog ticket."
+                                </p>
+                                <p className="text-lg leading-relaxed opacity-90">
+                                    Just remember that Frankfurt commuters can be a bit more "business-focused" than the relaxed crowds in Hamburg. Keep your dog close, carry a muzzle just in case, and you’ll find the RMV is a fantastic way to explore Hessen with your best friend.
                                 </p>
                             </div>
 

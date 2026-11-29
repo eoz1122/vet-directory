@@ -43,17 +43,14 @@ const quickAnswerCards = [
     {
         title: 'Germany',
         text: 'Start with the federal import gate, then check the state and municipality where the dog will live. A passport or health certificate is not a breed-law approval.',
-        tone: 'border-green-200 bg-green-50',
     },
     {
         title: 'Great Britain',
         text: 'The banned-type test is based on appearance. Entry and any Certificate of Exemption are separate checks, and Northern Ireland follows different travel guidance.',
-        tone: 'border-blue-200 bg-blue-50',
     },
     {
         title: 'United States',
         text: 'CDC entry rules cover health and documentation. Breed, housing and insurance restrictions still require state, county and city checks.',
-        tone: 'border-orange-200 bg-orange-50',
     },
 ];
 
@@ -99,7 +96,6 @@ const faqSchema = {
 const comparisonCards = [
     {
         title: 'Germany',
-        tone: 'bg-green-50 border-green-200',
         summary: 'Start with the federal import gate. Four named breeds and their crosses are covered by the first prohibition, while other dogs can be affected by the law of the state where they will be kept.',
         links: [
             { href: GERMANY_IMPORT_LAW_URL, label: 'Germany federal import law' },
@@ -110,7 +106,6 @@ const comparisonCards = [
     },
     {
         title: 'Great Britain',
-        tone: 'bg-blue-50 border-blue-200',
         summary: 'Great Britain uses banned dog types, judged by appearance rather than the name on a document. A banned dog cannot enter unless it already has a valid Certificate of Exemption, and entry paperwork is a separate step.',
         links: [
             { href: UK_BANNED_DOGS_URL, label: 'UK banned-dog rules' },
@@ -120,7 +115,6 @@ const comparisonCards = [
     },
     {
         title: 'United States',
-        tone: 'bg-orange-50 border-orange-200',
         summary: 'Use the current CDC entry pathway for health, age, microchip and documentation. Then check state, county and city rules for the exact destination. This is a jurisdiction-by-jurisdiction check, not a single national breed answer.',
         links: [
             { href: CDC_DOG_ENTRY_URL, label: 'CDC dog-entry requirements' },
@@ -150,14 +144,14 @@ const workflow = [
 
 function SourceLinks({ links }: { links: Array<{ href: string; label: string }> }) {
     return (
-        <ul className="mt-4 space-y-2 text-sm">
+        <ul className="mt-3 text-sm">
             {links.map((link) => (
                 <li key={link.href}>
                     <a
                         href={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-primary/80 underline decoration-accent/50 underline-offset-4 hover:text-accent"
+                        className="inline-flex min-h-11 items-center text-primary/80 underline underline-offset-4 hover:text-accent"
                     >
                         {link.label}
                     </a>
@@ -216,7 +210,7 @@ export default function RestrictedDogLawsByCountry() {
                                 </h2>
                                 <div className="grid gap-3 sm:grid-cols-3 not-prose">
                                     {quickAnswerCards.map((card) => (
-                                        <div key={card.title} className={`rounded-xl border p-4 ${card.tone}`}>
+                                        <div key={card.title} className="guide-comparison rounded-xl border p-4">
                                             <h3 className="font-bold text-primary text-lg mb-2">{card.title}</h3>
                                             <p className="text-sm text-primary/80">{card.text}</p>
                                         </div>
@@ -246,7 +240,7 @@ export default function RestrictedDogLawsByCountry() {
                                 <p>
                                     The exceptions regulation is narrow. It includes working, guide, assistance, rescue and certain returning dogs, a limited temporary stay for a non-German resident, and a route for dogs covered by the state-law provision when lawful keeping in that Land can be shown. A normal move is not automatically approved by a passport, health certificate or temperament test.
                                 </p>
-                                <div className="bg-green-50 border border-green-200 p-6 rounded-xl my-6 not-prose">
+                                <div className="guide-comparison border p-6 rounded-xl my-6 not-prose">
                                     <h3 className="font-bold text-primary text-xl mb-2">Germany decision to save</h3>
                                     <p className="text-sm text-primary/80">Ask Customs and the destination authority for written answers about the exact dog, route, exception and address. Keep those answers beside the health and carrier file.</p>
                                     <SourceLinks links={comparisonCards[0].links} />
@@ -258,9 +252,12 @@ export default function RestrictedDogLawsByCountry() {
                                     4. Great Britain: banned types and exemption evidence
                                 </h2>
                                 <p>
-                                    Great Britain lists banned dog types, including Pit Bull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro and XL Bully. The official test is based on what the dog looks like, not only the breed or name shown in a document. A banned dog needs a valid Certificate of Exemption before entry, and the pet-travel document and approved-route rules still apply separately. Northern Ireland follows separate guidance for pet travel, so do not apply the Great Britain route to an NI journey.
+                                    Great Britain lists banned dog types, including Pit Bull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro and XL Bully. The official test is based on what the dog looks like, not only the breed or name shown in a document.
                                 </p>
-                                <div className="bg-blue-50 border border-blue-200 p-6 rounded-xl my-6 not-prose">
+                                <p>
+                                    A banned dog needs a valid Certificate of Exemption before entry, and the pet-travel document and approved-route rules still apply separately. Northern Ireland follows separate guidance for pet travel, so do not apply the Great Britain route to an NI journey.
+                                </p>
+                                <div className="guide-comparison border p-6 rounded-xl my-6 not-prose">
                                     <h3 className="font-bold text-primary text-xl mb-2">Great Britain decision to save</h3>
                                     <p className="text-sm text-primary/80">Check the banned-type rules first. If an exemption exists, carry the certificate and confirm the current Great Britain pet-entry route before travel.</p>
                                     <SourceLinks links={comparisonCards[1].links} />
@@ -277,7 +274,7 @@ export default function RestrictedDogLawsByCountry() {
                                 <p>
                                     That means there is no safe one-line national answer for a Pit Bull or another restricted dog travelling to the United States. Check the destination state, county and city, plus state or local rules for housing and insurance, before treating the federal health pathway as permission to keep the dog.
                                 </p>
-                                <div className="bg-orange-50 border border-orange-200 p-6 rounded-xl my-6 not-prose">
+                                <div className="guide-comparison border p-6 rounded-xl my-6 not-prose">
                                     <h3 className="font-bold text-primary text-xl mb-2">US decision to save</h3>
                                     <p className="text-sm text-primary/80">Save the CDC entry result, the USDA or veterinarian paperwork, and written state or local answers for the exact destination address.</p>
                                     <SourceLinks links={comparisonCards[2].links} />

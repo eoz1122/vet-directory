@@ -153,7 +153,10 @@ export default function VaccinationCostsGermany() {
                             <h2 id="rabies" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Rabies Surprise</h2>
                             <div className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">
                                 <p className="text-primary/80 text-sm leading-relaxed">
-                                    Germany has been officially free of terrestrial rabies since 2008, so the StIKo Vet <strong>no longer lists rabies as a core vaccine</strong> for pets that never leave the country. But the moment you cross any border with your pet, a valid rabies vaccination is legally required as part of the <Link to="/blog/eu-pet-passport-germany" className="text-accent-ink font-bold hover:underline">EU pet passport</Link>. Since the first dose must be given at least 21 days before travel, most expats (who travel by definition) simply keep it current. One jab, roughly 50-70 EUR all-in, renewed per the vaccine's licensed interval.
+                                    Germany has been officially free of terrestrial rabies since 2008, so the StIKo Vet <strong>no longer lists rabies as a core vaccine</strong> for pets that never leave the country.
+                                </p>
+                                <p className="text-primary/80 text-sm leading-relaxed">
+                                    But the moment you cross any border with your pet, a valid rabies vaccination is legally required as part of the <Link to="/blog/eu-pet-passport-germany" className="text-accent-ink font-bold hover:underline">EU pet passport</Link>. Since the first dose must be given at least 21 days before travel, most expats (who travel by definition) simply keep it current. One jab, roughly 50-70 EUR all-in, renewed per the vaccine's licensed interval.
                                 </p>
                             </div>
 

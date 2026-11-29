@@ -121,9 +121,9 @@ const CatMicrochippingGermany: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="bg-blue-50 border border-blue-200 p-5 rounded-xl my-6 not-prose">
-                                <h3 className="font-bold text-blue-800 mb-2">What about indoor-only cats?</h3>
-                                <p className="text-sm text-blue-800">Most local cat-protection ordinances target uncontrolled outdoor access, so indoor-only cats are generally outside their scope. A chip is still a reliable way to reconnect you with your cat if it escapes.</p>
+                            <div className="guide-comparison border p-5 rounded-xl my-6 not-prose">
+                                <h3 className="font-bold text-primary mb-2">What about indoor-only cats?</h3>
+                                <p className="text-sm text-primary">Most local cat-protection ordinances target uncontrolled outdoor access, so indoor-only cats are generally outside their scope. A chip is still a reliable way to reconnect you with your cat if it escapes.</p>
                             </div>
 
                             <h2 id="what-it-involves" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">💉 3. What Microchipping Actually Involves</h2>

@@ -40,22 +40,18 @@ const QUICK_ANSWER_CARDS = [
     {
         title: 'Complete food first',
         text: 'Choose food labelled complete for cats and the correct life stage before comparing ingredients or marketing claims.',
-        tone: 'border-green-200 bg-green-50',
     },
     {
         title: 'Wet, dry or both',
         text: 'Both wet and dry formats can be nutritionally complete. Compare moisture, calories, portioning, storage and what your cat will eat reliably.',
-        tone: 'border-blue-200 bg-blue-50',
     },
     {
         title: 'Check the maker',
         text: 'Look for qualified nutrition expertise, finished-diet analysis, quality controls and clear calorie and feeding information.',
-        tone: 'border-orange-200 bg-orange-50',
     },
     {
         title: 'Medical needs',
         text: 'Urinary, kidney, allergy and other therapeutic diets should follow a veterinary diagnosis and monitoring plan.',
-        tone: 'border-primary/10 bg-white',
     },
 ];
 
@@ -213,7 +209,7 @@ export default function CatFoodGermany() {
                                 </h2>
                                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                                     {QUICK_ANSWER_CARDS.map((card) => (
-                                        <div key={card.title} className={`rounded-xl border p-4 ${card.tone}`}>
+                                        <div key={card.title} className="guide-comparison rounded-xl border p-4">
                                             <h3 className="text-base font-bold text-primary mb-2">{card.title}</h3>
                                             <p className="text-sm leading-relaxed text-primary/70">{card.text}</p>
                                         </div>
