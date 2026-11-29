@@ -4,7 +4,7 @@ import { hasEmergencyCare } from '../utils/emergency';
 
 import { DirectoryMasthead } from '../components/DirectoryMasthead';
 import { LocalDirectoryHeading } from '../components/vet/LocalDirectoryHeading';
-import Header from '../components/Header';
+import { directoryEmergencyGuide } from '../content/directoryEmergencyGuide';
 import Footer from '../components/Footer';
 import vetsData from '../data/vets.json';
 import { filterDisplayableVets } from '../utils/activeVets';
@@ -267,7 +267,6 @@ export default function CityVets() {
         ]
     };
 
-    const isBerlin = cityKey === 'berlin';
     const districtDirectory = (() => {
         const districtCounts = new Map<string, { name: string; count: number }>();
         cityVets.forEach((v: Vet) => {
@@ -321,17 +320,17 @@ export default function CityVets() {
             </section>
         );
     })();
-    const practicesHeading = isBerlin ? 'Find a practice'
-        : cityVets.length + (cityVets.length === 1 ? ' Practice' : ' Practices') + ' Listed in ' + capitalizedCity;
+    const nearbyDirectory = <NearbyCityLinks currentCity={capitalizedCity} cities={nearbyCities} />;
+    const hasRail = Boolean(districtDirectory || nearbyCities.length);
     const practiceSection = (
         <section id="city-practices" className="scroll-mt-24">
-            <h2 className="text-2xl font-bold text-primary mb-6">{practicesHeading}</h2>
-            <CityVetFinder city={capitalizedCity} vets={cityVets} localDirectory={isBerlin} />
+            <h2 className="text-2xl font-bold text-primary mb-6">Find a practice</h2>
+            <CityVetFinder city={capitalizedCity} vets={cityVets} />
         </section>
     );
 
     return (
-        <div className={isBerlin ? "local-directory directory-page" : "min-h-screen bg-secondary font-sans text-primary"}>
+        <div className="local-directory directory-page">
             <Helmet>
                 <title>{`${cityData.title} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={cityData.description} />
@@ -350,49 +349,27 @@ export default function CityVets() {
                 <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
             </Helmet>
 
-            {isBerlin ? <DirectoryMasthead directoryArea /> : <Header />}
-
-            <main className={isBerlin ? 'local-frame' : 'max-w-6xl mx-auto p-6 md:p-12'}>
-                {isBerlin ? <>
-                    <LocalDirectoryHeading title={cityData.title} city={capitalizedCity}>
-                        Filter by district and check the evidence for English support.
-                    </LocalDirectoryHeading>
-                    <nav className="local-jumps" aria-label="Berlin page sections">
-                        <a href="#berlin-districts">Districts</a>
-                        <a href="#berlin-booking">Booking advice</a>
-                        <Link to="/guides/emergency-vets-berlin">Emergency care</Link>
-                    </nav>
-                    <div className="local-columns">
-                        {practiceSection}
-                        <aside id="berlin-districts" className="local-rail local-districts" aria-label="Berlin districts" tabIndex={-1}>
+            <DirectoryMasthead directoryArea />
+            <main className="local-frame">
+                <LocalDirectoryHeading title={cityData.title} city={capitalizedCity}>
+                    {districtDirectory ? 'Filter by district and check the evidence for English support.' : 'Check the evidence for English support and find practice contact details.'}
+                </LocalDirectoryHeading>
+                <nav className="local-jumps" aria-label={capitalizedCity + ' page sections'}>
+                    {districtDirectory && <a href={'#' + cityKey + '-districts'}>Districts</a>}
+                    <a href={LOCAL_CITY_CARE[capitalizedCity] ? '#local-booking-notes' : '#' + cityKey + '-booking'}>Booking advice</a>
+                    <Link to={directoryEmergencyGuide(cityKey)}>Emergency care</Link>
+                </nav>
+                <div className={hasRail ? 'local-columns' : 'local-columns local-single-column'}>
+                    {practiceSection}
+                    {districtDirectory ? (
+                        <aside id={cityKey + '-districts'} className="local-rail local-districts" aria-label={capitalizedCity + ' districts'} tabIndex={-1}>
                             {districtDirectory}
                         </aside>
-                    </div>
-                </> : <section className="mb-12">
-                    <div className="flex items-center gap-2 text-sm text-primary/60 mb-4">
-                        <Link to="/" className="hover:text-accent">Home</Link>
-                        <span>→</span>
-                        <span>{capitalizedCity}</span>
-                    </div>
-
-                    <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                        {cityData.title}
-                    </h1>
-
-                    <div className="prose prose-lg max-w-none text-primary/80 space-y-4">
-                        {renderBlocks(parseCityContent(cityData.content).slice(0, 1))}
-                    </div>
-
-                    {LOCAL_CITY_CARE[capitalizedCity] && (
-                        <nav aria-label={`${capitalizedCity} page sections`} className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-accent-ink">
-                            <Link to="#city-practices" className="inline-flex min-h-11 items-center underline underline-offset-4">Jump to {capitalizedCity} practices</Link>
-                            <Link to="#local-booking-notes" className="inline-flex min-h-11 items-center underline underline-offset-4">Local booking notes and sources</Link>
-                        </nav>
+                    ) : nearbyCities.length > 0 && (
+                        <aside className="local-nearby-rail" aria-labelledby="nearby-city-directories-heading">{nearbyDirectory}</aside>
                     )}
-
-                </section>}
-
-                {isBerlin && <div id="berlin-booking" className="local-booking-intro">{renderBlocks(parseCityContent(cityData.content).slice(0, 1))}</div>}
+                </div>
+                <div id={cityKey + '-booking'} className="local-booking-intro">{renderBlocks(parseCityContent(cityData.content).slice(0, 1))}</div>
                 {EVIDENCE_FIRST_CITIES.has(capitalizedCity) && (
                     <CityEvidenceOverview
                         city={capitalizedCity}
@@ -406,16 +383,8 @@ export default function CityVets() {
                     />
                 )}
 
-                {!isBerlin && districtDirectory}
-
-                <NearbyCityLinks
-                    currentCity={capitalizedCity}
-                    cities={nearbyCities}
-                />
-
+                {districtDirectory && nearbyDirectory}
                 <LocalCityCare city={capitalizedCity} />
-
-                {!isBerlin && practiceSection}
 
                 <section className="mt-16 max-w-3xl">
                     <h2 className="text-2xl font-bold text-primary mb-4">More about vet care in {capitalizedCity}</h2>

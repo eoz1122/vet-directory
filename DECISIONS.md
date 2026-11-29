@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-29T23:20:48+01:00 - Shared city and district directory layouts
+
+City and district routes use the approved Berlin and Mitte layouts in the local preview. The templates populate names, practice counts, evidence and contact details per location. District navigation follows the existing index policy. Cities without a district rail show nearby directories where available. Emergency links use published guides, with the Germany guide as the fallback. The native district picker supports wrapped names.
+
 ## 2026-11-29T22:56:22+01:00 - Berlin and Mitte directory design preview
 
 Only the Berlin city and Berlin Mitte district views use the approved directory masthead and listing rows in this local pilot. Berlin brings the existing filters and results forward. Mitte places contact actions and the listing's digital-only service format before booking guidance. City and district data, indexing rules and structured metadata keep their existing sources.

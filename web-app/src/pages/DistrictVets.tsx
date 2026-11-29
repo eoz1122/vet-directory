@@ -1,9 +1,8 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { DirectoryMasthead } from '../components/DirectoryMasthead';
-import { MitteDirectory } from '../components/vet/MitteDirectory';
-import Header from '../components/Header';
+import { DistrictDirectory } from '../components/vet/DistrictDirectory';
 import Footer from '../components/Footer';
 import vetsData from '../data/vets.json';
 import { filterDisplayableVets } from '../utils/activeVets';
@@ -11,7 +10,6 @@ import { slugify, titleCaseSlug } from '../utils/url';
 import { isVetVerified } from '../utils/verifiedLabel';
 import { generateDistrictContent } from '../utils/districtContent';
 import type { Vet } from '../types/vet';
-import { VetCard } from '../components/vet/VetCard';
 import { NearbyCityLinks } from '../components/vet/NearbyCityLinks';
 import { shouldIndexDistrict } from '../utils/directoryIndexPolicy';
 import { buildNearbyCityMap } from '../utils/nearbyCities';
@@ -331,14 +329,13 @@ export default function DistrictVets() {
         })),
     };
 
-    const isMitte = cityKey === 'berlin' && districtSlug === 'mitte';
     const filters = (
-        <div className={isMitte ? "local-district-filter" : "mt-8 flex flex-col md:flex-row gap-4"}>
+        <div className="local-district-filter">
             <div className="relative flex-1 group/filter">
                 <input
                     type="text"
-                    aria-label={isMitte ? "Search Mitte listings" : undefined}
-                    placeholder={isMitte ? "Practice name or address" : "Search by practice name..."}
+                    aria-label={'Search ' + districtDisplay + ' listings'}
+                    placeholder="Practice name or address"
                     className="w-full pl-11 pr-4 py-3 bg-white border border-primary/5 rounded-2xl focus:outline-none focus:ring-4 focus:ring-accent/10 focus:border-accent/30 text-sm font-medium transition-all shadow-sm"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -354,7 +351,7 @@ export default function DistrictVets() {
                         className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
                     />
                     <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
-                        {isMitte ? 'Mobile service' : '🚐 Mobile'}
+                        Mobile service
                     </span>
                 </label>
                 <label className="flex items-center gap-2 px-3 bg-white border border-primary/5 rounded-2xl cursor-pointer hover:bg-white/80 transition-all shadow-sm group">
@@ -365,7 +362,7 @@ export default function DistrictVets() {
                         className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
                     />
                     <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
-                        {isMitte ? 'Verified listings' : '🛡 Verified'}
+                        Verified listings
                     </span>
                 </label>
             </div>
@@ -389,7 +386,7 @@ export default function DistrictVets() {
     );
 
     return (
-        <div className={isMitte ? "local-directory directory-page" : "min-h-screen bg-secondary font-sans text-primary"}>
+        <div className="local-directory directory-page">
             <Helmet>
                 <title>{content.title}</title>
                 <meta name="description" content={content.description} />
@@ -410,133 +407,23 @@ export default function DistrictVets() {
                 <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
             </Helmet>
 
-            {isMitte ? <DirectoryMasthead directoryArea /> : <Header />}
-
-            {isMitte ? <MitteDirectory
-                title={content.title} vets={districtVets} total={count} cityTotal={cityVetsAll.length} filters={filters}
+            <DirectoryMasthead directoryArea />
+            <DistrictDirectory
+                city={cityDisplay} district={districtDisplay} title={content.title}
+                vets={districtVets} total={count} cityTotal={cityVetsAll.length} filters={filters}
                 onReset={() => { setSearchTerm(''); setShowMobileOnly(false); setShowVerifiedOnly(false); }}
             >
                 <details className="local-disclosure">
-                    <summary>About vet care in Mitte</summary>
+                    <summary>About vet care in {districtDisplay}</summary>
                     {[introParagraph, ...detailParagraphs].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </details>
+                {count === 1 && <section aria-labelledby="district-visit-planning-heading">
+                    <h2 id="district-visit-planning-heading">Plan your visit</h2>
+                    <p>Ask whether an English-speaking team member is available and whether the practice is accepting new patients. Confirm services, hours and how the appointment takes place.</p>
+                </section>}
                 {faqSection}
                 <NearbyCityLinks currentCity={cityDisplay} cities={nearbyCities} />
-            </MitteDirectory> : <main className="max-w-6xl mx-auto p-6 md:p-12">
-                <section className="mb-12">
-                    <div className="flex items-center gap-2 text-sm text-primary/60 mb-4">
-                        <Link to="/" className="hover:text-accent">Home</Link>
-                        <span>→</span>
-                        <Link to={`/vets/${cityKey}`} className="hover:text-accent">{cityDisplay}</Link>
-                        <span>→</span>
-                        <span>{districtDisplay}</span>
-                    </div>
-
-                    <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                        {content.title}
-                    </h1>
-
-                    <div className="prose prose-lg max-w-none text-primary/80">
-                        <p>{introParagraph}</p>
-                        {detailParagraphs.length > 0 && (
-                            <>
-                                <details className="group mt-4 md:hidden">
-                                    <summary className="min-h-11 cursor-pointer font-bold text-accent-ink inline-flex items-center">
-                                        More about vet care in {districtDisplay}
-                                    </summary>
-                                    <div className="space-y-4 pt-3">
-                                        {detailParagraphs.map((paragraph) => (
-                                            <p key={paragraph}>{paragraph}</p>
-                                        ))}
-                                    </div>
-                                </details>
-                                <div className="hidden md:block space-y-4 mt-4">
-                                    {detailParagraphs.map((paragraph) => (
-                                        <p key={paragraph}>{paragraph}</p>
-                                    ))}
-                                </div>
-                            </>
-                        )}
-                    </div>
-
-                    {filters}
-                </section>
-
-                <section>
-                    <h2 className="text-2xl font-bold text-primary mb-6">
-                        {districtVets.length} {districtVets.length === 1 ? 'Practice' : 'Practices'} Listed in {districtDisplay}
-                    </h2>
-
-                    {districtVets.length > 0 ? (
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {districtVets.map((vet: Vet) => (
-                                <VetCard
-                                    key={vet.id}
-                                    vet={vet}
-                                    analyticsLocation="DistrictVets_Page"
-                                    headingLevel={3}
-                                />
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="text-center py-12 bg-white rounded-2xl border border-primary/5">
-                            <div className="text-4xl mb-4">🔍</div>
-                            <h3 className="text-xl font-bold text-primary mb-2">No vets found in {districtDisplay} yet</h3>
-                            <p className="text-primary/60 mb-6">We are constantly adding new verified practices.</p>
-                            <Link to={`/vets/${cityKey}`} className="text-accent-ink font-bold hover:underline">
-                                View all vets in {cityDisplay} →
-                            </Link>
-                        </div>
-                    )}
-                </section>
-
-                {!indexableDistrict && count > 0 && (
-                    <>
-                        <section
-                            aria-labelledby="district-visit-planning-heading"
-                            className="mt-10 rounded-3xl border border-primary/10 bg-white/60 p-6 md:p-8"
-                        >
-                            <h2
-                                id="district-visit-planning-heading"
-                                className="text-2xl font-bold text-primary"
-                            >
-                                Plan your visit
-                            </h2>
-                            <p className="mt-3 max-w-3xl leading-relaxed text-primary/75">
-                                Only one practice is currently listed in {districtDisplay}. Use the city directory to compare more local options, then confirm the details below directly with the practice.
-                            </p>
-                            <ul className="mt-5 grid gap-3 text-sm leading-relaxed text-primary/75 md:grid-cols-3">
-                                <li className="rounded-2xl bg-secondary/60 p-4">
-                                    Check the evidence label and the English-language signal on the listing.
-                                </li>
-                                <li className="rounded-2xl bg-secondary/60 p-4">
-                                    Ask whether an English-speaking team member is available and whether the practice is accepting new patients.
-                                </li>
-                                <li className="rounded-2xl bg-secondary/60 p-4">
-                                    Confirm services, opening hours, emergency arrangements, and the current address before travelling.
-                                </li>
-                            </ul>
-                            <div className="mt-6 flex flex-wrap gap-3">
-                                <Link
-                                    to={`/vets/${cityKey}`}
-                                    className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-secondary transition-colors hover:bg-primary/90"
-                                >
-                                    Browse all vets in {cityDisplay}
-                                </Link>
-                                <Link
-                                    to="/quality-promise"
-                                    className="inline-flex min-h-11 items-center rounded-xl border border-primary/15 bg-white px-5 py-3 text-sm font-bold text-primary transition-colors hover:border-accent/40 hover:text-accent-ink"
-                                >
-                                    How our evidence labels work
-                                </Link>
-                            </div>
-                        </section>
-                        <NearbyCityLinks currentCity={cityDisplay} cities={nearbyCities} />
-                    </>
-                )}
-
-                {faqSection}
-            </main>}
+            </DistrictDirectory>
             <Footer />
         </div >
     );

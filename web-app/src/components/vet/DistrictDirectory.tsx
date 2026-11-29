@@ -1,0 +1,55 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+
+import { directoryEmergencyGuide, nationalEmergencyGuide } from '../../content/directoryEmergencyGuide';
+import type { Vet } from '../../types/vet';
+import { slugify } from '../../utils/url';
+import { LocalDirectoryHeading } from './LocalDirectoryHeading';
+import { VetCard } from './VetCard';
+
+interface DistrictDirectoryProps {
+    city: string;
+    district: string;
+    title: string;
+    vets: Vet[];
+    total: number;
+    cityTotal: number;
+    filters: ReactNode;
+    onReset: () => void;
+    children: ReactNode;
+}
+
+export function DistrictDirectory({ city, district, title, vets, total, cityTotal, filters, onReset, children }: DistrictDirectoryProps) {
+    const citySlug = slugify(city);
+    const cityPath = '/vets/' + citySlug;
+    const emergencyGuide = directoryEmergencyGuide(citySlug);
+    const filterDisclosure = <details className="local-disclosure"><summary>Filter listings</summary>{filters}</details>;
+
+    return <main className="local-frame">
+        <LocalDirectoryHeading title={title} city={city} district={district} cityPath={cityPath}>
+            Check the English-language evidence and contact the service directly to arrange care.
+        </LocalDirectoryHeading>
+        <div className="local-columns">
+            <section className="local-listings" aria-labelledby="district-results-heading">
+                <h2 id="district-results-heading">{total === 1 ? 'Practice' : 'Practices'} in {district}</h2>
+                {total > 1 && filterDisclosure}
+                {vets.map(vet => <VetCard key={vet.id} vet={vet} localDirectory headingLevel={3} analyticsLocation="DistrictVets_Page" />)}
+                {vets.length === 0 && <p role="status">
+                    {total ? 'No practices match these filters.' : 'There are currently no listings in ' + district + '.'}
+                    {total > 0 && <> <button type="button" className="local-text-action" onClick={onReset}>Reset filters</button></>}
+                </p>}
+                {total === 1 && filterDisclosure}
+            </section>
+            <aside className="local-rail" aria-labelledby="district-booking-heading">
+                <h2 id="district-booking-heading">Before you book</h2>
+                <p>Ask who can consult in English and whether the service can help with your pet’s needs.</p>
+                <Link to="/quality-promise">How we check English support</Link>
+                <h3>Looking beyond {district}?</h3>
+                <p>The city directory lists {cityTotal} {cityTotal === 1 ? 'practice' : 'practices'} across {city}.</p>
+                <Link to={cityPath}>Compare practices across {city}</Link>
+                <Link to={emergencyGuide}>Emergency care in {emergencyGuide === nationalEmergencyGuide ? 'Germany' : city}</Link>
+            </aside>
+        </div>
+        <div className="local-notes">{children}</div>
+    </main>;
+}

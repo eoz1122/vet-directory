@@ -34,8 +34,8 @@ describe('DistrictVets search and trust contract', () => {
     it('uses the first-party evidence label for the Leutzsch practice', () => {
         renderDistrict('/vets/leipzig/leutzsch');
 
-        expect(screen.getByText('Official Website')).toBeTruthy();
-        expect(screen.getByText('Official Website Confirmed')).toBeTruthy();
+        expect(screen.getByText('Practice website')).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'View source' }).getAttribute('href')).toBe('https://tierarztpraxis-leutzsch.de/pages/team.php');
         expect(screen.queryByText('Community Verified')).toBeNull();
     });
 
@@ -63,11 +63,11 @@ describe('DistrictVets search and trust contract', () => {
     it('keeps the evidence-rich district detail in a collapsed mobile disclosure', () => {
         renderDistrict('/vets/frankfurt/bockenheim');
 
-        const disclosure = screen.getByText('More about vet care in Bockenheim')
+        const disclosure = screen.getByText('About vet care in Bockenheim')
             .closest('details');
         expect(disclosure).toBeTruthy();
         expect(disclosure?.hasAttribute('open')).toBe(false);
-        expect(disclosure?.className).toContain('md:hidden');
+        expect(disclosure?.textContent).toMatch(/English/i);
     });
 
     it('does not describe every listed practice as verified', () => {
@@ -75,9 +75,10 @@ describe('DistrictVets search and trust contract', () => {
 
         expect(screen.getByRole('heading', {
             level: 2,
-            name: '2 Practices Listed in Bramfeld',
+            name: 'Practices in Bramfeld',
         })).toBeTruthy();
-        expect(screen.getByText('Community Listed')).toBeTruthy();
+        expect(screen.getAllByRole('article')).toHaveLength(2);
+        expect(screen.getByText('English support unconfirmed')).toBeTruthy();
         expect(screen.getByText('English availability: confirm when booking')).toBeTruthy();
     });
 
@@ -92,7 +93,7 @@ describe('DistrictVets search and trust contract', () => {
         expect(getStructuredData('CollectionPage')).toBeUndefined();
         expect(screen.getByRole('region', { name: 'Plan your visit' })).toBeTruthy();
         expect(screen.getByText(/Ask whether an English-speaking team member is available/i)).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Browse all vets in Leipzig' }).getAttribute('href'))
+        expect(screen.getByRole('link', { name: 'Compare practices across Leipzig' }).getAttribute('href'))
             .toBe('/vets/leipzig');
     });
 

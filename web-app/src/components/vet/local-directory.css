@@ -105,3 +105,26 @@
     .local-directory [data-directory-shell] > [aria-live] { margin-block: .65rem 0; padding-block: .45rem; }
     .local-heading { padding-bottom: .8rem; }
 }
+
+.local-single-column { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
+.local-nearby-rail nav[aria-label="Nearby English-speaking vets"] { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.local-nearby-rail section { margin-bottom: 0; }
+.local-notes > section > h2 + p { margin-top: .65rem; }
+
+/* Keep native select interaction while giving the selected district room to wrap. */
+.local-directory form[role=search] .local-district-choice {
+    position: relative; display: flex; align-items: center; min-height: 44px; min-width: 0;
+    padding: .45rem 1.8rem .45rem .65rem; border: 1px solid #879c8b; border-radius: .25rem;
+    background: white; color: var(--color-primary); font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere;
+}
+.local-district-choice::after {
+    content: ''; position: absolute; right: .62rem; top: calc(50% - .23rem);
+    width: .42rem; height: .42rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.local-directory form[role=search] .local-district-choice select {
+    position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.local-district-choice:focus-within { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+@media (forced-colors: active) {
+    .local-district-choice:focus-within { outline-color: Highlight; }
+}

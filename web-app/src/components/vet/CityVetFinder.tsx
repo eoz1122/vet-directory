@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { patchDirectoryParams, type DirectoryPatch } from '../../utils/directoryFilters';
+import { directoryEvidence, evidenceFilter } from '../../utils/directoryEvidence';
 import { useDirectoryScrollRestore } from '../../hooks/useDirectoryScrollRestore';
 
 import type { Vet } from '../../types/vet';
@@ -9,12 +10,9 @@ import { shouldIndexDistrict } from '../../utils/directoryIndexPolicy';
 import { slugify } from '../../utils/url';
 import { is24HourEmergency } from '../../utils/emergency';
 
-type EvidenceFilter = 'all' | 'official_website' | 'government_source' | 'practice_confirmed' | 'community';
-
 interface CityVetFinderProps {
     city: string;
     vets: Vet[];
-    localDirectory?: boolean;
 }
 
 const ALL_DISTRICTS = 'all';
@@ -29,22 +27,16 @@ function includesSearchTerm(vet: Vet, searchTerm: string): boolean {
     ].some((value) => value?.toLocaleLowerCase().includes(searchTerm));
 }
 
-function matchesEvidence(vet: Vet, evidence: EvidenceFilter): boolean {
-    if (evidence === 'all') return true;
-
-    return (vet.verification.evidence_type ?? 'community') === evidence;
-}
-
-export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFinderProps) {
+export function CityVetFinder({ city, vets }: CityVetFinderProps) {
     useDirectoryScrollRestore();
     const [params, setParams] = useSearchParams();
     const update = (patch: DirectoryPatch, replace = false) =>
         setParams(patchDirectoryParams(params, patch), { replace, preventScrollReset: true });
     const searchTerm = (params.get('s') ?? params.get('q') ?? '').slice(0, 200);
     const setSearchTerm = (text: string) => update({ s: text.slice(0, 200) }, true);
-    const evidenceValues: EvidenceFilter[] = ['all', 'official_website', 'government_source', 'practice_confirmed', 'community'];
-    const evidence = evidenceValues.includes(params.get('evidence') as EvidenceFilter) ? params.get('evidence') as EvidenceFilter : 'all';
-    const setEvidence = (value: EvidenceFilter) => update({ evidence: value === 'all' ? null : value });
+    const evidence = evidenceFilter(params.get('evidence')) || 'all';
+    const setEvidence = (value: string) => update({ evidence: value === 'all' ? null : value });
+    const hasUnconfirmed = vets.some(vet => directoryEvidence(vet) === 'unspecified');
     const emergencyOnly = params.get('emergency') === '1';
 
     const districts = useMemo(
@@ -63,7 +55,7 @@ export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFin
     const indexableDistricts = useMemo(() => {
         const counts = new Map<string, number>();
         for (const vet of vets) {
-            if (!vet.district || vet.district === 'Unknown') continue;
+            if (!vet.district || vet.district === 'Unknown' || slugify(vet.district) === slugify(city)) continue;
             const key = slugify(vet.district);
             counts.set(key, (counts.get(key) ?? 0) + 1);
         }
@@ -72,14 +64,14 @@ export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFin
                 .filter(([, count]) => shouldIndexDistrict(count))
                 .map(([district]) => district),
         );
-    }, [vets]);
+    }, [city, vets]);
 
     const normalizedSearchTerm = searchTerm.trim().toLocaleLowerCase();
     const filteredVets = useMemo(
         () => vets.filter((vet) =>
             includesSearchTerm(vet, normalizedSearchTerm) &&
             (district === ALL_DISTRICTS || vet.district === district) &&
-            matchesEvidence(vet, evidence) &&
+            (evidence === 'all' || directoryEvidence(vet) === evidence) &&
             (!emergencyOnly || is24HourEmergency(vet.verification.emergency_services)),
         ),
         [district, emergencyOnly, evidence, normalizedSearchTerm, vets],
@@ -104,13 +96,6 @@ export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFin
                 onSubmit={(event) => event.preventDefault()}
                 className="rounded-3xl border border-primary/10 bg-white/70 p-4 shadow-sm md:p-6"
             >
-                {!localDirectory && <div className="mb-5">
-                    <h3 className="text-lg font-black text-primary">Find the right practice</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-primary/80">
-                        Search locally, narrow by district, or compare how English support was confirmed.
-                    </p>
-                </div>}
-
                 <div className="grid gap-4 md:grid-cols-2">
                     <label className="space-y-2 md:col-span-2">
                         <span className="block text-xs font-bold uppercase tracking-widest text-primary/80">
@@ -131,19 +116,17 @@ export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFin
                         <span className="block text-xs font-bold uppercase tracking-widest text-primary/80">
                             District
                         </span>
-                        <select
-                            aria-label="Filter by district"
-                            value={district}
-                            onChange={(event) => setDistrict(event.target.value)}
-                            className="min-h-11 w-full rounded-xl border border-primary/15 bg-white px-4 text-sm font-semibold text-primary outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent/10"
-                        >
-                            <option value={ALL_DISTRICTS}>All districts</option>
-                            {districts.map((districtName) => (
-                                <option key={districtName} value={districtName}>
-                                    {districtName}
-                                </option>
-                            ))}
-                        </select>
+                        <span className="local-district-choice">
+                            <select
+                                aria-label="Filter by district"
+                                value={district}
+                                onChange={(event) => setDistrict(event.target.value)}
+                            >
+                                <option value={ALL_DISTRICTS}>All districts</option>
+                                {districts.map(name => <option key={name} value={name}>{name}</option>)}
+                            </select>
+                            <span aria-hidden="true">{district === ALL_DISTRICTS ? 'All districts' : district}</span>
+                        </span>
                     </label>
 
                     <label className="space-y-2">
@@ -153,14 +136,15 @@ export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFin
                         <select
                             aria-label="Filter by evidence source"
                             value={evidence}
-                            onChange={(event) => setEvidence(event.target.value as EvidenceFilter)}
+                            onChange={(event) => setEvidence(event.target.value)}
                             className="min-h-11 w-full rounded-xl border border-primary/15 bg-white px-4 text-sm font-semibold text-primary outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent/10"
                         >
-                            <option value="all">{localDirectory ? 'All sources' : 'All evidence sources'}</option>
+                            <option value="all">All sources</option>
                             <option value="official_website">Official website</option>
                             <option value="government_source">Government source</option>
                             <option value="practice_confirmed">Practice confirmed</option>
                             <option value="community">Community evidence</option>
+                            {(hasUnconfirmed || evidence === 'unspecified') && <option value="unspecified">Unconfirmed</option>}
                         </select>
                     </label>
 
@@ -179,7 +163,6 @@ export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFin
                                 : 'border-primary/15 bg-white text-primary hover:border-red-500 hover:text-red-700'
                         }`}
                     >
-                        {!localDirectory && <span aria-hidden="true">🚑</span>}{' '}
                         24-hour emergency
                     </button>
 
@@ -227,7 +210,7 @@ export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFin
                         <VetCard
                             vet={vet}
                             analyticsLocation="CityVets_Page"
-                            localDirectory={localDirectory}
+                            localDirectory
                             headingLevel={3}
                             linkDistrict={Boolean(
                                 vet.district && indexableDistricts.has(slugify(vet.district)),

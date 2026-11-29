@@ -72,7 +72,7 @@ export const VetCard: React.FC<VetCardProps> = ({
     localDirectory = false,
 }) => {
     const directoryRow = directoryLayout || localDirectory;
-    const onlineOnly = localDirectory && vet.verification.english_signals.some(signal => /^digital-only service\b/i.test(signal.trim()));
+    const onlineOnly = localDirectory && vet.verification.english_signals?.some(signal => /^digital-only service\b/i.test(signal.trim()));
     const Contributions = directoryRow ? 'details' : 'div';
     const evidenceType = directoryEvidence(vet);
     const evidenceSource = vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url));
@@ -162,7 +162,9 @@ export const VetCard: React.FC<VetCardProps> = ({
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
                     {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
                 </p>
-                {localDirectory && evidenceSignal && !/^verified english support$/i.test(evidenceSignal) && <p className="local-evidence-signal">{evidenceSignal}</p>}
+                {localDirectory && (evidenceType === 'unspecified'
+                    ? <p className="local-evidence-signal">English availability: confirm when booking</p>
+                    : evidenceSignal && !/^verified english support$/i.test(evidenceSignal) && <p className="local-evidence-signal">{evidenceSignal}</p>)}
                 <p>{vet.verification.last_scanned ? <>Record scan · <time dateTime={vet.verification.last_scanned}>{vet.verification.last_scanned}</time></> : 'Date unknown'}</p>
             </div> : (
             <div role="group" aria-label="English-language evidence" className="mb-2 flow-root">

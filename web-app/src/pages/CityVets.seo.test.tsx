@@ -70,8 +70,8 @@ describe('CityVets search and trust contract', () => {
     it('distinguishes official website evidence on the Leipzig page', () => {
         renderCity('/vets/leipzig');
 
-        expect(screen.getAllByText('Official Website')).toHaveLength(4);
-        expect(screen.getAllByText('Official Website Confirmed')).toHaveLength(4);
+        expect(screen.getAllByText('Practice website')).toHaveLength(4);
+        expect(screen.getAllByRole('link', { name: 'View source' }).some(link => link.getAttribute('href') === 'https://tierarztpraxis-leutzsch.de/pages/team.php')).toBe(true);
         expect(screen.getByText(/4 are confirmed by their official websites/i)).toBeTruthy();
         expect(screen.getByRole('region', {
             name: 'How we verify Leipzig listings',
@@ -92,10 +92,10 @@ describe('CityVets search and trust contract', () => {
         expect(local.textContent).toMatch(/not a ranking/i);
         expect(within(local).getByRole('link', { name: `Emergency vet help in ${city}` }).getAttribute('href'))
             .toBe(`/guides/emergency-vets-${slug}`);
-        expect(screen.getByRole('link', { name: `Jump to ${city} practices` }).getAttribute('href'))
-            .toBe(`/vets/${slug}#city-practices`);
+        expect(screen.getByRole('link', { name: 'Booking advice' }).getAttribute('href'))
+            .toBe('#local-booking-notes');
         expect(document.getElementById('city-practices')).toBeTruthy();
-        expect(local.compareDocumentPosition(document.getElementById('city-practices') as HTMLElement) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(local.compareDocumentPosition(document.getElementById('city-practices') as HTMLElement) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     });
 
     it('separates Cologne booking evidence from the changing emergency rota', () => {
@@ -112,9 +112,9 @@ describe('CityVets search and trust contract', () => {
         expect(local.textContent).toMatch(/call the duty practice before travelling/i);
         expect(local.textContent).toMatch(/not a 24-hour service/i);
         expect(local.textContent).toMatch(/English support on an emergency shift is not guaranteed/);
-        expect(screen.getAllByText('Official Website Confirmed')).toHaveLength(1);
+        expect(screen.getAllByText('Practice website')).toHaveLength(1);
         expect(screen.getAllByRole('article').filter(card =>
-            within(card).queryAllByText('Community Confirmed').length > 0,
+            within(card).queryAllByText('Community evidence').length > 0,
         )).toHaveLength(5);
     });
 
@@ -161,8 +161,8 @@ describe('CityVets search and trust contract', () => {
     it('keeps Wiesbaden government evidence visibly distinct', async () => {
         renderCity('/vets/wiesbaden');
 
-        expect(screen.getByText('Government Listed')).toBeTruthy();
-        expect(screen.getByText('Government Source Confirmed')).toBeTruthy();
+        const source = within(screen.getByRole('region', { name: 'Wiesbaden vet results' })).getByText('Government source').closest('[role=group]') as HTMLElement;
+        expect(within(source).getByRole('link', { name: 'View source' })).toBeTruthy();
 
         await waitFor(() => {
             const faqSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -190,9 +190,10 @@ describe('CityVets search and trust contract', () => {
 
         expect(screen.getByRole('heading', {
             level: 2,
-            name: '35 Practices Listed in Hamburg',
+            name: 'Find a practice',
         })).toBeTruthy();
-        expect(screen.getAllByText('Community Listed')).toHaveLength(2);
+        expect(screen.getByText('35 practices shown')).toBeTruthy();
+        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(2);
         expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(2);
 
         await waitFor(() => {
