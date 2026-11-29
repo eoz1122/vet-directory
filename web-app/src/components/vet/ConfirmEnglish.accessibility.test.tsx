@@ -20,6 +20,20 @@ const vet: Vet = {
 };
 
 describe('ConfirmEnglish accessibility', () => {
+    it('uses a secondary two-column contribution row without shrinking either touch target', () => {
+        render(<ConfirmEnglish vet={vet} />);
+        const group = screen.getByRole('group', { name: 'Contribute to this listing' });
+        const button = screen.getByRole('button', { name: 'I visited Test Veterinary Clinic and English was available' });
+        const owner = screen.getByRole('link', { name: 'Practice representative? Confirm directly' });
+        expect(group.className).toContain('grid-cols-[minmax(0,1fr)_auto]');
+        expect(button.className).toContain('min-h-11');
+        expect(button.className).not.toContain('border-primary/10');
+        expect(owner.className).toContain('min-h-11');
+        expect(owner.className).toContain('@sm/card:max-w-none');
+        expect(owner.textContent).toBe('Practice representative? Confirm directly');
+        expect(owner.getAttribute('href')).toContain('vetId=test-vet');
+        expect(fetch).not.toHaveBeenCalled();
+    });
     it('does not confirm English availability for a message-only 200 response', async () => {
         vi.mocked(fetch).mockResolvedValue(new Response('{"message":"upstream unavailable"}'));
         render(<ConfirmEnglish vet={vet} />);

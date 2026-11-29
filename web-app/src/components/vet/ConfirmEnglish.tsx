@@ -41,65 +41,56 @@ export function ConfirmEnglish({ vet }: { vet: Vet }) {
         }
     };
 
-    if (state === 'done') {
-        return (
-            <div className="mt-2 xl:mt-1 space-y-2">
+    return (
+        <div role="group" aria-label="Contribute to this listing" className="relative mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2">
+            {state === 'done' ? (
                 <div
                     ref={successRef}
                     role="status"
                     aria-live="polite"
                     tabIndex={-1}
-                    className="min-h-11 text-[11px] font-bold text-green-700 flex items-center justify-center gap-1.5 bg-green-50 border border-green-200 rounded-lg px-3 py-2"
+                    className="min-h-11 text-[11px] font-semibold text-green-700 flex items-center gap-1.5 rounded-lg px-1 py-2"
                 >
                     <span>✓</span> Thanks! We'll review your confirmation.
                 </div>
-                <a
-                    href={practiceConfirmationHref}
-                    onClick={(event) => event.stopPropagation()}
-                    className="block text-center text-[11px] font-semibold text-primary/70 hover:text-accent hover:underline"
-                >
-                    Practice representative? Confirm directly
-                </a>
-            </div>
-        );
-    }
-
-    return (
-        <div className="mt-2 xl:mt-1 space-y-2">
-            <label aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                Company
-                <input ref={honeypotRef} name="company" tabIndex={-1} autoComplete="off" />
-            </label>
-            <button
-                type="button"
-                onClick={confirm}
-                aria-label={state === 'error'
-                    ? `Patient confirmation failed for ${vet.practice_name}. Try again`
-                    : state === 'sending'
-                        ? `Submitting a patient confirmation for ${vet.practice_name}`
-                        : `I visited ${vet.practice_name} and English was available`}
-                aria-disabled={state === 'sending'}
-                aria-busy={state === 'sending'}
-                className="min-h-11 w-full text-[11px] font-bold text-primary/80 border border-primary/10 rounded-lg px-3 py-2 flex items-center justify-center gap-1.5 transition-colors hover:text-green-700 hover:border-green-300 hover:bg-green-50 aria-disabled:opacity-50"
-            >
-                {state === 'sending'
-                    ? 'Sending...'
-                    : state === 'error'
-                        ? 'Patient confirmation failed. Try again.'
-                        : '🐾 I visited and English was available'}
-            </button>
-            {state === 'error' && (
-                <p role="alert" className="text-xs leading-relaxed text-red-700 px-1">
-                    {errorMessage}
-                </p>
+            ) : (
+                <>
+                    <label aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                        Company
+                        <input ref={honeypotRef} name="company" tabIndex={-1} autoComplete="off" />
+                    </label>
+                    <button
+                        type="button"
+                        onClick={confirm}
+                        aria-label={state === 'error'
+                            ? `Patient confirmation failed for ${vet.practice_name}. Try again`
+                            : state === 'sending'
+                                ? `Submitting a patient confirmation for ${vet.practice_name}`
+                                : `I visited ${vet.practice_name} and English was available`}
+                        aria-disabled={state === 'sending'}
+                        aria-busy={state === 'sending'}
+                        className="min-h-11 min-w-0 w-full text-[11px] font-medium text-primary/80 border border-transparent rounded-lg px-1 py-2 flex items-center justify-start gap-1.5 transition-colors hover:text-primary hover:bg-primary/5 aria-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                        {state === 'sending'
+                            ? 'Sending...'
+                            : state === 'error'
+                                ? 'Patient confirmation failed. Try again.'
+                                : 'I visited and English was available'}
+                    </button>
+                </>
             )}
             <a
                 href={practiceConfirmationHref}
                 onClick={(event) => event.stopPropagation()}
-                className="block text-center text-[11px] font-semibold text-primary/60 hover:text-accent hover:underline"
+                className="min-h-11 max-w-[8rem] @sm/card:max-w-none px-1 inline-flex items-center justify-center text-center text-[11px] leading-snug font-medium text-primary/80 hover:text-primary hover:underline rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
                 Practice representative? Confirm directly
             </a>
+            {state === 'error' && (
+                <p role="alert" className="col-span-2 text-xs leading-relaxed text-red-700 px-1">
+                    {errorMessage}
+                </p>
+            )}
         </div>
     );
 }

@@ -96,13 +96,13 @@ export function VerificationBadge({ vet }: VerificationBadgeProps) {
                 onBlur={() => {
                     setInteraction((state) => ({ ...state, focused: false, pinned: false, dismissed: state.hovered && state.dismissed }));
                 }}
-                className={`min-h-11 max-w-[8.5rem] px-2.5 py-1 text-center text-[9px] leading-tight font-black uppercase tracking-tight rounded-xl border flex items-center justify-center gap-1.5 shadow-sm cursor-help ${
+                className={`min-h-11 max-w-[8.5rem] px-2 py-1 text-center text-[11px] leading-tight font-semibold rounded-lg border flex items-center justify-center gap-1.5 cursor-help focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     presentation.verified
-                        ? 'bg-accent/20 text-primary border-accent/20'
-                        : 'bg-primary/5 text-primary/70 border-primary/10'
+                        ? 'bg-primary/5 text-primary border-primary/10'
+                        : 'bg-white text-primary/80 border-primary/15'
                 }`}
             >
-                <span className={`w-1.5 h-1.5 shrink-0 rounded-full ${presentation.verified ? 'bg-accent' : 'bg-primary/30'}`} />
+                <span className={`w-1.5 h-1.5 shrink-0 rounded-full ${presentation.verified ? 'bg-primary' : 'bg-primary/30'}`} />
                 <span>{presentation.badge}</span>
             </button>
             {typeof document !== 'undefined' && createPortal(<div
