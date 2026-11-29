@@ -1,9 +1,46 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T17:48:09+01:00.
+Last status update: 2026-11-29T18:02:13+01:00.
 
-## Current live release - 2026-11-29T17:19:59+01:00
+## Current live release - 2026-11-29T18:02:13+01:00
+
+Ali approved the A3 local preview and authorized deployment with all delivery
+holds unchanged. Exact `0881ad5894d3632fddd6c84da639a2b1e388bef7` is VPS source,
+origin/main and successful deployment marker. Static `release-e3gyvqkc` has public
+identity `b60d720b9fc54e85a81f175edc235638`. Rollback is A1/A2 source `9461ffd`
+and retained `release-7cb2ap4a`, public identity `b49a12afc6bc4a2bb08634a71bbaf7da`.
+The verified root-only online SQLite backup and rollout receipts are under
+`/var/backups/esv/a3-release-0881ad5-20261129`; directory0700/files0600. Preserve
+all newer submissions and notification controls on any UI rollback.
+
+The VPS pipeline passed898 frontend tests/134 files, lint, TypeScript/Vite,
+316 prerenders,153 sitemap URLs,176 API tests and81 deployment/maintenance tests.
+No implementation bytes changed after Ali's approval; reuse the bounded A3
+review/self-review evidence recorded below. Deployment used site-only Node22.23.4,
+concurrency2 and explicit `ESV_SUBMIT_INDEXNOW=0`; the script confirmed it skipped
+submission. API/catalog/policy/deployment code remains unchanged from A1/A2.
+
+Live checks verify matching source/remote/marker/public identity, homepage/API/
+sitemap/city200, private/source/log/SQLite HEAD404, native Nginx syntax, isolated
+public root and private0600 storage. Browser smoke checks cover30 homepage cards
+across1440/390/360px and26 city-grid cards across768/390px: new hierarchy present,
+2026 metadata retained, no horizontal overflow, long official evidence preserved,
+source tooltip/Escape/Tab-to-call correct and measured principal city actions at
+least44px. Desktop Maps is healthy; the compact List view intentionally does not
+boot a map. Temporary viewport overrides cleared; requested live tab retained.
+No real forms, confirmation submissions, external contacts or affiliate clicks.
+
+Restarted API master and workers all retain public budget0 and confirmationsfalse.
+Mandatory non-optional policy file order and root0600 ownership remain intact.
+Canonical SQLite integrity is good; status counts are empty and email attempts0.
+Retry timer remains disabled/inactive and retry service inactive. Normal deploy
+polling was restored only after exact identity checks. Email delivery remains a
+separate approval gate; no elapsed-time activation or indexing request. A3 is now
+deployed; L1-L4 retain their separate/partial statuses. Keep this documentation
+follow-up local, not pushed into an unnecessary second automatic deployment.
+
+## Earlier A1/A2 live release - 2026-11-29T17:19:59+01:00
 
 Ali approved the local A1/A2 preview and authorized deployment while keeping
 public notification emails held, confirmation emails disabled and IndexNow off.
@@ -457,7 +494,7 @@ These were present in the detailed source audits. A IDs are assigned here for tr
 |---|---|---|---|---|
 | A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Deployed and live-verified; all confirmed cards last checked2026 | Yes |
 | A2 | Recommendation form offers only four named cities | Medium / P2 | Deployed and live-verified | Yes |
-| A3 | Card decision signals compete with contribution metadata | Medium / P2 | Fixed and tested locally; awaiting preview approval | No |
+| A3 | Card decision signals compete with contribution metadata | Medium / P2 | Deployed and live-verified | Yes |
 
 ### A1: Unknown or invalid evidence dates display an invented 2025
 
@@ -533,6 +570,9 @@ valid. Local rollback baseline is `c3500ed`, without losing A2; production remai
 `fcff71f` with the email/IndexNow holds unchanged.
 
 ### A3: Card decision signals compete with contribution metadata
+
+Status: Deployed with Ali's approval at0881ad5; see the18:02 live rollout entry.
+The local-only handoff below is retained as historical test evidence.
 
 Files: [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>); [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>).
 
