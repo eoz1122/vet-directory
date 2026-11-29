@@ -6,12 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GUIDE_CATALOG } from '../content/guideCatalog';
 import Blog from './Blog';
 
-vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
 
 const renderBlog = () => render(
     <HelmetProvider>
-        <MemoryRouter>
+        <MemoryRouter initialEntries={['/blog']}>
             <Blog />
         </MemoryRouter>
     </HelmetProvider>,
@@ -24,6 +23,19 @@ const guideUrlsIn = (container: ParentNode) => Array.from(
 describe('Blog guide discovery', () => {
     beforeEach(() => {
         document.title = '';
+    });
+
+    it('uses the shared Guides navigation and puts the topic index before the catalogue', () => {
+        renderBlog();
+        const mast = screen.getByRole('navigation', { name: 'Main navigation' });
+        const guides = within(mast).getByRole('link', { name: 'Guides' });
+        expect(guides.getAttribute('href')).toBe('/blog');
+        expect(guides.getAttribute('aria-current')).toBe('page');
+        const topics = screen.getByRole('navigation', { name: 'Guide topics' });
+        const featured = screen.getByRole('region', { name: 'Start here' });
+        expect(topics.compareDocumentPosition(featured) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        const costs = document.querySelector('[data-guide-url="/blog/vet-costs-germany"]');
+        expect(costs?.closest('section')?.id).toBe('moving-paperwork');
     });
 
     it('preserves the current search metadata while adding task navigation', async () => {

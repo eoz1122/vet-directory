@@ -2856,3 +2856,7 @@ Ali authorized switching the read-only preview at `http://127.0.0.1:4173/` once 
 ## 2026-11-29T19:45:45+01:00 Guides in the redesigned header
 
 Ali chose the full guides index at `/blog` for the local header. The veterinary cost guide stays in that collection at `/blog/vet-costs-germany`.
+
+## 2026-11-29T19:55:51+01:00 Full Guides index in the local design
+
+Use the shared masthead and editorial typography at `/blog`. Put the topic index beside the catalogue on desktop and above it on compact screens. Keep all article URLs, topic anchors, featured selections, sponsorship disclosure and search metadata. The photo uses the existing responsive WebP assets.
