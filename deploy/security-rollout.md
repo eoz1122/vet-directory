@@ -104,12 +104,19 @@ The following is an operator plan, not a script to run automatically.
    a dirty working directory or substitute a newer branch tip without review.
 2. After final rollout approval, stop esv-deploy.timer and confirm no deployment
    is in flight before pushing/fetching that commit. Do not stop an active deploy
-   mid-publication. Retain the current a1f9323 source, public release-h13yl4en,
+   mid-publication. Before staging anything, if the retry timer is loaded, run
+   `systemctl stop vet-notifications.timer`; if its service is active, drain its
+   current bounded batch and verify vet-notifications.service is inactive.
+   Do not kill it mid-SMTP or proceed while it remains active. A not-found unit
+   is acceptable on this first rollout, but an unknown/failed state requires
+   investigation. Recheck both remain inactive before the old API is stopped
+   and before T0 is recorded. Retain the current a1f9323 source, public release-h13yl4en,
    success marker, environment, private data and installed Nginx snippet/config.
    Recheck/refresh the verified private backup if any live data changed.
    Prepare root-owned0700 `/var/backups/esv/release-staging-20261129` from the
-   pinned commit's three assets: api/nginx_vet_api.conf,
-   deploy/esv-notification-hold.conf and deploy/esv-notification-hold.env. Verify
+   pinned commit's five assets: api/nginx_vet_api.conf, the two
+   deploy/esv-notification-hold files and the two deploy/esv-confirmation-disabled
+   files. Verify
    their pinned checksums before installation. This staging step must not change
    the running API checkout, its environment or its dependencies.
 3. Install the new reviewed API snippet as root-owned0644, using its pinned
@@ -119,7 +126,7 @@ The following is an operator plan, not a script to run automatically.
 
 ### Hold delivery without rejecting saved forms
 
-Use the two non-secret committed assets, never edit or display SMTP credentials.
+Use the four non-secret committed policy assets, never edit or display SMTP credentials.
 Install the environment file root-owned0600 and the drop-ins root-owned0644.
 First assert these three exact destinations do not already exist (including
 symlinks); if they exist, stop and reconcile rather than overwrite an unknown
@@ -130,15 +137,23 @@ by the application account. The paths below are the complete install targets:
 set -eu
 umask 077
 test ! -e /etc/esv/notification-hold.env && test ! -L /etc/esv/notification-hold.env
+test ! -e /etc/esv/confirmation-disabled.env && test ! -L /etc/esv/confirmation-disabled.env
 test ! -e /etc/systemd/system/vet-api.service.d/99-esv-notification-hold.conf
 test ! -L /etc/systemd/system/vet-api.service.d/99-esv-notification-hold.conf
 test ! -e /etc/systemd/system/vet-notifications.service.d/99-esv-notification-hold.conf
 test ! -L /etc/systemd/system/vet-notifications.service.d/99-esv-notification-hold.conf
+test ! -e /etc/systemd/system/vet-api.service.d/zz-esv-confirmation-disabled.conf
+test ! -L /etc/systemd/system/vet-api.service.d/zz-esv-confirmation-disabled.conf
+test ! -e /etc/systemd/system/vet-notifications.service.d/zz-esv-confirmation-disabled.conf
+test ! -L /etc/systemd/system/vet-notifications.service.d/zz-esv-confirmation-disabled.conf
 # Create missing parent directories without altering existing directory modes.
 mkdir -p /etc/esv /etc/systemd/system/vet-api.service.d /etc/systemd/system/vet-notifications.service.d
 install -o root -g root -m 0600 /var/backups/esv/release-staging-20261129/esv-notification-hold.env /etc/esv/notification-hold.env
 install -o root -g root -m 0644 /var/backups/esv/release-staging-20261129/esv-notification-hold.conf /etc/systemd/system/vet-api.service.d/99-esv-notification-hold.conf
 install -o root -g root -m 0644 /var/backups/esv/release-staging-20261129/esv-notification-hold.conf /etc/systemd/system/vet-notifications.service.d/99-esv-notification-hold.conf
+install -o root -g root -m 0600 /var/backups/esv/release-staging-20261129/esv-confirmation-disabled.env /etc/esv/confirmation-disabled.env
+install -o root -g root -m 0644 /var/backups/esv/release-staging-20261129/esv-confirmation-disabled.conf /etc/systemd/system/vet-api.service.d/zz-esv-confirmation-disabled.conf
+install -o root -g root -m 0644 /var/backups/esv/release-staging-20261129/esv-confirmation-disabled.conf /etc/systemd/system/vet-notifications.service.d/zz-esv-confirmation-disabled.conf
 systemctl daemon-reload
 ```
 
@@ -146,13 +161,14 @@ Execute guarded commands only in a fail-fast operator shell, after pinned source
 and destination checks. Verify installed checksums and loaded drop-in ordering.
 The later EnvironmentFile sets MAX_PUBLIC_EMAILS_PER_HOUR=0 and
 CONFIRMATION_EMAILS_ENABLED=false without clearing the original API .env.
-EnvironmentFile assignments override Environment assignments, and later files
+The last required confirmation-disabled file is persistent and remains installed
+after the temporary public hold is removed. EnvironmentFile assignments override Environment assignments, and later files
 override earlier ones, per [systemd.exec](https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html).
 Stop if any later override changes either hold value. A missing hold file must
 fail service startup; do not prefix its path with the optional-file '-' marker.
 
 Stop/drain the old API before changing its checkout/dependencies. Record the UTC
-time T0 only after all old workers have exited, so no old SMTP attempt can outlive
+time T0 only after all old API and retry workers have exited, so no old SMTP attempt can outlive
 the start of the quiet window. Keep retry workers stopped. Stage all reviewed
 API modules together, then invoke the reviewed deployment path as englishspeaking
 with site-only Node22.23.4 and ESV_SUBMIT_INDEXNOW=0. Do not run the old VPS copy
@@ -181,8 +197,47 @@ Do not remove the hold or enable retries merely because an hour has passed.
 Require current UTC >= T0+3600, healthy storage, preserved budgets, an explicitly
 approved synthetic recipient/delivery check, and separate mail-activation approval.
 Then remove only the two exact hold drop-ins installed above, reload systemd and
-restart the API coherently. Keep confirmation emails disabled in the original
-environment and preserve all deferred timestamps, attempts and suppression states.
+check the resolved policy before restarting the API coherently. Do not remove the persistent confirmation-disabled policy
+files/drop-ins. Keep confirmation emails disabled in the original environment too,
+and preserve all deferred timestamps, attempts and suppression states.
+The post-resume effective confirmation policy is false only when the required
+persistent file is last and no final UnsetEnvironment removes its assignment.
+Run this fail-closed metadata/non-secret-policy guard after daemon-reload and
+before restart or retry activation; repeat it after restart. It rejects extra
+later environment files rather than guessing which policy wins:
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import re
+import stat
+import subprocess
+policy = Path('/etc/esv/confirmation-disabled.env')
+assert not policy.is_symlink()
+info = policy.stat()
+assert info.st_uid == 0 and stat.S_IMODE(info.st_mode) == 0o600
+lines = [line for line in policy.read_text().splitlines()
+         if line.strip() and not line.lstrip().startswith('#')]
+assert lines == ['CONFIRMATION_EMAILS_ENABLED=false']
+expected = [
+    ('/home/englishspeaking/englishspeakinggermany.online/api/.env', 'no'),
+    ('/etc/esv/confirmation-disabled.env', 'no'),
+]
+for unit in ['vet-api.service', 'vet-notifications.service']:
+    def property_value(name):
+        return subprocess.check_output(
+            ['systemctl', 'show', unit, '--property=' + name, '--value'],
+            text=True).strip()
+    assert property_value('LoadState') == 'loaded'
+    files = re.findall(r'(\S+) \(ignore_errors=(yes|no)\)', property_value('EnvironmentFiles'))
+    assert files == expected
+    assert not property_value('UnsetEnvironment')
+    print(unit + ': required persistent confirmation-disable policy verified')
+PY
+```
+
+If this guard fails, retain/restore the public hold and keep retry workers stopped;
+do not restart onto an unverified configuration or enable notification delivery.
 Do not clear the queue or force every next_attempt_at to zero. Only after both
 units no longer reference it may the exact temporary hold environment file be
 removed. Recheck effective policy before enabling the retry timer. Pending rows
