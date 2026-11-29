@@ -1,7 +1,54 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T16:13:16+01:00.
+Last status update: 2026-11-29T16:39:09+01:00.
+
+## Current live release - 2026-11-29T16:39:09+01:00
+
+Ali authorized and completed two sequential releases: reviewed audit candidate
+`4665fd3532b6d1f6c85e04e029c02ac00e884e9d`, then the other chat's approved
+affiliate/content work incorporated at `fcff71fc3d0d5bdf5bc27d79e35d6634881e92e3`.
+The latter is now the VPS source, origin/main and successful deployment marker.
+Public release `release-67bvnws_` has UUID `1e64504eefda4907a1586d8fa5a9da2d`.
+The immediate static rollback is `release-yl7aromd`, UUID
+`92c757ee43bf4c688d7299590b02c025`, with source `4665fd3`.
+
+Both VPS pipelines completed frontend tests/lint, TypeScript/Vite, 316 prerenders,
+153 sitemap URLs and 257 backend/deployment/maintenance tests. The final frontend
+suite passed 868 tests in 132 files. The focused independent custom review of
+exact follow-up head `fcff71f` returned CLEAN; API/deployment/policy bytes are
+identical to the already-reviewed first candidate.
+
+Live checks verified matching source/public identity, homepage/API HTTP200,
+private/source/JSONL/SQLite paths404, native Nginx syntax and reviewed API snippet,
+private SQLite and confirmation log0600, count-only storage inspection and zero
+notification attempts. Browser checks covered desktop map rendering, compact
+900px List/Map switching, 390px layout without horizontal overflow, city URL
+filtering, footer scrolling without the former blank tail, mobile guide rendering,
+affiliate destinations/attributes without clicking them, and analytics denial
+without breaking the map or affiliate links. No real form or email was sent.
+
+The audited H/M implementation is deployed, not universally certified closed.
+Historical checkpoint narratives and unchecked preparation lists below describe
+their state at recording time; this section supersedes their blanket
+not-deployed statements. Healthy live Places/GPS and every SDK/assistive-tech
+interaction have not been certified by this bounded rollout check.
+
+Notification delivery remains an explicit open gate: public budget0 and
+confirmationfalse are enforced through mandatory, ordered root-only policy files
+on both API/retry units. The retry timer is installed but disabled/inactive.
+Do not remove the public hold or send mail without Ali's separate delivery
+approval. The one-hour minimum began after old writers drained at
+`2026-11-29T15:19:53.003766+00:00`; elapsed time alone is not approval. IndexNow
+was explicitly0 and skipped in both deployments. The normal deployment watcher
+was restored only after final source/marker/main agreement and live checks.
+
+The verified private backup and fresh drained-writer snapshot remain root-only
+on the VPS. This is not off-host disaster recovery. Preserve all new SQLite/JSONL
+data, budgets, policies, repaired log ownership and public-root isolation on any
+rollback. Do not replay historical submissions. L/A items and unproven integration
+or delivery checks remain open; this rollout does not establish AdSense approval,
+traffic growth, mail delivery or a whole-site security/WCAG certification.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -41,7 +88,7 @@ Ali authorized M15 with synthetic records only and no deployment. Runtime `c9a6d
 - **Partial:** some subproblems were fixed in another batch; remaining acceptance checks must still be completed.
 - **Fixed locally:** implemented and regression-tested locally. This does not mean deployed.
 - **Previewed:** browser-checked only for the stated scope; mocks do not establish successful live third-party integration.
-- **Deployed:** requires explicit deployment approval and recorded live verification. Every issue remediation in this document is currently **not deployed**.
+- **Deployed:** requires explicit deployment approval and recorded live verification. H/M runtime fixes shipped in the releases above; operational activation and broader integration limits remain separate.
 - **Investigation:** an observation with incomplete root-cause/closure evidence, not an invented confirmed defect.
 
 Original severities are retained: no Critical/P0 issue was confirmed in these four audits; H items were High/P1, M items Medium/P2, and L items lower-priority polish. This is not a security certification or a claim that production has no critical vulnerabilities. Some individual source audits ranked map/error subproblems higher than the consolidated table; any reprioritization must be recorded explicitly.
@@ -50,15 +97,15 @@ Original severities are retained: no Critical/P0 issue was confirmed in these fo
 
 | ID | Original finding | Implementation status | Automated tests | Local preview | Deployed |
 |---|---|---|---|---|---|
-| H1 | Practice-owner structured fields missing from notifications | Fixed locally | Yes | Not end-to-end | No |
-| H2 | Newsletter can acknowledge an unsaved subscriber | Fixed locally | Yes | Not end-to-end | No |
-| H3 | Transient email failure can permanently lose notification | Fixed locally; operational gate open | Yes | N/A: worker | No |
-| H4 | URL filters lock controls or leak district state between cities | Fixed locally | Yes | Yes | No |
-| H5 | Typed location does not reliably apply without a Places selection | Fixed locally; live SDK validation limited | Yes | Native fallback: yes; live Places: limited | No |
-| H6 | Zero-result reset leaves restrictive filters active | Fixed locally | Yes | Yes | No |
-| H7 | Useful prerendered HTML flashes into loading UI | Fixed locally | Yes | Yes, production build | No |
-| H8 | Nested scrolling, tall header and dock obscure small-screen controls | Fixed locally; approved desktop-flow refinement | Yes | Yes, 360-1920px | No |
-| H9 | Selected controls and small text fail surface contrast | Fixed locally in the audited shared controls | Yes | Yes | No |
+| H1 | Practice-owner structured fields missing from notifications | Implemented; mail delivery held | Yes | Not end-to-end | Yes, runtime |
+| H2 | Newsletter can acknowledge an unsaved subscriber | Implemented; live synthetic submission not performed | Yes | Not end-to-end | Yes, runtime |
+| H3 | Transient email failure can permanently lose notification | Implemented; delivery activation gate open | Yes | N/A: worker | Yes, runtime |
+| H4 | URL filters lock controls or leak district state between cities | Implemented | Yes | Yes | Yes |
+| H5 | Typed location does not reliably apply without a Places selection | Implemented; live SDK validation limited | Yes | Native fallback: yes; live Places: limited | Yes, runtime |
+| H6 | Zero-result reset leaves restrictive filters active | Implemented | Yes | Yes | Yes |
+| H7 | Useful prerendered HTML flashes into loading UI | Implemented | Yes | Yes, production build | Yes |
+| H8 | Nested scrolling, tall header and dock obscure small-screen controls | Implemented; approved desktop-flow refinement | Yes | Yes, 360-1920px | Yes |
+| H9 | Selected controls and small text fail surface contrast | Implemented in the audited shared controls | Yes | Yes | Yes |
 
 ### H1: Practice-owner structured fields missing from notifications
 
@@ -129,21 +176,21 @@ All remaining fixes require regression tests before production code, browser che
 
 | ID | Original finding | Current status | Deployed |
 |---|---|---|---|
-| M1 | Map, search and paginated list selection disagree | Fixed locally; live map validation pending | No |
-| M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Fixed locally; live InfoWindow validation pending | No |
-| M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Fixed locally; edge rollout validation pending | No |
-| M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Fixed locally; previewed | No |
-| M5 | Copied correction links lose listing identity | Fixed locally; previewed | No |
-| M6 | Forms use inconsistent local API origins | Fixed locally; previewed | No |
-| M7 | Filter selected state and panel/input relationships are incomplete | Fixed locally; previewed | No |
-| M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Fixed locally; previewed | No |
-| M9 | More Cities dismissal can strand keyboard focus | Fixed locally; previewed | No |
-| M10 | Contents links hide headings behind the header and omit URL hashes | Fixed locally; previewed | No |
-| M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Fixed locally; previewed; live SDK gate open | No |
-| M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Fixed locally; previewed; live SDK gate open | No |
-| M13 | Dense/co-located markers overlap | Implemented locally; component preview; live SDK gate open | No |
-| M14 | Large images and unmeasured font swaps increase loading/CLS risk | Fixed locally; measured and previewed | No |
-| M15 | JSONL deduplication scans grow while locks are held | Fixed/tested/reviewed locally | No |
+| M1 | Map, search and paginated list selection disagree | Implemented; broader live map interactions remain bounded | Yes, runtime |
+| M2 | Map trust labels overgeneralize evidence; emergency signal is conditional | Implemented; exhaustive live InfoWindow validation not claimed | Yes, runtime |
+| M3 | HTML/non-JSON errors become parser errors; confirmation hides server feedback | Implemented; reviewed edge snippet installed and validated | Yes |
+| M4 | Frontend/server constraints diverge; successful old requests can clear newer edits | Implemented; previewed | Yes |
+| M5 | Copied correction links lose listing identity | Implemented; previewed | Yes |
+| M6 | Forms use inconsistent local API origins | Implemented; previewed | Yes |
+| M7 | Filter selected state and panel/input relationships are incomplete | Implemented; previewed | Yes |
+| M8 | Tooltip hover/focus CSS can defeat Escape dismissal | Implemented; previewed | Yes |
+| M9 | More Cities dismissal can strand keyboard focus | Implemented; previewed | Yes |
+| M10 | Contents links hide headings behind the header and omit URL hashes | Implemented; previewed | Yes |
+| M11 | Maps loads while hidden; prerendered search can retain SDK-specific markup | Implemented; healthy live map smoke passed | Yes |
+| M12 | Autocomplete failure recovery and narrow-layout messages are incomplete | Implemented; live Places/GPS gate remains | Yes, runtime |
+| M13 | Dense/co-located markers overlap | Implemented; component preview; exhaustive live overlap checks not claimed | Yes, runtime |
+| M14 | Large images and unmeasured font swaps increase loading/CLS risk | Implemented; measured and previewed | Yes |
+| M15 | JSONL deduplication scans grow while locks are held | Implemented/tested/reviewed; live indexed writes not exercised | Yes, runtime |
 
 ### M1: Map, search and paginated list selection disagree
 
