@@ -1330,7 +1330,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-09-10');
+        expect(schema.dateModified).toBe('2026-11-29');
     });
 
     it('keeps the pet-insurance discovery card aligned with the comparison guide', () => {

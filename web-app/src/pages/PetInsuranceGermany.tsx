@@ -18,7 +18,7 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2025-01-01',
-    '2026-09-10',
+    '2026-11-29',
 );
 
 const BREADCRUMB_SCHEMA = {

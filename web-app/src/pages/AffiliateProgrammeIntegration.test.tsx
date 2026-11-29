@@ -106,7 +106,7 @@ describe('newly approved Awin programmes', () => {
         expect(trackAffiliateClick).toHaveBeenCalledWith('Figo', 'PetInsurance_CommercialLinks');
         expect(trackAffiliateClick).toHaveBeenCalledWith('AGILA', 'PetInsurance_CommercialLinks');
         expect(screen.getByText(/affiliate links updated 29 November 2026/i)).toBeTruthy();
-        expect(getArticleSchema().dateModified).toBe('2026-09-10');
+        expect(getArticleSchema().dateModified).toBe('2026-11-29');
     });
 
     it('adds one disclosed AGILA option after the liability comparison checklist', () => {
