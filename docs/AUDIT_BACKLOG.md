@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T15:55:01+01:00.
+Last status update: 2026-11-29T16:13:16+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -546,13 +546,13 @@ These R labels track release work only; they do not renumber the original audit:
 | Gate | Current evidence | Remaining action |
 |---|---|---|
 | R1 Catalog inclusion | Approved, reviewed and included in final 8f477d7 build; exact blob retained | Complete locally; no trust promotion |
-| R2 Blank scroll and compact map access | Final 863-test build and browser/keyboard/geometry checks pass; review P2 corrected and self-verified | Ali's preview approval; live defect remains until authorized rollout |
+| R2 Blank scroll and compact map access | Approved preview retained unchanged; 863-test build and browser/keyboard/geometry checks pass; review P2 corrected and self-verified | Verify live after the controlled rollout; production defect remains until then |
 | R3 Healthy Maps/Places integration | Exact 127.0.0.1:4173 origin authorized on 29 November; real tiles, Places neighborhood selection, cluster picker, info windows and List/Map state retention verified | Scoped local integration gate passed; no GPS/physical-device or production rollout claim; localhost remains unauthorized |
 | R4 Installed edge configuration | Actual VPS Nginx syntax/public-root validation pass; site config and root-owned helper match reviewed files; installed API snippet matches old a1f9323, not candidate | Install the reviewed candidate API snippet in an approved window, rerun nginx -t and validate before reload; leave other-site warnings out of scope |
-| R5 Storage and notification operations | Private VPS backup and restore-copy verification complete; live confirmation log repaired to app-owned 0600 with unchanged contents and zero-write access proof; 214 local tests and synthetic SQLite recovery pass | Backup must be refreshed/rechecked at rollout if data changes; budget cutover, worker/timer, count-only dry-run and designated synthetic delivery gates remain; confirmation emails stay disabled |
+| R5 Storage and notification operations | Private backup and permission repair verified; queue-only cutover selected; mandatory hold/persistent confirmation policy prepared and reviewed; 257 backend/ops tests pass | Install only during approved rollout; recheck backup, drain old writers, enforce >=1hour public-mail hold, validate storage/counts; keep delivery activation gated |
 | R6 Live release and rollback attribution | VPS HEAD and success marker are a1f9323; current static release ID matches live response; retained release and older rollback inspected; poller enabled every 2 minutes | Baseline identified; preserve it immediately before approved rollout and recheck no concurrent deploy. No actual restore has been exercised |
 | R7 Indexing side effects | Fixed locally at f739395: IndexNow is skipped unless ESV_SUBMIT_INDEXNOW is exactly 1; isolated manual/poller deployment-flow tests and independent review pass | Not deployed; preserve the default or explicitly set ESV_SUBMIT_INDEXNOW=0 for a no-indexing rollout; separate indexing approval is still required to opt in |
-| R8 Deployment authority | Preparation only | Local preview approval and explicit push/deployment approval remain required |
+| R8 Deployment authority | Preview/preparation and release choices approved: queue public mail >=1hour, keep confirmations/IndexNow disabled, exclude new article/affiliate work | Final live-execution confirmation is still required; do not push or mutate production merely from this preparation record |
 
 During the 28 November preparation, no root-owned configuration, DNS, key restriction, billing, consent policy,
 live service, submission, notification or indexing state was changed. The local
@@ -767,6 +767,73 @@ other release gates remain. Roll back only this isolated runtime commit if
 explicitly required, retaining all earlier audit fixes and private data; note
 that reverting it restores unconditional indexing, so it is not suitable for an
 unapproved no-indexing rollout. Prefer a reviewed forward correction if needed.
+
+### 2026-11-29T16:13:16+01:00 - Isolated release candidate and approved cutover design
+
+Ali selected available forms after the API changeover with public notification
+emails queued for at least one hour, and explicitly excluded the new article/
+affiliate work. That work was concurrently committed as0275a35 on the shared
+checkout and continued afterward. It was preserved, not reverted or included.
+Created isolated branch `codex/release-reviewed-fixes-20261129` from8ddbd70 in
+`/Users/aliemreozen/.codex/worktrees/esv-reviewed-release-20261129`. Moved only this
+task's known changes there after byte comparisons, leaving the shared checkout's
+separate work intact. Do not push the shared branch tip as this release.
+
+Final reviewed runtime is `90380898ee1609bab91dcaa1ee03c48e2e1fc6d1`. The excluded
+0275a35 is not its ancestor. Only cutover configuration/tests/runbook changed
+after8ddbd70; the approved web UI, Flask/runtime storage code and opt-in deploy
+script remain byte-identical. Therefore prior863 frontend tests,316 prerenders,
+153 sitemap URLs and real Maps preview evidence apply to the unchanged UI, not
+to the other checkout's newer work. No new frontend build/run is claimed here.
+
+Two mandatory root-owned environment-file policies are prepared, not installed:
+temporary notification-hold sets public attempts0 and confirmationsfalse; a
+persistent last confirmation-disabled policy keeps confirmationsfalse after the
+public hold is removed. Neither file contains credentials. They append to the
+normal EnvironmentFile chain without clearing SMTP settings. Missing mandatory
+files fail startup. Install only the approved assets/checksums from private
+pinned staging, not a mutable/unreviewed checkout. The existing runbook contains
+the target paths, fail-fast install commands and a fail-closed resume guard.
+
+First review of68737f4 identified two P1 runbook gaps: old retry workers could run
+before the hold, and removing the temporary hold relied only on the original
+confirmation setting. Corrections stop/drain/verify retry units before staging
+andT0, retain the persistent false policy, and require exact resolved environment
+file order/root0600/non-optional policy with no UnsetEnvironment before and after
+resume. RED regressions failed before these corrections; new synthetic guard
+cases cover missing/true/optional/incorrectly owned/symlinked/overridden/unset
+policy states. One permitted post-P1 delta review returned CLEAN for9038089 with
+12 focused hold/guard cases. No further duplicate independent review is claimed.
+
+Full isolated-release verification:257 backend/deployment/maintenance cases pass
+in19.04s. Three queue-only tests verify existing behavior: accepted contact and
+newsletter forms persist with no SMTP attempts/budget consumption, and zero
+budget defers work until explicitly resumed. These are initially green
+verification of unchanged code, not new production-code TDD. Hold asset tests
+followed RED missing-assets then GREEN. Tests use synthetic records and mocked
+delivery; no real form, recipient or SMTP call was used.
+
+Additional read-only production checks: source stilla1f9323, legacy budget files
+and canonical SQLite absent, repaired log mode0600, backup .env/log hashes still
+match, poller active and deploy service inactive at observation. The confirmation
+log contains155 JSON objects, no malformed/non-object rows and a complete newline
+tail; no payload/identifier was printed and no evidence was promoted. Recheck all
+of this at actual rollout; it is not a lock against future traffic/other actors.
+
+Final execution sequence for approval: pause auto-deploy and drain old retry/API
+writers; preserve backup/rollback; install reviewed snippet and mail policies;
+deploy the exact isolated candidate non-root with IndexNow0; reopen valid form
+acceptance with public mail queued; verify live release/security/storage/UI. T0
+starts only after all old API/retry workers exit. Do not remove the public hold
+or enable retries until >=T0+3600 plus separate recipient/delivery approval and
+successful policy/storage checks. Keep confirmations disabled permanently unless
+separately authorized. Delivery activation can remain an open gate after code
+deployment; elapsed time alone is not permission to send.
+
+No push, deployment, staging upload, service/timer/Nginx change or email occurred
+in this preparation. Only local code/config/test/docs commits and read-only VPS
+checks. The private on-VPS backup and ownership repair remain as previously
+approved. Do not revert those repairs or private records when rolling back code.
 
 ### Next milestone: prepare one audit release candidate
 
