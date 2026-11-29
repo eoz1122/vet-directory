@@ -23,12 +23,30 @@ export function isPracticeConfirmed(vet: Vet): boolean {
     return vet.verification?.evidence_type === 'practice_confirmed';
 }
 
+export function reviewedCommunityReport(vet: Vet) {
+    const evidence = vet.verification;
+    const report = evidence?.community_report;
+    if (evidence?.evidence_type !== 'community' || evidence.status !== 'Verified' ||
+        vet.community_status !== 'Verified' || !report?.summary?.trim() ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(report.reviewed_on) || !evidence.source_urls?.includes(report.source_url)) {
+        return undefined;
+    }
+    try {
+        const url = new URL(report.source_url);
+        if (url.protocol === 'https:' && !url.username && !url.password) return report;
+    } catch { /* A malformed reference cannot support a public confirmation. */ }
+    return undefined;
+}
+
+export function isCommunityConfirmed(vet: Vet): boolean {
+    return Boolean(reviewedCommunityReport(vet));
+}
+
 export function isVetVerified(vet: Vet): boolean {
     return isOfficialWebsiteConfirmed(vet) ||
         isGovernmentSourceConfirmed(vet) ||
         isPracticeConfirmed(vet) ||
-        vet.community_status === 'Verified' ||
-        vet.verification?.status === 'Verified';
+        isCommunityConfirmed(vet);
 }
 
 export function getVerificationPresentation(vet: Vet): VerificationPresentation {

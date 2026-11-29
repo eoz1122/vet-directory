@@ -119,7 +119,7 @@ describe('Home WebSite structured data', () => {
                 'English-Speaking Vets in Berlin & Germany | Verified Directory',
             );
             expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-                'Find a community-verified English-speaking vet in Berlin, Hamburg, Munich, Frankfurt and 30+ German cities. Filter local practices and emergency care before booking.',
+                'Find an English-speaking vet in Berlin, Hamburg, Munich, Frankfurt and 30+ German cities. Filter local practices and emergency care before booking.',
             );
         });
 
@@ -161,7 +161,7 @@ describe('Home WebSite structured data', () => {
         }).getAttribute('href')).toBe('/blog/pet-friendly-apartments-germany');
     });
 
-    it('exposes every verified city as a crawlable, alphabetized directory link', () => {
+    it('exposes every listed city as a crawlable, alphabetized directory link', () => {
         render(
             <HelmetProvider>
                 <MemoryRouter initialEntries={['/']}>
@@ -172,7 +172,6 @@ describe('Home WebSite structured data', () => {
 
         const expectedCities = Array.from(new Set(
             filterDisplayableVets(vetsData as Vet[])
-                .filter((vet) => vet.community_status === 'Verified')
                 .map((vet) => vet.city),
         )).sort((left, right) => left.localeCompare(right, 'en'));
         const allCitiesNav = screen.getByRole('navigation', {

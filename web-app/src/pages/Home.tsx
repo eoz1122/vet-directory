@@ -8,6 +8,7 @@ import { DirectoryMasthead } from '../components/DirectoryMasthead';
 import { directoryEvidence } from '../utils/directoryEvidence';
 import type { Vet, VetWithDistance } from '../types/vet';
 import vetsData from '../data/vets.json';
+import { isVetVerified } from '../utils/verifiedLabel';
 import { filterDisplayableVets } from '../utils/activeVets';
 import { calculateDistance } from '../utils/distance';
 import { generateListingSchema } from '../utils/schema';
@@ -40,10 +41,9 @@ const vets = filterDisplayableVets(vetsData as Vet[], { preserveMissingEvidence:
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
 const ITEMS_PER_PAGE = 10;
 const HOME_TITLE = 'English-Speaking Vets in Berlin & Germany | Verified Directory';
-const HOME_DESCRIPTION = 'Find a community-verified English-speaking vet in Berlin, Hamburg, Munich, Frankfurt and 30+ German cities. Filter local practices and emergency care before booking.';
-const verifiedVets = vets.filter((vet) => vet.community_status === 'Verified');
+const HOME_DESCRIPTION = 'Find an English-speaking vet in Berlin, Hamburg, Munich, Frankfurt and 30+ German cities. Filter local practices and emergency care before booking.';
 const filterableCityNames = Array.from(new Set(vets.map((vet) => vet.city)));
-const cityDirectoryNames = Array.from(new Set(verifiedVets.map((vet) => vet.city)))
+const cityDirectoryNames = [...filterableCityNames]
     .sort((left, right) => left.localeCompare(right, 'en'));
 const popularCities = [
     { name: 'Berlin', path: '/vets/berlin' },
@@ -119,7 +119,10 @@ const Home: React.FC = () => {
     };
     const setSelectedCity = (city: string) => updateFilters({ city: city === 'All' ? null : city, lat: null, lng: null, radius: null, where: null });
     const setSearchTerm = (text: string) => updateFilters({ s: text }, true);
-    const setShowVerifiedOnly = (value: boolean) => updateFilters({ verified: value ? null : '0' });
+    const setShowVerifiedOnly = (value: boolean) => updateFilters({
+        verified: value ? null : '0',
+        ...(value && filters.evidence === 'unspecified' ? { evidence: null } : {}),
+    });
     const setShowMobileOnly = (value: boolean) => updateFilters({ mobile: value ? '1' : null });
     const setShowEmergencyOnly = (value: boolean) => updateFilters({ emergency: value ? '1' : null });
     const setSearchRadius = (radius: number | null) => updateFilters({ radius });
@@ -137,7 +140,7 @@ const Home: React.FC = () => {
             (vet.address || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             (vet.district || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             vet.city.toLowerCase().includes(searchTerm.toLowerCase());
-        const matchesVerification = !showVerifiedOnly || (vet.community_status === 'Verified');
+        const matchesVerification = !showVerifiedOnly || isVetVerified(vet);
         const matchesMobile = !showMobileOnly || (vet.address && (vet.address.includes("Mobile Service") || vet.address.includes("Home Visits") || vet.address === 'Unknown'));
         const matchesEmergency = !showEmergencyOnly || is24HourEmergency(vet.verification?.emergency_services);
 
@@ -216,8 +219,8 @@ const Home: React.FC = () => {
 
     const listingSchema = generateListingSchema(
         paginatedVets,
-        "Verified English-Speaking Vets in Germany",
-        "A directory of verified English-speaking veterinarians in Berlin, Hamburg, Frankfurt, Munich, and Stuttgart."
+        "English-Speaking Vets in Germany",
+        "A directory of veterinary practices with information on English support in Berlin, Hamburg, Frankfurt, Munich, and Stuttgart."
     );
 
     const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(null);

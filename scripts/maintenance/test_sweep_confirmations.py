@@ -2,7 +2,6 @@ import json
 import os
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
@@ -87,28 +86,33 @@ def test_rejects_malformed_pending_confirmation_state(bad_state):
         )
 
 
-def test_main_does_not_trim_when_local_pending_state_is_invalid(monkeypatch, tmp_path):
+def fake_helper(monkeypatch, tmp_path, lines, exit_code=0, *, raw_frame=None):
+    snapshot = tmp_path / "snapshot"
+    receipt = tmp_path / "receipt"
+    snapshot.write_text(json.dumps(lines) + "\n" if raw_frame is None else raw_frame)
+    code = (
+        "import os, sys; from pathlib import Path; "
+        "sys.stdout.write(Path(sys.argv[1]).read_text()); sys.stdout.flush(); os.close(sys.stdout.fileno()); "
+        "Path(sys.argv[2]).write_text(sys.stdin.read()); sys.exit(int(sys.argv[3]))"
+    )
+    monkeypatch.setattr(sweep, "remote_command", lambda dry_run: [
+        sys.executable, "-c", code, str(snapshot), str(receipt), str(exit_code)
+    ])
+    return receipt
+
+
+def test_main_does_not_acknowledge_when_local_pending_state_is_invalid(monkeypatch, tmp_path):
     vets_path = tmp_path / "vets.json"
     vet = mk_vet("Berlin-1")
     vet["pending_community_confirmations"] = {"not": "a list"}
     raw = (json.dumps([vet], indent=2).replace("\n", "\r\n") + "\r\n").encode()
     vets_path.write_bytes(raw)
-    calls = []
-
-    def fake_run(args, **_kwargs):
-        calls.append(args)
-        return SimpleNamespace(
-            returncode=0,
-            stdout='{"date":"2026-07-10","vetId":"Berlin-1"}\n',
-            stderr="",
-        )
-
-    monkeypatch.setattr(sweep.subprocess, "run", fake_run)
+    receipt = fake_helper(monkeypatch, tmp_path, ['{"date":"2026-07-10","vetId":"Berlin-1"}'])
     monkeypatch.setattr(sweep, "VETS_JSON", str(vets_path))
     monkeypatch.setattr(sys, "argv", ["sweep_confirmations.py"])
 
     assert sweep.main() == 1
-    assert len(calls) == 1
+    assert receipt.read_text() == ""
     assert vets_path.read_bytes() == raw
     assert not vets_path.with_name("vets.json.bak").exists()
 
@@ -132,46 +136,21 @@ def test_parse_confirmation_lines_rejects_untrusted_records(line):
 
 
 def test_main_leaves_remote_log_untouched_when_any_record_is_invalid(monkeypatch, tmp_path):
-    calls = []
-
-    def fake_run(args, **_kwargs):
-        calls.append(args)
-        return SimpleNamespace(
-            returncode=0,
-            stdout=(
-                '{"date":"2026-07-10","vetId":"Berlin-1"}\n'
-                "not-json\n"
-            ),
-            stderr="",
-        )
-
-    monkeypatch.setattr(sweep.subprocess, "run", fake_run)
+    receipt = fake_helper(monkeypatch, tmp_path, ['{"date":"2026-07-10","vetId":"Berlin-1"}', "not-json"])
     monkeypatch.setattr(sweep, "VETS_JSON", str(tmp_path / "must-not-be-read.json"))
     monkeypatch.setattr(sys, "argv", ["sweep_confirmations.py"])
 
     assert sweep.main() == 1
-    assert len(calls) == 1
-    assert "head -n" in calls[0][-1]
+    assert receipt.read_text() == ""
 
 
 def test_main_rejects_batches_over_the_processing_limit(monkeypatch, tmp_path):
     record = '{"date":"2026-07-10","vetId":"Berlin-1"}'
-    calls = []
-
-    def fake_run(args, **_kwargs):
-        calls.append(args)
-        return SimpleNamespace(
-            returncode=0,
-            stdout="\n".join([record] * (sweep.MAX_BATCH_LINES + 1)),
-            stderr="",
-        )
-
-    monkeypatch.setattr(sweep.subprocess, "run", fake_run)
-    monkeypatch.setattr(sweep, "VETS_JSON", str(tmp_path / "must-not-be-read.json"))
+    receipt = fake_helper(monkeypatch, tmp_path, [record] * (sweep.MAX_BATCH_LINES + 1))
     monkeypatch.setattr(sys, "argv", ["sweep_confirmations.py"])
 
     assert sweep.main() == 1
-    assert len(calls) == 1
+    assert receipt.read_text() == ""
 
 
 def test_read_vets_accepts_lf_and_mixed_line_endings(tmp_path):
@@ -237,26 +216,44 @@ def test_atomic_write_failure_keeps_original_and_cleans_temporary_files(monkeypa
     assert list(tmp_path.glob(".vets.json.*.tmp")) == []
 
 
-def test_main_reports_failure_when_remote_trim_fails(monkeypatch, tmp_path):
+def test_main_reports_failure_when_remote_acknowledgement_fails(monkeypatch, tmp_path):
     vets_path = tmp_path / "vets.json"
     original = (json.dumps([mk_vet("Berlin-1")], indent=2).replace("\n", "\r\n") + "\r\n").encode()
     vets_path.write_bytes(original)
-    calls = []
-
-    def fake_run(args, **_kwargs):
-        calls.append(args)
-        if len(calls) == 1:
-            return SimpleNamespace(
-                returncode=0,
-                stdout='{"date":"2026-07-10","vetId":"Berlin-1"}\n',
-                stderr="",
-            )
-        return SimpleNamespace(returncode=1, stdout="", stderr="remote write denied")
-
-    monkeypatch.setattr(sweep.subprocess, "run", fake_run)
+    receipt = fake_helper(monkeypatch, tmp_path, ['{"date":"2026-07-10","vetId":"Berlin-1"}'], exit_code=1)
     monkeypatch.setattr(sweep, "VETS_JSON", str(vets_path))
     monkeypatch.setattr(sys, "argv", ["sweep_confirmations.py"])
 
     assert sweep.main() == 1
-    assert len(calls) == 2
+    assert json.loads(receipt.read_text()) == [0]
     assert vets_path.with_name("vets.json.bak").read_bytes() == original
+
+@pytest.mark.parametrize("dry_run", [False, True])
+@pytest.mark.parametrize("frame", ["", '["synthetic-private-value"'])
+def test_incomplete_file_snapshot_gets_no_acknowledgement(monkeypatch, tmp_path, capsys, dry_run, frame):
+    receipt = fake_helper(monkeypatch, tmp_path, [], exit_code=1, raw_frame=frame)
+    catalog = tmp_path / "vets.json"
+    catalog.write_bytes(b'[{"id":"A"}]\n')
+    monkeypatch.setattr(sweep, "VETS_JSON", str(catalog))
+    monkeypatch.setattr(sys, "argv", ["sweep"] + (["--dry-run"] if dry_run else []))
+
+    assert sweep.main() == 1
+    out, err = capsys.readouterr()
+    assert "confirmation file" in err.lower()
+    assert "synthetic-private-value" not in out + err
+    assert "empty" not in out.lower()
+    assert receipt.read_bytes() == b""
+    assert catalog.read_bytes() == b'[{"id":"A"}]\n'
+    assert not catalog.with_suffix(".json.bak").exists()
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_empty_frame_without_success_is_not_an_empty_queue(monkeypatch, tmp_path, capsys, dry_run):
+    receipt = fake_helper(monkeypatch, tmp_path, [], exit_code=1)
+    monkeypatch.setattr(sys, "argv", ["sweep"] + (["--dry-run"] if dry_run else []))
+
+    assert sweep.main() == 1
+    out, err = capsys.readouterr()
+    assert "empty" not in out.lower()
+    assert "ERROR" in err
+    assert receipt.read_bytes() == (b"" if dry_run else b"[]\n")

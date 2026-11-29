@@ -12,7 +12,7 @@ const mk = (over: Partial<Vet>): Vet => ({
 
 describe('generateDistrictContent', () => {
     const vets: Vet[] = [
-        mk({ practice_name: 'Tierklinik A', verification: { status: 'Verified', last_scanned: '2025-01-01', english_signals: ['University Clinic'], emergency_services: '24/7' } }),
+        mk({ practice_name: 'Tierklinik A', verification: { status: 'Verified', last_scanned: '2025-01-01', evidence_type: 'official_website', english_signals: ['University Clinic'], emergency_services: '24/7' } }),
         mk({ practice_name: 'Vet Practice B', community_status: 'Community Sourced', verification: { status: 'Community Sourced', last_scanned: '2025-01-01', english_signals: ['Confirmed via Google Review: "spoke English"'] } }),
     ];
 

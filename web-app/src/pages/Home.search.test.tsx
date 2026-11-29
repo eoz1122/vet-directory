@@ -6,7 +6,7 @@ import Home from './Home';
 import { useState, type ReactNode } from 'react';
 
 vi.mock('../data/vets.json', () => ({ default: [
-    { id: 'one', practice_name: 'Berlin Practice', city: 'Berlin', district: 'Mitte', address: 'Example 1, 10115 Berlin', coordinates: { lat: 52.52, lng: 13.405 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [], last_scanned: '2026-01-01' } },
+    { id: 'one', practice_name: 'Berlin Practice', city: 'Berlin', district: 'Mitte', address: 'Example 1, 10115 Berlin', coordinates: { lat: 52.52, lng: 13.405 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', evidence_type: 'practice_confirmed', english_signals: [], last_scanned: '2026-01-01' } },
     { id: 'two', practice_name: 'Hamburg Practice', city: 'Hamburg', district: 'Altona', address: 'Example 2, 22765 Hamburg', coordinates: { lat: 53.55, lng: 9.93 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', evidence_type: 'official_website', english_signals: [], last_scanned: '2026-01-01' } },
     { id: 'three', practice_name: 'Pending evidence practice', city: 'Berlin', district: 'Mitte', address: 'Example 3', coordinates: { lat: 52.53, lng: 13.4 }, contact: {}, community_status: 'Pending', verification: { status: 'Pending', english_signals: [], last_scanned: '' } },
 ] }));
@@ -35,7 +35,7 @@ describe('homepage URL and search recovery', () => {
         expect(screen.getAllByRole('article')).toHaveLength(1);
         expect(screen.getByText('Hamburg Practice')).toBeTruthy();
         fireEvent.change(screen.getByRole('combobox', { name: 'English evidence' }), { target: { value: 'unspecified' } });
-        expect(screen.getByText('Berlin Practice')).toBeTruthy();
+        expect(screen.getByText('Pending evidence practice')).toBeTruthy();
         expect(screen.queryByText('Hamburg Practice')).toBeNull();
         expect(screen.getByLabelText('Current query').textContent).toContain('utm_source=local');
         expect(screen.getByLabelText('Current query').textContent).toContain('evidence=unspecified');

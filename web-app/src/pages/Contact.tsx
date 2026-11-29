@@ -9,6 +9,7 @@ import vetsData from '../data/vets.json';
 import type { Vet } from '../types/vet';
 import { filterDisplayableVets } from '../utils/activeVets';
 import { resolveDirectoryCity } from '../utils/directoryFilters';
+import PrivateSubmissionForm from '../components/PrivateSubmissionForm';
 import { postJson, PublicRequestError } from '../utils/postJson';
 import { useEditableDraft } from '../hooks/useEditableDraft';
 import { FORM_LIMITS, fieldErrorMessage, normalizeContactDraft, validateContactDraft, type ContactDraft, type FieldErrors, type FormField } from '../utils/formValidation';
@@ -186,7 +187,7 @@ export default function Contact() {
                         "name": "EnglishSpeakingVets",
                         "url": "https://englishspeakinggermany.online",
                         "logo": "https://englishspeakinggermany.online/logo.png",
-                        "description": "Community-verified directory of English-speaking veterinarians in Germany for expats and international residents."
+                        "description": "Community-sourced directory of English-speaking veterinarians in Germany for expats and international residents."
                     }
                     })}
                 </script>
@@ -237,7 +238,13 @@ export default function Contact() {
                             </button>
                         </div>
                     ) : (
-                        <form ref={formRef} noValidate onSubmit={handleSubmit} aria-busy={isSubmitting} className="relative space-y-6">
+                        <PrivateSubmissionForm
+                            ref={formRef}
+                            onSubmit={handleSubmit}
+                            aria-busy={isSubmitting}
+                            className="relative space-y-6"
+                            fallback={<>The contact form needs JavaScript. Enable it and reload this page, or use the <a href="/impressum" className="font-bold underline">contact email in our legal notice</a>.</>}
+                        >
                             <label aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
                                 Company
                                 <input name="company" tabIndex={-1} autoComplete="off" />
@@ -447,7 +454,7 @@ export default function Contact() {
                             >
                                 {isSubmitting ? 'Sending...' : 'Send Message'}
                             </button>
-                        </form>
+                        </PrivateSubmissionForm>
                     )}
                 </div>
             </InformationPage>

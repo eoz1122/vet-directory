@@ -1,3 +1,4 @@
+import { reviewedVisitor } from '../../tests/reviewedVisitor';
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -22,7 +23,7 @@ vi.mock('@vis.gl/react-google-maps', () => ({
     InfoWindow: ({ children, shouldFocus }: { children: ReactNode; shouldFocus?: boolean }) => <section aria-label="Map practice details" data-focus-requested={String(shouldFocus)}>{children}</section>,
     useMap: () => sdk.map,
 }));
-const vet = (id: string, lat = 52.5): Vet => ({ id, practice_name: `Practice ${id}`, city: 'Berlin', district: 'Mitte', address: `Street ${id}`, coordinates: { lat, lng: 13.4 }, contact: { website: null, phone: null }, community_status: 'Verified', verification: { status: 'Verified', last_scanned: '', english_signals: [], evidence_type: 'community' } });
+const vet = (id: string, lat = 52.5): Vet => ({ id, practice_name: `Practice ${id}`, city: 'Berlin', district: 'Mitte', address: `Street ${id}`, coordinates: { lat, lng: 13.4 }, contact: { website: null, phone: null }, community_status: 'Verified', verification: { status: 'Verified', last_scanned: '', english_signals: [], ...reviewedVisitor } });
 afterEach(() => { cleanup(); sdk.instances.length = 0; vi.clearAllMocks(); vi.unstubAllGlobals(); });
 
 describe('clustered directory map', () => {

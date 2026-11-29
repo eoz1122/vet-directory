@@ -48,11 +48,34 @@ verify_public_release() {
     actual_release=$(curl -fsS --max-time 10 https://englishspeakinggermany.online/esv-release-id.txt) || return 1
     [ "$actual_release" = "$expected_release" ]
 }
+deploy_root=$PWD
+recovery_python=$(command -v python3)
+recovery_tool="$deploy_root/.esv-deploy-recovery/recover.py"
+
+# An interrupted attempt may have stopped the service. Recover under the same lock.
+if [ -d "$deploy_root/.esv-deploy-recovery" ]; then
+    "$recovery_python" "$recovery_tool" recover
+fi
+if [ "${1:-}" = "--recover-only" ]; then
+    exit 0
+fi
 verify_public_release || { echo 'Nginx is not serving the current public release.'; exit 1; }
 
 # 1. Pull latest code (forcing reset to prevent generated files like sitemap from blocking)
 echo "📥 Pulling from GitHub..."
 git fetch origin main
+"$recovery_python" deploy/release_recovery.py prepare
+recover_on_exit() {
+    local status=$?
+    trap - EXIT
+    if [ "$status" -ne 0 ]; then
+        cd "$deploy_root" && "$recovery_python" "$recovery_tool" recover || {
+            echo 'Automatic recovery incomplete. Keep the checkpoint for the next locked attempt.' >&2
+        }
+    fi
+    exit "$status"
+}
+trap recover_on_exit EXIT
 git reset --hard origin/main
 
 # 2. Install frontend dependencies
@@ -93,7 +116,9 @@ python deploy/publish-static.py
 verify_public_release || { echo 'Static publication could not be verified; API not restarted.'; exit 1; }
 
 # Only restart the API after a successful static publication.
+"$recovery_python" "$recovery_tool" bind
 sudo -n systemctl restart vet-api
+"$recovery_python" "$recovery_tool" verify
 verify_private_paths
 
 # 7. Verify the live site actually serves after the swap (fail loud, not silent).
@@ -116,6 +141,8 @@ fi
 # 9. Record success only after the build, copy and live health check complete.
 echo "📝 Recording successful deployment..."
 bash deploy/record-deploy-success.sh
+trap - EXIT
+"$recovery_python" "$recovery_tool" finish
 
 echo ""
 echo "🎉 Deployment complete!"

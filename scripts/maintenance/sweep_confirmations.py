@@ -5,26 +5,28 @@ The API appends each confirmation as a JSONL line to
 /home/englishspeaking/englishspeakinggermany.online/api/confirmations.jsonl
 (see api/main.py append_confirmation). This script:
 
-  1. reads that file over SSH,
+  1. opens a batch with the API-side confirmation_sweep.py helper over SSH,
   2. applies each record to web-app/src/data/vets.json (CRLF preserved):
      dated pending community evidence without changing verification state,
-  3. removes exactly the processed lines from the remote log (race-safe),
+  3. acknowledges the saved entries within that same batch,
   4. prints a summary. Committing/pushing is left to the caller.
 
 Usage: python3 scripts/maintenance/sweep_confirmations.py [--dry-run]
 Run from the repo root. Requires SSH access to root@72.62.95.46.
 """
+import fcntl
 import json
 import os
 import stat
 import subprocess
 import sys
 import tempfile
+from contextlib import suppress
 from datetime import date
 from pathlib import Path
 
 VPS = "root@72.62.95.46"
-REMOTE_LOG = "/home/englishspeaking/englishspeakinggermany.online/api/confirmations.jsonl"
+REMOTE_HELPER = "/home/englishspeaking/englishspeakinggermany.online/api/confirmation_sweep.py"
 VETS_JSON = "web-app/src/data/vets.json"
 MAX_BATCH_LINES = 1_000
 MAX_LINE_BYTES = 4_096
@@ -185,82 +187,95 @@ def apply_confirmations(vets: list, records: list) -> tuple[list, list]:
     return applied, unknown
 
 
+def remote_command(dry_run: bool) -> list[str]:
+    command = [
+        "ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
+        "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=3", VPS,
+        "runuser", "-u", "englishspeaking", "--", "timeout", "90s",
+        "python3", "-u", REMOTE_HELPER,
+    ]
+    if dry_run:
+        command.append("--dry-run")
+    return command
+
+
+def review_batch(lines: list[str], dry_run: bool) -> list[int]:
+    if len(lines) > MAX_BATCH_LINES:
+        raise ConfirmationLogError("Confirmation batch exceeds the record limit")
+    positions = [i for i, line in enumerate(lines) if line.strip()]
+    if not positions:
+        return []
+    records = parse_confirmation_lines([lines[i] for i in positions])
+    catalog = Path(VETS_JSON)
+    directory = os.open(catalog.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        if not dry_run:
+            # Also serialize local catalog writes if a remote session disconnects.
+            fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        vets = read_vets(catalog)
+        applied, unknown = apply_confirmations(vets, records)
+        print(f"New pending review entries: {len(applied)} ({', '.join(applied) or 'none'}).")
+        if unknown:
+            print(f"Unknown practice IDs kept in the queue: {', '.join(unknown)}")
+        if dry_run:
+            print(f"Dry run: {len(applied)} new review entries. No changes written.")
+            return []
+        unknown_ids = set(unknown)
+        processed = [pos for pos, record in zip(positions, records) if record["vetId"] not in unknown_ids]
+        if applied:
+            backup = write_vets_atomically(catalog, vets)
+            print(f"Saved {len(applied)} new review entries. Previous catalog saved to {backup}.")
+        elif processed:
+            # A previous session may have installed the catalog and lost its
+            # directory sync or acknowledgement. Confirm durability before retry.
+            with catalog.open("rb") as existing:
+                os.fsync(existing.fileno())
+            os.fsync(directory)
+        return processed
+    finally:
+        os.close(directory)
+
+
 def main() -> int:
     dry_run = "--dry-run" in sys.argv
-
-    fetch = subprocess.run(
-        [
-            "ssh",
-            "-o",
-            "BatchMode=yes",
-            VPS,
-            f"head -n {MAX_BATCH_LINES + 1} {REMOTE_LOG} 2>/dev/null || true",
-        ],
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    if fetch.returncode != 0:
-        print(f"ERROR: could not reach VPS: {fetch.stderr.strip()}")
-        return 1
-
-    lines = [ln for ln in fetch.stdout.splitlines() if ln.strip()]
-    if not lines:
-        print("Nothing to sweep: confirmations log is empty.")
+    try:
+        with subprocess.Popen(remote_command(dry_run), stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, text=True, encoding="utf-8") as helper:
+            try:
+                # JSON escaping can expand one input byte to six ASCII characters.
+                limit = MAX_BATCH_LINES * (6 * (MAX_LINE_BYTES + 2) + 4) + 4
+                frame = helper.stdout.readline(limit)
+                if not frame.endswith("\n"):
+                    raise ConfirmationLogError(
+                        "Could not read a complete snapshot from the confirmation file. "
+                        "No acknowledgement was sent."
+                    )
+                lines = json.loads(frame)
+                if not isinstance(lines, list) or not all(isinstance(line, str) for line in lines):
+                    raise ConfirmationLogError("Invalid snapshot received")
+                processed = review_batch(lines, dry_run)
+                if not dry_run:
+                    helper.stdin.write(json.dumps(processed) + "\n")
+                    helper.stdin.close()
+                    receipt = helper.stdout.readline(128)
+                    if not receipt.endswith("\n") or json.loads(receipt) != {"acknowledged": len(processed)}:
+                        raise ConfirmationLogError("Missing or incorrect acknowledgement. Retry the sweep.")
+            finally:
+                with suppress(BrokenPipeError):
+                    helper.stdin.close()
+                helper.stdout.close()
+            if helper.wait() != 0:
+                raise ConfirmationLogError("The helper did not confirm completion. Retry the sweep.")
+        if not lines:
+            print("Nothing to sweep: confirmations log is empty.")
+        elif not any(line.strip() for line in lines):
+            print("The confirmation file contains only blank lines. No records to review.")
+        elif processed:
+            print(f"Acknowledged {len(processed)} confirmation records.")
         return 0
-    if len(lines) > MAX_BATCH_LINES:
-        print(f"ERROR: confirmation batch exceeds the {MAX_BATCH_LINES}-record safety limit.")
+    except (OSError, ValueError, TypeError) as error:
+        print(f"ERROR: confirmation sweep failed: {error}", file=sys.stderr)
         return 1
-
-    try:
-        records = parse_confirmation_lines(lines)
-    except ConfirmationLogError as error:
-        print(f"ERROR: {error}. Remote log left untouched.")
-        return 1
-    print(f"Fetched {len(lines)} valid log lines.")
-
-    try:
-        vets = read_vets(VETS_JSON)
-    except (OSError, ValueError) as error:
-        print(f"ERROR: could not safely read {VETS_JSON}: {error}")
-        return 1
-
-    try:
-        applied, unknown = apply_confirmations(vets, records)
-    except ValueError as error:
-        print(f"ERROR: could not safely apply confirmations: {error}")
-        return 1
-    print(f"Applied to {len(applied)} vets: {', '.join(applied) or '-'}")
-    if unknown:
-        print(f"WARNING: unknown vet ids (left in remote log for review): {', '.join(unknown)}")
-
-    if dry_run:
-        print("Dry run: no files written, remote log untouched.")
-        return 0
-
-    if applied:
-        try:
-            backup_path = write_vets_atomically(VETS_JSON, vets)
-        except (OSError, TypeError, ValueError) as error:
-            print(f"ERROR: could not safely write {VETS_JSON}: {error}")
-            return 1
-        print(f"Wrote {VETS_JSON} atomically; previous data saved to {backup_path}.")
-
-    # Remove exactly the lines we processed; anything appended since stays.
-    # Unknown-id lines are also kept so a human can investigate them.
-    if not unknown:
-        trim = subprocess.run(
-            ["ssh", "-o", "BatchMode=yes", VPS, f"sed -i '1,{len(lines)}d' {REMOTE_LOG}"],
-            capture_output=True, text=True, timeout=30,
-        )
-        if trim.returncode != 0:
-            print(f"ERROR: remote log trim failed: {trim.stderr.strip()}")
-            return 1
-        print("Remote log trimmed.")
-    else:
-        print("Remote log left untrimmed because of unknown ids.")
-
-    return 0
 
 
 if __name__ == "__main__":

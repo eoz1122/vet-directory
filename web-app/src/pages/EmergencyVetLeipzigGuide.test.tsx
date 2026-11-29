@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -26,6 +26,25 @@ const getArticleSchema = () => Array.from(
     .find((schema) => schema?.['@type'] === 'Article');
 
 describe('EmergencyVetLeipzigGuide', () => {
+    it('directs critical cases straight to the clinic and gives callers the Saxon duty number', () => {
+        renderGuide();
+        const overview = screen.getByRole('region', { name: 'Emergency care in Leipzig' });
+        expect(overview.textContent).toMatch(/life-threatening emergency.*go straight to.*An den Tierkliniken 23, 04103 Leipzig/i);
+        const name = 'Call the Saxon veterinary duty service on 01805 843736';
+        expect(within(overview).getByRole('link', { name }).getAttribute('href')).toBe('tel:+491805843736');
+        for (const link of screen.getAllByRole('link', { name })) {
+            expect(link.textContent).toContain('01805 843736');
+            expect(link.getAttribute('href')).toBe('tel:+491805843736');
+        }
+        expect(screen.getByRole('link', { name: 'Saxon veterinary duty service instructions' }).getAttribute('href'))
+            .toBe('https://www.notdienst-tierarzt-leipzig.de/');
+        expect(screen.getByRole('link', { name: /university reception and appointments/i }).getAttribute('href'))
+            .toBe('tel:+493419738711');
+        expect(document.body.textContent).toMatch(/call before travelling to the on-duty practice/i);
+        expect(document.body.textContent).not.toMatch(/0341\s*94679466|to hear the current emergency number/i);
+        expect(document.querySelector('a[href="tel:+4934194679466"]')).toBeNull();
+    });
+
     it('publishes current Leipzig emergency pathways without overstating access', async () => {
         renderGuide();
 
@@ -38,7 +57,7 @@ describe('EmergencyVetLeipzigGuide', () => {
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
         ).toBe(
-            "Need an emergency vet in Leipzig? Find current night and weekend care, the University clinic's critical-patient service, local duty number, exotic-pet help, and GOT fees.",
+            "Where to take a critically ill pet in Leipzig, how to call the Saxon veterinary duty service, and where to find night, weekend and exotic-pet care.",
         );
         expect(
             document.head.querySelector('link[rel="canonical"]')?.getAttribute('href'),
@@ -57,12 +76,9 @@ describe('EmergencyVetLeipzigGuide', () => {
             name: 'Official Leipzig-Stötteritz emergency information',
         }).getAttribute('href')).toBe('https://notfalltierarzt-leipzig.de/');
         expect(screen.getByRole('link', {
-            name: 'Call Leipzig local veterinary duty ring',
-        }).getAttribute('href')).toBe('tel:+4934194679466');
-        expect(screen.getByRole('link', {
             name: 'Official Leipzig University small-animal emergency guidance',
         }).getAttribute('href')).toBe(
-            'https://kleintierklinik.uni-leipzig.de/tierhalter/faq',
+            'https://kleintierklinik.uni-leipzig.de/',
         );
         expect(screen.getByRole('link', {
             name: 'Call Leipzig University bird and reptile emergency service',
@@ -77,13 +93,11 @@ describe('EmergencyVetLeipzigGuide', () => {
         }).getAttribute('href')).toBe('/vets/leipzig');
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/checked against official sources on 26 July 2026/i);
+        expect(articleText).toMatch(/University access and Saxon duty service checked on 29 November 2026/i);
         expect(articleText).toMatch(/Monday to Thursday.*19:00.*08:00/i);
         expect(articleText).toMatch(/Friday 19:00.*Monday 08:00/i);
-        expect(articleText).toMatch(/telephone registration is required/i);
-        expect(articleText).toMatch(/24-hour emergency service.*critically ill/i);
-        expect(articleText).toMatch(/current emergency number.*0341 9738711/i);
-        expect(articleText).toMatch(/less severe emergencies.*0341 94679466/i);
+        expect(articleText).toMatch(/requires advance telephone notice/i);
+        expect(articleText).toMatch(/24-hour small-animal emergency department/i);
         expect(articleText).toMatch(/Saturday, Sunday, and public holidays.*09:30.*13:00.*14:00.*17:30/i);
         expect(articleText).toMatch(/only birds and reptiles with life-threatening conditions/i);
         expect(articleText).toMatch(/English availability is not guaranteed/i);
@@ -98,6 +112,6 @@ describe('EmergencyVetLeipzigGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-leipzig',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-07-26');
+        expect(schema.dateModified).toBe('2026-11-29');
     });
 });

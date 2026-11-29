@@ -259,7 +259,7 @@ const expectedNationwidePractices = [
     },
 ] as const;
 
-const expectedCommunityConfirmedPractices = [
+const expectedCommunityLeads = [
     {
         id: 'dortmund-lawrence-mayfeld',
         city: 'Dortmund',
@@ -590,6 +590,11 @@ const expectedNextOfficialRefreshes = [
     },
 ] as const;
 
+it('withholds the disputed Taucha record from the public catalog', () => {
+    expect(vetsData.some(vet => vet.id === 'leipzig-anicura-tierklinik')).toBe(false);
+    expect(vetsData.some(vet => vet.contact.phone?.replace(/\D/g, '') === '49342983930')).toBe(false);
+});
+
 describe('verified Leipzig English-speaking practices', () => {
     it.each(expectedLeipzigPractices)(
         'keeps $id backed by first-party language evidence',
@@ -608,8 +613,8 @@ describe('verified Leipzig English-speaking practices', () => {
     );
 });
 
-describe('community-confirmed English-speaking practices', () => {
-    it.each(expectedCommunityConfirmedPractices)(
+describe('community leads awaiting a traceable visitor account', () => {
+    it.each(expectedCommunityLeads)(
         'keeps $id distinct from first-party website verification',
         ({ id, city, address, website, communitySourceUrl }) => {
             const practice = vetsData.find((vet) => vet.id === id);
@@ -618,8 +623,8 @@ describe('community-confirmed English-speaking practices', () => {
             expect(practice?.city).toBe(city);
             expect(practice?.address).toBe(address);
             expect(practice?.contact.website).toBe(website);
-            expect(practice?.community_status).toBe('Verified');
-            expect(practice?.verification.status).toBe('Verified');
+            expect(practice?.community_status).toBe('Community Sourced');
+            expect(practice?.verification.status).toBe('Community Sourced');
             expect(practice?.verification.evidence_type).toBe('community');
             expect(practice?.verification.english_signals.length).toBeGreaterThan(0);
             expect(practice?.verification.source_urls).toContain(communitySourceUrl);
@@ -657,8 +662,8 @@ describe('upgrade-only Frankfurt evidence audit', () => {
             expect(practice?.address).toBe(address);
             expect(practice?.contact.phone).toBe(phone);
             expect(practice?.contact.website).toBe(website);
-            expect(practice?.community_status).toBe('Verified');
-            expect(practice?.verification.status).toBe('Verified');
+            expect(practice?.community_status).toBe(id === 'Frankfurt-65' ? 'Community Sourced' : 'Verified');
+            expect(practice?.verification.status).toBe(id === 'Frankfurt-65' ? 'Community Sourced' : 'Verified');
             expect(practice?.verification.evidence_type).toBe('community');
             expect(practice?.verification.english_signals.length).toBeGreaterThan(0);
             expect(practice?.verification.source_urls).toEqual(
@@ -1029,8 +1034,8 @@ describe('public directory entry quality', () => {
                 date: confirmationDate,
                 source: 'site_button',
             });
-            expect(practice?.community_status).toBe('Verified');
-            expect(practice?.verification.status).toBe('Verified');
+            expect(practice?.community_status).toBe(vetId === 'karlsruhe-anicura' ? 'Verified' : 'Community Sourced');
+            expect(practice?.verification.status).toBe(vetId === 'karlsruhe-anicura' ? 'Verified' : 'Community Sourced');
             expect(practice?.verification.last_scanned).toBe(lastScanned);
         },
     );
@@ -1108,7 +1113,6 @@ describe('public directory entry quality', () => {
         'Stuttgart-144',
         'Stuttgart-New-3',
         'dresden-hoehne-loebtau',
-        'leipzig-anicura-tierklinik',
         'leipzig-tierarztpraxis-gohlis',
         'leipzig-tierarztpraxis-plagwitz',
         'leipzig-tierarztzentrum-sued',
@@ -1123,5 +1127,20 @@ describe('public directory entry quality', () => {
 
         expect(practice).toBeDefined();
         expect(practice?.contact.website).toBeNull();
+    });
+});
+
+describe('English support advertised by the listed practice', () => {
+    it.each([
+        ['nuremberg-medivet-steinbuehl', 'https://www.medivetgroup.com/de-de/tierarzt/nuernberg/'],
+        ['mainz-rheinallee-neustadt', 'https://www.tierarztpraxis-rheinallee.de/englisch'],
+        ['dresden-lunavet', 'https://www.luna-vet.de/kontakt'],
+        ['Herford-DeineHaustierpraxis', 'https://deine-haustierpraxis.de/en/'],
+    ])('preserves the official source for %s', (id, url) => {
+        const vet = filterDisplayableVets(vetsData).find(record => record.id === id);
+        expect(vet?.verification.evidence_type).toBe('official_website');
+        expect(vet?.verification.source_urls?.[0]).toBe(url);
+        expect(vet?.verification.english_signals.join(' ')).toMatch(/English/i);
+        expect(vet?.verification.community_report).toBeUndefined();
     });
 });

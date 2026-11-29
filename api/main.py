@@ -34,6 +34,12 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
+# Bind once at worker startup so an old process cannot report a newly published release.
+try:
+    WORKER_RELEASE_ID = Path(__file__).with_name(".esv-release-id").read_text(encoding="ascii").strip()
+except FileNotFoundError:
+    WORKER_RELEASE_ID = None
+
 app = Flask(__name__)
 
 # Gunicorn only listens on loopback and receives requests through one Nginx hop.
@@ -114,7 +120,7 @@ NEWSLETTER_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "newsl
 SUBMISSION_DB = Path(__file__).with_name('submissions.sqlite3')
 MAX_PUBLIC_EMAILS_PER_HOUR = int(os.getenv('MAX_PUBLIC_EMAILS_PER_HOUR', '10'))
 MAX_CONFIRMATION_EMAILS_PER_HOUR = int(os.getenv("MAX_CONFIRMATION_EMAILS_PER_HOUR", "5"))
-CONFIRMATION_EMAILS_ENABLED = os.getenv("CONFIRMATION_EMAILS_ENABLED", "true").strip().lower() in {
+CONFIRMATION_EMAILS_ENABLED = os.getenv("CONFIRMATION_EMAILS_ENABLED", "false").strip().lower() in {
     "1",
     "true",
     "yes",
@@ -491,7 +497,7 @@ def retry_notifications(limit, dry_run):
 @app.route("/api/confirm-vet", methods=["POST"])
 @limiter.limit("3 per minute")
 def confirm_vet():
-    """Record a community confirmation that a practice speaks English (emails admin)."""
+    """Record a community confirmation and notify the admin if confirmation mail is enabled."""
     sanitized, error = validate_confirm_payload(request.json)
     if error:
         # Don't tip off bots that the honeypot caught them.
@@ -555,7 +561,10 @@ def csp_report():
 @limiter.exempt
 def health():
     """Health check endpoint for monitoring."""
-    return jsonify({"status": "ok"})
+    payload = {"status": "ok"}
+    if WORKER_RELEASE_ID is not None:
+        payload["release_id"] = WORKER_RELEASE_ID
+    return jsonify(payload)
 
 
 if __name__ == "__main__":

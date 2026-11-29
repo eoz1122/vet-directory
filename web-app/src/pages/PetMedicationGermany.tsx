@@ -4,7 +4,7 @@
     "title": "💊 Pet Medication Guide",
     "emoji": "💊",
     "category": "Health",
-    "desc": "Where to buy, how prescriptions work, and why you can't have antibiotics shipped. Comparing vet prices vs. online pharmacies like Medpets.",
+    "desc": "How to get a veterinary prescription and when a pharmacy or your treating vet can ship medicine for your pet in Germany.",
     "topics": ["health", "vet-care", "costs", "dog", "cat"],
     "order": 45
 }
@@ -36,7 +36,8 @@ export default function PetMedicationGermany() {
                         "How to Get Pet Medication in Germany: The Complete Guide",
                         "A complete guide to getting pet medication in Germany. Learn about prescriptions (Rezept), pharmacies (Apotheke), online pet pharmacies like Medpets, and how the German vet medication system works.",
                         "https://englishspeakinggermany.online/blog/pet-medication-germany-guide",
-                        "2025-01-01"
+                        "2025-01-01",
+                        "2026-11-29"
                     ))}
                 </script>
             </Helmet>
@@ -53,7 +54,7 @@ export default function PetMedicationGermany() {
                             { id: 'vet-dispensed', label: 'Buying from Your Vet' },
                             { id: 'prescriptions', label: 'Getting a Prescription' },
                             { id: 'online-ordering', label: 'Ordering Online' },
-                            { id: 'categories', label: 'Categories: OTC vs. Prescription' },
+                            { id: 'categories', label: 'Shipping rules by supplier' },
                             { id: 'apotheke', label: 'After-hours pharmacies' },
                             { id: 'chronic', label: 'Saving on Chronic Meds' },
                             { id: 'emergency', label: 'Emergency Medication' }
@@ -61,7 +62,7 @@ export default function PetMedicationGermany() {
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <h2 id="introduction" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24 text-center italic border-b border-primary/5 pb-6">
-                                "In Germany, your vet is often both the doctor and the pharmacist. But knowing when to ask for a prescription can save you 40%."
+                                Buying pet medicine from your vet or a pharmacy
                             </h2>
 
                             <p className="mb-6">
@@ -81,12 +82,12 @@ export default function PetMedicationGermany() {
                                 <div className="guide-entry">
                                     <h4 className="font-bold text-red-600 mb-2 uppercase text-xs tracking-widest">Prescription-Only</h4>
                                     <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Verschreibungspflichtig</p>
-                                    <p className="text-sm text-primary/70">Antibiotics, strong pain meds, heart meds. <strong>MUST be picked up in person.</strong> Shipping is prohibited.</p>
+                                    <p className="text-sm text-primary/70">You need a veterinary prescription. Ask about collection or check the <a href="#categories" className="underline">shipping rules for your medicine</a>.</p>
                                 </div>
                                 <div className="guide-entry">
-                                    <h4 className="font-bold text-accent mb-2 uppercase text-xs tracking-widest">Pharmacy-Only</h4>
+                                    <h4 className="font-bold text-accent mb-2 uppercase text-xs tracking-widest">Pharmacy-Only (Non-Prescription)</h4>
                                     <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Apothekenpflichtig</p>
-                                    <p className="text-sm text-primary/70">Flea/tick (Frontline), dewormers. No prescription needed, but <strong>only sold by pharmacies or vets.</strong></p>
+                                    <p className="text-sm text-primary/70">Some medicines require a pharmacy even without a prescription. Your treating vet can also dispense them.</p>
                                 </div>
                                 <div className="guide-entry">
                                     <h4 className="font-bold text-primary mb-2 uppercase text-xs tracking-widest">Over-the-Counter</h4>
@@ -114,9 +115,8 @@ export default function PetMedicationGermany() {
                                     <div>
                                         <h4 className="text-red-500 font-bold mb-4 uppercase text-xs tracking-widest">❌ The Cons</h4>
                                         <ul className="space-y-2 text-sm text-primary/70">
-                                            <li>20-50% more expensive than online</li>
+                                            <li>Ask for the practice price before you decide where to buy.</li>
                                             <li>Limited to what's in stock</li>
-                                            <li>No price comparison</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -124,7 +124,7 @@ export default function PetMedicationGermany() {
 
                             <h2 id="prescriptions" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Getting a Prescription (Rezept)</h2>
                             <p>
-                                If you want to order medication online to save money, you'll need a written prescription from your vet.
+                                Ask your vet how to get the prescribed medicine. If you plan to use a pharmacy, ask whether it has the product and whether collection or delivery is available.
                             </p>
 
                             <div className="guide-emphasis text-secondary my-10 not-prose">
@@ -134,28 +134,26 @@ export default function PetMedicationGermany() {
                                 <div className="space-y-6 italic">
                                     <div>
                                         <p className="text-xs uppercase tracking-widest text-primary/70 font-bold mb-1">In German:</p>
-                                        <p className="text-lg font-bold">"Kann ich bitte ein Rezept für [Medikamentenname] haben? Ich möchte es online bestellen."</p>
-                                        <p className="text-xs text-primary/70">Pronounced: kahn ikh BIT-tuh ine reh-TSEPT foor... HAH-ben? Ikh MÖKH-tuh es online buh-SHTELL-en.</p>
+                                        <p className="text-lg font-bold">"Kann ich für mein Tier ein Rezept bekommen? Kann das Medikament verschickt werden, oder soll ich es abholen?"</p>
+                                        <p className="text-xs text-primary/70">Can I get a prescription for my pet? Can the medicine be shipped, or should I collect it?</p>
                                     </div>
                                 </div>
                             </div>
 
                             <p className="guide-note mb-8 font-bold text-primary">
-                                💡 <strong>Cost Tip:</strong> German vets are legally allowed to charge a small fee (€5-15) for writing a prescription. It's still usually cheaper than buying the meds directly if the treatment is long-term.
+                                Ask your vet whether there is a fee for issuing a written prescription. Add any prescription fee to the pharmacy total when comparing it with the price of buying directly from the practice.
                             </p>
 
                             <h2 id="online-ordering" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Ordering Pet Medication Online</h2>
                             <p>
-                                Online pet pharmacies (Tierapotheken) in Germany can offer lower prices than vets for <strong>pharmacy-only (non-prescription) medications</strong>—often 20-40% cheaper!
+                                For <strong>pharmacy-only medicines sold without a prescription</strong>, compare the same product, strength and pack size. Include delivery charges in the online total.
                             </p>
 
-                            <div className="guide-entry mb-12 not-prose">
-                                <h4 className="text-red-700 font-bold mb-3 flex items-center gap-2 uppercase tracking-widest text-xs">
-                                    ⚠️ THE 1% EXCEPTION
-                                </h4>
-                                <p className="text-sm font-medium text-red-800/80">
-                                    In Germany, <strong>shipping prescription veterinary medications directly to consumers is prohibited.</strong> You can order Pharmacy-Only (non-prescription) meds, but items like Antibiotics must be picked up in person from your vet or a local pharmacy.
-                                </p>
+                            <div className="guide-entry mb-12">
+                                <h3 className="text-xl font-bold text-primary mb-3">Can a prescription pet medicine be shipped?</h3>
+                                <p>German law allows prescription veterinary medicines to be shipped within Germany in two situations. A pharmacy must check the product’s authorisation. A vet may send a limited follow-up supply for an animal they have treated. Both routes cover animals kept outside the food chain, such as pet dogs and cats.</p>
+                                <p className="mt-3">For a practice shipment, the vet must choose a suitable carrier with tracking and protect the medicine during delivery, including its required temperature. If delivery is unsuitable or you need the medicine today, ask where you can collect it.</p>
+                                <p className="mt-3"><a href="https://www.gesetze-im-internet.de/tamg/TAMG.pdf#page=30" className="underline">German Veterinary Medicines Act, section 44a (in German)</a></p>
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-6 my-12 not-prose">
@@ -168,40 +166,35 @@ export default function PetMedicationGermany() {
                                 <a href={appendUTM("https://www.shop-apotheke.com")} onClick={() => trackAffiliateClick('ShopApotheke', 'PetMedication_Page')} target="_blank" rel="noopener" className="guide-resource block transition-all group">
                                     <h4 className="font-bold text-primary text-xl group-hover:text-accent transition-colors">Shop-Apotheke</h4>
                                     <p className="text-xs text-primary/70 mb-4">Fastest Delivery (App available)</p>
-                                    <p className="text-sm text-primary/70 mb-4 leading-relaxed">Wide selection of OTC and Pharmacy-only products. Often offers massive discounts for bulk orders.</p>
+                                    <p className="text-sm text-primary/70 mb-4 leading-relaxed">Check the price for the quantity your pet needs and any delivery charge.</p>
                                     <span className="text-accent text-[10px] font-black uppercase tracking-widest">Visit Site →</span>
                                 </a>
                             </div>
 
-                            <h2 id="categories" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">What You Can vs. Cannot Order</h2>
-                            <p className="text-center font-bold text-lg mb-8 italic text-primary/70">"Just because it doesn't need a prescription doesn't mean it's sold at your local pet shop."</p>
-
-                            <div className="grid md:grid-cols-2 gap-8 my-10 not-prose">
-                                <div className="guide-note">
-                                    <h4 className="font-black text-green-700 mb-4 uppercase tracking-tighter text-sm flex items-center gap-2">
-                                        🚀 OK TO SHIP
-                                    </h4>
-                                    <ul className="space-y-3 text-sm font-bold text-green-800/70">
-                                        <li>✅ Frontline / Advantix (Flea)</li>
-                                        <li>✅ Seresto Collars</li>
-                                        <li>✅ Joint Supplements (Gelenke)</li>
-                                        <li>✅ Probiotics / Calming aids</li>
-                                        <li>✅ Non-medicated ear cleaners</li>
-                                    </ul>
-                                </div>
-                                <div className="guide-urgent">
-                                    <h4 className="font-black text-red-700 mb-4 uppercase tracking-tighter text-sm flex items-center gap-2">
-                                        📦 PROHIBITED TO SHIP
-                                    </h4>
-                                    <ul className="space-y-3 text-sm font-bold text-red-800/70">
-                                        <li>❌ Antibiotics (All types)</li>
-                                        <li>❌ Bravecto (Prescription Parasite)</li>
-                                        <li>❌ Strong Pain Meds (Gabapentin)</li>
-                                        <li>❌ Thyroid / Heart Meds</li>
-                                        <li>❌ Steroids / Insulin</li>
-                                    </ul>
-                                </div>
-                            </div>
+                            <h2 id="categories" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Who can ship medicine for my pet?</h2>
+                            <table className="w-full my-8 text-left text-sm leading-relaxed">
+                                <caption className="pb-3 text-left font-semibold">Shipping veterinary medicines within Germany</caption>
+                                <thead className="border-b border-primary/20">
+                                    <tr>
+                                        <th scope="col" className="py-3 pr-3">Medicine and supplier</th>
+                                        <th scope="col" className="py-3">When delivery is possible</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr className="border-b border-primary/10">
+                                        <th scope="row" className="py-3 pr-3 align-top">Non-prescription medicine</th>
+                                        <td className="py-3 align-top">Order from a seller authorised to supply the product online. For a pharmacy-only product, use an authorised mail-order pharmacy.</td>
+                                    </tr>
+                                    <tr className="border-b border-primary/10">
+                                        <th scope="row" className="py-3 pr-3 align-top">Prescription medicine from a pharmacy</th>
+                                        <td className="py-3 align-top">The pharmacy needs a shipping permit and a valid veterinary prescription. The product must be authorised exclusively for non-food-producing animals. Ask the pharmacist to check the exact product.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" className="py-3 pr-3 align-top">Prescription medicine from your treating vet</th>
+                                        <td className="py-3 align-top">In an individual case, your vet may send medicine from their practice dispensary for a non-food-producing animal they have already treated. They must have personally prescribed it and may send only enough for short-term continuation of that treatment.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
 
                             <h2 id="chronic" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Chronic Medications: How to Save</h2>
                             <p>
@@ -213,21 +206,21 @@ export default function PetMedicationGermany() {
                                         <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">1</div>
                                         <div>
                                             <p className="font-bold text-primary italic leading-tight text-lg underline mb-1">Ask for Generic</p>
-                                            <p className="text-sm text-primary/70">Ask your vet if there is a generic version (Generika) available. These are identical in active ingredients but often much cheaper.</p>
+                                            <p className="text-sm text-primary/70">Ask your vet whether a generic is suitable for your pet and what it would cost for the prescribed quantity.</p>
                                         </div>
                                     </div>
                                     <div className="flex gap-4 border-t border-primary/5 pt-6">
                                         <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">2</div>
                                         <div>
-                                            <p className="font-bold text-primary text-lg italic mb-1">The "Bulk" Request</p>
-                                            <p className="text-sm text-primary/70">Ask for a larger pack size if the condition is chronic. The price per unit usually drops drastically for 3-month or 6-month supplies.</p>
+                                            <p className="font-bold text-primary text-lg italic mb-1">Planning a refill</p>
+                                            <p className="text-sm text-primary/70">Ask your vet which pack size fits the treatment plan. If the practice sends the medicine, it may supply only enough for short-term continuation.</p>
                                         </div>
                                     </div>
                                     <div className="flex gap-4 border-t border-primary/5 pt-6">
                                         <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">3</div>
                                         <div>
                                             <p className="font-bold text-primary text-lg italic mb-1">Check Your Insurance</p>
-                                            <p className="text-sm text-primary/70">Many German pet insurance policies (like HanseMerkur or Allianz) cover up to 100% of prescribed medication. Always submit your invoices.</p>
+                                            <p className="text-sm text-primary/70">Check your policy for medication cover, limits and any amount you pay yourself. Keep the invoice if you plan to make a claim.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -240,18 +233,18 @@ export default function PetMedicationGermany() {
                             <div className="grid md:grid-cols-2 gap-6 my-10 not-prose">
                                 <div className="guide-emphasis text-secondary">
                                     <h4 className="font-bold text-accent mb-2 flex items-center gap-2">🏪 Emergency Clinics</h4>
-                                    <p className="text-xs text-primary/70 leading-relaxed italic">They dispense immediately on the spot. Expect to pay a €50 emergency fee + a higher multiplier for the meds.</p>
+                                    <p className="text-xs text-primary/70 leading-relaxed italic">During qualifying emergency visits, veterinary services are charged at two to four times the standard rate. The emergency fee is €50 before VAT (€59.50 including VAT). Medicines are billed separately.</p>
                                 </div>
                                 <div className="guide-note">
                                     <h4 id="apotheke" className="font-bold text-primary mb-2 flex items-center gap-2">💊 Human Notdienst</h4>
-                                    <p className="text-xs text-primary/70 leading-relaxed italic">Apotheke Notdienst can fill vet prescriptions IF the med is also used for humans (e.g. certain antibiotics). Call ahead first!</p>
+                                    <p className="text-xs text-primary/70 leading-relaxed italic">Call the duty pharmacy to ask whether it can fill your veterinary prescription and has the medicine in stock for collection.</p>
                                 </div>
                             </div>
 
                             <div className="guide-note my-16 text-center not-prose">
                                 <h3 className="text-2xl font-bold text-primary mb-4">Need a new prescription?</h3>
                                 <p className="mb-8 text-primary/80 italic font-medium">
-                                    Whether you need a refill for chronic meds or a one-time script for online savings, our network of English-speaking vets can help you navigate the paperwork.
+                                    For a new prescription or a refill, ask your vet which collection or delivery options apply to your pet.
                                 </p>
                                 <Link
                                     to="/"

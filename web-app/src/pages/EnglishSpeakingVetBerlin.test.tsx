@@ -25,7 +25,7 @@ describe('EnglishSpeakingVetBerlin', () => {
             'English-Speaking Vets in Berlin (2026): How to Find and Book',
         );
         expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-            'Looking for an English-speaking vet in Berlin? Find community-verified practices, book with confidence, and keep the official emergency number ready.',
+            'Looking for an English-speaking vet in Berlin? Compare local practices, check the language evidence, and keep the official emergency number ready.',
         );
         expect(screen.getByRole('heading', {
             level: 1,

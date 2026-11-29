@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import Home from './Home';
 
 const provider = vi.hoisted(() => vi.fn());
-vi.mock('../data/vets.json', () => ({ default: [{ id: 'test-one', practice_name: 'SDK Loading Test Practice', city: 'Berlin', district: 'Mitte', address: 'Example 1', coordinates: { lat: 52.5, lng: 13.4 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [], last_scanned: '2026-01-01' } }] }));
+vi.mock('../data/vets.json', () => ({ default: [{ id: 'test-one', practice_name: 'SDK Loading Test Practice', city: 'Berlin', district: 'Mitte', address: 'Example 1', coordinates: { lat: 52.5, lng: 13.4 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', evidence_type: 'official_website', english_signals: [], last_scanned: '2026-01-01' } }] }));
 vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children }: { children: ReactNode }) => { provider(); return <>{children}</>; } }));
 vi.mock('../components/Map', () => ({ default: () => <div data-testid="interactive-map">Map fixture</div> }));
 vi.mock('../components/PlaceAutocomplete', () => ({ default: ({ draftValue, onDraftChange }: { draftValue: string; onDraftChange: (value: string) => void }) => <input aria-label="SDK location draft" value={draftValue} onChange={event => onDraftChange(event.target.value)} /> }));

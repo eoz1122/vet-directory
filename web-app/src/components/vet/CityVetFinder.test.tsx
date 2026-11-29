@@ -1,3 +1,4 @@
+import { reviewedVisitor } from '../../../tests/reviewedVisitor';
 import { fireEvent, render as renderView, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { ReactElement } from 'react';
@@ -54,7 +55,7 @@ const berlinVets: Vet[] = [
             status: 'Verified',
             last_scanned: '2026-07-21',
             english_signals: ['Confirmed via community review: English-speaking vet'],
-            evidence_type: 'community',
+            ...reviewedVisitor,
             emergency_services: '24/7',
         },
         community_status: 'Verified',
@@ -123,6 +124,18 @@ describe('CityVetFinder', () => {
 
         fireEvent.change(search, { target: { value: 'pankow' } });
         expect(screen.getByText('Pankow Pet Practice')).toBeTruthy();
+    });
+
+    it('shows only a traceable visitor report under community evidence', () => {
+        const example = berlinVets[1];
+        const unreviewed = { ...example, id: 'unsupported', practice_name: 'Unreviewed clinic',
+            verification: { ...example.verification, community_report: undefined } };
+        render(<CityVetFinder city="Berlin" vets={[...berlinVets, unreviewed]} />);
+        fireEvent.change(screen.getByRole('combobox', { name: 'Filter by evidence source' }), {
+            target: { value: 'community' },
+        });
+        expect(within(getResults()).getByText(example.practice_name)).toBeTruthy();
+        expect(within(getResults()).queryByText(unreviewed.practice_name)).toBeNull();
     });
 
     it('filters by district, 24-hour emergency service and evidence source', () => {

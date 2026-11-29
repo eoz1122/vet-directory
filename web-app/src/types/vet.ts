@@ -20,6 +20,11 @@ export interface Vet {
         last_scanned: string;
         english_signals: string[];
         source_urls?: string[];
+        community_report?: {
+            source_url: string;
+            summary: string;
+            reviewed_on: string;
+        };
         evidence_type?: "official_website" | "government_source" | "practice_confirmed" | "community";
         emergency_services?: string;
     };

@@ -1,3 +1,4 @@
+import { reviewedVisitor } from '../../../tests/reviewedVisitor';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -16,6 +17,7 @@ const vet: Vet = {
         status: 'Verified',
         last_scanned: '2026-07-01',
         english_signals: ['Community confirmation'],
+        ...reviewedVisitor,
     },
     community_status: 'Verified',
 };

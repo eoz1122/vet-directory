@@ -69,3 +69,34 @@ def test_nginx_edge_errors_have_fixed_json_and_keep_upstream_responses():
         assert json.loads(body)['code'] == code
         assert ('add_header', ['Cache-Control', 'no-store', 'always'], []) in directives
     assert ('add_header', ['Retry-After', '60', 'always'], []) in locations[('@esv_api_rate_limited',)]
+
+
+def test_health_identifies_the_worker_that_started(tmp_path, monkeypatch):
+    import importlib.util
+    import shutil
+
+    api = tmp_path / 'api'
+    api.mkdir()
+    shutil.copyfile(main.__file__, api / 'main.py')
+    (api / 'valid_vet_ids.json').write_text('["Test-1"]')
+    catalog = tmp_path / 'web-app/src/data/vets.json'
+    catalog.parent.mkdir(parents=True)
+    catalog.write_text('[{"id":"Test-1","practice_name":"Test Clinic","city":"Test City"}]')
+    # The test imports three workers independently, without a real listener or .env file.
+    monkeypatch.setattr('dotenv.load_dotenv', lambda: None)
+
+    def start_worker():
+        spec = importlib.util.spec_from_file_location('main', api / 'main.py')
+        worker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(worker)
+        return worker.app.test_client()
+
+    legacy = start_worker()
+    tag = api / '.esv-release-id'
+    tag.write_text('a' * 32 + '\n')
+    prior = start_worker()
+    tag.write_text('b' * 32 + '\n')
+    candidate = start_worker()
+    assert legacy.get('/api/health').json == {'status': 'ok'}
+    assert prior.get('/api/health').json == {'status': 'ok', 'release_id': 'a' * 32}
+    assert candidate.get('/api/health').json == {'status': 'ok', 'release_id': 'b' * 32}

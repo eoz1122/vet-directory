@@ -63,8 +63,8 @@ export function generateDistrictContent(
     // Signals can be combined strings ("Verified English Support; Confirmed via
     // Google Review: ...") or raw review quotes. Split on ';' and drop any fragment
     // that references a review so quotes never leak into the prose.
-    const rawSignals = vets.flatMap(v => v.verification?.english_signals ?? []);
-    const hasReviewSignal = rawSignals.some(s => /google review/i.test(s));
+    const rawSignals = vets.filter(v => isVetVerified(v) && v.verification.evidence_type !== 'community')
+        .flatMap(v => v.verification.english_signals);
     const signals = Array.from(
         new Set(
             rawSignals
@@ -124,10 +124,9 @@ export function generateDistrictContent(
     }
 
     // 2) Why these qualify: surface concrete English-language signals.
-    if (signals.length || hasReviewSignal) {
+    if (signals.length) {
         const reasons = [
             ...signals.slice(0, 3),
-            ...(hasReviewSignal ? ['English confirmed directly in their Google reviews'] : []),
         ];
         paragraphs.push(
             `${count === 1 ? 'This listing includes' : 'These listings include'} English-language signals such as ${prose(reasons)}. ` +
@@ -176,7 +175,7 @@ export function generateDistrictContent(
 
     const verifyFaq: DistrictFaq = {
         q: `How do you verify English-speaking vets in ${district}?`,
-        a: `${officialNames.length ? `${officialNames.length} ${officialNames.length === 1 ? 'listing uses' : 'listings use'} an explicit statement from the practice's official website. ` : ''}${governmentNames.length ? `${governmentNames.length} ${governmentNames.length === 1 ? 'listing uses' : 'listings use'} a government veterinary source. ` : ''}${practiceConfirmedNames.length ? `${practiceConfirmedNames.length} ${practiceConfirmedNames.length === 1 ? 'listing uses' : 'listings use'} direct confirmation from a practice representative. ` : ''}${communityConfirmedNames.length || count > verifiedNames.length ? `Other ${district} listings are community-sourced and cross-checked for English-language signals${signals.length ? ` such as ${prose(signals.slice(0, 2))}` : ''}${hasReviewSignal ? ', including English confirmed in Google reviews' : ''}. ` : ''}${communityConfirmedNames.length ? `Community Confirmed means pet owners have reported successful English communication.` : ''}`,
+        a: `${officialNames.length ? `${officialNames.length} ${officialNames.length === 1 ? 'listing uses' : 'listings use'} an explicit statement from the practice's official website. ` : ''}${governmentNames.length ? `${governmentNames.length} ${governmentNames.length === 1 ? 'listing uses' : 'listings use'} a government veterinary source. ` : ''}${practiceConfirmedNames.length ? `${practiceConfirmedNames.length} ${practiceConfirmedNames.length === 1 ? 'listing uses' : 'listings use'} direct confirmation from a practice representative. ` : ''}${communityConfirmedNames.length || count > verifiedNames.length ? `For other listings, ask the practice about English availability when booking. ` : ''}${communityConfirmedNames.length ? `Community Confirmed means pet owners have reported successful English communication.` : ''}`,
     };
 
     // Matches the conversational phrasing real searchers use (GSC, July 2026):

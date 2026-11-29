@@ -1,4 +1,5 @@
 import type { Vet } from '../types/vet';
+import { isCommunityConfirmed } from './verifiedLabel';
 import { filterDisplayableVets } from './activeVets';
 
 export interface VetDirectoryCounts {
@@ -12,9 +13,7 @@ export function getVetDirectoryCounts(vets: Vet[]): VetDirectoryCounts {
 
     return {
         mapped: displayableVets.length,
-        communityVerified: displayableVets.filter(
-            (vet) => vet.community_status === 'Verified',
-        ).length,
+        communityVerified: displayableVets.filter(isCommunityConfirmed).length,
         cities: new Set(displayableVets.map((vet) => vet.city)).size,
     };
 }

@@ -1,5 +1,7 @@
+import { reviewedVisitor } from '../../tests/reviewedVisitor';
 import { describe, it, expect } from 'vitest';
 import { filterDisplayableVets } from './activeVets';
+import { isCommunityConfirmed } from './verifiedLabel';
 import type { Vet } from '../types/vet';
 
 function makeVet(id: string, status: string): Vet {
@@ -30,6 +32,32 @@ describe('filterDisplayableVets', () => {
         alias.verification.evidence_type = 'community';
         expect(filterDisplayableVets([current, alias], options)[0].verification.evidence_type).toBe('community');
     });
+    it('counts a verified visitor report on an active alias once', () => {
+        const canonical = makeVet('canonical', 'Community Sourced');
+        canonical.community_status = 'Community Sourced';
+        const alias = { ...makeVet('alias', 'Verified'), canonical_listing_id: canonical.id };
+        Object.assign(alias.verification, reviewedVisitor);
+        const visible = filterDisplayableVets([canonical, alias]);
+        expect(visible.filter(isCommunityConfirmed).map(vet => vet.id)).toEqual([canonical.id]);
+        canonical.verification.evidence_type = 'official_website';
+        expect(filterDisplayableVets([canonical, alias]).filter(isCommunityConfirmed)).toHaveLength(0);
+    });
+
+    it('keeps an incomplete, pending, closed or untyped report out of merged confirmations', () => {
+        const canonical = makeVet('canonical', 'Verified');
+        canonical.verification.source_urls = reviewedVisitor.source_urls;
+        const alias = { ...makeVet('alias', 'Verified'), canonical_listing_id: canonical.id };
+        Object.assign(alias.verification, reviewedVisitor, { source_urls: [] });
+        expect(filterDisplayableVets([canonical, alias]).some(isCommunityConfirmed)).toBe(false);
+        alias.verification.source_urls = reviewedVisitor.source_urls;
+        for (const status of ['Pending', 'Permanently Closed']) {
+            alias.verification.status = status;
+            expect(filterDisplayableVets([canonical, alias]).some(isCommunityConfirmed)).toBe(false);
+        }
+        Object.assign(canonical.verification, reviewedVisitor, { evidence_type: undefined });
+        expect(filterDisplayableVets([canonical]).some(isCommunityConfirmed)).toBe(false);
+    });
+
     it('merges reviewed duplicate evidence without modifying original records', () => {
         const older = makeVet('Stuttgart-New-1', 'Verified');
         older.verification.english_signals = ['English confirmed by a visitor'];

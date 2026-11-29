@@ -16,6 +16,9 @@ public-site.next
 previous-public-site
 previous-public-site.next
 site-releases/
+/.esv-deploy-recovery/
+/.esv-recovery-*/
+/api/.esv-release-id
 
 # ─── Internal / Sensitive Data ─────────────────────────────────────────────────
 # Internal CSV export — contains all vet data for internal use only

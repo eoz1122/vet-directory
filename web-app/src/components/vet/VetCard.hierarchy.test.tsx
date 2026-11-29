@@ -1,3 +1,4 @@
+import { reviewedVisitor } from '../../../tests/reviewedVisitor';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,7 +11,7 @@ const vet: VetWithDistance = {
     coordinates: { lat: 52.5, lng: 13.4 },
     contact: { phone: '+49 30 123456', website: 'https://example.test' },
     community_status: 'Verified',
-    verification: { status: 'Verified', last_scanned: '2025-01-01', evidence_type: 'community', english_signals: ['Visitors report English-speaking staff.'] },
+    verification: { status: 'Verified', last_scanned: '2025-01-01', ...reviewedVisitor, english_signals: [] },
 };
 
 function show(value = vet) {
@@ -46,7 +47,7 @@ describe('compact card decision hierarchy', () => {
         show();
         const evidence = screen.getByRole('group', { name: 'English-language evidence' });
         const badge = within(evidence).getByRole('button', { name: 'Verification evidence: Community Confirmed' });
-        const signal = within(evidence).getByText('Visitors report English-speaking staff.');
+        const signal = within(evidence).getByText(reviewedVisitor.community_report.summary);
         expect(badge.className).toContain('min-h-11');
         expect(badge.className).toContain('text-[11px]');
         expect(badge.className).not.toMatch(/bg-accent\/20|uppercase|font-black/);
@@ -61,7 +62,7 @@ describe('compact card decision hierarchy', () => {
 
     it('lets long evidence use the full card width below the source instead of a permanent narrow column', () => {
         const signal = 'The practice team page explicitly states that veterinarians Bernhard Regensburger and Daniela Haupt speak English, and that Julie Minner Viegas speaks fluent English';
-        show({ ...vet, verification: { ...vet.verification, english_signals: [signal] } });
+        show({ ...vet, verification: { ...vet.verification, evidence_type: 'official_website', english_signals: [signal] } });
         const evidence = screen.getByRole('group', { name: 'English-language evidence' });
         const badge = within(evidence).getByRole('button', { name: /Verification evidence/ });
         expect(evidence.className).toContain('flow-root');

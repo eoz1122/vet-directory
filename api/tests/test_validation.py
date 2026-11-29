@@ -592,6 +592,7 @@ def test_berlin_emergency_content_has_one_canonical_url():
     sitemap = (web_app / "public" / "sitemap.xml").read_text(encoding="utf-8")
     app_source = (web_app / "src" / "routes.tsx").read_text(encoding="utf-8")
     sidebar_source = (web_app / "src" / "components" / "BlogSidebar.tsx").read_text(encoding="utf-8")
+    emergency_source = (web_app / "src" / "pages" / "PetEmergencyGermany.tsx").read_text(encoding="utf-8")
     article_source = (web_app / "src" / "pages" / "EmergencyVetBerlinGuide.tsx").read_text(encoding="utf-8")
     base_url = "https://englishspeakinggermany.online"
     retired_path = "/blog/emergency-vet-berlin-english"
@@ -607,7 +608,9 @@ def test_berlin_emergency_content_has_one_canonical_url():
     assert sitemap.count(f"<loc>{base_url}{canonical_path}</loc>") == 1
     assert f"<loc>{base_url}{retired_path}</loc>" not in sitemap
     assert article_listing_url(web_app, "EmergencyVetBerlinGuide.tsx") == canonical_path
-    assert canonical_path in sidebar_source
+    assert retired_path not in sidebar_source
+    assert retired_path not in emergency_source
+    assert f'to="{canonical_path}"' in emergency_source
     assert retired_path not in article_source
     assert f"const ARTICLE_URL = '{base_url}{canonical_path}';" in article_source
     assert article_source.count("ARTICLE_URL") >= 4

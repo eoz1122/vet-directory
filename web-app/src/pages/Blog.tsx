@@ -64,7 +64,7 @@ const BLOG_SCHEMA = {
         name: 'EnglishSpeakingVets',
         url: 'https://englishspeakinggermany.online',
         logo: 'https://englishspeakinggermany.online/logo.png',
-        description: 'Community-verified directory of English-speaking veterinarians in Germany for expats and international residents.',
+        description: 'Community-sourced directory of English-speaking veterinarians in Germany for expats and international residents.',
     },
     mainEntity: {
         '@type': 'ItemList',

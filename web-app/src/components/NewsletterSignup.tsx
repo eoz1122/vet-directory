@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sendGAEvent } from '../utils/analytics';
+import PrivateSubmissionForm from './PrivateSubmissionForm';
 import { postJson, PublicRequestError } from '../utils/postJson';
 import { useEditableDraft } from '../hooks/useEditableDraft';
 import { FORM_LIMITS, fieldErrorMessage, validateEmail, type FieldCode } from '../utils/formValidation';
@@ -121,7 +122,12 @@ export default function NewsletterSignup({
                     You are subscribed. We will send occasional pet-care updates. Contact us if you want to unsubscribe.
                 </div>
             ) : (
-                <form className="relative mt-5" noValidate aria-busy={isSubmitting} onSubmit={handleSubmit}>
+                <PrivateSubmissionForm
+                    className="relative mt-5"
+                    aria-busy={isSubmitting}
+                    onSubmit={handleSubmit}
+                    fallback="Newsletter signup needs JavaScript. Enable it and reload this page to subscribe."
+                >
                     {editsKept && <p role="status" className={`mb-3 text-sm ${bodyClass}`}>Your earlier email was subscribed. Your newer email has not been submitted.</p>}
                     <label htmlFor={inputId} className="sr-only">Email address</label>
                     <div className="flex flex-col gap-3 sm:flex-row">
@@ -168,7 +174,7 @@ export default function NewsletterSignup({
                             {errorMessage}
                         </div>
                     )}
-                </form>
+                </PrivateSubmissionForm>
             )}
         </section>
     );

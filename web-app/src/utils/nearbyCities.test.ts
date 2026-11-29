@@ -23,6 +23,7 @@ const makeVet = (
         status: 'Verified',
         last_scanned: '2026-07-25',
         english_signals: ['English service confirmed'],
+        evidence_type: 'official_website',
     },
     community_status: 'Verified',
     ...overrides,
@@ -71,7 +72,9 @@ describe('getNearbyCities', () => {
             filterDisplayableVets(vetsData as Vet[]),
         );
 
-        expect(nearbyByCity.size).toBe(65);
+        expect(nearbyByCity.size).toBe(45);
+        expect(nearbyByCity.has('Herford')).toBe(true);
+        expect(nearbyByCity.has('Mainz')).toBe(true);
         for (const [city, nearby] of nearbyByCity) {
             expect(nearby).toHaveLength(4);
             expect(nearby.some((destination) => destination.city === city)).toBe(false);

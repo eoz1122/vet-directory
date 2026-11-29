@@ -297,3 +297,30 @@ def test_quit_failure_after_smtp_acceptance_does_not_retry(monkeypatch, close_fa
     response = main.app.test_client().post('/api/contact', json=OWNER)
     assert response.status_code == 200
     assert stored(main)[0]['status'] == 'sent'
+
+
+@pytest.mark.parametrize('setting, expected_sends', [
+    (None, 0), ('', 0), ('   ', 0), ('false', 0), ('off', 0), ('0', 0), ('unknown', 0),
+    ('true', 1), ('  YeS  ', 1), ('1', 1), ('on', 1),
+])
+@pytest.mark.parametrize('entry', ['request', 'worker'])
+def test_confirmation_mail_requires_explicit_opt_in(start_confirmation_api, monkeypatch,
+                                                    setting, expected_sends, entry):
+    api = start_confirmation_api(setting)
+    sent = []
+    monkeypatch.setattr(api, 'send_email', lambda subject, body: sent.append(subject))
+    if entry == 'request':
+        response = api.app.test_client().post('/api/confirm-vet', json=CONFIRMATION, headers=ORIGIN)
+        assert response.status_code == 200
+        assert response.get_json()['success'] is True
+    else:
+        store = api.SubmissionStore(api.SUBMISSION_DB)
+        store.prepare('confirmation', 'test-retry', CONFIRMATION, 'Test confirmation', 'Test body', None)
+        result = api.app.test_cli_runner().invoke(args=['retry-notifications', '--limit', '1'])
+        assert result.exit_code == 0, result.output
+
+    assert len(sent) == expected_sends
+    row, = stored(api)
+    assert row['status'] == ('sent' if expected_sends else 'suppressed')
+    assert row['attempts'] == expected_sends
+    assert row['projected'] == 1

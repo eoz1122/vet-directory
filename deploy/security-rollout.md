@@ -54,12 +54,47 @@ Record successful activation only after the live gates below pass.
 ## Rollback
 
 Before each static switch the publisher retains `previous-public-site`. An
-operator can atomically repoint `public-site` to that release if a frontend
-regression appears. Keep the public-only document root and private-path blocks
+operator can select that release if a frontend
+regression appears and the running API supports that frontend. Under the
+existing deployment lock, use `python3 deploy/publish-static.py --restore-previous`
+so delayed requests from the outgoing page can still load its bundles. Keep the
+public-only document root and private-path blocks
 in place. Do not roll back to serving the source checkout.
 
-For an API regression, restore the prior approved backend revision and restart
-`vet-api`. For an Nginx syntax/configuration failure, restore the saved config,
+The publisher carries fingerprinted JavaScript and CSS at their original
+URLs for at least 24 hours after their release leaves service. The next new
+publication after the deadline omits expired bundles. Repeated releases do not
+extend that deadline. A previously retained release keeps its original files.
+Published bundles share hard links within the releases filesystem. Treat them as
+read-only and publish a new build for a correction. Keep the matching
+hidden asset-expiry record beside each retained release during maintenance and
+remove it when removing that release. Old HTML and unversioned assets are
+excluded from the carryover.
+
+For the automated deploy path, the deploy lock protects a private checkpoint at
+`.esv-deploy-recovery`. Before replacing serving files, the deploy checks the
+current public identity and API health, records the last successful revision
+and copies the service virtual environment. A missing or invalid success marker
+blocks the switch until the operator identifies the known working revision. Allow
+space for two additional copies of that environment during recovery. A failed restart or readiness check
+reselects the retained frontend, restores the tracked API runtime and catalog,
+reinstates the saved dependencies and restarts the service. Recovery checks
+both the served static identity and the worker's startup identity. A legacy
+worker without a release tag is checked for readiness after its restart.
+
+For the first rollout, the protected deploy launcher must already be in use
+before it switches the checkout. An older launcher cannot protect its own
+upgrade.
+
+A recovered candidate still counts as a failed deployment. If recovery itself
+fails, keep the checkpoint and inspect the service error. The next locked
+deployment resumes recovery before building. Install the matching poller
+through the existing operator rollout so it can also resume a checkpoint when the remote
+revision already equals the success marker. Preserve the submission database,
+its sidecars, JSONL files, credentials and delivery state throughout. Releases
+with incompatible database migrations require a separate migration plan.
+
+For an Nginx syntax/configuration failure, restore the saved config,
 run `nginx -t`, and reload only after validation. HSTS is cached by browsers;
 reverting its header does not immediately remove an already cached policy.
 

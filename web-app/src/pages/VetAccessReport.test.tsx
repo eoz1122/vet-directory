@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import vetsData from '../data/vets.json';
 import type { Vet } from '../types/vet';
 import { filterDisplayableVets } from '../utils/activeVets';
+import { getVerificationPresentation } from '../utils/verifiedLabel';
 import VetAccessReport from './VetAccessReport';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
@@ -14,7 +15,9 @@ vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
 describe('VetAccessReport', () => {
     it('explains mapped and community-verified totals together', () => {
         const displayable = filterDisplayableVets(vetsData as Vet[]);
-        const verified = displayable.filter((vet) => vet.community_status === 'Verified');
+        const verified = ['Frankfurt-51', 'Frankfurt-61'];
+        expect(displayable.filter(vet => getVerificationPresentation(vet).badge === 'Community Confirmed')
+            .map(vet => vet.id).sort()).toEqual(verified);
 
         render(
             <HelmetProvider>

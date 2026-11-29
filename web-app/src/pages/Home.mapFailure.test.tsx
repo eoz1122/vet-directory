@@ -9,7 +9,7 @@ const failure = vi.hoisted(() => ({ kind: 'none' as 'none' | 'render' | 'effect'
 vi.mock('../data/vets.json', () => ({ default: Array.from({ length: 14 }, (_, index) => ({
     id: `clinic-${index}`, practice_name: `Example clinic ${index + 1}`, city: index < 12 ? 'Berlin' : 'Hamburg',
     district: 'Mitte', address: 'Example Street 1, 10115', coordinates: { lat: 52.5, lng: 13.4 },
-    contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [] },
+    contact: {}, community_status: 'Verified', verification: { status: 'Verified', evidence_type: 'official_website', english_signals: [] },
 })) }));
 vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: true, placesEnabled: true, desktopMapVisible: true, enableMaps: vi.fn() }) }));
 vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children, onError }: { children: ReactNode; onError: () => void }) => {

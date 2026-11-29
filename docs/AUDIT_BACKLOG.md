@@ -1116,3 +1116,340 @@ Implementation history and rollback details: [DECISIONS.md](</Users/aliemreozen/
 Before implementing an item, reconfirm the current behavior and agree its scope. Write a failing regression test, implement the smallest fix, run affected/full checks proportionate to risk, and show a local preview. Use the reviewer quota for the frozen exact head. Add dated evidence and commit IDs here; reference architectural choices in DECISIONS.md.
 
 When closing an item, record: reproduction, exact files, test commands/results, browser sizes/states, third-party limitations, preview approval, deployment identity/live proof and rollback. Never substitute fixed locally for deployed.
+
+
+### 2026-11-29T18:04:06+01:00 - Independent audit correction list
+
+These entries are open. Source references use the authorized 387-file audit snapshot, manifest SHA-256 `e2f81548e57fcfb0b36a561ef6155f28baec4e10baa53245de381ca4f6515a64`. Live observations identify the response and capture time. They do not establish the deployed Git commit.
+
+| ID | Proposed priority | Correction and acceptance check |
+|---|---|---|
+| F1 | Critical | Correct the after-hours medication cost paragraph. Apply the GOT multiplier to qualifying veterinary services and distinguish the separate fee, tax basis and medicines. Compare the medication and emergency guides in the built output. See [GOT § 4](https://www.gesetze-im-internet.de/got_2022/__4.html) and [§ 7](https://www.gesetze-im-internet.de/got_2022/__7.html). |
+| F2 | High | Replace the compulsory-collection claim throughout the medication guide. Have the editorial owner verify the pharmacy and treating-vet exceptions against [TAMG § 44a](https://www.gesetze-im-internet.de/tamg/__44a.html). |
+| F3 | High | Substantiate each medication savings percentage with a dated, reproducible, like-for-like price comparison or remove it. Check the introduction, comparison list, online-ordering advice and generated HTML. |
+| F4 | Medium | Exclude location descriptors such as “centrally located” from district English-language evidence. Check Stuttgart-West and a synthetic listing whose only signal describes location. |
+| F5 | High | Make confirmation notifications default to disabled when the setting is absent. Verify request and retry behavior under absent, empty and explicitly disabled settings with a fake recipient. Source: `api/main.py:117`. Related to H3 and the notification rollout gate. Actual live setting and delivery are unverified. |
+| F6 | High | Review legacy “Community Confirmed” labels lacking traceable visitor evidence. A pre-merge count found 194 visible records with a Verified community flag, no declared evidence type and no source URL. Review merged evidence and individual notes before relabeling. Accept when positive community wording can be traced to a visitor report. Sources: `web-app/src/utils/activeVets.ts:18`, `web-app/src/utils/verifiedLabel.ts:35`. |
+| F7 | Medium | Existing A1 reproduced in source. The date formatter returns 2025 for missing or invalid input. All 283 visible records in the snapshot have parseable dates. Show “date unknown” for an invalid or missing value and retain older valid years. Source: `web-app/src/utils/verifiedLabel.ts:11`. |
+| F8 | Medium | Restrict one-year immutable caching to fingerprinted resources. A live HEAD of the stable `/favicon.png` at 18:01:34 CET returned `max-age=31536000, immutable`. Check a stable URL, a content-hashed asset and HTML after correction. Source: `web-app/nginx_site.conf:91`. |
+| F9 | High | Preserve files referenced by recently served HTML across release swaps. The homepage referenced `index-CT3ImMxX.js` at 17:49:19 CET. That file returned 404 at 18:01:38, while the newer homepage entry returned 200 at 18:03:29. Test a delayed first load and navigation from an open tab across two isolated releases. See `deploy/publish-static.py:49`. |
+| F10 | High | Define recovery for failure after publishing static files and before the API successfully restarts. The candidate changes the public symlink before the restart. Verify compatible workers, static version and a success marker in an isolated failure drill, preserving newer submissions. See `deploy.sh:92` and `deploy.sh:96`. Related to the release gates. |
+| F11 | Medium | Resolve the status of the direct Shop-Apotheke commercial link. It emits an affiliate-click event outside the 17-placement registry. Use the event and disclosure appropriate to the owner-confirmed relationship. Substantiate or remove “Fastest Delivery.” See `web-app/src/pages/PetMedicationGermany.tsx:158`. |
+| F12 | High | Correct emergency classification for free-text referral, negation and around-the-clock wording. Synthetic “24/7 emergency referral service” matched the 24-hour filter, “24-hour emergency clinic” missed it and “Closed on weekends” matched general emergency care. Add explicit-scope regression cases. No live false listing is established by these tests. See `web-app/src/utils/emergency.ts:2`. Related to M2. |
+| F13 | Medium | Fix header reflow on Contact. At 320 CSS pixels the page was 329 pixels wide and the Contact navigation link extended to x=329. Recheck keyboard access and native zoom. See `web-app/src/components/Header.tsx:47`. Related to H8 and L2. |
+| F14 | High | Upgrade the locked Vite 7.3.7 development dependency to a supported patched release, then rerun the build and lockfile audit. The [maintainer advisory](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) lists 7.3.8 as the first patched 7.x release and requires an explicitly network-exposed dev server for impact. Exposure in operation is unverified. See `web-app/package-lock.json:5124`. |
+| F15 | Medium | Move the API from Gunicorn 23.0.0 to a supported series after isolated compatibility checks. Its [maintainer security policy](https://github.com/benoitc/gunicorn/security) marks 23.0.0 unsupported. Verify graceful worker shutdown and in-flight writes. See `api/requirements.txt:5`. |
+| F16 | Medium | Investigate slow mobile first content on the preview. Across 15 routes, three-run median largest contentful paint ranged from 4.20 to 6.15 seconds on the mobile lab profile, compared with 0.76 to 1.21 seconds on desktop. Profile the critical request chain, then repeat the same cold-cache runs. Assess field compliance separately. Related to M14. |
+| F17 | Medium | Document and exercise deletion of one synthetic person's records across the submission store, projections, derived indexes and backup lifecycle. The candidate runbook explicitly leaves retention/deletion to be agreed. Live retention practice requires owner evidence. See `api/notification-reliability.md:135`. |
+
+### 2026-11-29T18:52:19+01:00 Local audit continuation
+
+Release change status remains **unverified**. The earlier public marker transition was observed. Its authorization, operator and deployed source remain unverified. All findings below are confirmed on the local candidate. No release action was taken.
+
+The register now has 26 confirmed findings. One is critical, ten are high, thirteen are medium and two are low. F1, the emergency medication cost guidance, remains the first correction.
+
+| ID | Priority | Correction and acceptance |
+| --- | --- | --- |
+| F18 | High | **Contact and newsletter fields can enter the page URL.** Keep private forms inert until the handler is attached. Give the HTML a safe fallback compatible with the JSON API and show how to continue if scripts fail. With JavaScript delayed, disabled or unavailable, Enter and button activation keep synthetic private values out of URLs and show no false success. After startup, one JSON POST still works. See `web-app/src/pages/Contact.tsx:235` and `web-app/src/components/NewsletterSignup.tsx:124`. |
+| F23 | High | **Overlapping sweeps can skip a new confirmation.** Acknowledge the exact records under the documented lock or a transactional cursor. Coordinate importers and retain a recoverable handoff from canonical submissions to human review. Interleave two operators with a new submission, retry a completed run and append during acknowledgement. Every new item must remain pending or be imported once. Verification labels must stay unchanged. See `scripts/maintenance/sweep_confirmations.py:249` and `api/notification-reliability.md:127`. |
+| F19 | Medium | **A missing entry script strands saved filters.** Provide a recovery message outside the entry bundle and a useful no-script path to city pages. Make filter state explicit before showing a list. Recheck entry failure, route-module failure, disabled scripts and a delayed healthy load. Every mode must show the right results or explain the limitation and offer a working route. See `web-app/index.html:13` and `web-app/src/utils/clientStartup.ts:5`. |
+| F21 | Medium | **The README still recommends an obsolete release procedure.** Retire the obsolete fallback and point operators to the maintained release and rollback runbook. Starting from the README, an operator reaches a single procedure that preserves the isolated public root, permissions, release identity and rollback gates. See `README.md:68` and `README.md:111` and `deploy/security-rollout.md:22`. |
+| F22 | Medium | **Routine confirmation maintenance uses an administrative account.** Use a narrowly authorized maintenance identity or a local operator helper with access only to the necessary projection operations. Make offline inspection possible with a synthetic local input. Verify the job can inspect and acknowledge only its authorised queue with a nonadministrative fixture identity. Verify a dry run cannot mutate state. See `scripts/maintenance/sweep_confirmations.py:26` and `scripts/maintenance/sweep_confirmations.py:191`. |
+| F24 | Medium | **A failed projection read can be reported as an empty queue.** Distinguish an empty successful read from missing, denied and failed reads. Report a safe operator error and stop before any acknowledgement. Use synthetic empty, missing and unreadable inputs. Only a successfully read empty file may produce the empty-queue message. Errors must leave records intact. See `scripts/maintenance/sweep_confirmations.py:197` and `scripts/maintenance/sweep_confirmations.py:207`. |
+| F25 | Medium | **Homepage markup assigns the same price tier to every displayed practice.** Remove unsupported practice fields and keep the publisher logo on the publisher. Only emit practice-specific prices or imagery when backed by a source. Rebuild and compare all ten homepage entries with the catalog. Unsupported price tiers and publisher images must be absent from practice entries. See `web-app/src/utils/schema.ts:21` and `web-app/src/pages/Home.tsx:215`. |
+| F20 | Low | **Medication guide links to a missing section.** Link to a relevant existing section or remove the contents entry. Every rendered guide contents link identifies one visible heading, including after direct navigation and keyboard activation. See `web-app/src/pages/PetMedicationGermany.tsx:47`. |
+| F26 | Low | **The mobile Refine results button misses the project target.** Increase the hit area to at least 44 CSS pixels and preserve keyboard focus and layout. Measure the rendered button at 390 pixels and at reflow width. Both dimensions must meet 44 CSS pixels while the control remains reachable. See `web-app/src/components/vet/VetFilters.tsx:218`. |
+
+F13 received additional evidence. At native 200% WebKit zoom with a 320 CSS pixel layout viewport, the Contact document measured 329 pixels wide. The directory fit the same viewport.
+
+The evidence archive includes the source manifest, the current register and each isolated observation. Spoken screen-reader use, production field metrics, live data handling and release authority remain open.
+
+### 2026-11-29T19:21:49+01:00 Screen reader, remaining tests and Leipzig audit handoff
+
+Release change status remains **unverified**. The current register contains 29 confirmed findings. F1 and F28 are critical. The design audit is closed. Both Leipzig corrections remain open.
+
+| ID | Severity | Correction and acceptance |
+| --- | --- | --- |
+| F28 | Critical | **DA-01.** DA-01. Both local emergency filters offered a single AniCura Taucha result, a dial link and a map action. The public catalog declares 24/7 with no supporting source URL. A dealership publishes the same street address. AniCura’s emergency directory did not substantiate the listing. The owner-supplied design handoff separately reports the live result and prototype call actions. A person could travel to or call the wrong place during an emergency. Withhold the listing from emergency results and suppress its call and map actions across affected directory surfaces and both prototypes. Restore only against dated clinic or chamber evidence matching clinic identity, exact address, phone and 24-hour coverage. Verify both filter URLs, cards, pins, directions and empty-state recovery. See `web-app/src/data/vets.json:4677`, `web-app/src/components/vet/CityVetFinder.tsx:82`. |
+| F29 | High | **Leipzig design handoff.** The guide attributes the older Leipzig duty number to the current university recommendation and advises calling for access information. A prior university FAQ names the local practice rota. The university’s interim page dated 6 November 2026 and the local duty service currently publish the Saxon number, 01805 843736. The university instructs direct arrival for life-threatening cases. The guide can add an unnecessary call or referral step. Actual routing of the old number remains unverified. Update the visible text, link target, accessible label, source link and tests. Distinguish direct university admission for life-threatening cases from the Saxon duty service for urgent out-of-hours cases. Verify the published sources again before release. See `web-app/src/pages/EmergencyVetLeipzigGuide.tsx:187`, `web-app/src/pages/EmergencyVetLeipzigGuide.tsx:204`, `web-app/src/pages/EmergencyVetLeipzigGuide.test.tsx:61`. |
+| F27 | Medium | **Related H8.** From the close button in the local WebKit browser, plain Tab moved focus to the document body while the modal stayed open. Escape then left the dialog open. This reproduced at 100% and 200%. Option+Tab advanced to the first link and Shift+Tab wrapped correctly. Keyboard users can lose access to the active dialog. Make containment and Escape work with the normal macOS WebKit Tab order. Check forward and reverse traversal, Escape and focus restoration in both WebKit navigation modes and in Chromium. See `web-app/src/components/vet/ReportIssueDialog.tsx:54`. |
+
+**Proposed Leipzig guide copy.** For a life-threatening emergency, Leipzig University’s Small Animal Clinic directs owners to go straight to its 24-hour emergency department at An den Tierkliniken 23, Leipzig. For an urgent problem outside normal practice hours, call the Saxon veterinary duty service on 01805 843736 before travelling to the on-duty practice. For routine care, contact your usual vet. [University guidance](https://kleintierklinik.uni-leipzig.de/) · [Local duty service](https://www.notdienst-tierarzt-leipzig.de/) · [Saxon veterinary chamber](https://www.tieraerztekammer-sachsen.de/news/1/1012429/nachrichten/verbesserung-der-tieraerztlichen-notfallversorgung-in-sachsen.html).
+
+The older university FAQ identifies 0341 94679466 as the Leipzig practices’ duty rota. Its current routing remains unverified. The current public service pages give 01805 843736. A dealer lists the disputed Taucha address and AniCura’s emergency directory did not confirm the candidate entry. [Earlier university FAQ](https://web2.ktk.uni-leipzig.de/tierhalter/faq) · [Dealership contact](https://www.cars-und-co.com/) · [AniCura directory](https://www.anicura.de/notfallkliniken-und-praxen/).
+
+The running preview offered 65 cities plus Other and showed “Last checked: 2026” on sampled cards. The frozen source uses four named cities plus Other and a date formatter. Keep these versions separate when interpreting audit chats.
+
+Open accessibility observation. Contact success gained focus, but VoiceOver’s sampled caption only identified a grouped status. Recheck the clarity of the spontaneous announcement when addressing F27.
+
+### 2026-11-29T19:31:17+01:00 Reconciliation of F1 to F29 with the current local preview and Audit project chats
+
+**Release change: unverified.** All 29 original findings were checked. None meets its original acceptance criteria in full. Twenty-eight are open. F7 has a verified local change made to the owner's revised requirement. The original per-practice date criterion remains unmet. These are audit assessments. The historical register and severities still stand.
+
+| ID | Local assessment | What the evidence shows |
+| --- | --- | --- |
+| F1 | Open, critical | The medication guide still says emergency medicines carry a higher multiplier. The earlier statutory review identified the error. Correct the medicine sentence in this guide as well as checking the emergency guide. |
+| F2 | Open | The same guide still says prescription medicines must always be collected in person and that shipping is prohibited. The blanket claim identified in the earlier legal review remains in both the page and its table. |
+| F3 | Open | The guide still claims 40% savings, a 20% to 50% price premium and 20% to 40% savings. It gives no dated like-for-like comparison to support them. |
+| F4 | Open | Stuttgart-West still lists “centrally located” among its English-language signals. It is visible in the rendered page. |
+| F5 | Open | The API defaults a missing confirmation-mail setting to true. The request handler and retry worker share it. The chat reports mail was held and the rollout guide adds a disable check. A missing setting still permits sending in the application. |
+| F6 | Open | The coverage page calls 281 practices community-verified. The shared label still accepts a legacy Verified flag without requiring an attributable community report. The public catalog is byte-identical to the audited copy. |
+| F7 | Changed locally under revised instruction | The old 2025 fallback is gone. The owner explicitly chose 2026 for every confirmed listing. On the preview a confirmed Leipzig card reads “Last checked: 2026” and its public record retains a December 2025 source date. The card takes a directory-wide year, so older dates and unknown dates cannot be distinguished there. The owner's year choice is settled. |
+| F8 | Open | The local preview helper sends no-store for the favicon, scripts and HTML. The reviewed Nginx rule still gives every PNG, including the stable favicon, one year of immutable caching. The archived Nginx test exercised that same rule. |
+| F9 | Open | The old entry script returned 404 on the preview. In a two-version disposable publish, the old script survived under the previous release but its original public path stopped resolving. Keeping the previous folder does not keep old tabs working. |
+| F10 | Open | The updated runbook describes manual rollback. In an isolated test of the actual publish and restart sequence, a simulated restart failure left the new static version selected while the simulated API and success marker stayed on the old version. |
+| F11 | Open | The direct Shop-Apotheke link still records an affiliate click and claims fastest delivery. The Medpets and helden.de tracking changes and the Figo offer removal in Audit project (2) concern other merchants. |
+| F12 | Open | The current classifier treated a 24/7 referral line as a 24-hour clinic, missed the explicit words “24-hour emergency clinic” for that filter, and counted “Closed on weekends” as emergency care. Its telephone-only exclusion worked. These were synthetic descriptions. |
+| F13 | Open | On Contact, a 320 CSS pixel viewport still produced a 329 pixel document. This reproduced in Chromium and at native 200% zoom in WebKit. |
+| F14 | Open | The current lockfile still resolves Vite 7.3.7, inside the previously verified advisory range. Production exposure was outside this local check. |
+| F15 | Open | The current API requirements still pin Gunicorn 23.0.0, the unsupported version identified in the audit. The installed server version is unverified. |
+| F16 | Open on local lab evidence | The last 90 cold lab navigations recorded mobile median largest contentful paint of 4.20 to 6.15 seconds across 15 routes. All 15 current route responses matched the serving checkout and its build files predate those runs. Timings were carried forward. Real-user performance is unverified. |
+| F17 | Open | The current operator guide explicitly leaves retention and deletion to be agreed. The chats record backup and restore-copy checks. The audit still lacks agreed expiry periods and a tested procedure for deleting one person's data across records, derived files and backup expiry. |
+| F18 | Open | With JavaScript disabled, the Contact and newsletter forms still have enabled submit buttons, named private fields and a default GET to their own page. A native submit could put entered details in the URL. The audit inspected the markup without submitting anything. |
+| F19 | Open | With only the entry script blocked, the saved Stuttgart emergency filter still showed “Applying saved filters...” after 23 seconds. The results remained hidden and there was no alert. |
+| F20 | Open | “Using Human Pharmacies” still links to `#apotheke`. The rendered medication guide has no matching target. |
+| F21 | Open | The release guide gained guarded cutover and recovery steps. The main README still instructs operators to copy the build to the source root and change permissions recursively. |
+| F22 | Open | The current maintenance script still uses a root SSH identity to read confirmations, including in dry-run mode. The reported file permission repair changes a different control. |
+| F23 | Open | The importer still acknowledges records by deleting a count of leading lines. In the archived two-worker synthetic test of these exact script bytes, a new record disappeared from the file used for review before it was imported. Loss from the canonical database was not demonstrated. |
+| F24 | Open | The same importer still suppresses read errors and treats empty output as an empty queue. A failed read can therefore report success without inspecting pending items. |
+| F25 | Open | All ten homepage practice entries still publish the same `$$` price range and use the directory's logo as the practice image. |
+| F26 | Open | At a 390 CSS pixel viewport the visible Refine results button measured 358 by 42 CSS pixels, below the project's 44 pixel minimum height. |
+| F27 | Open | In WebKit at 100% and native 200% zoom, plain Tab moved focus from the modal's close button to the page body. Escape then left the modal open. Earlier VoiceOver testing reached the dialog and close button. The Contact success announcement still needs a targeted clarity retest when corrected. |
+| F28 | Open, critical | Both local Leipzig emergency-filter URLs still offered the same unverified Taucha listing, with an active phone link and a practice-specific Google Maps action. The design chat reports call actions on both prototypes. Withhold the listing and those actions pending a dated clinic or chamber source matching identity, address, phone and 24-hour cover. |
+| F29 | Open | The local emergency guide still links the older Leipzig duty number and retains the disputed access instructions. The design handoff's published university and duty-service evidence supports a guide correction. Routing of the old number remains unverified. |
+
+**Owner input.** For F11, confirm whether Shop-Apotheke pays for referrals under any separate arrangement. The reviewed partner list did not establish one. For F17, agree how long to keep each kind of submission and backup, who handles deletion requests and when backup copies expire. F6 can proceed by downgrading unsupported labels and recalculating the count. Keeping a community-confirmed claim requires attributable, privacy-safe evidence. F28 can be withheld immediately. Clinic or chamber evidence is needed only to restore it. F7 already has an explicit owner decision. The other corrections can proceed within their ordinary engineering or editorial scope.
+
+**Version and evidence.** The loopback preview at port 4173 served the `esv-reviewed-release-20261129/web-app/dist` checkout. Its homepage, entry script and all 15 performance routes matched the local files byte for byte. Entry `index-Dz2HQzgT.js` had SHA-256 `7729137811acc6f45ea5fc9b521e69219d0a506c36404ff1b47724337d9cacb0`. Source-only checks used public application files and configuration templates from that checkout. The earlier local accessibility, Nginx, performance and maintenance observations are in the [audit evidence archive](</Users/aliemreozen/Documents/EnglishSpeakingVets audit evidence - 2026-11-29.zip>).
+
+**Chat comparison.** *Audit project* reported the all-2026 date label, expanded city list, revised card hierarchy, email holds and a deployment. The local recommendation form independently showed 65 named cities plus Other. *Audit project (2)* documented specific affiliate corrections, backup checks and a permission repair. *Audit EnglishSpeakingVets design* closed the design exercise and handed off both unresolved Leipzig corrections. Deployment, operator authorization and live service state were outside this reconciliation. Browser checks were restricted to local reads. The release-failure exercise used disposable builds and a simulated restart.
+
+### 2026-11-29T19:35:36+01:00 Fix order for the Audit project chats
+
+**Release change: unverified.** Of the 28 open findings, 26 are ready to work on and two await Ali's input. Start with F1 and F28. The order below gives priority to errors that could delay urgent care, expose private details, lose a confirmation or prevent safe recovery. The local checks in the last column define what to demonstrate for each correction.
+
+| Order | Finding | Correction | Local verification |
+| ---: | --- | --- | --- |
+| 1 | F1 | Correct the medication guide's emergency-fee explanation. Distinguish the service multiplier from medicine charges. | Compare the rendered medication and emergency guides with the cited fee schedule. |
+| 2 | F28 | Withhold the unverified Taucha listing from Leipzig emergency results and suppress its call and map actions across the affected directory views and both prototypes. | Check both emergency filters, cards, map pins, directions and the empty result. Restore only with dated clinic or chamber evidence for identity, address, phone and 24-hour cover. |
+| 3 | F29 | Correct the Leipzig guide's duty-service attribution and distinguish university emergency admission from the out-of-hours rota. | Recheck the university and duty-service publications. Match visible instructions, dial link and accessible label. Routing of the older number is unverified. |
+| 4 | F12 | Correct the emergency filter's treatment of on-site care, referral lines, telephone advice and closure wording. | Test referral-only, explicit 24-hour clinic, telephone-only and closed-weekend descriptions against both emergency filters. |
+| 5 | F2 | Replace the blanket in-person prescription collection claim throughout the medication guide. | Check every shipping statement, including the table, against the statutory conditions cited in the audit. |
+| 6 | F18 | Keep Contact and newsletter fields out of URLs when JavaScript is late, disabled or fails. | With synthetic values, test Enter and the submit button before startup. Then verify a single mocked submission after startup. |
+| 7 | F5 | Make confirmation mail default to off in both the request handler and retry worker. | Omit the setting, leave it empty and set it to disabled. A fake mail sink must receive zero confirmations in all three cases. |
+| 8 | F23 | Have overlapping importers acknowledge only the confirmations each actually processed. | Interleave two synthetic runs with a new arrival and retry. Each item must remain pending or reach review exactly once. |
+| 9 | F10 | Recover a compatible frontend and API if the API restart fails after static publication. | Simulate that failure and check the active version pair, last-success marker and preservation of newer synthetic submissions. |
+| 10 | F9 | Keep scripts referenced by recently served pages reachable across a release switch. | Publish two disposable versions and verify that a delayed first load and an already-open tab can still load the old script at its original URL. |
+| 11 | F14 | Upgrade the pinned Vite development dependency to a supported, patched version. | Confirm the resolved version clears the cited advisory and run the locked build and tests. |
+| 12 | F6 | Require attributable evidence for a community-confirmed label. Downgrade unsupported entries and recalculate the coverage count. | Trace sampled affirmative labels to their sources and reconcile the displayed total with eligible records. |
+| 13 | F3 | Remove unsupported medication savings percentages or support each with a dated like-for-like comparison. | Check all three claims against comparable quantities, prices, fees and delivery costs. |
+| 14 | F24 | Make a failed confirmation-file read report an error and stop before acknowledgement. | Distinguish a genuinely empty file from a missing or unreadable one using synthetic fixtures. |
+| 15 | F22 | Remove the confirmation importer's dependence on root SSH and provide an offline dry run. | Verify restricted access and confirm a dry run leaves synthetic records intact. |
+| 16 | F21 | Replace the README's obsolete manual copy and recursive permission instructions with the guarded release procedure. | Follow the documentation from its entry point and check that it leads to the reviewed runbook. |
+| 17 | F15 | Move the Gunicorn pin to a supported release. | Exercise three local workers, graceful restart and in-flight synthetic submissions. |
+| 18 | F19 | Give users a recovery path when the entry script fails while applying saved directory filters. | Block that script and verify a visible explanation and a working path to relevant listings. |
+| 19 | F27 | Keep keyboard focus inside the Report issue dialog and restore it to the trigger on close. | Check Tab, Shift+Tab and Escape in WebKit at 100% and 200%, then check Chromium. |
+| 20 | F13 | Remove the horizontal overflow on Contact at narrow widths. | At 320 CSS pixels and native 200% zoom, check that navigation is reachable and the page fits. |
+| 21 | F4 | Remove location-only descriptions from evidence of spoken English. | Check Stuttgart-West and a practice with genuine language evidence. |
+| 22 | F16 | Reduce the time it takes the main content to appear on mobile. | Compare the same three cold runs per route and profile across the original 15 routes. Report mobile and desktop medians separately. |
+| 23 | F25 | Remove unsupported practice-level prices and the publisher logo from practice entries in structured data. | Inspect all ten homepage practice entities for practice-specific evidence. |
+| 24 | F8 | Reserve long immutable caching for fingerprinted assets. Give the stable favicon a policy that allows updates. | Compare headers for the favicon, a fingerprinted asset and HTML using the local Nginx configuration. |
+| 25 | F26 | Increase the Refine results button to the project's 44 by 44 CSS pixel minimum. | Measure the interactive area at 390 CSS pixels and at narrow reflow width. |
+| 26 | F20 | Repair the medication guide's broken “Using Human Pharmacies” contents link. | Confirm each contents link resolves to a visible heading and works from the keyboard. |
+
+**Pending Ali's input**
+
+- **F11, Shop-Apotheke.** Confirm whether a separate paid referral arrangement exists. Keep the item pending for the commercial disclosure, click tracking and delivery claim.
+- **F17, private records.** Set retention periods for each kind of submission and backup, and identify who handles deletion requests. Those decisions are needed for the deletion and backup-expiry procedure.
+
+**F7 has a recorded owner decision.** The local preview implements the requested directory-wide 2026 label. The original per-practice date criterion remains unmet. No new decision or implementation task is assigned here.
+
+### 2026-11-29T19:52:07+01:00 F1 and F28 implemented and verified locally
+
+**Release change: unverified.** Both critical findings have local corrections. The next action in the ranked list is F29. F11 and F17 remain pending Ali's input. This entry records local implementation only.
+
+| Finding | Local result |
+| --- | --- |
+| F1 | The built medication guide gives the two-to-four rate for qualifying veterinary services, the €50 fee before VAT (€59.50 including VAT), and separate medicine charges. Checked against the national emergency guide and the federal fee regulation. [Federal veterinary fee regulation, sections 4, 7 and 9](https://www.gesetze-im-internet.de/got_2022/BJNR140100022.html). |
+| F28 | Removed the disputed Taucha record from the public catalog and the shared prototype dataset. Both Leipzig emergency filters show an empty result and can recover to available practices. The old district URL returns HTTP 404. Both prototype concepts omit the call and map actions. The clinic details remain unverified. |
+
+The new regression checks failed before the changes and passed afterward. The isolated frontend suite passed 906 tests in 136 files, with Git simulated for the release tests. All four prototype tests passed. TypeScript and ESLint passed. All 315 pages in the new build rendered, and the sitemap contains 153 URLs. Browser checks on the running app and prototypes passed at 390 and 1440 pixels. They used local requests only. No live calls, directions requests or submissions were made. The earlier design evidence and historical audit counts describe the versions reviewed at the time.
+
+### 2026-11-29T20:05:46+01:00 F29 implemented and verified locally
+
+**Release change: unverified. F11 and F17 remain pending Ali's input.**
+
+The guide now directs owners facing a life-threatening small-animal emergency straight to Leipzig University's 24-hour emergency department at An den Tierkliniken 23, 04103 Leipzig. For less urgent cases during normal hours, it points to the owner's regular vet. For urgent out-of-hours care, it gives the Saxon duty service's published number, 01805 843736, and tells owners to call before travelling to the on-duty practice. The university phone is labelled for reception and appointments. The old Leipzig duty number was removed. Its current routing remains unverified. [Leipzig University](https://kleintierklinik.uni-leipzig.de/) · [Saxon duty service in Leipzig](https://www.notdienst-tierarzt-leipzig.de/) · [Saxon veterinary chamber](https://www.tieraerztekammer-sachsen.de/news/1/1012429/nachrichten/verbesserung-der-tieraerztlichen-notfallversorgung-in-sachsen.html).
+
+Both visible duty links use `tel:+491805843736` and name the service and number. Both passed touch activation at 390 pixels and keyboard activation at 1440 pixels in Chromium and WebKit on the running local preview. All eight activations were intercepted before the dialer opened. The prerendered HTML contained the same two targets. The app's source, guide index description, article metadata and sitemap reflect the correction. The isolated frontend suite passed 908 tests, TypeScript and ESLint passed, and all 315 pages rendered. The previous local fixes for F1 and F28 were also checked in the built output. [Local guide](http://127.0.0.1:4173/guides/emergency-vets-leipzig).
+
+### 2026-11-29T20:19:37+01:00 F12 implemented and verified locally
+
+**Release change: unverified. F11 and F17 remain pending Ali's input.**
+
+The homepage and city 24-hour filters now require a recorded statement of continuous clinic intake or the existing standalone 24/7 catalog code. The shared rule also controls the badges. A referral to another clinic, telephone advice, a closure or routine opening hours cannot establish 24-hour intake. General emergency-care summaries can still include explicit treatment during limited hours or emergency house calls. Unrecognized descriptions are left unclassified.
+
+The three original audit examples failed before the change. Regression tests now cover both result pages, affirmative on-site wording, call-ahead instructions, referral-only and telephone-only descriptions, closures, limited service and the catalog's telephone and house-call exception. On the current public catalog the 24-hour membership stayed the same. The broader predicate dropped one phone-only note and two “Weekends/Holidays” entries that gave no treatment details. No practice record was edited or independently reverified.
+
+Both filters passed in Chromium and WebKit at 390 and 1440 pixels. Browser-only fixtures exercised enabling, reloading and clearing the filter. A second pass used the real catalog to confirm that the Berlin-Biesdorf clinic appeared and the Kiezfidel telephone and house-call entry did not. All 1,000 frontend tests on the tested snapshot, TypeScript, ESLint and 315 prerendered pages passed. [Homepage filter](http://127.0.0.1:4173/?city=Berlin&emergency=1) · [City filter](http://127.0.0.1:4173/vets/berlin?emergency=1).
+
+Only the shared classifier and its two test files were applied to the source checkouts, with file-content checks before replacement. The preview started from an independently reproduced asset set. Previous asset URLs and bytes were preserved for open tabs. This local preview operation does not establish a production deployment or resolve F9.
+
+### 2026-11-29T21:41:42+01:00 F2 implemented and verified locally
+
+**Release change: unverified. F11 and F17 remain pending Ali's input.**
+
+The medication guide, its shipping table and the guide index now distinguish two domestic routes. A pharmacy with a shipping permit may dispense a prescription veterinary medicine authorised exclusively for non-food-producing animals on a valid veterinary prescription. In an individual case, the treating vet may send medicine from the practice dispensary for a non-food-producing animal they have already treated. The vet must have prescribed it personally and may send only the amount required for short-term continuation. The guide also explains tracking, temperature requirements and how to ask about collection. [Federal Veterinary Medicines Act, section 44a, pp. 30–31](https://www.gesetze-im-internet.de/tamg/TAMG.pdf#page=30) · [Section 47 on dispensing against a prescription](https://www.gesetze-im-internet.de/tamg/__47.html).
+
+Four new regression tests failed on the previous guide and passed after the correction. The frontend suite passed 1,007 tests in 141 files. TypeScript, ESLint and 315 prerendered pages passed. On the running local preview, Chromium and WebKit at 390 and 1440 pixels confirmed that the index opens the corrected guide, the overview links to the table, and its two column headers and three row headers are readable without horizontal scrolling. The earlier F1 emergency-fee wording also passed. [Local shipping table](http://127.0.0.1:4173/blog/pet-medication-germany-guide#categories).
+
+The existing preview was reproduced before its local refresh. Each checkout retained its separate navigation edits. To roll back locally, reverse the F2 edits to the guide, its catalog entry and sitemap date, remove the F2 regression test, then rebuild the preview from the current checkout.
+
+### 2026-11-29T21:50:36+01:00 F18 implemented and verified locally
+
+**Release change: unverified. F11 and F17 remain pending Ali's input.**
+
+The saved HTML shows instructions until the Contact and newsletter handlers are ready. Contact links to the public email address in the legal notice, which is reachable with scripting disabled. Newsletter signup explains how to enable JavaScript and reload. Once mounted, both forms send through their existing JSON handlers. Native form submission cannot send their fields over the network.
+
+All four new regression checks failed on the previous behavior and passed after the correction. The complete frontend suite passed 1,011 tests in 142 files. TypeScript and ESLint passed. Comparison across all 315 prerendered pages found the fallback at the Contact form and all 317 newsletter placements, including both in-article signups.
+
+Chromium and WebKit at 390 and 1440 pixels passed on the running local preview with scripting disabled, the entry script blocked, the Contact page script blocked and startup delayed. In a listener-free copy of each mounted form, Enter and submit-button activation with synthetic details produced zero submissions and zero navigations. With the handlers attached, each activation sent exactly one intercepted JSON POST to the correct endpoint. Request URLs, referrers and the address bar stayed free of the test values. Every API response was mocked. [Local Contact page](http://127.0.0.1:4173/contact).
+
+Both checkouts kept their separate Contact changes. For local rollback, reverse the two form integrations, remove the F18 component and test, and rebuild the local preview from the current checkout.
+
+### 2026-11-29T22:04:21+01:00 F5 implemented and verified locally
+
+**Release change: unverified. F11 and F17 remain pending Ali's input.**
+
+Incoming practice confirmations and the retry worker now default to mail off when `CONFIRMATION_EMAILS_ENABLED` is missing. The existing explicit opt-in values are `1`, `true`, `yes` and `on`, ignoring case and surrounding whitespace. An empty, explicitly disabled or unrecognised setting keeps mail off. Confirmations are still saved for review.
+
+Both missing-setting tests failed before the change. All 22 new request and worker cases passed afterward. A separate loopback SMTP server with a synthetic recipient verified zero connections from either entry point with the setting absent, empty, false or unrecognised, including a worker starting with pending work. Explicit opt-in delivered one confirmation from each path. Re-running the worker did not replay notifications. Contact and newsletter mail each reached the fake server once with the confirmation setting absent. After simulated loss of the SMTP acknowledgement, a worker starting with no setting made no further connection. The fake-mail checks passed on both tested checkouts.
+
+All 60 submission reliability and store tests passed in the design checkout. The full API suite had 196 passes and two failures there, and 194 passes and one failure in the main workspace. Every failure also reproduced on its checkout before F5. The API ID list retains the withheld Leipzig entry in both checkouts. The design checkout also has a test expecting the Berlin emergency guide URL directly in the shared sidebar source. These checks remain open separately.
+
+The source changes were applied against each checkout's own files. Local rollback consists of reverting the F5 default and its accompanying tests and documentation, and retaining an explicit false setting to keep mail off. Only synthetic stores and a local mail sink were exercised. Production configuration, mail delivery and timer state remain unverified.
+
+### 2026-11-29T22:08:55+01:00 Withheld Leipzig ID and Berlin guide navigation verified locally
+
+**Release change: unverified. F11 and F17 remain pending Ali's input.**
+
+Removed the withheld `leipzig-anicura-tierklinik` ID from both API lists. Each list exactly matches its 292 active public catalog IDs. In each isolated API, a synthetic confirmation for the withheld ID returned HTTP 400 before storage or email. The disputed emergency listing remains withheld.
+
+The design sidebar links to “Emergency and vet care” at `/blog#emergency-vet-care` and to the full guide index. The emergency section links to the canonical Berlin guide. The main workspace retains its direct sidebar link. The tests now check each layout's actual link destination. The shared canonical-URL check also verifies the national emergency guide's direct Berlin link and rejects the retired address in both that guide and the sidebar. The existing redirect, route, metadata and sitemap checks pass. [Local emergency guide index](http://127.0.0.1:4173/blog#emergency-vet-care) · [Local Berlin guide](http://127.0.0.1:4173/guides/emergency-vets-berlin).
+
+Both previously failing checks passed. Full isolated test runs passed in the main workspace (195 API, 913 frontend) and the design checkout (198 API, 1,012 frontend). TypeScript and lint on the updated frontend tests passed in both. The existing preview's sidebar-to-index-to-guide journey also passed in Chromium and WebKit at 390 and 1440 pixels. Only the ID lists and their related tests were changed in the two checkouts.
+
+### 2026-11-29T22:19:09+01:00 F23 implemented and verified locally
+
+**Release change: unverified. F11 and F17 remain pending Ali's input.**
+
+The previous count-based importer lost a synthetic new arrival when two sweeps overlapped. The corrected operator script and API-side helper share one session per writing batch. After the operator durably saves known practice/date entries to the review catalog, the helper verifies the original queue file and exact snapshot prefix under the API writer's projection lock. It removes only the acknowledged entries and returns a completion receipt after syncing the replacement. Unknown IDs and newly appended records stay pending. Community evidence does not change verification labels.
+
+Isolated tests interleaved two operator checkouts, added a submission while the first operator was reviewing, and started an API projection append during acknowledgement. An arrival was retained and imported once on retry. Tests also covered legacy rows, a changed or replaced queue, failure before acknowledgement, lost completion after acknowledgement, and retrying a completed sweep. Thirteen handoff tests passed in five consecutive runs. Both full API and maintenance suites passed (234 tests in the main workspace and 237 in the design checkout). A separate command-line smoke test exercised both actual scripts with simulated SSH, private synthetic files and all network access blocked.
+
+No live queue, private submissions, or VPS were accessed. The checked source files were applied against each checkout's existing contents. Any later rollout needs the matching operator client and API helper, and all operators must stop using the count-based client. To roll back locally, pause sweeps, revert the F23 code and tests together, and retain the saved review catalog and pending queue.
+
+### 2026-11-29T22:36:14+01:00 F10 paired rollback verified locally
+
+**Release change remains unverified. F11 and F17 remain pending Ali's input.**
+
+The original isolated drill reproduced the failure after the new frontend was published. The restart stopped the old worker, the new frontend stayed selected and the deployment exited with an error. With the fix, the same failure restored the prior frontend, API source, catalog and Python dependencies. The restarted worker and served static release reported the previous identity. The last successful revision stayed on the prior release. A subsequent poll deployed and verified the candidate.
+
+The drill used the application's submission store. It retained an earlier completed notification, a newer submission accepted after publication with its active delivery lease, both delivery-attempt records and both synthetic log entries. A stale worker reporting HTTP 200 failed the version check. A failed recovery restart retained its checkpoint. The next poll recovered before contacting the remote, including when the remote had returned to the prior revision. A separate Flask test verified that a running worker keeps the release identity from startup. A Git path test with two generated trees and no commits also covered added, deleted and modified API modules.
+
+The API, deployment and maintenance suites passed in both isolated copies (285 tests in the main workspace and 300 in the design checkout). Service restarts and HTTP probes were simulated with all network access blocked. Production, real submissions and mail were untouched. No production release identity, routing or service state was verified.
+
+For a future rollout, the protected launcher and matching poller must be in use and the previous successful revision must be known. The checkpoint needs temporary space for the saved and restored Python environments. The rollback procedure is in deploy/security-rollout.md. To undo the local F10 patch, revert only its deploy, recovery, poller, API health, tests and documentation changes together. Preserve submission storage and any active recovery checkpoint.
+
+### 2026-11-29T22:57:50+01:00 F9 old page scripts verified across local release switches
+
+**Release change remains unverified. F11 and F17 remain pending Ali's input.**
+
+The original publisher returned HTTP 404 when a browser received the old HTML and requested its entry script after the switch. The corrected publisher carries fingerprinted Vite JavaScript and CSS at their original URLs for at least 24 hours after retirement. The next new publication after expiry drops carried files. Rapid switches preserve the original deadline. Conflicting bytes at the same immutable URL stop publication before the public link moves. Old HTML, unversioned scripts and catalog JSON are excluded from carryover.
+
+At 390 CSS pixels, Chromium and WebKit each exercised two disposable releases for both checkouts over loopback HTTP. A paused first load received the old entry with HTTP 200 and executed it. A separate tab, already open before publication, navigated using the old lazy JavaScript and stylesheet with HTTP 200. A fresh tab ran the new entry, then loaded its own guide after rollback. A subsequent fresh tab ran the restored entry. A separate test published copies of the two actual local builds' scripts and styles. All 192 distinct files retained their original bytes in both directions.
+
+The full isolated API, deployment and maintenance suites passed (293 tests in the main workspace and 308 in the design checkout). They cover rapid publishes, expiry, collisions, symlink rejection and the F10 restart failure with a newer submission. If asset retention itself fails during emergency rollback, the previous frontend and API still recover and the operator receives a warning. Browser testing used disposable pages and an HTTP fixture. Production Nginx, the deployed publisher and live release identity remain unverified.
+
+The two checkouts received changes only after comparing each target with its own starting contents. The local rollback is to revert the F9 publisher, its recovery integration, its tests and its runbook paragraphs together. Preserve the F10 paired rollback and any active checkpoint.
+
+### 2026-11-29T23:10:22+01:00 F14 supported Vite patch verified locally
+
+**Release change remains unverified. F11 and F17 remain pending Ali's input.**
+
+Both frontend manifests now require Vite 7.3.8 or a newer compatible 7.x release. Both lockfiles and local installations resolve 7.3.8. Vite, the React plugin and Vitest use a single installation. The original 7.3.7 failed the maintainer's version-range check. The new version passed and its package integrity matched npm's registry metadata. No other locked package version changed. [Vite advisory GHSA-p4f5-76q4-ffq7](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) · [Vite support policy](https://vite.dev/releases)
+
+Clean npm installs from each exact lockfile ran on Node 22.23.4. The isolated production builds completed TypeScript, bundling, postbuild export, prerendering and sitemap generation. The main workspace passed 913 frontend tests and rendered 315 pages with 153 sitemap URLs. The design checkout passed 1028 frontend tests and rendered 315 pages with 153 sitemap URLs. Both frontend lint commands passed. The design guide browser check covered its index and 55 articles at 390 and 1440 pixels. The design build and frontend suite were repeated with the concurrent Berlin directory edits included. The API, deployment and maintenance suites passed 293 tests in the main workspace and 308 tests in the design checkout. Both lockfile audits, including development dependencies, reported zero vulnerabilities. npm audit also returned zero on the old main lockfile, so the F14 result uses the maintainer's affected range as the independent check.
+
+Builds used the pinned Chrome version's headless shell and temporary loopback ports because another preview owned port 4174. The existing preview, build scripts and release artifacts in both shared checkouts were preserved. Local rollback is limited to the Vite manifest and lockfile entries, followed by a clean install of the chosen lockfile. Selecting 7.3.7 would reopen F14. Production deployment and dev-server exposure remain unverified.
+
+### 2026-11-29T23:31:35+01:00 F6 community confirmations corrected and verified locally
+
+**Release change remains unverified. F11 and F17 remain pending Ali's input.**
+
+Of 282 public practices in 65 cities, 209 previously displayed a community-confirmed badge. Two qualify and 207 were downgraded. The coverage page previously reported 280 by also counting 70 practice websites and one government source. The corrected categories are 2 community confirmed, 70 official websites, 1 government source, 0 direct practice confirmations and 209 community listed. Downgraded practices remain discoverable in the catalog. The two earlier unconfirmed listings were already in the last category.
+
+- Frankfurt Bockenheim (`Frankfurt-51`) is the named clinic for the contributor's own dog. The contributor reported English-speaking staff. The older record `Frankfurt-56` identifies the same clinic and counts once. [Owner's account](https://www.reddit.com/r/frankfurt/comments/yk1vzs/comment/iutoaxc/)
+- Tierarztpraxis Berger (`Frankfurt-61`) is the practice the contributor visited for a pet passport. The contributor confirmed in the follow-up that the staff spoke English. [Visitor's reply and conversation](https://www.reddit.com/r/frankfurt/comments/ussr53/comment/mgbv09f/)
+
+For each listing, the review considered the public catalog record and its aliases, English-language notes, recorded evidence URLs and pending-confirmation status. A qualifying source identifies the practice and provides a visitor's firsthand account of English communication. An earlier flag, an anonymous button click or an unattributed review fragment cannot establish that account. The two eligible reports describe past experiences. Staff availability for a future appointment still needs confirmation.
+
+<details>
+<summary>Reasons and canonical listing IDs for all 207 downgrades</summary>
+
+**192 listings. No URL in the listing evidence or its aliases.**
+
+`Berlin-1`, `Berlin-10`, `Berlin-101`, `Berlin-102`, `Berlin-103`, `Berlin-104`, `Berlin-105`, `Berlin-106`, `Berlin-107`, `Berlin-108`, `Berlin-111`, `Berlin-112`, `Berlin-113`, `Berlin-115`, `Berlin-116`, `Berlin-118`, `Berlin-119`, `Berlin-120`, `Berlin-121`, `Berlin-123`, `Berlin-124`, `Berlin-125`, `Berlin-126`, `Berlin-14`, `Berlin-15`, `Berlin-16`, `Berlin-17`, `Berlin-18`, `Berlin-19`, `Berlin-20`, `Berlin-22`, `Berlin-23`, `Berlin-24`, `Berlin-25`, `Berlin-26`, `Berlin-27`, `Berlin-28`, `Berlin-32`, `Berlin-34`, `Berlin-37`, `Berlin-39`, `Berlin-41`, `Berlin-42`, `Berlin-44`, `Berlin-45`, `Berlin-5`, `Berlin-6`, `Berlin-7`, `Berlin-8`, `Berlin-81`, `Berlin-9`, `Berlin-95`, `Berlin-97`, `Berlin-98`, `Berlin-99`, `Cologne-New-1`, `Cologne-New-2`, `Cologne-New-3`, `Duesseldorf-Beyer`, `Duesseldorf-Duesselpfoten`, `Duesseldorf-Gutshof`, `Duesseldorf-Morys`, `Duesseldorf-TKD`, `Duesseldorf-TierklinikZentrum`, `Frankfurt-127`, `Frankfurt-129`, `Frankfurt-52`, `Frankfurt-53`, `Frankfurt-54`, `Frankfurt-55`, `Frankfurt-57`, `Frankfurt-58`, `Frankfurt-59`, `Frankfurt-62`, `Frankfurt-63`, `Frankfurt-64`, `Frankfurt-66`, `Frankfurt-67`, `Frankfurt-68`, `Frankfurt-69`, `Frankfurt-77`, `Frankfurt-79`, `Frankfurt-80`, `Frankfurt-86`, `Frankfurt-93`, `Frankfurt-95`, `Frankfurt-96`, `Frankfurt-97`, `Frankfurt-98`, `Hamburg-100`, `Hamburg-101`, `Hamburg-102`, `Hamburg-103`, `Hamburg-104`, `Hamburg-105`, `Hamburg-106`, `Hamburg-70`, `Hamburg-71`, `Hamburg-73`, `Hamburg-74`, `Hamburg-75`, `Hamburg-76`, `Hamburg-77`, `Hamburg-78`, `Hamburg-79`, `Hamburg-80`, `Hamburg-81`, `Hamburg-83`, `Hamburg-84`, `Hamburg-85`, `Hamburg-90`, `Hamburg-91`, `Hamburg-94`, `Hamburg-95`, `Hamburg-96`, `Hamburg-97`, `Hamburg-99`, `Hannover-New-1`, `Hannover-New-3`, `Hannover-New-4`, `Herford-DeineHaustierpraxis`, `Internal-Ahlen-1`, `Internal-Bielefeld-1`, `Internal-Cologne-2`, `Internal-Duisburg-1`, `Internal-Hamburg-2`, `Internal-Karlsruhe-1`, `Internal-Potsdam-1`, `Internal-Regensburg-1`, `Internal-Rostock-1`, `Leipzig-1`, `Leipzig-6`, `Leipzig-Plenge`, `Leipzig-Ullrich`, `Munich-132`, `Munich-133`, `Munich-134`, `Munich-135`, `Munich-136`, `Munich-142`, `Munich-143`, `Munich-144`, `Munich-145`, `Munich-Gollierplatz`, `Munich-Heiss`, `Munich-Reddit-Rex-Schwabing`, `Munich-Reddit-Thumm-Goetzke`, `Munich-Szober`, `Munich-Tiermed-Tierschutz`, `Nuremberg-New-3`, `Nuremberg-New-6`, `Stuttgart-138`, `Stuttgart-139`, `Stuttgart-140`, `Stuttgart-141`, `Stuttgart-143`, `Stuttgart-144`, `Stuttgart-New-3`, `dresden-animal-hospital-heath`, `dresden-benitz-striesen`, `dresden-diagnostikzentrum`, `dresden-hechtpark-fischer`, `dresden-hoehne-loebtau`, `dresden-lunavet`, `dresden-nachtigall-heidenau`, `dresden-neustadt-center`, `dresden-waldpark`, `dresden-wolf-tiger-neustadt`, `leipzig-tierarztpraxis-gohlis`, `leipzig-tierarztpraxis-plagwitz`, `leipzig-tierarztzentrum-sued`, `leipzig-university-kleintierklinik`, `mainz-hristov-gonsenheim`, `mainz-julier-hechtsheim`, `mainz-rheinallee-neustadt`, `munich-center-small-animal`, `munich-kiessling`, `munich-lmu-kleintierklinik`, `munich-tierarztpraxis-haidhausen`, `munich-umanski`, `nuremberg-dietz`, `nuremberg-langwasser-probst`, `nuremberg-lipper-erlenstegen`, `nuremberg-medivet-steinbuehl`, `nuremberg-nordring-klinik`, `stuttgart-anicura-plieningen`, `stuttgart-spaeth-moehringen`, `stuttgart-tierarztpraxis-esslingen`, `stuttgart-tierarztpraxis-mitte`, `stuttgart-tierarztzentrum-west`, `stuttgart-tierklinik-ludwigsburg`, `stuttgart-weinmann-west`.
+
+**12 listings. The recorded URLs point to practice or institutional pages without an attributable visitor report.**
+
+`Frankfurt-60`, `Internal-1`, `Internal-4`, `Internal-6`, `Internal-Augsburg-1`, `Internal-Bremen-1`, `Internal-Cologne-1`, `Internal-Giessen-1`, `Internal-Hamburg-1`, `Internal-Heidelberg-1`, `Internal-Luneburg-1`, `nuremberg-hafen-24h`.
+
+**2 listings. A recommendation names the practice but does not establish a firsthand visit.**
+
+`Frankfurt-65`, `dortmund-lawrence-mayfeld`.
+
+**1 listings. The link opens the practice’s map entry without identifying an individual review.**
+
+`Frankfurt-82`.
+
+</details>
+
+The main workspace and design checkout use the same evidence rule for badges and counts. Validation covered map and card presentation, city and district filtering, duplicate records, pending reports, closed listings, the coverage report and the source links. Both prototypes now use the same categories. Their 15 former community entries reduced to the same two reports.
+
+Isolated local builds rendered 315 pages each. An independent comparison matched all 282 rendered practice cards across 65 city pages in each build to the catalog audit, checked the two visitor links, and verified the coverage page. Frontend tests passed (921 main and 1,041 design), and both lint runs passed. The prototype passed all five model tests. Browser checks at 390 px and 1,280 px verified both prototype concepts' two visitor links, 209 unconfirmed results and filter persistence. The active design chat's newer layout and current files were included in verification.
+
+Rollback is scoped to the F6 evidence metadata, classification, displays, tests and prototype projection. Rebuild the prototype and repeat the rendered-count comparison after a rollback or evidence update.
+
+### 2026-11-29T23:45:17+01:00 F3 medication prices corrected locally and F6 website evidence reconciled
+
+**F3 is fixed and verified locally. Release change remains unverified. F11 and F17 remain pending Ali's input.**
+
+The medication guide claimed that asking for a prescription could save 40%, that the vet price was 20% to 50% higher, and that ordering pharmacy-only products online was often 20% to 40% cheaper. The three claims lacked dated, comparable quotes for the same medicine, strength and quantity including prescription and delivery charges. We removed all three. The guide now tells readers how to compare their actual totals. Related advice on long-term prescriptions, generics, bulk orders and insurance uses individual prices or policy terms. F11's commercial attribution, click handling and delivery claim still await the owner's decision.
+
+**F6 website evidence.** Some listings downgraded in the earlier visitor-report audit had recorded a website check in their notes or contact field without storing a source as official language evidence. Four current practice pages establish both English service and the listed location. The corrections add the specific dated source to each record and the prototype projection.
+
+| Public listing | What the practice publishes |
+| --- | --- |
+| Medivet Tierarztpraxis Nürnberg | The team lists English among its spoken languages at Konstanzenstraße 90. [Medivet Nürnberg](https://www.medivetgroup.com/de-de/tierarzt/nuernberg/) |
+| Tierarztpraxis Rheinallee, Mainz | Its page is titled “English speaking vet” and identifies the practice at Rheinallee 89. [Practice page for English-speaking owners](https://www.tierarztpraxis-rheinallee.de/englisch) |
+| LUNAVET, Dresden | The contact page identifies Wernerstraße 38 and lists English among the team's languages. [LUNAVET contact and languages](https://www.luna-vet.de/kontakt) |
+| Deine Haustierpraxis, Herford | The practice advertises English-speaking care at Oststraße 23. [Herford practice's English-service page](https://deine-haustierpraxis.de/en/) |
+
+**Open location discrepancy.** Dr. Erdmute Lipper names clinicians who offer consultations in English at Frankenstr. 119, 90461 Nürnberg. The catalog entry `nuremberg-lipper-erlenstegen` points to Günthersbühler Str. 2, 90491 Nürnberg. Reconcile the listing identity, contact and map location before crediting the language evidence there. Translated appointment instructions, a general English corporate site and an English admission form alone did not establish English consultations at other reviewed locations. [Dr. Lipper’s language and address page](https://www.dr-erdmute-lipper.de/wir-moechten-dass-sie-uns-verstehen-sprachen-in-der-praxis/)
+
+The 282 public practices across 65 cities now comprise 74 official-website confirmations, two reviewed visitor reports, one government listing and 205 unconfirmed listings. All 70 previously classified official-website records were preserved. The two visitor reports still count once per practice. Mainz and Herford now qualify for the nearby verified-city list.
+
+**Local verification.** The guide and four practice-source regressions failed before the corrections and passed afterward. Main passed 926 frontend tests and the current design snapshot passed 1,054. Both lint runs passed. The two isolated builds rendered 315 pages each. HTML checks covered the three price claims, prescription and delivery costs, the shipping table, emergency-fee wording, the F11 placement, all 282 city cards, and the coverage total. The price advice was visible at 390 and 1,280 CSS pixels with JavaScript disabled. All six prototype tests passed. Browser checks opened both prototype concepts locally, matched the four source links and reconciled their filter totals. Other chats' edits to the design layout and informational pages were preserved.
+
+For a local rollback, revert the F3 wording, four website-evidence edits, prototype projection and associated test changes individually. Rebuild and recheck the published counts before making any release decision.
+
+### 2026-11-29T23:58:09+01:00 F24 confirmation-file read failures verified locally
+
+**F24 is fixed and verified locally. F11 and F17 remain pending Ali's input. The release remains unverified.**
+
+The F23 helper already reads the complete file and checks line boundaries and UTF-8 before transmitting a snapshot. F24 makes an incomplete snapshot an explicit read error for the operator and distinguishes a missing file and permission denial in the helper's diagnostics. The importer now reports an empty queue only after a zero-byte snapshot, a valid completion receipt in write mode, and a successful helper exit. A file containing only blank lines gets its own message after successful completion.
+
+Both checkouts passed end-to-end command-line checks using synthetic files, local pipes in place of SSH and OS-blocked networking. In ordinary and dry-run mode, a missing file, a real permission denial, a disk-read error injected after the first record and invalid UTF-8 all exited with status 1. In every case the byte count sent back for acknowledgement was zero, the local catalog stayed unchanged, no backup was created, and an existing queue remained byte-for-byte intact. A missing file stayed missing. Errors disclosed no test record content. The empty-file, blank-only and healthy two-record controls also passed. Regression tests cover a failed session following an empty snapshot and protect the F23 overlap and retry behavior.
+
+The full local API, deployment and maintenance suites passed (307 main, 322 design). Updates were applied against the pre-edit contents of each checkout. For local rollback, revert only the F24 reporting, test and runbook changes together, preserving the F23 protocol, review catalog and pending queue.

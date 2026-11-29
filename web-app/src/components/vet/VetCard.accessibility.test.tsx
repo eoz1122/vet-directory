@@ -1,3 +1,4 @@
+import { reviewedVisitor } from '../../../tests/reviewedVisitor';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -21,6 +22,7 @@ const vet: VetWithDistance = {
     },
     verification: {
         status: 'Verified',
+        evidence_type: 'official_website',
         last_scanned: '2026-07-01',
         english_signals: ['English-speaking staff'],
     },
@@ -30,7 +32,7 @@ const vet: VetWithDistance = {
 describe('VetCard accessibility', () => {
     it.each(['2025-01-01', '2025-12-26', '2026-07-01', '', 'invalid', '2099-01-01'])(
         'shows the owner-confirmed last checked year without changing stored evidence: %s', (lastScanned) => {
-            const listing = { ...vet, verification: { ...vet.verification, last_scanned: lastScanned, evidence_type: 'community' as const } };
+            const listing = { ...vet, verification: { ...vet.verification, ...reviewedVisitor, last_scanned: lastScanned } };
             const original = JSON.stringify(listing);
             render(<MemoryRouter><VetCard vet={listing} /></MemoryRouter>);
             expect(screen.getByText('Last checked: 2026')).toBeTruthy();
@@ -41,7 +43,7 @@ describe('VetCard accessibility', () => {
     );
 
     it('does not attach a check-year claim to an unconfirmed listing', () => {
-        render(<MemoryRouter><VetCard vet={{ ...vet, community_status: 'Community Sourced', verification: { ...vet.verification, status: 'Community Sourced', last_scanned: '' } }} /></MemoryRouter>);
+        render(<MemoryRouter><VetCard vet={{ ...vet, community_status: 'Community Sourced', verification: { ...vet.verification, status: 'Community Sourced', evidence_type: 'community', last_scanned: '' } }} /></MemoryRouter>);
         expect(screen.getByText('English availability: confirm when booking')).toBeTruthy();
         expect(screen.queryByText(/Last checked:/)).toBeNull();
     });
@@ -224,115 +226,36 @@ describe('VetCard accessibility', () => {
         expect(screen.getByText('Last checked: 2026').className).toContain('text-gray-600');
     });
 
-    it('does not add a second pair of quotation marks around review evidence', () => {
-        render(
-            <VetCard
-                vet={{
-                    ...vet,
-                    verification: {
-                        ...vet.verification,
-                        english_signals: ['Confirmed via Google Review: "speaks English"'],
-                    },
-                }}
-                isSelected={false}
-                onSelect={vi.fn()}
-                onReportIssue={vi.fn()}
-            />,
-        );
-
-        expect(screen.getByText('Confirmed via Google Review: "speaks English"')).toBeTruthy();
-        expect(screen.queryByText('"Confirmed via Google Review: "speaks English""')).toBeNull();
+    it.each([
+        'Confirmed via Google Review: "speaks English"',
+        'Confirmed via Google Review: "and nurses."; Confirmed via Google Review: "English speaking vets."',
+        'Confirmed via Google Review: "was super kind and spoke"',
+    ])('withholds an untraceable review fragment: %s', signal => {
+        const listing = { ...vet, verification: { ...vet.verification, evidence_type: 'community' as const,
+            english_signals: [signal], source_urls: ['https://example.test/practice'] } };
+        render(<MemoryRouter><VetCard vet={listing} /></MemoryRouter>);
+        expect(screen.getByText('Community Listed')).toBeTruthy();
+        expect(screen.queryByText(/confirmed via google review|community confirmation recorded/i)).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Read the visitor report' })).toBeNull();
     });
 
-    it('prefers the complete English evidence when a legacy signal contains fragments', () => {
-        render(
-            <VetCard
-                vet={{
-                    ...vet,
-                    verification: {
-                        ...vet.verification,
-                        english_signals: [
-                            'Confirmed via Google Review: "and nurses."; Confirmed via Google Review: "English speaking vets and nurses."',
-                        ],
-                    },
-                }}
-                isSelected={false}
-                onSelect={vi.fn()}
-                onReportIssue={vi.fn()}
-            />,
-        );
-
-        expect(
-            screen.getByText('Confirmed via Google Review: "English speaking vets and nurses."'),
-        ).toBeTruthy();
-        expect(screen.queryByText(/"and nurses\."/)).toBeNull();
+    it('links the reviewed account and prefers its summary to legacy review fragments', () => {
+        const listing = { ...vet, verification: { ...vet.verification, ...reviewedVisitor,
+            english_signals: ['Confirmed via Google Review: "an untraceable quote"'] } };
+        render(<MemoryRouter><VetCard vet={listing} /></MemoryRouter>);
+        expect(screen.getByText(reviewedVisitor.community_report.summary)).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Read the visitor report' }).getAttribute('href'))
+            .toBe(reviewedVisitor.community_report.source_url);
+        expect(screen.queryByText(/untraceable quote/)).toBeNull();
     });
 
-    it('chooses the strongest English evidence across every stored signal', () => {
-        render(
-            <VetCard
-                vet={{
-                    ...vet,
-                    verification: {
-                        ...vet.verification,
-                        english_signals: [
-                            'Confirmed via Google Review: "and nurses."',
-                            'Confirmed via Google Review: "English speaking vets and nurses."',
-                        ],
-                    },
-                }}
-                isSelected={false}
-                onSelect={vi.fn()}
-                onReportIssue={vi.fn()}
-            />,
-        );
-
-        expect(
-            screen.getByText('Confirmed via Google Review: "English speaking vets and nurses."'),
-        ).toBeTruthy();
-        expect(screen.queryByText(/"and nurses\."/)).toBeNull();
-    });
-
-    it('replaces a review fragment that does not substantiate English support', () => {
-        render(
-            <VetCard
-                vet={{
-                    ...vet,
-                    verification: {
-                        ...vet.verification,
-                        english_signals: ['Confirmed via Google Review: "was super kind and spoke"'],
-                    },
-                }}
-                isSelected={false}
-                onSelect={vi.fn()}
-                onReportIssue={vi.fn()}
-            />,
-        );
-
-        expect(
-            screen.getByText('Community confirmation recorded; confirm English availability when booking.'),
-        ).toBeTruthy();
-        expect(screen.queryByText(/was super kind and spoke/)).toBeNull();
-    });
-
-    it('cleans a truncated trailing hyphen from review evidence', () => {
-        render(
-            <VetCard
-                vet={{
-                    ...vet,
-                    verification: {
-                        ...vet.verification,
-                        english_signals: ['Confirmed via Google Review: "English and German-"'],
-                    },
-                }}
-                isSelected={false}
-                onSelect={vi.fn()}
-                onReportIssue={vi.fn()}
-            />,
-        );
-
-        expect(screen.getByText('Confirmed via Google Review: "English and German."')).toBeTruthy();
-        expect(screen.queryByText(/German-/)).toBeNull();
+    it('uses the first-party English signal without attaching an unsourced visitor quote', () => {
+        const listing = { ...vet, verification: { ...vet.verification,
+            english_signals: ['Confirmed via Google Review: "a very long unverifiable quote mentioning English"',
+                'Our team speaks English.'] } };
+        render(<MemoryRouter><VetCard vet={listing} /></MemoryRouter>);
+        expect(screen.getByText('Our team speaks English.')).toBeTruthy();
+        expect(screen.queryByText(/unverifiable quote/)).toBeNull();
     });
 
     it('shows a clear map action and contact explanation when no direct contact is listed', () => {

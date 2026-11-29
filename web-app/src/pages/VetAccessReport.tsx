@@ -91,7 +91,7 @@ export default function VetAccessReport() {
                 </div>
 
                 <p className="text-lg text-primary/70 mb-10 leading-relaxed">
-                    The directory currently contains {directoryCounts.mapped} mapped practices, including {directoryCounts.communityVerified} community-verified listings. Mapped means a public listing is available; community verified means its English-language evidence has also been confirmed by our community.
+                    The directory currently contains {directoryCounts.mapped} mapped practices, including {directoryCounts.communityVerified} community-verified listings. Mapped means a public listing is available; community verified means a reviewed visitor report identifies that practice and describes English communication during a visit.
                 </p>
 
                 <TableOfContents items={[

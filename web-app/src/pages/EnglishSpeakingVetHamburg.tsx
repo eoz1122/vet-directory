@@ -16,6 +16,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
 import vetsData from '../data/vets.json';
+import { isCommunityConfirmed } from '../utils/verifiedLabel';
 import type { Vet } from '../types/vet';
 import { filterDisplayableVets } from '../utils/activeVets';
 import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
@@ -61,7 +62,7 @@ const articleSchema = generateArticleSchema(TITLE, DESCRIPTION, URL, DATE, DATE)
 
 const displayableVets = filterDisplayableVets(vetsData as Vet[]);
 const hamburgVets = displayableVets.filter((vet) => vet.city === 'Hamburg');
-const hamburgCommunityVerified = hamburgVets.filter((vet) => vet.community_status === 'Verified').length;
+const hamburgCommunityVerified = hamburgVets.filter(isCommunityConfirmed).length;
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
 
 export default function EnglishSpeakingVetHamburg() {
@@ -148,7 +149,7 @@ export default function EnglishSpeakingVetHamburg() {
                     <section id="evidence" className="scroll-mt-24">
                         <h2>Understand the evidence labels</h2>
                         <p>
-                            A community-verified label means a visitor or local source supplied English-language evidence that was reviewed by the directory team. It does not mean the practice has promised English support forever, and it does not replace the practice&apos;s own confirmation. We keep those distinctions visible so visitors can make a safer booking decision.
+                            A community-verified label means the directory reviewed a visitor’s account of using English at that practice. It does not mean the practice has promised English support forever, and it does not replace the practice&apos;s own confirmation. We keep those distinctions visible so visitors can make a safer booking decision.
                         </p>
                         <p>
                             The Hamburg directory is a living list. If a practice has changed its website, stopped accepting new patients or no longer offers English support, please report it so we can review the listing rather than silently presenting stale information.

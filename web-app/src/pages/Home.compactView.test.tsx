@@ -11,7 +11,7 @@ const sdk = vi.hoisted(() => ({ mounted: vi.fn(), fail: undefined as (() => void
 vi.mock('../data/vets.json', () => ({ default: Array.from({ length: 14 }, (_, i) => ({
     id: `compact-${i + 1}`, practice_name: `Compact Practice ${i + 1}`, city: 'Berlin', district: 'Mitte',
     address: 'Example 1', coordinates: { lat: 52.5, lng: 13.4 }, contact: {}, community_status: 'Verified',
-    verification: { status: 'Verified', english_signals: [], last_scanned: '2026-01-01' },
+    verification: { status: 'Verified', evidence_type: 'official_website', english_signals: [], last_scanned: '2026-01-01' },
 })) }));
 vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children, onError }: { children: ReactNode; onError: () => void }) => {
     sdk.mounted(); sdk.fail = onError; return <>{children}</>;

@@ -1,3 +1,4 @@
+import { reviewedVisitor } from '../../tests/reviewedVisitor';
 import type { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -13,7 +14,7 @@ vi.mock('@vis.gl/react-google-maps', () => ({
 const base: Vet = {
     id: 'test', practice_name: 'Test Practice', city: 'Berlin', district: 'Mitte', address: 'Example 1', coordinates: { lat: 52.52, lng: 13.405 },
     contact: { phone: '+4930123456', website: 'https://example.test' }, community_status: 'Verified',
-    verification: { status: 'Verified', last_scanned: '', english_signals: ['English mentioned'] },
+    verification: { status: 'Verified', last_scanned: '', english_signals: ['English mentioned'], ...reviewedVisitor },
 };
 function show(vet: Vet) { return render(<AppMap vets={[vet]} selectedCity="Berlin" selectedVet={vet} onSelectVet={vi.fn()} />); }
 describe('map evidence and emergency presentation', () => {
@@ -25,7 +26,7 @@ describe('map evidence and emergency presentation', () => {
         expect(screen.queryByText('English Verified')).toBeNull();
     });
     it('identifies missing source types even on previously verified catalogue records', () => {
-        show(base);
+        show({ ...base, verification: { ...base.verification, evidence_type: undefined } });
         expect(screen.getByText('English support unconfirmed')).toBeTruthy();
     });
     it('does not promote an unconfirmed listing just because its signals are nonempty', () => {

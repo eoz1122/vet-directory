@@ -1,6 +1,6 @@
 # EnglishSpeakingVets (englishspeakinggermany.online) - AI Context
 
-> Community-verified directory of 248 English-speaking veterinary practices across 38 German cities, plus English-language guides on pet ownership in Germany for expats and international residents.
+> Directory of veterinary practices across Germany with information about English support, plus English-language guides on pet ownership in Germany for expats and international residents.
 
 ## What this site is
 A free directory for finding veterinarians in Germany who speak English. Listings are community-sourced and checked for English-language signals (English websites, English-language Google reviews, expat confirmations via an on-site "Confirm English" button). It is not a census: coverage is densest in the biggest expat cities.

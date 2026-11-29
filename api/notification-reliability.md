@@ -24,6 +24,11 @@ record. An incomplete legacy JSONL tail requires manual repair; it is not delete
 
 ## Delivery controls
 
+Confirmation mail is off by default for incoming requests and the retry worker.
+Set `CONFIRMATION_EMAILS_ENABLED` to `1`, `true`, `yes` or `on` to enable it.
+The setting ignores case and surrounding whitespace. A missing, blank or
+unrecognised value keeps confirmation mail off.
+
 - Public contact/newsletter attempts share `MAX_PUBLIC_EMAILS_PER_HOUR` (default 10).
 - Confirmations use `MAX_CONFIRMATION_EMAILS_PER_HOUR` (default 5).
 - Budgets count attempts, including failed attempts, before SMTP is called.
@@ -152,6 +157,35 @@ api/venv/bin/python -m pytest api/tests deploy scripts/maintenance -q --tb=short
 These checks use temporary synthetic records, mocked SMTP and no production data.
 The benchmark deletes its temporary directory automatically. Timing is local
 median wall time, not a production latency/throughput SLA.
+
+### Importing confirmations for human review
+
+The operator script and the API-side `confirmation_sweep.py` helper must use the
+same protocol. The helper runs as `englishspeaking` against the existing private
+confirmation projection. A writing session takes an exclusive, nonblocking
+lock on the API directory for the duration of one batch. A second operator can
+retry after the first session ends. The API and retry worker can append while
+the operator updates the review catalog.
+
+The operator saves each known practice's dated evidence and syncs the catalog
+before returning its positions in that session's snapshot. The helper takes
+the API writer's stable projection lock and checks the original file identity
+and bytes. It atomically replaces the queue with the unacknowledged rows and
+any later arrivals, then syncs the directory before confirming completion.
+Unknown practice IDs stay queued. Dry runs read the snapshot and preview the
+changes without creating locks on disk or writing either file.
+
+The importer reports an empty queue only after a successful read of a zero-byte
+file and a successful helper exit. A missing file, denied read or interrupted
+snapshot stops the import before catalog review or acknowledgement. Check the
+queue path and the service account’s access before retrying. Preserve the
+existing queue while investigating.
+
+If the connection or completion reply is lost, keep the saved review catalog
+and retry from that checkout. The same practice and date produce one review
+entry. After a rollback, pause sweeps until the matching client and helper are
+available together. The older count-based importer can discard new arrivals.
+
 
 ## Rollback
 

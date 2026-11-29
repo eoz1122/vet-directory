@@ -1,3 +1,4 @@
+import { reviewedVisitor } from '../../tests/reviewedVisitor';
 import { describe, it, expect } from 'vitest';
 import type { Vet } from '../types/vet';
 import {
@@ -45,8 +46,27 @@ describe('getVerificationPresentation', () => {
         });
     });
 
+    it('downgrades flags, unreviewed clicks and ordinary practice links', () => {
+        const vet = makeVet('Verified', 'community');
+        vet.verification.english_signals = ['A Google review mentions English'];
+        vet.verification.source_urls = ['https://example.test/clinic'];
+        vet.pending_community_confirmations = [{date: '2026-09-01', source: 'site_button'}];
+        expect(getVerificationPresentation(vet).badge).toBe('Community Listed');
+        expect(isVetVerified(vet)).toBe(false);
+    });
+
+    it.each(['javascript:alert(1)', 'http://reports.example.test/visit',
+        'https://username@reports.example.test/visit', 'invalid'])('rejects an unusable report link: %s', source => {
+        const vet = makeVet('Verified', 'community');
+        Object.assign(vet.verification, reviewedVisitor, { source_urls: [source],
+            community_report: { ...reviewedVisitor.community_report, source_url: source } });
+        expect(getVerificationPresentation(vet).badge).toBe('Community Listed');
+    });
+
     it('keeps genuine community confirmations distinct', () => {
-        const presentation = getVerificationPresentation(makeVet('Verified', 'community'));
+        const vet = makeVet('Verified', 'community');
+        Object.assign(vet.verification, reviewedVisitor);
+        const presentation = getVerificationPresentation(vet);
 
         expect(presentation.badge).toBe('Community Confirmed');
         expect(presentation.title).toBe('Community Confirmed');

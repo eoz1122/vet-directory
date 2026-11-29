@@ -98,6 +98,10 @@ describe('Blog guide discovery', () => {
             expect(guideUrlsIn(section as HTMLElement)).toHaveLength(count);
         });
 
+        const emergencySection = screen.getByRole('region', { name: 'Emergency and vet care' });
+        const berlinGuide = within(emergencySection).getByRole('link', { name: /emergency vets in berlin/i });
+        expect(berlinGuide.getAttribute('href')).toBe('/guides/emergency-vets-berlin');
+
         expect(guideUrlsIn(document.getElementById('start-here') as HTMLElement)).toEqual([
             '/guides/pet-emergency-germany',
             '/blog/moving-to-germany-with-pet',

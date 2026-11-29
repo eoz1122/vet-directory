@@ -4,7 +4,7 @@
     "title": "Emergency Vet Leipzig: Night & Weekend Help",
     "emoji": "🏥",
     "category": "Emergency",
-    "desc": "Current night and weekend care, Leipzig University's critical-patient service, the local duty ring, bird and reptile access, warning signs and GOT fees.",
+    "desc": "Current night and weekend care, Leipzig University's critical-patient service, the Saxon veterinary duty service, bird and reptile access, warning signs and GOT fees.",
     "topics": ["emergency", "vet-care", "costs", "leipzig", "exotic-pets", "dog", "cat"],
     "order": 11
 }
@@ -18,19 +18,20 @@ import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Leipzig: Night & Weekend Help (2026)';
-const DESCRIPTION = "Need an emergency vet in Leipzig? Find current night and weekend care, the University clinic's critical-patient service, local duty number, exotic-pet help, and GOT fees.";
+const DESCRIPTION = "Where to take a critically ill pet in Leipzig, how to call the Saxon veterinary duty service, and where to find night, weekend and exotic-pet care.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-leipzig';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-07-26';
+const DATE_MODIFIED = '2026-11-29';
 
 const NIGHT_CLINIC_PHONE = '0341 99991740';
 const NIGHT_CLINIC_PHONE_HREF = 'tel:+4934199991740';
 const NIGHT_CLINIC_URL = 'https://notfalltierarzt-leipzig.de/';
-const LOCAL_DUTY_PHONE = '0341 94679466';
-const LOCAL_DUTY_PHONE_HREF = 'tel:+4934194679466';
+const SAXON_DUTY_PHONE = '01805 843736';
+const SAXON_DUTY_PHONE_HREF = 'tel:+491805843736';
+const SAXON_DUTY_URL = 'https://www.notdienst-tierarzt-leipzig.de/';
 const UNIVERSITY_PHONE = '0341 9738711';
 const UNIVERSITY_PHONE_HREF = 'tel:+493419738711';
-const UNIVERSITY_URL = 'https://kleintierklinik.uni-leipzig.de/tierhalter/faq';
+const UNIVERSITY_URL = 'https://kleintierklinik.uni-leipzig.de/';
 const BIRD_REPTILE_PHONE = '+49 175 1956835';
 const BIRD_REPTILE_PHONE_HREF = 'tel:+491751956835';
 const BIRD_REPTILE_URL = 'https://www.vetmed.uni-leipzig.de/klinik-fuer-voegel-und-reptilien/klinik/dienstleistungen/notdienst';
@@ -73,7 +74,7 @@ const GERMAN_PHRASES = [
 
 const TABLE_OF_CONTENTS = [
     { id: 'night-clinic', label: 'Night and weekend clinic' },
-    { id: 'local-duty', label: 'Local veterinary duty ring' },
+    { id: 'local-duty', label: 'Saxon veterinary duty service' },
     { id: 'university', label: 'University critical-patient service' },
     { id: 'birds-reptiles', label: 'Bird and reptile emergencies' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
@@ -109,33 +110,25 @@ export default function EmergencyVetLeipzigGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Night, weekend, university, and exotic-pet emergency access checked against official sources on 26 July 2026.
+                            University access and Saxon duty service checked on 29 November 2026. Night-clinic and exotic-pet information last checked on 26 July 2026.
                         </p>
 
-                        <section className="guide-emphasis mb-8 text-secondary">
-                            <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Night and weekend emergencies
-                            </p>
+                        <section aria-label="Emergency care in Leipzig" className="guide-emphasis mb-8 text-secondary">
+                            <h2 className="mb-2 text-xl font-bold">Life-threatening emergency</h2>
                             <p className="mb-5 text-lg leading-relaxed">
-                                Leipzig-Stötteritz&apos;s veterinary emergency clinic covers weekday nights and the full weekend. Telephone registration is required before treatment.
+                                Go straight to Leipzig University’s 24-hour small-animal emergency department at <strong>An den Tierkliniken 23, 04103 Leipzig</strong>.
+                            </p>
+                            <h2 className="mb-2 text-xl font-bold">Urgent care outside normal practice hours</h2>
+                            <p className="mb-4 leading-relaxed">
+                                Call before travelling to the on-duty practice. The Saxon veterinary duty service connects you to the practice covering your area.
                             </p>
                             <a
-                                href={NIGHT_CLINIC_PHONE_HREF}
-                                aria-label="Call Leipzig-Stötteritz veterinary emergency clinic"
+                                href={SAXON_DUTY_PHONE_HREF}
                                 className="guide-action inline-flex min-h-11 w-full items-center justify-center px-5 py-3 text-center font-black transition-colors sm:w-auto"
                             >
-                                Call {NIGHT_CLINIC_PHONE}
+                                Call the Saxon veterinary duty service on {SAXON_DUTY_PHONE}
                             </a>
                         </section>
-
-                        <div className="guide-urgent mb-8">
-                            <p className="mb-2 text-lg font-bold text-red-900">
-                                If your animal may be in danger, contact a veterinary professional now.
-                            </p>
-                            <p className="text-red-900/80">
-                                Do not use this page to decide that a symptom is safe to delay. Call the most appropriate service below and follow its current instructions.
-                            </p>
-                        </div>
 
                         <div className="guide-caution mb-8">
                             <p className="font-bold text-amber-950">
@@ -175,6 +168,7 @@ export default function EmergencyVetLeipzigGuide() {
                             <div className="my-6 flex flex-col gap-3 not-prose sm:flex-row sm:flex-wrap">
                                 <a
                                     href={NIGHT_CLINIC_PHONE_HREF}
+                                    aria-label="Call Leipzig-Stötteritz veterinary emergency clinic"
                                     className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                 >
                                     {NIGHT_CLINIC_PHONE}
@@ -191,27 +185,26 @@ export default function EmergencyVetLeipzigGuide() {
                             </div>
 
                             <h2 id="local-duty" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Leipzig local veterinary duty ring
+                                Saxon veterinary duty service
                             </h2>
                             <p>
-                                Leipzig University directs less severe emergencies to a regular veterinarian or the local veterinary duty ring at <strong>{LOCAL_DUTY_PHONE}</strong>. The duty practice can change, so use the phone service rather than travelling to a saved address.
+                                For less urgent problems during normal hours, contact your regular vet. For an urgent problem outside those hours, the Saxon duty line connects you to the on-duty practice for your location. Call to register before you travel.
                             </p>
                             <a
-                                href={LOCAL_DUTY_PHONE_HREF}
-                                aria-label="Call Leipzig local veterinary duty ring"
+                                href={SAXON_DUTY_PHONE_HREF}
                                 className="guide-action my-5 inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold no-underline transition-colors"
                             >
-                                Call {LOCAL_DUTY_PHONE}
+                                Call the Saxon veterinary duty service on {SAXON_DUTY_PHONE}
                             </a>
+                            <p>
+                                <a href={SAXON_DUTY_URL} target="_blank" rel="noopener noreferrer">Saxon veterinary duty service instructions</a>
+                            </p>
 
                             <h2 id="university" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Leipzig University Small Animal Clinic
                             </h2>
                             <p>
-                                Leipzig University publishes a 24-hour emergency service reserved for critically ill animal patients. The clinic explains that less severe emergencies must be handled by the animal&apos;s regular veterinarian or the local duty ring.
-                            </p>
-                            <p>
-                                Call <strong>{UNIVERSITY_PHONE}</strong> to hear the current emergency number outside regular consultation hours. The clinic asks owners to use a veterinarian or duty practice first where possible and to bring previous findings and a referral when available.
+                                For a life-threatening emergency, go directly to the university clinic at the address below. Its emergency department receives critically ill small animals around the clock.
                             </p>
                             <section className="guide-entry my-8 not-prose">
                                 <p className="text-xs font-black uppercase tracking-widest text-red-700">
@@ -228,7 +221,7 @@ export default function EmergencyVetLeipzigGuide() {
                                         href={UNIVERSITY_PHONE_HREF}
                                         className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                     >
-                                        {UNIVERSITY_PHONE}
+                                        Call university reception and appointments on {UNIVERSITY_PHONE}
                                     </a>
                                     <a
                                         href={UNIVERSITY_URL}

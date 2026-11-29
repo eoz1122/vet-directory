@@ -251,7 +251,7 @@ export default function PublicTransportMunich() {
                             <section className="guide-emphasis not-prose text-secondary my-14">
                                 <h2 className="text-3xl font-bold text-accent mt-0 mb-4">Need veterinary care in Munich?</h2>
                                 <p className="text-lg leading-relaxed mb-6">
-                                    Browse local practices with community-confirmed English support, then confirm language availability when booking.
+                                    Browse local practices and their English-language evidence, then confirm language availability when booking.
                                 </p>
                                 <Link
                                     to="/vets/munich"

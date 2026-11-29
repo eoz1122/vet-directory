@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
-import { DIRECTORY_LAST_CHECKED_YEAR, isVetVerified } from '../../utils/verifiedLabel';
+import { DIRECTORY_LAST_CHECKED_YEAR, isVetVerified, reviewedCommunityReport } from '../../utils/verifiedLabel';
 import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { ConfirmEnglish } from './ConfirmEnglish';
 import { PracticeFocus } from './PracticeFocus';
@@ -35,11 +35,11 @@ function hasMobileAddress(vet: Vet): boolean {
     );
 }
 
-function formatEvidenceSignal(rawSignals: string[]): string {
+function formatEvidenceSignal(rawSignals: string[]): string | null {
     const parts = rawSignals
         .flatMap((rawSignal) => rawSignal.split(';'))
         .map((part) => part.trim())
-        .filter(Boolean);
+        .filter(part => part && !/^confirmed via google review:/i.test(part));
     const englishSignals = parts.filter(
         (part) => /\benglish\b/i.test(part) && !/^verified english support$/i.test(part),
     );
@@ -47,9 +47,7 @@ function formatEvidenceSignal(rawSignals: string[]): string {
         ?? parts[0]
         ?? '';
 
-    if (/^confirmed via google review:/i.test(signal) && !/\benglish\b/i.test(signal)) {
-        return 'Community confirmation recorded; confirm English availability when booking.';
-    }
+    if (!signal) return null;
 
     const normalized = signal
         .replace(/\s+,/g, ',')
@@ -75,7 +73,8 @@ export const VetCard: React.FC<VetCardProps> = ({
     const onlineOnly = localDirectory && vet.verification.english_signals?.some(signal => /^digital-only service\b/i.test(signal.trim()));
     const Contributions = directoryRow ? 'details' : 'div';
     const evidenceType = directoryEvidence(vet);
-    const evidenceSource = vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url));
+    const report = reviewedCommunityReport(vet);
+    const evidenceSource = report?.source_url ?? (isVetVerified(vet) ? vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url)) : undefined);
     const Heading = headingLevel === 3 ? 'h3' : 'h2';
     const mobileAddress = hasMobileAddress(vet);
     const hasWebsite = Boolean(vet.contact?.website);
@@ -86,9 +85,9 @@ export const VetCard: React.FC<VetCardProps> = ({
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
             `${vet.practice_name} ${mobileAddress ? vet.city : vet.address || vet.city}`,
         )}`;
-    const evidenceSignal = vet.verification.english_signals?.length
+    const evidenceSignal = report?.summary ?? (isVetVerified(vet) && vet.verification.english_signals?.length
         ? formatEvidenceSignal(vet.verification.english_signals)
-        : null;
+        : null);
     const districtPath = `/vets/${slugify(vet.city)}/${slugify(vet.district)}`;
 
     return (
@@ -173,6 +172,8 @@ export const VetCard: React.FC<VetCardProps> = ({
                 </div>
                 <p className="min-w-0 text-[12px] text-primary/80 leading-snug break-words">
                     {evidenceSignal ?? (isVetVerified(vet) ? 'Confirm English availability when booking.' : 'English availability needs confirmation.')}
+                    {report && <> {' '}<a href={report.source_url} target="_blank" rel="noopener noreferrer"
+                        className="underline" onClick={event => event.stopPropagation()}>Read the visitor report</a></>}
                 </p>
             </div>
             )}

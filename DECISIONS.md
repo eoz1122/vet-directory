@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-30T00:03:12+01:00 - Freeze the approved design and verified system fixes together
+
+Build the local candidate from design commit `619934c` and the system audit entries through F24 on 29 November at 23:58 CET. Keep this snapshot on its own branch. The production decision stays separate from the local review. Record the artifact fingerprint, directory reconciliation, browser coverage, owner decisions and local recovery in [the candidate handoff](docs/LOCAL_RELEASE_CANDIDATE.md).
+
 ## 2026-11-29T23:42:21+01:00 - Shared layout for information and service pages
 
 The remaining local pages use the approved directory masthead and shared heading, reading width, spacing and form controls. Long pages build their section navigation from the headings rendered on the page. The archived comparison uses real browser captures at 390 and 1440 px.
@@ -2877,6 +2881,12 @@ Ali authorized switching the read-only preview at `http://127.0.0.1:4173/` once 
 
 Ali chose the full guides index at `/blog` for the local header. The veterinary cost guide stays in that collection at `/blog/vet-costs-germany`.
 
+## 2026-11-29T19:52:07+01:00 Local medication fee correction and Taucha listing withdrawal
+
+Ali approved local implementation of F1 and F28. The medication guide distinguishes veterinary service fees from medicine charges. Withhold the unsupported Taucha listing at the public catalog source and from the prototypes' shared dataset. The clinic identity, address, phone and 24-hour service require dated clinic or chamber evidence before reinstatement. This also retires the district page whose sole listing was the disputed record. The audit's historical evidence preserves the original record.
+
+Local rollback is limited to the affected guide wording and catalog or prototype entry. Rebuild and check both filter URLs after a correction. Reinstate contact actions only after verifying the four listing details. Production release change remains **unverified**.
+
 ## 2026-11-29T19:55:51+01:00 Full Guides index in the local design
 
 Use the shared masthead and editorial typography at `/blog`. Put the topic index beside the catalogue on desktop and above it on compact screens. Keep all article URLs, topic anchors, featured selections, sponsorship disclosure and search metadata. The photo uses the existing responsive WebP assets.
@@ -2884,6 +2894,10 @@ Use the shared masthead and editorial typography at `/blog`. Put the topic index
 ## 2026-11-29T20:09:26+01:00 Shared reading layout for all catalogue articles
 
 Use the cost guide’s reading column, masthead and resource column for every article in the Guides catalogue, including the directory coverage report. Reuse each article’s section anchors and link to sources where the article collects them. Keep the directory topic and full catalogue available from the resource column. Use pet-friendly apartments as the local review example at 390 and 1440 px.
+
+## 2026-11-29T20:19:37+01:00 Emergency availability used by directory filters
+
+Use explicit treatment wording to grant the 24-hour clinic badge. Preserve the historical standalone 24/7 catalog code and ordinary call-ahead instructions. Limited treatment or emergency house calls can support the broader care summary. Referral, advice, closure and routine-hours wording alone grants neither classification. This changes how recorded notes are interpreted and leaves the catalog records intact. To roll back locally, restore the previous shared classifier and corresponding tests in an isolated build and verify both directory routes before switching the preview.
 
 ## 2026-11-29T20:24:26+01:00 Reading styles inside directory guides
 

@@ -38,3 +38,22 @@ def isolated_notification_budget(monkeypatch, tmp_path):
         raise AssertionError('Tests must mock email delivery explicitly')
     monkeypatch.setattr(main.smtplib, 'SMTP', no_real_email)
     main.limiter.reset()
+
+
+@pytest.fixture
+def start_confirmation_api(monkeypatch):
+    """Read the real startup flag while keeping the catalog and storage isolated."""
+    def start(setting):
+        if setting is None:
+            monkeypatch.delenv('CONFIRMATION_EMAILS_ENABLED', raising=False)
+        else:
+            monkeypatch.setenv('CONFIRMATION_EMAILS_ENABLED', setting)
+        monkeypatch.delitem(sys.modules, 'main')
+        with patch('dotenv.load_dotenv'), patch.object(Path, 'read_text', _test_catalog):
+            import main as configured
+        configured.SUBMISSION_DB = main.SUBMISSION_DB
+        configured.CONFIRMATIONS_LOG = main.CONFIRMATIONS_LOG
+        configured.NEWSLETTER_LOG = main.NEWSLETTER_LOG
+        return configured
+
+    return start

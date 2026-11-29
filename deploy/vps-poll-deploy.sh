@@ -14,6 +14,9 @@ REPO_DIR="${ESV_REPO_DIR:-/home/englishspeaking/englishspeakinggermany.online}"
 DEPLOY_MARKER="${ESV_DEPLOY_MARKER:-${HOME}/.esv-last-successful-deploy}"
 
 cd "${REPO_DIR}"
+if [ -d .esv-deploy-recovery ]; then
+    ESV_REPO_DIR="${REPO_DIR}" ESV_DEPLOY_MARKER="${DEPLOY_MARKER}" bash deploy.sh --recover-only
+fi
 git fetch origin main -q
 REMOTE=$(git rev-parse origin/main)
 
