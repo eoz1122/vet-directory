@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T15:27:00+01:00.
+Last status update: 2026-11-29T15:37:46+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -548,9 +548,9 @@ These R labels track release work only; they do not renumber the original audit:
 | R1 Catalog inclusion | Approved, reviewed and included in final 8f477d7 build; exact blob retained | Complete locally; no trust promotion |
 | R2 Blank scroll and compact map access | Final 863-test build and browser/keyboard/geometry checks pass; review P2 corrected and self-verified | Ali's preview approval; live defect remains until authorized rollout |
 | R3 Healthy Maps/Places integration | Exact 127.0.0.1:4173 origin authorized on 29 November; real tiles, Places neighborhood selection, cluster picker, info windows and List/Map state retention verified | Scoped local integration gate passed; no GPS/physical-device or production rollout claim; localhost remains unauthorized |
-| R4 Installed edge configuration | Native isolated snippet syntax/error behavior now passes | Operator validates actual root-owned VPS TLS/site/snippet using nginx -t before any reload |
-| R5 Storage and notification operations | 214 local tests; private-index/outbox controls reviewed | Approved backup/restore, budget cutover, permissions, timer/dry-run and designated synthetic delivery check; no historical replay |
-| R6 Live release and rollback attribution | Public UUID, remote SHA and health observed | Confirm actual VPS commit/release/rollback and current timer/kill-switch state through authorized access |
+| R4 Installed edge configuration | Actual VPS Nginx syntax/public-root validation pass; site config and root-owned helper match reviewed files; installed API snippet matches old a1f9323, not candidate | Install the reviewed candidate API snippet in an approved window, rerun nginx -t and validate before reload; leave other-site warnings out of scope |
+| R5 Storage and notification operations | 214 tests pass again; synthetic SQLite backup/restore passes; live confirmation log is root-owned 0644 and not writable by app user; no current submission-data backup verified | Fresh private backup/restore proof, targeted ownership repair, budget cutover, timer/dry-run and designated synthetic delivery approval; preserve confirmation-email disablement |
+| R6 Live release and rollback attribution | VPS HEAD and success marker are a1f9323; current static release ID matches live response; retained release and older rollback inspected; poller enabled every 2 minutes | Baseline identified; preserve it immediately before approved rollout and recheck no concurrent deploy. No actual restore has been exercised |
 | R7 Indexing side effects | deploy.sh still unconditionally runs indexnow-submit.js | Explicitly skip that step in the approved rollout or obtain separate indexing approval; do not run deploy.sh unchanged under a no-indexing plan |
 | R8 Deployment authority | Preparation only | Local preview approval and explicit push/deployment approval remain required |
 
@@ -601,6 +601,92 @@ analytics preference is now declined. No screenshots or fixture data were saved
 in the repository. No GPS permission, real submission/email, affiliate visit,
 indexing, push, deployment or live application change occurred. R4-R8 remain open;
 this is not blanket release approval or cross-browser/device certification.
+
+### 2026-11-29T15:37:46+01:00 - Read-only VPS and notification preflight
+
+SSH verified host srv1208143. The checkout, cached origin/main and successful
+deployment marker all identify `a1f932380ccc45d99f05b37abbab27e10f0faf12`; the tracked
+worktree is clean. The current public-site link points to
+`site-releases/release-h13yl4en`, whose release ID
+`df24bdb2fd834cb29123d7ef881a68bc` matches the public response. Its index and 14
+referenced assets exist. This combines observed source markers and served-artifact
+identity, not a cryptographic build-to-commit attestation.
+
+Preserve that current healthy release as the next rollout's static rollback
+baseline. The older previous-public-site points to `site-releases/rollback-e4dbb47`;
+its index and 13 referenced assets exist but its release ID is absent. Source
+commit `e4dbb4726a05aa8f4f7e874e33d43a9c2cdb210e` exists. Neither static nor API
+restore was attempted. Never revert Nginx to a source checkout or discard new
+canonical submissions during rollback.
+
+The actual esv-deploy.timer is enabled/active and polls every two minutes, with
+the service running as englishspeaking and its last result successful. The
+service was inactive and no exclusive deploy lock was held at the check instant.
+The installed poller and validation helper match reviewed hashes; service/timer/
+runtime drop-in are root-owned 0644 and the helper/poller are root-owned 0755.
+The site-only Node 22.23.4 runtime path is configured and the binary exists.
+No fetch, push, timer pause, deployment or restart was run by this preflight.
+
+Nginx 1.24.0 passes nginx -t and the exact reviewed isolated-public-root helper.
+The root-owned site config matches the candidate. The installed API snippet is
+root-owned 0644 under a root-owned 0755 directory, but its hash matches a1f9323,
+not the candidate M3 snippet. The four ESV rate-limit zones are present. Global
+syntax warnings concern other hosted domains and were not changed. API health
+is OK; Gunicorn is loopback-only at127.0.0.1:5000. HEAD checks for Git/env/source,
+canonical SQLite, confirmation JSONL and internal CSV paths return404. These
+checks do not simulate unavailable upstreams or certify unrelated sites.
+
+Live storage/notification metadata only, without opening submission payloads:
+
+- api/.env is app-owned0600. Its explicitly selected non-secret confirmation
+  email flag is false, with no systemd override for that flag. Preserve it.
+  The public/confirmation budget values are unset and use source defaults10/5.
+- api/confirmations.jsonl is root:root0644, regular/single-link and19664bytes.
+  A test as englishspeaking confirms read access but no write access. This is a
+  concrete release blocker for both existing append behavior and candidate
+  private-file handling. No chown/chmod or test write was performed.
+- The app owns the API directory and has directory write permission under the
+  installed ReadWritePaths. The filesystem is local ext4 with about100GiB free.
+  This is permission/filesystem evidence, not a create/fsync durability test.
+- Newsletter log, legacy budget receipts, canonical submission SQLite and the
+  new projection/store modules are absent at the observed deployed revision.
+  Do not run the candidate CLI against live paths merely to create them.
+- Retry service/timer are not installed. No production pending-count dry-run,
+  SMTP delivery or historical replay was attempted.
+- /var/backups/esv contains three9November configuration/source/static backup
+  directories, protected0700. Metadata inspection did not establish an API
+  environment/submission-data backup or verified restore. No claim is made about
+  unseen Hostinger/provider snapshots. No private archive or credential contents
+  were opened and no private data was copied off the VPS.
+
+Local verification: all214 backend/deployment/maintenance cases passed again in
+1.73s with temporary fixtures/mocked SMTP. A separate synthetic-only SQLite online
+backup/restore rehearsal checked integrity, complete records, lease/suppression
+state, preserved hourly budget and0600 backup permissions. Its0700 temporary
+directory was removed. This proves the method, not a current production backup.
+
+Ordered remaining rollout gates, not executed authority:
+
+1. Approve a private current backup of the API environment, confirmation log and
+   any then-existing canonical database/receipts. Validate it in a private restore
+   location before repairs; use SQLite's online backup API for an open database.
+2. Approve a targeted app-owner/0600 repair of only api/confirmations.jsonl after
+   its backup is verified. Recheck regular-file/single-link properties and app
+   access. Record original metadata and preserve bytes, evidence, directory
+   records and kill switch; an ownership change necessarily changes inode ctime.
+3. Approve the rollout window and pause the poller before any push. Gate write
+   endpoints for the documented old-budget transition rather than silently reset
+   counters. Install only reviewed root-owned API snippet/configuration changes.
+4. Ship all new API modules together and coherently restart old API/retry writers.
+   Install notification units without sending mail; only enable the timer after
+   storage, budgets, suppression, count-only dry-run and designated synthetic
+   delivery gates have explicit approval. Never replay historical records.
+5. Resolve the unconditional IndexNow step before invoking deploy.sh under a
+   no-indexing plan. Present exact rollout/rollback commands for final approval.
+
+The application and VPS were not changed by these checks. Only this repository's
+evidence documentation was updated. No deployment, private backup/restore,
+permission repair, Nginx reload, service/timer mutation or email has occurred.
 
 ### Next milestone: prepare one audit release candidate
 
