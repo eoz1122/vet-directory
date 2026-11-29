@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Map as GoogleMap, InfoWindow } from '@vis.gl/react-google-maps';
 import { trackMapPinClick } from '../utils/analytics';
 import type { Vet } from '../types/vet';
+import { DirectoryMapToolbar } from './map/DirectoryMapToolbar';
 import { MapCameraController } from './map/MapCameraController';
 import { MapPracticeDetails } from './map/MapPracticeDetails';
 import { ClusteredPracticeMarkers } from './map/ClusteredPracticeMarkers';
@@ -43,7 +44,9 @@ export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet, s
         setPicker(null); trackMapPinClick(vet.id, vet.city); onSelectVet(vet);
     };
 
-    return <div ref={container} tabIndex={-1} aria-label={`Practice map and location picker${selectedVet ? `, selected ${selectedVet.practice_name}` : ''}`} className="relative h-full w-full">
+    return <div ref={container} tabIndex={-1} aria-label={`Practice map and location picker${selectedVet ? `, selected ${selectedVet.practice_name}` : ''}`} className="relative flex h-full w-full flex-col">
+        <DirectoryMapToolbar title={selectedCity === 'All' ? 'Germany' : selectedCity} target={target} />
+        <div className="min-h-0 flex-1">
         <GoogleMap mapId="bf9e34e7" defaultCenter={target.center} defaultZoom={target.zoom}
             gestureHandling="cooperative" disableDefaultUI={false} className="h-full w-full"
             onClick={() => { setPicker(null); onSelectVet(null); }}>
@@ -53,6 +56,7 @@ export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet, s
                 <MapPracticeDetails vet={selectedVet} />
             </InfoWindow>}
         </GoogleMap>
+        </div>
         {visiblePicker && pickerVets.length > 1 && <MapPracticePicker key={`${scope}:${visiblePicker.ids.join(',')}`} vets={pickerVets} area={Boolean(visiblePicker.zoom)}
             onSelect={select} onClose={closePicker} onZoom={visiblePicker.zoom ? () => { visiblePicker.zoom?.(); closePicker(); } : undefined} />}
     </div>;
