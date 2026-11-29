@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T16:39:09+01:00.
+Last status update: 2026-11-29T16:52:10+01:00.
 
 ## Current live release - 2026-11-29T16:39:09+01:00
 
@@ -422,15 +422,15 @@ These were present in the detailed source audits. A IDs are assigned here for tr
 
 | ID | Finding | Original severity | Status | Deployed |
 |---|---|---|---|---|
-| A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Open | No |
-| A2 | Recommendation form offers only four named cities | Medium / P2 | Open | No |
+| A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Fixed/tested/reviewed/previewed locally; owner-confirmed 2026 fallback | No |
+| A2 | Recommendation form offers only four named cities | Medium / P2 | Fixed/tested/reviewed/previewed locally | No |
 | A3 | Card decision signals compete with contribution metadata | Medium / P2 | Open; preserve approved density | No |
 
 ### A1: Unknown or invalid evidence dates display an invented 2025
 
 Files: [verifiedLabel.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/verifiedLabel.ts>); [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>).
 
-Remaining work: Replace the date fallback with an honest unavailable-date label. Consider Evidence checked where the date does not mean direct clinician/practice verification. Current formatVerifiedLabel still returns 2025 for missing/invalid input.
+Ali approved A1/A2 locally and explicitly confirmed2026 as the last check year. This supersedes the proposed unavailable-date fallback: use fixed2026 only for missing, malformed, impossible-calendar or future dates, never the moving current year. Valid recorded dates remain unchanged. Cards now say Evidence checked rather than implying direct clinician verification. Unconfirmed listings still invite booking-time confirmation and do not acquire a check-year claim. No catalog dates, evidence types or verification statuses were changed.
 
 Closure checks: Test missing, invalid, recent, old and future dates. Do not change evidence dates or labels to imply a fresh review.
 
@@ -438,9 +438,43 @@ Closure checks: Test missing, invalid, recent, old and future dates. Do not chan
 
 Files: [Contact.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/pages/Contact.tsx>); [city alias handling](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/directoryFilters.ts>).
 
-Remaining work: Populate choices from the shared active city catalog and retain Other. Reuse the same English/German city aliases as search where appropriate.
+Implemented sorted unique choices from the same active-displayable catalog used by the directory, excluding closed and canonical-alias-only entries and empty/Unknown cities. The real selector has65 cities plus placeholder/Other. Typed Other entries reuse the directory's English/German alias resolver on submission; genuinely new cities remain available. Named-city submissions omit hidden Other text without erasing the editable draft. Existing practice-owner identity, validation and failure recovery remain intact.
 
 Closure checks: Test cities beyond Berlin/Hamburg/Frankfurt/Munich, Other input, practice-owner context, unknown/new cities and validation.
+
+### 2026-11-29T16:52:10+01:00 - A1/A2 local verification and handoff
+
+Frozen runtime `9c1c24e52ba41d59e914d32aace92add3fe490c6` on
+`codex/a1-a2-local-preview-20261129` passes891 frontend tests across133 files,
+lint, TypeScript/Vite,316 prerenders and153 sitemap URLs. RED regressions preceded
+production changes; fixture-label/router corrections are not claimed as product
+failures. A later RED case reproduced hidden Other text leaking into a named-city
+payload before its bounded normalization fix. One custom exact-head reviewer
+returned CLEAN and ran49 focused tests. No repeat independent review is needed
+for this documentation-only handoff.
+
+Browser proof: desktop1460px and mobile390px have no horizontal document overflow;
+the selector exposes all65 active cities and Other, Leipzig selection works,
+Other reveals its input, and a synthetic local503 retains all entered fields.
+The preview rejects all API submissions locally and writes no live records or
+emails. Synthetic fields were cleared after testing. Actual Maps remains healthy
+on the previously authorized exact `http://127.0.0.1:4173` origin; key restrictions
+were not changed. Card check labels and recorded2025/July2026 dates render without
+expanding the approved cards. The invalid-date fallback is exercised with synthetic
+tests, not by inserting a fake practice into the real catalog. Viewport overrides
+were cleared and both local preview tabs were left open for Ali.
+
+Preview: `http://127.0.0.1:4173/contact?topic=submit_vet` and
+`http://127.0.0.1:4173/?city=Leipzig`. Replaced only this task's identified old
+read-only preview process on4173; no unrelated port/service was stopped. Removed
+temporary configuration/dependency symlinks and the build-generated internal CSV
+after verification; retained the required local build/server for the preview.
+API/deploy/policy/catalog bytes remain identical to live `fcff71f`; the earlier257
+backend/operations tests are reused rather than claimed as rerun. No push,
+deployment, VPS mutation, real submission, SMTP, affiliate click or indexing.
+Local rollback is the isolated pre-change `589188f` baseline; production remains
+`fcff71f` with all email/IndexNow holds unchanged. Obtain preview approval before
+any deployment. A3 and L1-L4 remain open/partial as recorded.
 
 ### A3: Card decision signals compete with contribution metadata
 
