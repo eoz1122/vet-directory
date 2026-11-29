@@ -1,18 +1,26 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { EventEmitter } from 'node:events';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { guideCataloguePlugin } from './guide-catalogue-plugin';
 import { discoverGuides } from './guide-discovery.mjs';
 
 const entry = { url: '/blog/single-entry', title: 'A new article', desc: 'A short summary.', category: 'Health', topics: ['cat'] };
+let root;
 let dir;
 function article(name, metadata) {
     writeFileSync(path.join(dir, name), '/* @guide\n' + JSON.stringify(metadata) + '\n*/\nexport default function Page() { return null; }');
 }
 
 describe('guide discovery', () => {
-    beforeEach(() => { dir = mkdtempSync(path.join(tmpdir(), 'guide-discovery-')); });
-    afterEach(() => { rmSync(dir, { recursive: true, force: true }); });
+    beforeEach(() => {
+        root = mkdtempSync(path.join(tmpdir(), 'guide-discovery-'));
+        dir = path.join(root, 'src/pages');
+        mkdirSync(dir, { recursive: true });
+        copyFileSync('nginx_site.conf', path.join(root, 'nginx_site.conf'));
+    });
+    afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
     it('derives listing metadata and a lazy page reference from one article file', () => {
         article('Example.guide.tsx', entry);
@@ -27,6 +35,13 @@ describe('guide discovery', () => {
         article('C.tsx', { ...entry, order: 1 });
         expect(discoverGuides(dir).map(({ metadata }) => metadata.url)).toEqual([entry.url, '/guides/a', '/guides/b']);
     });
+
+    it.each(['/guides/emergency-vets-hamburg', '/blog/emergency-vet-berlin-english', '/blog/moving-to-germany-with-pet-2025'])(
+        'rejects a new article at the retired URL %s', url => {
+            article('New.guide.tsx', { ...entry, url });
+            expect(() => discoverGuides(dir)).toThrow(/New\.guide\.tsx.*redirect/);
+        },
+    );
 
     it('identifies both files claiming the same URL', () => {
         article('One.guide.tsx', entry);
@@ -44,4 +59,23 @@ describe('guide discovery', () => {
         writeFileSync(path.join(dir, 'Invalid.guide.tsx'), source);
         expect(() => discoverGuides(dir)).toThrow(message);
     });
+    it('refreshes the catalogue for metadata edits and preserves ordinary React hot updates', () => {
+        const page = path.join(dir, 'Example.guide.tsx');
+        const source = '/* @guide ' + JSON.stringify(entry) + ' */\nexport default function Page() { return null; }';
+        writeFileSync(page, source);
+        const plugin = guideCataloguePlugin();
+        plugin.configResolved({ root, command: 'serve', build: {} });
+        plugin.load(plugin.resolveId('virtual:guide-catalogue'));
+        const watcher = new EventEmitter();
+        const send = vi.fn();
+        plugin.configureServer({ watcher, ws: { send }, moduleGraph: { getModuleById: () => undefined } });
+
+        writeFileSync(page, source.replace('return null', 'return "new body"'));
+        watcher.emit('all', 'change', page);
+        expect(send).not.toHaveBeenCalled();
+        writeFileSync(page, source.replace(entry.title, 'New listing title'));
+        watcher.emit('all', 'change', page);
+        expect(send).toHaveBeenCalledWith({ type: 'full-reload' });
+    });
+
 });

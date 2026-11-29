@@ -39,6 +39,12 @@ function readMetadata(source, file) {
 }
 
 export function discoverGuides(directory) {
+    // Explicit redirects on the site already own their URLs, including the client-side aliases.
+    const siteConfig = readFileSync(path.resolve(directory, '../../nginx_site.conf'), 'utf8');
+    const guideRedirects = new Set(Array.from(
+        siteConfig.matchAll(/^\s*location\s+=\s+(\/(?:blog|guides)\/[\w-]+)\/?\s*\{\s*return\s+30[1278]\s+/gm),
+        match => match[1],
+    ));
     const articles = [];
     const owners = new Map();
     for (const file of readdirSync(directory).sort()) {
@@ -46,6 +52,7 @@ export function discoverGuides(directory) {
         const entry = readMetadata(readFileSync(path.join(directory, file), 'utf8'), file);
         if (!entry) continue;
         const { url } = entry.metadata;
+        if (guideRedirects.has(url)) throw new Error(file + ': URL already belongs to a redirect: ' + url);
         if (owners.has(url)) throw new Error('Duplicate guide URL ' + url + ' in ' + owners.get(url) + ' and ' + file);
         owners.set(url, file);
         articles.push({ file, ...entry });

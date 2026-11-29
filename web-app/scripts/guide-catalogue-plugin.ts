@@ -9,6 +9,7 @@ const ids = [catalogueId, routesId];
 export function guideCataloguePlugin(): Plugin {
     let directory: string;
     let watchBuild: boolean;
+    let lastRegistry = '';
     return {
         name: 'guide-catalogue',
         configResolved(config) {
@@ -21,6 +22,7 @@ export function guideCataloguePlugin(): Plugin {
         load(id) {
             if (id !== '\0' + catalogueId && id !== '\0' + routesId) return;
             const articles = discoverGuides(directory);
+            lastRegistry = JSON.stringify(articles);
             if (watchBuild) {
                 this.addWatchFile(directory);
                 for (const { file } of articles) this.addWatchFile(path.join(directory, file));
@@ -38,6 +40,14 @@ export function guideCataloguePlugin(): Plugin {
             // Adding an article changes the index before the new module has any importers.
             server.watcher.on('all', (event, file) => {
                 if (!['add', 'change', 'unlink'].includes(event) || path.dirname(file) !== directory || !isPageFile(file)) return;
+                try {
+                    const next = JSON.stringify(discoverGuides(directory));
+                    if (next === lastRegistry) return;
+                    lastRegistry = next;
+                } catch {
+                    // Reload the virtual module so Vite displays the file and validation error.
+                    lastRegistry = '';
+                }
                 for (const id of ids) {
                     const module = server.moduleGraph.getModuleById('\0' + id);
                     if (module) server.moduleGraph.invalidateModule(module);
