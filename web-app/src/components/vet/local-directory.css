@@ -33,8 +33,23 @@
 .local-districts a span { color: var(--local-muted); }
 .local-districts section > div:last-child:not(.flex) { background: var(--local-paper); border: 0; border-radius: .25rem; }
 .local-districts section > div:last-child p { color: var(--local-muted); font-size: .875rem; line-height: 1.5; }
-.local-directory form[role=search] { padding: clamp(.85rem, 1.8vw, 1.3rem); background: var(--local-paper); border: 1px solid var(--local-rule); border-radius: .25rem; box-shadow: none; }
-.local-directory form[role=search] > .grid { gap: .65rem .85rem; }
+.local-directory form[role=search] { container: local-filters / inline-size; padding: clamp(.85rem, 1.8vw, 1.3rem); background: var(--local-paper); border: 1px solid var(--local-rule); border-radius: .25rem; box-shadow: none; }
+.local-directory form[role=search] > .grid { grid-template-columns: minmax(0, 1fr); gap: .6rem .85rem; }
+.local-directory form[role=search] > .grid > label {
+    display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); align-items: center;
+    grid-column: auto; gap: .15rem .5rem; min-width: 0;
+}
+.local-directory form[role=search] > .grid > label > span { margin: 0; }
+.local-directory form[role=search] :is(input, select) { min-width: 0; padding-inline: .65rem; }
+@container local-filters (min-width: 26rem) {
+    .local-directory form[role=search] > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .local-directory form[role=search] > .grid > label { grid-template-columns: minmax(0, 1fr); }
+    .local-directory form[role=search] > .grid > label:first-child { grid-column: 1 / -1; }
+}
+@container local-filters (min-width: 41rem) {
+    .local-directory form[role=search] > .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr) minmax(0, 1fr); }
+    .local-directory form[role=search] > .grid > label:first-child { grid-column: auto; }
+}
 .local-directory form[role=search] label > span { color: var(--color-primary); font-size: .85rem; letter-spacing: 0; text-transform: none; font-weight: 600; }
 .local-directory form[role=search] :is(input, select, button) { border-radius: .25rem; border-color: #879c8b; }
 .local-directory form[role=search] button[aria-pressed=false]:hover { background: white; color: var(--color-primary); }
@@ -63,7 +78,10 @@
 .local-disclosure input[type=text] { border-radius: .25rem; border-color: #879c8b; }
 .local-directory .local-frame > section:not(#city-practices), .local-notes > section { margin-block: 2rem; }
 .local-directory .local-frame > section[class*=rounded], .local-directory section[aria-labelledby=nearby-city-directories-heading] { border: 0; border-top: 2px solid var(--color-primary); border-radius: 0; background: white; padding: 1rem 0; }
-.local-directory nav[aria-label="Nearby English-speaking vets"] a { border-radius: .25rem; background: var(--local-paper); }
+.local-directory nav[aria-label="Nearby English-speaking vets"] a { border: 0; border-bottom: 1px solid var(--local-rule); border-radius: 0; background: white; padding: .6rem 0; }
+.local-directory .local-frame > section.max-w-3xl > div.flex a { padding: .5rem 0; border-radius: 0; background: white; text-decoration: underline; text-underline-offset: .2em; }
+.local-directory .local-frame > section.max-w-3xl > div.flex a > [aria-hidden] { display: none; }
+.local-directory .local-frame > section > a[href*="submit_vet"] { border-radius: .25rem; min-height: 44px; }
 .local-directory .local-frame .text-accent, .local-notes .text-accent { color: var(--color-primary); }
 .local-directory .local-frame a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .local-directory .local-frame :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
@@ -71,19 +89,14 @@
 @media (min-width: 900px) {
     .local-columns { grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
     .local-listings { border-top: 2px solid var(--color-primary); padding-top: .8rem; }
-    .local-directory form[role=search] > .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr) minmax(0, 1fr); }
-    .local-directory form[role=search] > .grid > label { grid-column: auto; min-width: 0; }
-}
-@media (max-width: 899px) {
-    .local-directory form[role=search] > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .local-directory form[role=search] > .grid > label:first-child { grid-column: 1 / -1; }
-    .local-directory form[role=search] select { min-width: 0; padding-inline: .45rem; }
 }
 .local-directory form[role=search] input::placeholder { color: var(--local-muted); }
 .local-directory form[role=search] button { padding-inline: .65rem; }
-.local-directory .local-booking-intro + div > section { border-radius: .25rem; box-shadow: none; border-color: var(--local-rule); }
+.local-directory .local-booking-intro + div > section { border: 0; border-top: 2px solid var(--color-primary); border-radius: 0; box-shadow: none; padding: 1rem 0; background: white; color: var(--color-primary); }
+.local-directory .local-booking-intro + div ol li { border-bottom: 1px solid var(--local-rule); padding: 0 0 .75rem; }
+.local-directory .local-booking-intro + div ol p + p { color: var(--local-muted); font-size: 1rem; }
 .local-directory .local-booking-intro + div article { border-radius: 0; background: transparent; border: 0; border-top: 1px solid var(--local-rule); padding-inline: 0; }
-.local-directory .local-booking-intro + div ol [aria-hidden] { background: transparent; color: white; }
+.local-directory .local-booking-intro + div ol [aria-hidden] { width: 1.5rem; height: auto; align-items: baseline; background: transparent; color: var(--local-muted); }
 .local-district-filter { display: grid; gap: .6rem; padding-block: .4rem; }
 .local-district-filter label { min-height: 44px; color: var(--color-primary); border: 1px solid var(--local-rule); border-radius: .25rem; box-shadow: none; }
 .local-district-filter label span { color: var(--color-primary); font-size: .875rem; font-weight: 550; letter-spacing: 0; text-transform: none; }
