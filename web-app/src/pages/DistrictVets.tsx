@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
+import { DirectoryMasthead } from '../components/DirectoryMasthead';
+import { MitteDirectory } from '../components/vet/MitteDirectory';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import vetsData from '../data/vets.json';
@@ -329,8 +331,65 @@ export default function DistrictVets() {
         })),
     };
 
+    const isMitte = cityKey === 'berlin' && districtSlug === 'mitte';
+    const filters = (
+        <div className={isMitte ? "local-district-filter" : "mt-8 flex flex-col md:flex-row gap-4"}>
+            <div className="relative flex-1 group/filter">
+                <input
+                    type="text"
+                    aria-label={isMitte ? "Search Mitte listings" : undefined}
+                    placeholder={isMitte ? "Practice name or address" : "Search by practice name..."}
+                    className="w-full pl-11 pr-4 py-3 bg-white border border-primary/5 rounded-2xl focus:outline-none focus:ring-4 focus:ring-accent/10 focus:border-accent/30 text-sm font-medium transition-all shadow-sm"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                <svg className="w-4.5 h-4.5 text-primary/20 absolute left-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within/filter:text-accent/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+            <div className="flex gap-2">
+                <label className="flex items-center gap-2 px-3 bg-white border border-primary/5 rounded-2xl cursor-pointer hover:bg-white/80 transition-all shadow-sm group">
+                    <input
+                        type="checkbox"
+                        checked={showMobileOnly}
+                        onChange={(e) => setShowMobileOnly(e.target.checked)}
+                        className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
+                    />
+                    <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
+                        {isMitte ? 'Mobile service' : '🚐 Mobile'}
+                    </span>
+                </label>
+                <label className="flex items-center gap-2 px-3 bg-white border border-primary/5 rounded-2xl cursor-pointer hover:bg-white/80 transition-all shadow-sm group">
+                    <input
+                        type="checkbox"
+                        checked={showVerifiedOnly}
+                        onChange={(e) => setShowVerifiedOnly(e.target.checked)}
+                        className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
+                    />
+                    <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
+                        {isMitte ? 'Verified listings' : '🛡 Verified'}
+                    </span>
+                </label>
+            </div>
+        </div>
+    );
+    const faqSection = generated.faqs.length > 0 && (
+        <section className="mt-12">
+            <h2 className="text-2xl font-bold text-primary mb-6">Frequently Asked Questions</h2>
+            <div className="space-y-4">
+                {generated.faqs.map((f, i) => (
+                    <details key={i} className="group bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
+                        <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
+                            <span>{f.q}</span>
+                            <span className="text-accent text-xl transition-transform group-open:rotate-45 shrink-0">+</span>
+                        </summary>
+                        <p className="mt-3 text-primary/70 leading-relaxed">{f.a}</p>
+                    </details>
+                ))}
+            </div>
+        </section>
+    );
+
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <div className={isMitte ? "local-directory directory-page" : "min-h-screen bg-secondary font-sans text-primary"}>
             <Helmet>
                 <title>{content.title}</title>
                 <meta name="description" content={content.description} />
@@ -351,9 +410,19 @@ export default function DistrictVets() {
                 <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
             </Helmet>
 
-            <Header />
+            {isMitte ? <DirectoryMasthead directoryArea /> : <Header />}
 
-            <main className="max-w-6xl mx-auto p-6 md:p-12">
+            {isMitte ? <MitteDirectory
+                title={content.title} vets={districtVets} total={count} cityTotal={cityVetsAll.length} filters={filters}
+                onReset={() => { setSearchTerm(''); setShowMobileOnly(false); setShowVerifiedOnly(false); }}
+            >
+                <details className="local-disclosure">
+                    <summary>About vet care in Mitte</summary>
+                    {[introParagraph, ...detailParagraphs].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                </details>
+                {faqSection}
+                <NearbyCityLinks currentCity={cityDisplay} cities={nearbyCities} />
+            </MitteDirectory> : <main className="max-w-6xl mx-auto p-6 md:p-12">
                 <section className="mb-12">
                     <div className="flex items-center gap-2 text-sm text-primary/60 mb-4">
                         <Link to="/" className="hover:text-accent">Home</Link>
@@ -390,42 +459,7 @@ export default function DistrictVets() {
                         )}
                     </div>
 
-                    <div className="mt-8 flex flex-col md:flex-row gap-4">
-                        <div className="relative flex-1 group/filter">
-                            <input
-                                type="text"
-                                placeholder="Search by practice name..."
-                                className="w-full pl-11 pr-4 py-3 bg-white border border-primary/5 rounded-2xl focus:outline-none focus:ring-4 focus:ring-accent/10 focus:border-accent/30 text-sm font-medium transition-all shadow-sm"
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                            />
-                            <svg className="w-4.5 h-4.5 text-primary/20 absolute left-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within/filter:text-accent/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        </div>
-                        <div className="flex gap-2">
-                            <label className="flex items-center gap-2 px-3 bg-white border border-primary/5 rounded-2xl cursor-pointer hover:bg-white/80 transition-all shadow-sm group">
-                                <input
-                                    type="checkbox"
-                                    checked={showMobileOnly}
-                                    onChange={(e) => setShowMobileOnly(e.target.checked)}
-                                    className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
-                                />
-                                <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
-                                    🚐 Mobile
-                                </span>
-                            </label>
-                            <label className="flex items-center gap-2 px-3 bg-white border border-primary/5 rounded-2xl cursor-pointer hover:bg-white/80 transition-all shadow-sm group">
-                                <input
-                                    type="checkbox"
-                                    checked={showVerifiedOnly}
-                                    onChange={(e) => setShowVerifiedOnly(e.target.checked)}
-                                    className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
-                                />
-                                <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
-                                    🛡 Verified
-                                </span>
-                            </label>
-                        </div>
-                    </div>
+                    {filters}
                 </section>
 
                 <section>
@@ -501,23 +535,8 @@ export default function DistrictVets() {
                     </>
                 )}
 
-                {generated.faqs.length > 0 && (
-                    <section className="mt-12">
-                        <h2 className="text-2xl font-bold text-primary mb-6">Frequently Asked Questions</h2>
-                        <div className="space-y-4">
-                            {generated.faqs.map((f, i) => (
-                                <details key={i} className="group bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
-                                    <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                        <span>{f.q}</span>
-                                        <span className="text-accent text-xl transition-transform group-open:rotate-45 shrink-0">+</span>
-                                    </summary>
-                                    <p className="mt-3 text-primary/70 leading-relaxed">{f.a}</p>
-                                </details>
-                            ))}
-                        </div>
-                    </section>
-                )}
-            </main>
+                {faqSection}
+            </main>}
             <Footer />
         </div >
     );

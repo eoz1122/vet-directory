@@ -1,0 +1,94 @@
+.local-directory {
+    --local-rule: #cbd6c9;
+    --local-paper: #f3f5ef;
+    --local-muted: var(--color-readable-muted);
+    min-height: 100vh;
+    background: white;
+    color: var(--color-primary);
+}
+.local-frame { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; padding-bottom: 4rem; }
+.local-heading { padding-block: clamp(.7rem, 2vw, 1.6rem) clamp(1.1rem, 2.6vw, 2rem); }
+.local-crumbs, .local-jumps { display: flex; align-items: center; flex-wrap: wrap; }
+.local-crumbs { gap: .65rem; color: var(--local-muted); font-size: .9rem; }
+.local-crumbs a, .local-jumps a, .local-rail > a, .local-text-action {
+    display: inline-flex; align-items: center; min-height: 44px;
+    text-decoration: underline; text-underline-offset: .2em;
+}
+.local-heading h1 { max-width: 26ch; margin: .55rem 0; font-size: clamp(2rem, 4vw, 3.35rem); font-weight: 670; line-height: 1.06; letter-spacing: -.045em; }
+.local-heading > p { max-width: 63ch; margin-top: .65rem; color: var(--local-muted); font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.5; }
+.local-jumps { gap: 0 clamp(1rem, 2.8vw, 2.5rem); border-block: 1px solid var(--local-rule); padding-block: .15rem; font-weight: 580; font-size: .92rem; }
+.local-columns { display: grid; gap: 2.25rem; align-items: start; margin-top: clamp(1.25rem, 3vw, 2.25rem); }
+.local-columns > * { min-width: 0; }
+.local-columns h2, .local-booking-intro + div h2, .local-notes h2 { font-size: 1.4rem; line-height: 1.22; font-weight: 660; letter-spacing: -.025em; }
+.local-columns #city-practices > h2, .local-listings > h2 { margin-bottom: .8rem; }
+.local-rail { border-top: 2px solid var(--color-primary); padding-top: .8rem; scroll-margin-top: 1rem; }
+.local-rail p, .local-notes p { color: var(--local-muted); line-height: 1.52; }
+.local-rail > p { margin-top: .55rem; }
+.local-rail > h3 { margin-top: 1.35rem; padding-top: 1rem; border-top: 1px solid var(--local-rule); font-size: 1.13rem; font-weight: 650; }
+.local-rail > a { display: flex; width: fit-content; font-weight: 580; }
+.local-districts section { margin: 0; }
+.local-districts section > p { font-size: .95rem; margin-bottom: .55rem; }
+.local-districts section > .flex { display: grid; gap: 0; }
+.local-districts section > .flex a { min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: .45rem .25rem; border: none; border-bottom: 1px solid var(--local-rule); border-radius: 0; text-decoration: underline; text-underline-offset: .2em; font-size: 1rem; font-weight: 550; }
+.local-districts a span { color: var(--local-muted); }
+.local-districts section > div:last-child:not(.flex) { background: var(--local-paper); border: 0; border-radius: .25rem; }
+.local-districts section > div:last-child p { color: var(--local-muted); font-size: .875rem; line-height: 1.5; }
+.local-directory form[role=search] { padding: clamp(.85rem, 1.8vw, 1.3rem); background: var(--local-paper); border: 1px solid var(--local-rule); border-radius: .25rem; box-shadow: none; }
+.local-directory form[role=search] > .grid { gap: .65rem .85rem; }
+.local-directory form[role=search] label > span { color: var(--color-primary); font-size: .85rem; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.local-directory form[role=search] :is(input, select, button) { border-radius: .25rem; border-color: #879c8b; }
+.local-directory form[role=search] button[aria-pressed=false]:hover { background: white; color: var(--color-primary); }
+.local-directory form[role=search] button[aria-pressed=true] { background: #963d2d; color: white; }
+.local-directory [data-directory-shell] > [aria-live] { margin-block: 1rem 0; padding-block: .65rem; border-block: 1px solid var(--local-rule); }
+.local-directory [data-directory-results] { display: block; }
+.local-directory [data-directory-row] { padding: .9rem 0; }
+.local-directory [data-directory-row] header { margin-bottom: .4rem; }
+.local-directory [data-directory-row] header h3 { color: var(--color-primary); font-size: clamp(1.18rem, 2vw, 1.5rem); font-weight: 650; line-height: 1.25; letter-spacing: -.025em; }
+.local-directory [data-directory-row] header > div { margin: 0 0 .25rem; }
+.local-directory [data-directory-row] header :is(span, a) { font-size: .84rem; font-weight: 550; color: var(--local-muted); }
+.local-directory [data-directory-row] header a { text-decoration: underline; text-underline-offset: .2em; padding-inline: .1rem; }
+.local-directory [data-directory-row] > a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; color: var(--color-primary); }
+.local-directory .directory-evidence { max-width: 65ch; margin: .6rem 0 .85rem; }
+.local-directory .directory-evidence p + p { line-height: 1.5; }
+.local-directory .directory-evidence .local-evidence-signal { margin-block: .2rem; font-size: .95rem; }
+.local-directory .local-service-format { display: inline-flex; align-items: center; gap: .4rem; font-size: .92rem; font-weight: 650; background: #e6eee4; padding: .2rem .55rem; border-radius: .2rem; }
+.local-directory [data-directory-row] > div.flex a { min-height: 44px; font-weight: 650; }
+.local-directory [data-directory-row] .directory-contribute summary { text-decoration: underline; text-underline-offset: .2em; }
+.local-directory .local-booking-intro { max-width: 68ch; padding-block: 1.5rem; margin-top: 2rem; border-top: 2px solid var(--color-primary); }
+.local-notes { margin-top: 2.5rem; max-width: 72ch; }
+.local-disclosure, .local-notes details { border: 0; border-bottom: 1px solid var(--local-rule); border-radius: 0; background: white; padding: .55rem 0; box-shadow: none; }
+.local-disclosure summary, .local-notes summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 600; }
+.local-disclosure[open] > p { margin-block: .75rem; }
+.local-disclosure > div { margin-block: .75rem; }
+.local-disclosure input[type=text] { border-radius: .25rem; border-color: #879c8b; }
+.local-directory .local-frame > section:not(#city-practices), .local-notes > section { margin-block: 2rem; }
+.local-directory .local-frame > section[class*=rounded], .local-directory section[aria-labelledby=nearby-city-directories-heading] { border: 0; border-top: 2px solid var(--color-primary); border-radius: 0; background: white; padding: 1rem 0; }
+.local-directory nav[aria-label="Nearby English-speaking vets"] a { border-radius: .25rem; background: var(--local-paper); }
+.local-directory .local-frame .text-accent, .local-notes .text-accent { color: var(--color-primary); }
+.local-directory .local-frame a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.local-directory .local-frame :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.local-districts section > .flex a:hover, .local-jumps a:hover { background: var(--local-paper); color: var(--color-primary); }
+@media (min-width: 900px) {
+    .local-columns { grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+    .local-listings { border-top: 2px solid var(--color-primary); padding-top: .8rem; }
+    .local-directory form[role=search] > .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr) minmax(0, 1fr); }
+    .local-directory form[role=search] > .grid > label { grid-column: auto; min-width: 0; }
+}
+@media (max-width: 899px) {
+    .local-directory form[role=search] > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .local-directory form[role=search] > .grid > label:first-child { grid-column: 1 / -1; }
+    .local-directory form[role=search] select { min-width: 0; padding-inline: .45rem; }
+}
+.local-directory form[role=search] input::placeholder { color: var(--local-muted); }
+.local-directory form[role=search] button { padding-inline: .65rem; }
+.local-directory .local-booking-intro + div > section { border-radius: .25rem; box-shadow: none; border-color: var(--local-rule); }
+.local-directory .local-booking-intro + div article { border-radius: 0; background: transparent; border: 0; border-top: 1px solid var(--local-rule); padding-inline: 0; }
+.local-directory .local-booking-intro + div ol [aria-hidden] { background: transparent; color: white; }
+.local-district-filter { display: grid; gap: .6rem; padding-block: .4rem; }
+.local-district-filter label { min-height: 44px; color: var(--color-primary); border: 1px solid var(--local-rule); border-radius: .25rem; box-shadow: none; }
+.local-district-filter label span { color: var(--color-primary); font-size: .875rem; font-weight: 550; letter-spacing: 0; text-transform: none; }
+@media (max-width: 650px) {
+    .local-directory [data-directory-shell] > form { margin-block-end: 0; }
+    .local-directory [data-directory-shell] > [aria-live] { margin-block: .65rem 0; padding-block: .45rem; }
+    .local-heading { padding-bottom: .8rem; }
+}

@@ -14,6 +14,7 @@ type EvidenceFilter = 'all' | 'official_website' | 'government_source' | 'practi
 interface CityVetFinderProps {
     city: string;
     vets: Vet[];
+    localDirectory?: boolean;
 }
 
 const ALL_DISTRICTS = 'all';
@@ -34,7 +35,7 @@ function matchesEvidence(vet: Vet, evidence: EvidenceFilter): boolean {
     return (vet.verification.evidence_type ?? 'community') === evidence;
 }
 
-export function CityVetFinder({ city, vets }: CityVetFinderProps) {
+export function CityVetFinder({ city, vets, localDirectory = false }: CityVetFinderProps) {
     useDirectoryScrollRestore();
     const [params, setParams] = useSearchParams();
     const update = (patch: DirectoryPatch, replace = false) =>
@@ -103,12 +104,12 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                 onSubmit={(event) => event.preventDefault()}
                 className="rounded-3xl border border-primary/10 bg-white/70 p-4 shadow-sm md:p-6"
             >
-                <div className="mb-5">
+                {!localDirectory && <div className="mb-5">
                     <h3 className="text-lg font-black text-primary">Find the right practice</h3>
                     <p className="mt-1 text-sm leading-relaxed text-primary/80">
                         Search locally, narrow by district, or compare how English support was confirmed.
                     </p>
-                </div>
+                </div>}
 
                 <div className="grid gap-4 md:grid-cols-2">
                     <label className="space-y-2 md:col-span-2">
@@ -155,7 +156,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                             onChange={(event) => setEvidence(event.target.value as EvidenceFilter)}
                             className="min-h-11 w-full rounded-xl border border-primary/15 bg-white px-4 text-sm font-semibold text-primary outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent/10"
                         >
-                            <option value="all">All evidence sources</option>
+                            <option value="all">{localDirectory ? 'All sources' : 'All evidence sources'}</option>
                             <option value="official_website">Official website</option>
                             <option value="government_source">Government source</option>
                             <option value="practice_confirmed">Practice confirmed</option>
@@ -178,7 +179,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                                 : 'border-primary/15 bg-white text-primary hover:border-red-500 hover:text-red-700'
                         }`}
                     >
-                        <span aria-hidden="true">🚑</span>{' '}
+                        {!localDirectory && <span aria-hidden="true">🚑</span>}{' '}
                         24-hour emergency
                     </button>
 
@@ -226,6 +227,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                         <VetCard
                             vet={vet}
                             analyticsLocation="CityVets_Page"
+                            localDirectory={localDirectory}
                             headingLevel={3}
                             linkDistrict={Boolean(
                                 vet.district && indexableDistricts.has(slugify(vet.district)),

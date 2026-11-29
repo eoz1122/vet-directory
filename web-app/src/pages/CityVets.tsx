@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { hasEmergencyCare } from '../utils/emergency';
 
+import { DirectoryMasthead } from '../components/DirectoryMasthead';
+import { LocalDirectoryHeading } from '../components/vet/LocalDirectoryHeading';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import vetsData from '../data/vets.json';
@@ -265,8 +267,71 @@ export default function CityVets() {
         ]
     };
 
+    const isBerlin = cityKey === 'berlin';
+    const districtDirectory = (() => {
+        const districtCounts = new Map<string, { name: string; count: number }>();
+        cityVets.forEach((v: Vet) => {
+            if (!v.district || v.district === 'Unknown') return;
+            const dSlug = slugify(v.district);
+            if (dSlug === cityKey) return; // mirrors prerender/sitemap rule
+            const entry = districtCounts.get(dSlug);
+            if (entry) entry.count += 1;
+            else districtCounts.set(dSlug, { name: v.district, count: 1 });
+        });
+        if (districtCounts.size < 2) return null;
+        const sortedDistricts = [...districtCounts.entries()]
+            .sort((a, b) => b[1].count - a[1].count || a[1].name.localeCompare(b[1].name));
+        const indexableDistricts = sortedDistricts.filter(([, district]) =>
+            shouldIndexDistrict(district.count),
+        );
+        const singlePracticeDistricts = sortedDistricts.filter(([, district]) =>
+            !shouldIndexDistrict(district.count),
+        );
+        return (
+            <section className="mb-10">
+                <h2 className="text-xl font-bold text-primary mb-2">Browse {capitalizedCity} by district</h2>
+                <p className="mb-4 text-sm leading-relaxed text-primary/70">
+                    District pages are available where we have at least two listed practices to compare.
+                </p>
+                {indexableDistricts.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                        {indexableDistricts.map(([dSlug, d]) => (
+                            <Link
+                                key={dSlug}
+                                to={`/vets/${cityKey}/${dSlug}`}
+                                className="px-4 py-2 bg-white border border-primary/10 rounded-2xl text-sm font-bold text-primary hover:border-accent/40 hover:text-accent transition-all"
+                                title={`English-speaking vets in ${d.name}, ${capitalizedCity}`}
+                            >
+                                {d.name} <span className="text-primary/40 font-normal">({d.count})</span>
+                            </Link>
+                        ))}
+                    </div>
+                )}
+                {singlePracticeDistricts.length > 0 && (
+                    <div className="mt-5 rounded-2xl border border-primary/10 bg-white/50 p-4">
+                        <h3 className="text-sm font-bold text-primary">Single-practice areas</h3>
+                        <p className="mt-1 text-xs leading-relaxed text-primary/65">
+                            These areas currently have one listing, so use the city filters and confirm details directly with the practice.
+                        </p>
+                        <p className="mt-2 text-xs font-semibold text-primary/75">
+                            {singlePracticeDistricts.map(([, district]) => `${district.name} (${district.count})`).join(' · ')}
+                        </p>
+                    </div>
+                )}
+            </section>
+        );
+    })();
+    const practicesHeading = isBerlin ? 'Find a practice'
+        : cityVets.length + (cityVets.length === 1 ? ' Practice' : ' Practices') + ' Listed in ' + capitalizedCity;
+    const practiceSection = (
+        <section id="city-practices" className="scroll-mt-24">
+            <h2 className="text-2xl font-bold text-primary mb-6">{practicesHeading}</h2>
+            <CityVetFinder city={capitalizedCity} vets={cityVets} localDirectory={isBerlin} />
+        </section>
+    );
+
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <div className={isBerlin ? "local-directory directory-page" : "min-h-screen bg-secondary font-sans text-primary"}>
             <Helmet>
                 <title>{`${cityData.title} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={cityData.description} />
@@ -285,10 +350,25 @@ export default function CityVets() {
                 <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
             </Helmet>
 
-            <Header />
+            {isBerlin ? <DirectoryMasthead directoryArea /> : <Header />}
 
-            <main className="max-w-6xl mx-auto p-6 md:p-12">
-                <section className="mb-12">
+            <main className={isBerlin ? 'local-frame' : 'max-w-6xl mx-auto p-6 md:p-12'}>
+                {isBerlin ? <>
+                    <LocalDirectoryHeading title={cityData.title} city={capitalizedCity}>
+                        Filter by district and check the evidence for English support.
+                    </LocalDirectoryHeading>
+                    <nav className="local-jumps" aria-label="Berlin page sections">
+                        <a href="#berlin-districts">Districts</a>
+                        <a href="#berlin-booking">Booking advice</a>
+                        <Link to="/guides/emergency-vets-berlin">Emergency care</Link>
+                    </nav>
+                    <div className="local-columns">
+                        {practiceSection}
+                        <aside id="berlin-districts" className="local-rail local-districts" aria-label="Berlin districts" tabIndex={-1}>
+                            {districtDirectory}
+                        </aside>
+                    </div>
+                </> : <section className="mb-12">
                     <div className="flex items-center gap-2 text-sm text-primary/60 mb-4">
                         <Link to="/" className="hover:text-accent">Home</Link>
                         <span>→</span>
@@ -310,8 +390,9 @@ export default function CityVets() {
                         </nav>
                     )}
 
-                </section>
+                </section>}
 
+                {isBerlin && <div id="berlin-booking" className="local-booking-intro">{renderBlocks(parseCityContent(cityData.content).slice(0, 1))}</div>}
                 {EVIDENCE_FIRST_CITIES.has(capitalizedCity) && (
                     <CityEvidenceOverview
                         city={capitalizedCity}
@@ -325,60 +406,7 @@ export default function CityVets() {
                     />
                 )}
 
-                {/* Link only to district pages with enough listings to stand on their own. */}
-                {(() => {
-                    const districtCounts = new Map<string, { name: string; count: number }>();
-                    cityVets.forEach((v: Vet) => {
-                        if (!v.district || v.district === 'Unknown') return;
-                        const dSlug = slugify(v.district);
-                        if (dSlug === cityKey) return; // mirrors prerender/sitemap rule
-                        const entry = districtCounts.get(dSlug);
-                        if (entry) entry.count += 1;
-                        else districtCounts.set(dSlug, { name: v.district, count: 1 });
-                    });
-                    if (districtCounts.size < 2) return null;
-                    const sortedDistricts = [...districtCounts.entries()]
-                        .sort((a, b) => b[1].count - a[1].count || a[1].name.localeCompare(b[1].name));
-                    const indexableDistricts = sortedDistricts.filter(([, district]) =>
-                        shouldIndexDistrict(district.count),
-                    );
-                    const singlePracticeDistricts = sortedDistricts.filter(([, district]) =>
-                        !shouldIndexDistrict(district.count),
-                    );
-                    return (
-                        <section className="mb-10">
-                            <h2 className="text-xl font-bold text-primary mb-2">Browse {capitalizedCity} by district</h2>
-                            <p className="mb-4 text-sm leading-relaxed text-primary/70">
-                                District pages are available where we have at least two listed practices to compare.
-                            </p>
-                            {indexableDistricts.length > 0 && (
-                                <div className="flex flex-wrap gap-2">
-                                    {indexableDistricts.map(([dSlug, d]) => (
-                                        <Link
-                                            key={dSlug}
-                                            to={`/vets/${cityKey}/${dSlug}`}
-                                            className="px-4 py-2 bg-white border border-primary/10 rounded-2xl text-sm font-bold text-primary hover:border-accent/40 hover:text-accent transition-all"
-                                            title={`English-speaking vets in ${d.name}, ${capitalizedCity}`}
-                                        >
-                                            {d.name} <span className="text-primary/40 font-normal">({d.count})</span>
-                                        </Link>
-                                    ))}
-                                </div>
-                            )}
-                            {singlePracticeDistricts.length > 0 && (
-                                <div className="mt-5 rounded-2xl border border-primary/10 bg-white/50 p-4">
-                                    <h3 className="text-sm font-bold text-primary">Single-practice areas</h3>
-                                    <p className="mt-1 text-xs leading-relaxed text-primary/65">
-                                        These areas currently have one listing, so use the city filters and confirm details directly with the practice.
-                                    </p>
-                                    <p className="mt-2 text-xs font-semibold text-primary/75">
-                                        {singlePracticeDistricts.map(([, district]) => `${district.name} (${district.count})`).join(' · ')}
-                                    </p>
-                                </div>
-                            )}
-                        </section>
-                    );
-                })()}
+                {!isBerlin && districtDirectory}
 
                 <NearbyCityLinks
                     currentCity={capitalizedCity}
@@ -387,15 +415,9 @@ export default function CityVets() {
 
                 <LocalCityCare city={capitalizedCity} />
 
-                <section id="city-practices" className="scroll-mt-24">
-                    <h2 className="text-2xl font-bold text-primary mb-6">
-                        {cityVets.length} {cityVets.length === 1 ? 'Practice' : 'Practices'} Listed in {capitalizedCity}
-                    </h2>
+                {!isBerlin && practiceSection}
 
-                    <CityVetFinder city={capitalizedCity} vets={cityVets} />
-                </section>
-
-                                <section className="mt-16 max-w-3xl">
+                <section className="mt-16 max-w-3xl">
                     <h2 className="text-2xl font-bold text-primary mb-4">More about vet care in {capitalizedCity}</h2>
                     <div className="prose prose-lg max-w-none text-primary/80 space-y-4">
                         {renderBlocks(parseCityContent(cityData.content).slice(1))}

@@ -21,6 +21,7 @@ interface VetCardProps {
     headingLevel?: 2 | 3;
     linkDistrict?: boolean;
     directoryLayout?: boolean;
+    localDirectory?: boolean;
 }
 
 function hasMobileAddress(vet: Vet): boolean {
@@ -68,8 +69,11 @@ export const VetCard: React.FC<VetCardProps> = ({
     headingLevel = 2,
     linkDistrict = false,
     directoryLayout = false,
+    localDirectory = false,
 }) => {
-    const Contributions = directoryLayout ? 'details' : 'div';
+    const directoryRow = directoryLayout || localDirectory;
+    const onlineOnly = localDirectory && vet.verification.english_signals.some(signal => /^digital-only service\b/i.test(signal.trim()));
+    const Contributions = directoryRow ? 'details' : 'div';
     const evidenceType = directoryEvidence(vet);
     const evidenceSource = vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url));
     const Heading = headingLevel === 3 ? 'h3' : 'h2';
@@ -89,7 +93,7 @@ export const VetCard: React.FC<VetCardProps> = ({
 
     return (
         <article
-            data-directory-row={directoryLayout || undefined}
+            data-directory-row={directoryRow || undefined}
             onClick={onSelect ? () => onSelect(vet) : undefined}
             className={`@container/card group/card relative bg-white p-3 xl:p-2.5 rounded-3xl border transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 ${
                 onSelect ? 'cursor-pointer' : ''
@@ -131,7 +135,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                 </div>
             </header>
 
-            {mobileAddress ? (
+            {onlineOnly ? <p className="local-service-format">Online consultations</p> : mobileAddress ? (
                 <div className="text-[12px] text-primary/80 mb-2 font-semibold leading-relaxed bg-accent/5 p-2 rounded-xl border border-accent/15 flex items-center gap-2">
                     <span aria-hidden="true">🚐</span> Mobile Service - {vet.city}
                 </div>
@@ -154,10 +158,11 @@ export const VetCard: React.FC<VetCardProps> = ({
                     <span aria-hidden="true">🚑</span> 24h Emergency Service
                 </p>
             )}
-            {directoryLayout ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
+            {directoryRow ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
                     {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
                 </p>
+                {localDirectory && evidenceSignal && !/^verified english support$/i.test(evidenceSignal) && <p className="local-evidence-signal">{evidenceSignal}</p>}
                 <p>{vet.verification.last_scanned ? <>Record scan · <time dateTime={vet.verification.last_scanned}>{vet.verification.last_scanned}</time></> : 'Date unknown'}</p>
             </div> : (
             <div role="group" aria-label="English-language evidence" className="mb-2 flow-root">
@@ -184,14 +189,14 @@ export const VetCard: React.FC<VetCardProps> = ({
                             event.stopPropagation();
                             trackVetPhoneClick(vet.id, vet.city, analyticsLocation);
                         }}
-                        aria-label={`Call ${vet.practice_name}`}
+                        aria-label={localDirectory ? `Call ${vet.practice_name} on ${vet.contact.phone}` : `Call ${vet.practice_name}`}
                         className={`min-h-11 py-2 text-center text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2 ${
                             isEmergency24h
                                 ? 'w-full bg-red-600 text-white hover:bg-red-700 shadow-red-600/15'
                                 : 'flex-1 bg-primary text-secondary hover:bg-primary/95 shadow-primary/10'
                         }`}
                     >
-                        <span aria-hidden="true">📞</span> Call Practice
+                        {localDirectory ? 'Call ' + vet.contact.phone : <><span aria-hidden="true">📞</span> Call Practice</>}
                     </a>
                 )}
 
@@ -211,11 +216,11 @@ export const VetCard: React.FC<VetCardProps> = ({
                                 : 'bg-primary text-secondary hover:bg-primary/95 shadow-xl shadow-primary/10'
                         }`}
                     >
-                        <span aria-hidden="true">🌐</span> Visit Website
+                        {localDirectory ? 'Visit website' : <><span aria-hidden="true">🌐</span> Visit Website</>}
                     </a>
                 )}
 
-                <a
+                {!onlineOnly && <a
                     href={mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -229,9 +234,9 @@ export const VetCard: React.FC<VetCardProps> = ({
                         hasDirectContact ? 'min-w-11' : 'flex-1'
                     }`}
                 >
-                    <span aria-hidden="true">📍</span>
-                    {!hasDirectContact && <span>Search on Google Maps</span>}
-                </a>
+                    {localDirectory ? <span>Map</span> : <span aria-hidden="true">📍</span>}
+                    {!localDirectory && !hasDirectContact && <span>Search on Google Maps</span>}
+                </a>}
 
                 {onSelect && (
                     <button
@@ -249,12 +254,12 @@ export const VetCard: React.FC<VetCardProps> = ({
                 )}
             </div>
 
-            <Contributions className={directoryLayout ? 'directory-contribute' : undefined} onClick={directoryLayout ? event => event.stopPropagation() : undefined}>
-            {directoryLayout && <summary>Report or contribute</summary>}
+            <Contributions className={directoryRow ? 'directory-contribute' : undefined} onClick={directoryRow ? event => event.stopPropagation() : undefined}>
+            {directoryRow && <summary>Report or contribute</summary>}
             <ConfirmEnglish vet={vet} />
 
             <div className="mt-2 flex justify-between items-center gap-3 pt-1 border-t border-primary/10">
-                {!directoryLayout && <span className="text-[11px] text-gray-600">
+                {!directoryRow && <span className="text-[11px] text-gray-600">
                     {isVetVerified(vet)
                         ? `Last checked: ${DIRECTORY_LAST_CHECKED_YEAR}`
                         : 'English availability: confirm when booking'}
