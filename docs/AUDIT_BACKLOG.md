@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T15:43:35+01:00.
+Last status update: 2026-11-29T15:55:01+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -551,7 +551,7 @@ These R labels track release work only; they do not renumber the original audit:
 | R4 Installed edge configuration | Actual VPS Nginx syntax/public-root validation pass; site config and root-owned helper match reviewed files; installed API snippet matches old a1f9323, not candidate | Install the reviewed candidate API snippet in an approved window, rerun nginx -t and validate before reload; leave other-site warnings out of scope |
 | R5 Storage and notification operations | Private VPS backup and restore-copy verification complete; live confirmation log repaired to app-owned 0600 with unchanged contents and zero-write access proof; 214 local tests and synthetic SQLite recovery pass | Backup must be refreshed/rechecked at rollout if data changes; budget cutover, worker/timer, count-only dry-run and designated synthetic delivery gates remain; confirmation emails stay disabled |
 | R6 Live release and rollback attribution | VPS HEAD and success marker are a1f9323; current static release ID matches live response; retained release and older rollback inspected; poller enabled every 2 minutes | Baseline identified; preserve it immediately before approved rollout and recheck no concurrent deploy. No actual restore has been exercised |
-| R7 Indexing side effects | deploy.sh still unconditionally runs indexnow-submit.js | Explicitly skip that step in the approved rollout or obtain separate indexing approval; do not run deploy.sh unchanged under a no-indexing plan |
+| R7 Indexing side effects | Fixed locally at f739395: IndexNow is skipped unless ESV_SUBMIT_INDEXNOW is exactly 1; isolated manual/poller deployment-flow tests and independent review pass | Not deployed; preserve the default or explicitly set ESV_SUBMIT_INDEXNOW=0 for a no-indexing rollout; separate indexing approval is still required to opt in |
 | R8 Deployment authority | Preparation only | Local preview approval and explicit push/deployment approval remain required |
 
 During the 28 November preparation, no root-owned configuration, DNS, key restriction, billing, consent policy,
@@ -727,6 +727,46 @@ them would intentionally reintroduce the write failure and should only happen
 under explicit operator direction. Keep this backup private; refresh/recheck it
 immediately before rollout if live data changes. Remaining worker/budget/mail,
 Nginx-snippet, IndexNow and deployment-approval gates are unchanged.
+
+### 2026-11-29T15:55:01+01:00 - IndexNow opt-in and isolated deployment-flow tests
+
+Ali approved making IndexNow optional and testing deployment without deploying.
+Runtime `f739395cabf3509b593ee4ebf9da19a0ce559e45` changes only the IndexNow block
+in deploy.sh: unset, empty and all values except exact `ESV_SUBMIT_INDEXNOW=1`
+skip the provider script. An explicitly opted-in provider failure is still
+non-fatal. Indexing remains after public release/private-path/health checks and
+before final success-marker recording. The rollout guide documents explicit0
+for no-indexing operation and keeps direct submission a separate approval.
+
+The new deploy/test_deploy_flow.py exercises the actual deploy script logic and
+actual poller/success-recorder in temporary fixtures. It changes only the fixture
+copy's lock destination, not production lock behavior, and supplies a constrained
+PATH of command mocks plus required safe local utilities. The environment omits
+credentials; no host PATH fallback, real Git fetch/reset, build/install, provider,
+sudo or service restart is used. Mock publication writes only the fixture's
+synthetic release ID. Fixture directories are removed after each test.
+
+After correcting an initial test-harness interpreter-path issue, RED showed nine
+expected failures and17 unchanged-control passes against the original script:
+eight disabled/unset values still invoked IndexNow, plus misleading failure text.
+The minimal production change made all26 cases green. Two added poller cases
+verify default skip, opt-in inheritance and no redeployment after a recorded
+success. Sixteen fail-fast stages prevent indexing and success recording.
+
+Final evidence:242 backend/deployment/maintenance tests pass in18.37s, all863
+frontend tests in132 files pass on Node22.23.4 in13.88s, and the existing four
+deployment-tracking frontend cases also pass in a focused run. Bash syntax and
+whitespace checks pass. One exact-head custom reviewer independently ran28
+deployment-flow cases and returned CLEAN for f739395, with no P0/P1/P2 findings.
+No duplicate independent review was run. Frontend/API/maintenance runtime bytes
+are identical to8f477d7; prior build and healthy local Maps evidence remain valid.
+
+This resolves R7 locally, not on the VPS. No push, deployment, indexing request,
+VPS connection/change, email, timer action or preview/UI change occurred. The
+other release gates remain. Roll back only this isolated runtime commit if
+explicitly required, retaining all earlier audit fixes and private data; note
+that reverting it restores unconditional indexing, so it is not suitable for an
+unapproved no-indexing rollout. Prefer a reviewed forward correction if needed.
 
 ### Next milestone: prepare one audit release candidate
 
