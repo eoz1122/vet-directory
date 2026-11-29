@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { GUIDE_CATALOG } from '../content/guideCatalog';
 import { pickRelated } from './relatedSelection';
+import './related-guides.css';
 
 interface RelatedPostsProps {
     currentPath: string;
@@ -8,29 +9,21 @@ interface RelatedPostsProps {
 
 export default function RelatedPosts({ currentPath }: RelatedPostsProps) {
     const displayPosts = pickRelated(GUIDE_CATALOG, currentPath, 4);
+    if (!displayPosts.length) return null;
 
     return (
-        <section className="bg-secondary p-8 rounded-2xl border border-primary/10 mt-12">
-            <h3 className="font-bold text-primary mb-6 text-xl flex items-center gap-2">
-                <span>📚</span> More Guides for Expats
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4">
+        <nav id="related-guides" className="related-guides" aria-labelledby="related-guides-title">
+            <h2 id="related-guides-title">More guides for expats</h2>
+            <ul>
                 {displayPosts.map(post => (
-                    <Link
-                        key={post.url}
-                        to={post.url}
-                        className="bg-white p-4 rounded-xl border border-primary/5 hover:border-accent hover:shadow-sm transition-all flex items-start gap-3 group"
-                    >
-                        <span className="text-2xl mt-0.5">{post.emoji}</span>
-                        <div>
-                            <p className="font-bold text-primary text-sm group-hover:text-accent transition-colors">
-                                {post.title}
-                            </p>
-                            <p className="text-xs text-primary/60 mt-0.5">{post.desc}</p>
-                        </div>
-                    </Link>
+                    <li key={post.url}>
+                        <Link to={post.url} aria-label={post.title} className="block">
+                            <span className="related-guide-title">{post.title}</span>
+                            <p>{post.desc}</p>
+                        </Link>
+                    </li>
                 ))}
-            </div>
-        </section>
+            </ul>
+        </nav>
     );
 }

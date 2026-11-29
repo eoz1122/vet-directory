@@ -2870,3 +2870,7 @@ Use the cost guide’s reading column, masthead and resource column for every ar
 Use the cost guide’s forest text and pale sage surfaces for informational panels and comparisons. Reserve warm caution and red urgent panels for labelled warnings. Article paragraphs use a common reading measure, line height and visible separation. Editors can split a paragraph at a change of subject while preserving the original words, links and structured data. Inline references stay underlined, and the standalone country reference links have 44 px targets.
 
 The rules belong to the shared article stylesheet and the existing guide components. The previous local design is at `6087f62`. To roll back this change, revert its commit, rebuild the local preview and recheck the two viewport widths.
+
+## 2026-11-29T21:37:24+01:00 Related reading in guide articles
+
+Use a single labelled list for the recommendations at the end of an article. Each row links its existing title and summary as one target with a sage hover and visible keyboard focus. Preserve topic-based selection, link order and destinations. The Quality Promise page uses this component as well. To revert the local presentation, revert this commit and rebuild the preview.

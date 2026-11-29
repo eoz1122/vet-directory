@@ -1,0 +1,46 @@
+.related-guides {
+    margin-block-start: clamp(2rem, 5vw, 3rem);
+    border-block-start: 2px solid var(--guide-green, var(--color-primary));
+    color: var(--guide-green, var(--color-primary));
+}
+.related-guides h2 {
+    margin: 0;
+    padding-block: .85rem .7rem;
+    font-size: clamp(1.3rem, 1.16rem + .5vw, 1.6rem);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+.related-guides ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.related-guides li {
+    margin: 0;
+    border-block-end: 1px solid var(--guide-rule, #cbd6c9);
+}
+.related-guides a {
+    min-block-size: 44px;
+    padding: .85rem .6rem;
+    border-radius: .25rem;
+}
+.related-guide-title {
+    color: inherit;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-thickness: .075em;
+    text-underline-offset: .18em;
+}
+.related-guides p {
+    margin: .25rem 0 0;
+    max-inline-size: 65ch;
+    color: var(--color-readable-muted);
+    font-size: .9375rem;
+    line-height: 1.55;
+}
+.related-guides a:is(:hover, :focus-visible) {
+    color: var(--guide-green, #214936);
+    background-color: var(--guide-paper, #f3f5ef);
+}
