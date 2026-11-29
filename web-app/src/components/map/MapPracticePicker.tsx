@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import type { Vet } from '../../types/vet';
-import { getVerificationPresentation } from '../../utils/verifiedLabel';
+import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { is24HourEmergency } from '../../utils/emergency';
 
 export function MapPracticePicker({ vets, area, onSelect, onClose, onZoom }: {
@@ -23,7 +23,7 @@ export function MapPracticePicker({ vets, area, onSelect, onClose, onZoom }: {
                 className="w-full min-h-11 break-words rounded-xl border border-primary/10 px-3 py-2 text-left hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 <span className="block text-sm font-bold">{vet.practice_name}</span>
                 <span className="mt-1 block text-xs text-readable-muted">{vet.district || vet.city} · {vet.address}</span>
-                <span className="mt-1 block text-xs font-semibold">{getVerificationPresentation(vet).badge}</span>
+                <span className="mt-1 block text-xs font-semibold">{evidenceLabels[directoryEvidence(vet)]}</span>
                 {is24HourEmergency(vet.verification?.emergency_services) && <span className="mt-1 block text-xs font-bold text-red-700">24h Emergency Service</span>}
             </button></li>)}
         </ul>

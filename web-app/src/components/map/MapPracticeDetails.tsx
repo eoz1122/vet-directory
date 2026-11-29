@@ -1,16 +1,16 @@
 import type { Vet } from '../../types/vet';
-import { getVerificationPresentation } from '../../utils/verifiedLabel';
+import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { is24HourEmergency } from '../../utils/emergency';
 import { appendUTM } from '../../utils/url';
 
 export function MapPracticeDetails({ vet }: { vet: Vet }) {
-    const evidence = getVerificationPresentation(vet);
+    const evidence = directoryEvidence(vet);
     return <div className="surface-light p-2 min-w-[200px] max-w-[280px] font-sans text-primary">
         <h3 className="font-bold text-sm mb-2 leading-tight border-b border-primary/10 pb-2">{vet.practice_name}</h3>
         <div className="flex flex-wrap gap-1.5 my-2 text-xs font-bold">
             <span className="px-2 py-1 bg-secondary rounded">{vet.city}</span>
-            <span className={`px-2 py-1 rounded border ${evidence.verified ? 'bg-green-50 text-green-800 border-green-200' : 'bg-secondary text-primary border-primary/15'}`}>
-                {evidence.badge}
+            <span className={`px-2 py-1 rounded border ${evidence !== 'unspecified' ? 'bg-green-50 text-green-800 border-green-200' : 'bg-secondary text-primary border-primary/15'}`}>
+                {evidenceLabels[evidence]}
             </span>
         </div>
         <p className="text-xs text-readable-muted leading-relaxed mb-2">Confirm English-speaking staff availability when booking.</p>

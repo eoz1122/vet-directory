@@ -100,7 +100,7 @@ describe('VetFilters map loading', () => {
         );
 
         expect(screen.getByText('Search by location').className).toContain('text-primary/80');
-        expect(screen.getByText('🔍 Refine results').parentElement?.className).toContain('text-primary/80');
+        expect(screen.getByText('Refine results').parentElement?.className).toContain('text-primary/80');
         expect(screen.getByRole('button', { name: 'Activate location search' }).className).toContain('text-primary/70');
     });
 });

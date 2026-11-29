@@ -17,7 +17,7 @@ describe('directory filter label and panel relationships', () => {
     it('associates visible labels with their native text inputs', () => {
         render(<VetFilters {...props} />);
         const location = screen.getByLabelText('Search by location');
-        const refine = screen.getByLabelText('Refine by practice, address or district');
+        const refine = screen.getByLabelText('Practice or place');
         for (const input of [location, refine]) {
             expect(input.id).toBeTruthy();
             expect(document.querySelector(`label[for="${input.id}"]`)).toBeTruthy();
@@ -33,6 +33,10 @@ describe('directory filter label and panel relationships', () => {
         expect(label?.textContent?.trim()).toBe('Search by location');
         expect(label?.getAttribute('for')).toBe(input.id);
     });
+    it('shows when a saved search has an advanced filter applied', () => {
+        render(<VetFilters {...props} showEmergencyOnly />);
+        expect(screen.getByRole('button', { name: /Refine results.*1 active/i })).toBeTruthy();
+    });
     it('connects the refine toggle to its stable panel across opening and closing', () => {
         render(<VetFilters {...props} />);
         const toggle = screen.getByRole('button', { name: /Refine results/i });
@@ -41,14 +45,14 @@ describe('directory filter label and panel relationships', () => {
         const panel = document.getElementById(panelId!);
         expect(panel?.getAttribute('role')).toBe('group');
         expect(toggle.getAttribute('aria-expanded')).toBe('false');
-        expect(panel?.className).toContain('hidden lg:block');
+        expect(panel?.className).toContain('hidden');
         fireEvent.click(toggle);
         expect(toggle.getAttribute('aria-expanded')).toBe('true');
-        expect(panel?.className).not.toContain('hidden lg:block');
+        expect(panel?.className).not.toContain('hidden');
         expect(document.getElementById(panelId!)).toBe(panel);
         fireEvent.click(toggle);
         expect(toggle.getAttribute('aria-expanded')).toBe('false');
-        expect(panel?.className).toContain('hidden lg:block');
+        expect(panel?.className).toContain('hidden');
     });
     it('uses separate IDs for multiple filter instances', () => {
         const { container } = render(<><VetFilters {...props} /><VetFilters {...props} /></>);

@@ -18,15 +18,19 @@ const base: Vet = {
 function show(vet: Vet) { return render(<AppMap vets={[vet]} selectedCity="Berlin" selectedVet={vet} onSelectVet={vi.fn()} />); }
 describe('map evidence and emergency presentation', () => {
     it.each([
-        ['official_website', 'Official Website'], ['practice_confirmed', 'Practice Confirmed'], ['government_source', 'Government Listed'], ['community', 'Community Confirmed'],
+        ['official_website', 'Practice website'], ['practice_confirmed', 'Practice confirmation'], ['government_source', 'Government source'], ['community', 'Community evidence'],
     ] as const)('uses the shared %s evidence label', (evidence_type, label) => {
         show({ ...base, verification: { ...base.verification, evidence_type } });
         expect(screen.getByText(label, { exact: true })).toBeTruthy();
         expect(screen.queryByText('English Verified')).toBeNull();
     });
+    it('identifies missing source types even on previously verified catalogue records', () => {
+        show(base);
+        expect(screen.getByText('English support unconfirmed')).toBeTruthy();
+    });
     it('does not promote an unconfirmed listing just because its signals are nonempty', () => {
         show({ ...base, community_status: 'Pending', verification: { ...base.verification, status: 'Pending' } });
-        expect(screen.getByText('Community Listed', { exact: true })).toBeTruthy();
+        expect(screen.getByText('English support unconfirmed', { exact: true })).toBeTruthy();
         expect(screen.queryByText('English Verified')).toBeNull();
     });
     it('shows recorded 24h availability without English evidence and exposes a call action', () => {

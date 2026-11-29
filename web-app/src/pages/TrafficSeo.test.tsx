@@ -1362,8 +1362,8 @@ describe('traffic-focused search metadata', () => {
         })).toBeTruthy();
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/How much does a vet cost in Germany\?.*€23\.62 net.*selected rate.*VAT/i);
-        const answer = screen.getByText(/How much does a vet cost in Germany\?/i);
+        expect(articleText).toMatch(/What does a vet visit cost in Germany\?.*€23\.62 net.*selected rate.*VAT/i);
+        const answer = screen.getByText(/A general examination has a GOT 1x base fee/i);
         const tableOfContents = screen.getByRole('navigation', { name: 'Table of Contents' });
         expect(answer.compareDocumentPosition(tableOfContents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(articleText).toMatch(/base fees.*not fixed total prices/i);

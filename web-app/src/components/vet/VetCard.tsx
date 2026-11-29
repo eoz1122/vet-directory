@@ -5,6 +5,7 @@ import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
 import { DIRECTORY_LAST_CHECKED_YEAR, isVetVerified } from '../../utils/verifiedLabel';
+import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { ConfirmEnglish } from './ConfirmEnglish';
 import { PracticeFocus } from './PracticeFocus';
 import ReportIssueLink from './ReportIssueLink';
@@ -19,6 +20,7 @@ interface VetCardProps {
     analyticsLocation?: string;
     headingLevel?: 2 | 3;
     linkDistrict?: boolean;
+    directoryLayout?: boolean;
 }
 
 function hasMobileAddress(vet: Vet): boolean {
@@ -65,7 +67,11 @@ export const VetCard: React.FC<VetCardProps> = ({
     analyticsLocation = 'Home_VetCard',
     headingLevel = 2,
     linkDistrict = false,
+    directoryLayout = false,
 }) => {
+    const Contributions = directoryLayout ? 'details' : 'div';
+    const evidenceType = directoryEvidence(vet);
+    const evidenceSource = vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url));
     const Heading = headingLevel === 3 ? 'h3' : 'h2';
     const mobileAddress = hasMobileAddress(vet);
     const hasWebsite = Boolean(vet.contact?.website);
@@ -83,6 +89,7 @@ export const VetCard: React.FC<VetCardProps> = ({
 
     return (
         <article
+            data-directory-row={directoryLayout || undefined}
             onClick={onSelect ? () => onSelect(vet) : undefined}
             className={`@container/card group/card relative bg-white p-3 xl:p-2.5 rounded-3xl border transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 ${
                 onSelect ? 'cursor-pointer' : ''
@@ -147,6 +154,12 @@ export const VetCard: React.FC<VetCardProps> = ({
                     <span aria-hidden="true">🚑</span> 24h Emergency Service
                 </p>
             )}
+            {directoryLayout ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
+                <p><strong>{evidenceLabels[evidenceType]}</strong>
+                    {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
+                </p>
+                <p>{vet.verification.last_scanned ? <>Record scan · <time dateTime={vet.verification.last_scanned}>{vet.verification.last_scanned}</time></> : 'Date unknown'}</p>
+            </div> : (
             <div role="group" aria-label="English-language evidence" className="mb-2 flow-root">
                 <div className="float-left mr-2">
                     <VerificationBadge vet={vet} />
@@ -155,6 +168,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     {evidenceSignal ?? (isVetVerified(vet) ? 'Confirm English availability when booking.' : 'English availability needs confirmation.')}
                 </p>
             </div>
+            )}
 
             {!hasDirectContact && (
                 <p className="mb-2 text-[11px] font-semibold text-primary/80">
@@ -235,14 +249,16 @@ export const VetCard: React.FC<VetCardProps> = ({
                 )}
             </div>
 
+            <Contributions className={directoryLayout ? 'directory-contribute' : undefined} onClick={directoryLayout ? event => event.stopPropagation() : undefined}>
+            {directoryLayout && <summary>Report or contribute</summary>}
             <ConfirmEnglish vet={vet} />
 
             <div className="mt-2 flex justify-between items-center gap-3 pt-1 border-t border-primary/10">
-                <span className="text-[11px] text-gray-600">
+                {!directoryLayout && <span className="text-[11px] text-gray-600">
                     {isVetVerified(vet)
                         ? `Last checked: ${DIRECTORY_LAST_CHECKED_YEAR}`
                         : 'English availability: confirm when booking'}
-                </span>
+                </span>}
                 {onReportIssue ? (
                     <button
                         type="button"
@@ -274,6 +290,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     </ReportIssueLink>
                 )}
             </div>
+            </Contributions>
         </article>
     );
 };

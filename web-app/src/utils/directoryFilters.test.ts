@@ -4,12 +4,12 @@ import { readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, res
 describe('directory URL filters', () => {
     it('reads legacy search links and every active homepage filter', () => {
         const filters = readDirectoryFilters(new URLSearchParams('city=Berlin&q=clinic&verified=0&mobile=1&emergency=1&lat=52.52&lng=13.405&radius=5&where=Mitte&page=2'), ['Berlin']);
-        expect(filters).toEqual({ city: 'Berlin', search: 'clinic', verified: false, mobile: true, emergency: true,
+        expect(filters).toEqual({ city: 'Berlin', evidence: '', search: 'clinic', verified: false, mobile: true, emergency: true,
             location: { lat: 52.52, lng: 13.405 }, radius: 5, where: 'Mitte', page: 2 });
     });
     it('fails safely on malformed URL values and missing parameters', () => {
         expect(readDirectoryFilters(new URLSearchParams('city=unknown&page=-1&lat=Infinity&lng=13&radius=5000'), ['Berlin']))
-            .toEqual({ city: 'All', search: '', verified: true, mobile: false, emergency: false,
+            .toEqual({ city: 'All', evidence: '', search: '', verified: true, mobile: false, emergency: false,
                 location: null, radius: null, where: '', page: 1 });
     });
     it('updates atomically, removes legacy aliases and resets only filter parameters', () => {

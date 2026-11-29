@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useId, useState } from 'react';
 import { MoreCitiesDropdown } from './MoreCitiesDropdown';
 import type { Vet } from '../../types/vet';
+import { evidenceLabels } from '../../utils/directoryEvidence';
 import MapsErrorBoundary from '../MapsErrorBoundary';
 
 const PlaceAutocomplete = lazy(() => import('../PlaceAutocomplete'));
@@ -9,6 +10,8 @@ interface VetFiltersProps {
     vets: Vet[];
     selectedCity: string;
     setSelectedCity: (city: string) => void;
+    evidence?: string;
+    onEvidenceChange?: (value: string) => void;
     searchTerm: string;
     setSearchTerm: (term: string) => void;
     showVerifiedOnly: boolean;
@@ -37,7 +40,7 @@ interface VetFiltersProps {
 export const VetFilters: React.FC<VetFiltersProps> = ({
     vets,
     selectedCity, setSelectedCity,
-    searchTerm, setSearchTerm,
+    searchTerm, setSearchTerm, evidence = '', onEvidenceChange,
     showVerifiedOnly, setShowVerifiedOnly,
     showMobileOnly, setShowMobileOnly,
     showEmergencyOnly, setShowEmergencyOnly,
@@ -56,6 +59,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     onLocationDraftChange,
 }) => {
     const [showRefine, setShowRefine] = useState(false);
+    const activeRefinements = [!showVerifiedOnly, showMobileOnly, showEmergencyOnly,
+        Boolean(userLocation || locationText), Boolean(searchRadius)].filter(Boolean).length;
     const instanceId = useId();
     const locationInputId = `${instanceId}-location`;
     const locationLabelId = `${instanceId}-location-label`;
@@ -94,7 +99,81 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     );
 
     return (
-        <div className="space-y-6">
+        <section aria-label="Filter practices" className="directory-filters">
+            <div className="directory-fields">
+                <div>
+                    <label id={refineLabelId} htmlFor={refineInputId}>Practice or place</label>
+                    <input id={refineInputId} aria-labelledby={refineLabelId} type="text" maxLength={200}
+                        placeholder="Name, district or postcode" value={searchTerm}
+                        onChange={event => handleSearchChange(event.target.value)} />
+                </div>
+                <label>City
+                    <select value={selectedCity} onChange={event => handleCityChange(event.target.value)}>
+                        <option value="All">All cities</option>
+                        {allCities.filter(city => city !== 'Unknown').map(city => <option key={city}>{city}</option>)}
+                    </select>
+                </label>
+                {onEvidenceChange && <label>English evidence
+                    <select value={evidence} onChange={event => onEvidenceChange(event.target.value)}>
+                        <option value="">All evidence</option>
+                        {Object.entries(evidenceLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </select>
+                </label>}
+            </div>
+            <div className="directory-shortcuts">
+                <button
+                    onClick={() => setShowRefine(show => !show)}
+                    className="directory-more flex items-center justify-between px-4 py-3 bg-white border border-primary/5 rounded-2xl text-xs font-bold text-primary/80 shadow-sm"
+                    aria-expanded={showRefine}
+                    aria-controls={refinePanelId}
+                >
+                    <span>Refine results</span>
+                    {activeRefinements > 0 && <span>({activeRefinements} active)</span>}
+                    <span className={`transition-transform ${showRefine ? 'rotate-180' : ''}`}>▾</span>
+                </button>
+            </div>
+            <div id={refinePanelId} role="group" aria-label="Refine results" className={showRefine ? 'directory-advanced' : 'hidden'}>
+                {!userLocation && (
+                    <div className="directory-city-options">
+                        <div role="group" aria-label="Filter by city" className="flex flex-wrap gap-2">
+                            {/* "All" Button */}
+                            <button
+                                aria-pressed={selectedCity === 'All'}
+                                onClick={() => handleCityChange('All')}
+                                className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border shadow-sm inline-flex items-center justify-center text-center active:scale-90 ${selectedCity === 'All'
+                                    ? 'bg-primary text-secondary border-primary shadow-primary/20 scale-105'
+                                    : 'bg-white border-primary/5 text-primary/80 hover:border-primary/20 hover:text-primary hover:bg-white/80'
+                                    }`}
+                            >
+                                All
+                            </button>
+
+                            {/* Priority Cities */}
+                            {mainCities.map((city, index) => (
+                                <button
+                                    key={city}
+                                    aria-pressed={selectedCity === city}
+                                    onClick={() => handleCityChange(city)}
+                                    className={`min-h-11 px-3 py-1 ${index > 2 ? "hidden lg:inline-flex" : "inline-flex"} items-center ${selectedCity === city
+                                        ? 'bg-primary text-secondary border-primary shadow-primary/20 scale-105'
+                                        : 'bg-white border-primary/5 text-primary/80 hover:border-primary/20 hover:text-primary hover:bg-white/80'
+                                        }`}
+                                >
+                                    {city}
+                                </button>
+                            ))}
+
+                            {/* Other cities */}
+                            {otherCities.length > 0 && (
+                                <MoreCitiesDropdown
+                                    cities={otherCities}
+                                    selectedCity={selectedCity}
+                                    onSelect={handleCityChange}
+                                />
+                            )}
+                        </div>
+                    </div>
+                )}
             {/* Location Section */}
             <div className="space-y-3">
                 <label id={locationLabelId} htmlFor={locationInputId} className="text-[10px] font-bold text-primary/80 uppercase tracking-widest px-1">
@@ -130,47 +209,6 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 </div>
                 {!userLocation && locationText && <p role="status" className="text-xs text-primary/80">Directory location search: <strong>{locationText}</strong></p>}
 
-                {!userLocation && (
-                    <div className="space-y-3">
-                        <div role="group" aria-label="Filter by city" className="flex flex-wrap gap-2 pb-2">
-                            {/* "All" Button */}
-                            <button
-                                aria-pressed={selectedCity === 'All'}
-                                onClick={() => handleCityChange('All')}
-                                className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border shadow-sm inline-flex items-center justify-center text-center active:scale-90 ${selectedCity === 'All'
-                                    ? 'bg-primary text-secondary border-primary shadow-primary/20 scale-105'
-                                    : 'bg-white border-primary/5 text-primary/80 hover:border-primary/20 hover:text-primary hover:bg-white/80'
-                                    }`}
-                            >
-                                All
-                            </button>
-
-                            {/* Priority Cities */}
-                            {mainCities.map(city => (
-                                <button
-                                    key={city}
-                                    aria-pressed={selectedCity === city}
-                                    onClick={() => handleCityChange(city)}
-                                    className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border shadow-sm inline-flex items-center justify-center text-center active:scale-90 ${selectedCity === city
-                                        ? 'bg-primary text-secondary border-primary shadow-primary/20 scale-105'
-                                        : 'bg-white border-primary/5 text-primary/80 hover:border-primary/20 hover:text-primary hover:bg-white/80'
-                                        }`}
-                                >
-                                    {city}
-                                </button>
-                            ))}
-
-                            {/* Other Cities — portal dropdown escapes the panel's overflow clipping */}
-                            {otherCities.length > 0 && (
-                                <MoreCitiesDropdown
-                                    cities={otherCities}
-                                    selectedCity={selectedCity}
-                                    onSelect={handleCityChange}
-                                />
-                            )}
-                        </div>
-                    </div>
-                )}
                 {userLocation && (
                     <div className="flex flex-col gap-3 p-4 bg-white/50 backdrop-blur rounded-2xl border border-primary/5">
                         <div className="flex justify-between items-center">
@@ -211,36 +249,6 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 )}
             </div>
 
-            <hr className="border-primary/5" />
-
-            {/* Refine Section: collapsed by default on mobile so listings surface sooner */}
-            <button
-                onClick={() => setShowRefine(show => !show)}
-                className="lg:hidden w-full flex items-center justify-between px-4 py-3 bg-white border border-primary/5 rounded-2xl text-xs font-bold text-primary/80 shadow-sm"
-                aria-expanded={showRefine}
-                aria-controls={refinePanelId}
-            >
-                <span>🔍 Refine results</span>
-                <span className={`transition-transform ${showRefine ? 'rotate-180' : ''}`}>▾</span>
-            </button>
-            <div id={refinePanelId} role="group" aria-label="Refine results" className={`space-y-3 ${showRefine ? '' : 'hidden lg:block'}`}>
-                <label id={refineLabelId} htmlFor={refineInputId} className="text-[10px] font-bold text-primary/80 uppercase tracking-widest px-1">
-                    Refine by practice, address or district
-                </label>
-                <div className="relative w-full group/filter z-0">
-                    <input
-                        id={refineInputId}
-                        aria-labelledby={refineLabelId}
-                        aria-label="Refine by practice, address or district"
-                        maxLength={200}
-                        type="text"
-                        placeholder="Filter by practice name..."
-                        className="w-full pl-11 pr-4 py-3 bg-white border border-primary/5 rounded-2xl focus:outline-none focus:ring-4 focus:ring-accent/5 focus:border-accent/20 text-sm font-medium transition-all shadow-sm hover:border-primary/20"
-                        value={searchTerm}
-                        onChange={(e) => handleSearchChange(e.target.value)}
-                    />
-                    <svg className="w-4.5 h-4.5 text-primary/20 absolute left-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within/filter:text-accent/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                </div>
                 <div className="flex gap-2 flex-wrap lg:flex-nowrap overflow-x-hidden pb-1 no-scrollbar">
                     <button
                         aria-pressed={showVerifiedOnly}
@@ -274,6 +282,6 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                     </button>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };

@@ -48,7 +48,7 @@ describe('directory map/list handoff', () => {
         show();
         fireEvent.click(await screen.findByRole('button', { name: 'Select marker vet-2' }));
         expect(screen.getByLabelText('Selected marker').textContent).toBe('vet-2');
-        fireEvent.change(screen.getByRole('textbox', { name: 'Refine by practice, address or district' }), { target: { value: 'Clinic 9' } });
+        fireEvent.change(screen.getByRole('textbox', { name: 'Practice or place' }), { target: { value: 'Clinic 9' } });
         await waitFor(() => expect(screen.getByLabelText('Selected marker').textContent).toBe('none'));
         expect(screen.getAllByRole('article')).toHaveLength(1);
     });

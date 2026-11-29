@@ -4,7 +4,8 @@ import { Helmet } from 'react-helmet-async';
 import { is24HourEmergency } from '../utils/emergency';
 // import AppMap from '../components/Map'; // Removed direct import
 import Footer from '../components/Footer';
-import BrandLogo from '../components/BrandLogo';
+import { DirectoryMasthead } from '../components/DirectoryMasthead';
+import { directoryEvidence } from '../utils/directoryEvidence';
 import type { Vet, VetWithDistance } from '../types/vet';
 import vetsData from '../data/vets.json';
 import { filterDisplayableVets } from '../utils/activeVets';
@@ -35,7 +36,7 @@ const AppMap = lazy(() => import('../components/Map'));
 const GoogleMapsProvider = lazy(() => import('../components/GoogleMapsProvider'));
 
 // Cast the JSON data to our Vet type
-const vets = filterDisplayableVets(vetsData as Vet[]);
+const vets = filterDisplayableVets(vetsData as Vet[], { preserveMissingEvidence: true });
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
 const ITEMS_PER_PAGE = 10;
 const HOME_TITLE = 'English-Speaking Vets in Berlin & Germany | Verified Directory';
@@ -134,7 +135,8 @@ const Home: React.FC = () => {
         const matchesCity = selectedCity === 'All' || vet.city === selectedCity;
         const matchesText = (vet.practice_name || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             (vet.address || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
-            (vet.district || "").toLowerCase().includes(searchTerm.toLowerCase());
+            (vet.district || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+            vet.city.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesVerification = !showVerifiedOnly || (vet.community_status === 'Verified');
         const matchesMobile = !showMobileOnly || (vet.address && (vet.address.includes("Mobile Service") || vet.address.includes("Home Visits") || vet.address === 'Unknown'));
         const matchesEmergency = !showEmergencyOnly || is24HourEmergency(vet.verification?.emergency_services);
@@ -151,7 +153,7 @@ const Home: React.FC = () => {
         }
 
         const matchesLocationText = userLocation || matchDirectoryLocation(vet, locationText);
-        return matchesCity && matchesText && matchesVerification && matchesDistance && matchesMobile && matchesEmergency && matchesLocationText;
+        return (!filters.evidence || directoryEvidence(vet) === filters.evidence) && matchesCity && matchesText && matchesVerification && matchesDistance && matchesMobile && matchesEmergency && matchesLocationText;
     });
 
     // Sort logic
@@ -258,49 +260,20 @@ const Home: React.FC = () => {
                 </script>
             </Helmet>
 
-            <div className="min-h-dvh bg-secondary">
-                    <header className="bg-secondary border-b border-primary/5 p-4 space-y-3 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:items-center xl:gap-x-8 xl:gap-y-1 xl:space-y-0 xl:px-8 xl:py-4">
-                        <Link to="/" className="flex items-center gap-3 group xl:row-span-2">
-                            <div className="relative">
-                                <BrandLogo
-                                    alt="EnglishSpeakingVets"
-                                    priority
-                                    className="h-10 w-auto drop-shadow-sm transition-transform group-hover:scale-105"
-                                />
-                                <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-white animate-pulse"></div>
-                            </div>
-                            <div className="flex flex-col leading-tight">
-                                <span className="text-primary font-black text-sm xl:text-base uppercase tracking-tight">English Speaking</span>
-                                <span className="text-accent-ink font-black text-xl xl:text-2xl uppercase tracking-tighter">Vets</span>
-                            </div>
-                        </Link>
-
-                        <h1 id="directory-title" className="text-lg xl:text-xl font-black text-primary leading-tight xl:col-start-2 xl:row-start-1">
-                            Find an English-Speaking Vet in Germany
-                        </h1>
-
-                        <p className="text-sm text-primary/80 font-medium leading-relaxed xl:col-start-2 xl:row-start-2 xl:max-w-3xl">
-                            Browse {directoryCounts.communityVerified} community-verified practices across {directoryCounts.cities} German cities. Confirm English availability when booking.{' '}
-                            <Link to="/quality-promise" className="font-bold text-accent-ink hover:underline">
-                                How we verify listings
-                            </Link>
+            <div className="directory-page min-h-dvh bg-white text-primary">
+                <DirectoryMasthead />
+                <main aria-labelledby="directory-title" className="directory-frame min-w-0">
+                    <header className="directory-intro">
+                        <p className="directory-kicker">Veterinary directory</p>
+                        <h1 id="directory-title">Find an English-Speaking Vet in Germany</h1>
+                        <p>Search by practice, city or postcode across {directoryCounts.cities} German cities.
+                            {' '}Confirm English availability when booking. <Link to="/quality-promise">How we verify listings</Link>
                         </p>
-
-                        <nav className="flex flex-wrap gap-x-4 text-xs font-bold uppercase tracking-widest text-primary xl:col-start-3 xl:row-start-1 xl:row-span-2">
-                            <Link to="/blog" className="min-h-11 inline-flex items-center hover:text-accent-ink transition-colors">Guides</Link>
-                            <Link to="/about" className="min-h-11 inline-flex items-center hover:text-accent-ink transition-colors">About</Link>
-                            <Link to="/quality-promise" className="min-h-11 inline-flex items-center hover:text-accent-ink transition-colors">Quality</Link>
-                            <Link to="/contact" className="min-h-11 inline-flex items-center hover:text-accent-ink transition-colors">Contact</Link>
-                        </nav>
                     </header>
-
-                <main aria-labelledby="directory-title" className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-6 xl:px-6">
-                    <DirectoryViewSwitch view={compactView} onChange={changeView} containerRef={viewSwitchRef}
-                        focusRequest={viewFocusRequest} focusReady={mapFeaturesEnabled} />
-                    <div id="directory-list-view" data-directory-shell ref={setScrollContainer}
-                        className={`min-w-0 p-4 space-y-5 bg-secondary/30 xl:p-0 xl:py-6 ${compactView === 'map' ? 'hidden xl:block' : ''}`}>
                         <VetFilters
                             vets={vets}
+                            evidence={filters.evidence}
+                            onEvidenceChange={evidence => updateFilters({ evidence })}
                             selectedCity={selectedCity}
                             setSelectedCity={(city) => {
                                 trackDirectoryFilterChange('city', city);
@@ -344,6 +317,46 @@ const Home: React.FC = () => {
                             onEnableMaps={enableMaps}
                         />
 
+                    <div className="directory-tally" role="status">
+                        <span><strong>{sortedVets.length}</strong> {sortedVets.length === 1 ? 'practice' : 'practices'} in {selectedCity === 'All' ? 'Germany' : selectedCity}</span>
+                        {totalPages > 0 && <span>Page {currentPage} of {totalPages}</span>}
+                    </div>
+                    <DirectoryViewSwitch view={compactView} onChange={changeView} containerRef={viewSwitchRef}
+                        focusRequest={viewFocusRequest} focusReady={mapFeaturesEnabled} />
+                    <div className="directory-columns">
+                    <div id="directory-list-view" data-directory-shell ref={setScrollContainer}
+                        className={`min-w-0 ${compactView === 'map' ? 'hidden xl:block' : ''}`}>
+                        <div data-directory-results className="space-y-4 pt-2">
+                            {sortedVets.length === 0 && (
+                                <section aria-label="Search recovery" className="rounded-2xl border border-primary/15 bg-white p-5 space-y-3">
+                                    <h2 className="text-lg font-bold">No practices match these filters.</h2>
+                                    <p className="text-sm text-primary/80">Try a city, district or postal code from the directory, widen the distance, or clear all filters. Listings may not cover every area.</p>
+                                    {userLocation && searchRadius && <button onClick={() => setSearchRadius(null)} className="min-h-11 rounded-xl border border-primary/20 px-4 text-sm font-bold">Remove distance limit</button>}
+                                    <button onClick={resetFilters} className="min-h-11 rounded-xl bg-primary text-secondary px-4 text-sm font-bold">Clear all filters</button>
+                                    <nav aria-label="Other city directories" className="flex flex-wrap gap-3">
+                                        {popularCities.slice(0, 3).map(city => <Link key={city.path} to={city.path} className="min-h-11 flex items-center text-sm font-bold underline">{city.name} directory</Link>)}
+                                    </nav>
+                                </section>
+                            )}
+                            {paginatedVets.map((vet: VetWithDistance) => (
+                                <div key={vet.id} data-directory-card={vet.id}>
+                                <VetCard
+                                    directoryLayout
+                                    vet={vet}
+                                    isSelected={selectedVet?.id === vet.id}
+                                    onSelect={setSelectedVet}
+                                    onReportIssue={handleReportIssue}
+                                />
+                                </div>
+                            ))}
+
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                onPageChange={(page) => { revealPageResults.current = true; setCurrentPage(page); }}
+                            />
+
+
                         <section aria-labelledby="popular-cities-heading" className="px-2">
                             <h2 id="popular-cities-heading" className="text-xs font-black uppercase tracking-widest text-primary/80 mb-3">
                                 Browse vets by city
@@ -363,47 +376,6 @@ const Home: React.FC = () => {
                         </section>
 
                         <CityDirectoryLinks cities={cityDirectoryNames} />
-
-                        <div className="flex justify-between items-end px-2 pt-4">
-                            <div className="flex flex-col">
-                                <span className="text-[24px] font-black text-primary leading-none">{sortedVets.length}</span>
-                                <span className="text-[10px] font-bold text-primary/80 uppercase tracking-widest">Practices available</span>
-                            </div>
-                            <div className="flex flex-col items-end">
-                                <span className="text-[10px] font-bold text-primary/80 uppercase tracking-widest leading-none mb-1">Page</span>
-                                <span className="text-[14px] font-black text-primary/80">{sortedVets.length ? currentPage : 0} <span className="text-[10px] text-primary/70 font-bold uppercase mx-1">of</span> {totalPages}</span>
-                            </div>
-                        </div>
-
-                        <div data-directory-results className="space-y-4 pt-2">
-                            {sortedVets.length === 0 && (
-                                <section aria-label="Search recovery" className="rounded-2xl border border-primary/15 bg-white p-5 space-y-3">
-                                    <h2 className="text-lg font-bold">No practices match these filters.</h2>
-                                    <p className="text-sm text-primary/80">Try a city, district or postal code from the directory, widen the distance, or clear all filters. Listings may not cover every area.</p>
-                                    {userLocation && searchRadius && <button onClick={() => setSearchRadius(null)} className="min-h-11 rounded-xl border border-primary/20 px-4 text-sm font-bold">Remove distance limit</button>}
-                                    <button onClick={resetFilters} className="min-h-11 rounded-xl bg-primary text-secondary px-4 text-sm font-bold">Clear all filters</button>
-                                    <nav aria-label="Other city directories" className="flex flex-wrap gap-3">
-                                        {popularCities.slice(0, 3).map(city => <Link key={city.path} to={city.path} className="min-h-11 flex items-center text-sm font-bold underline">{city.name} directory</Link>)}
-                                    </nav>
-                                </section>
-                            )}
-                            {paginatedVets.map((vet: VetWithDistance) => (
-                                <div key={vet.id} data-directory-card={vet.id}>
-                                <VetCard
-                                    vet={vet}
-                                    isSelected={selectedVet?.id === vet.id}
-                                    onSelect={setSelectedVet}
-                                    onReportIssue={handleReportIssue}
-                                />
-                                </div>
-                            ))}
-
-                            <Pagination
-                                currentPage={currentPage}
-                                totalPages={totalPages}
-                                onPageChange={(page) => { revealPageResults.current = true; setCurrentPage(page); }}
-                            />
-
 
                             <section
                                 aria-labelledby="essential-guides-heading"
@@ -457,25 +429,10 @@ const Home: React.FC = () => {
                     )}
                     </MapsErrorBoundary>
                 </aside>
+                    </div>
                 </main>
 
-                <div className="p-4 pt-0 pb-[calc(7rem+env(safe-area-inset-bottom))] xl:p-0">
-                    <Footer />
-                </div>
-
-                {/* Mobile Navigation */}
-                <nav aria-label="Mobile directory navigation" className="xl:hidden fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 bg-primary/95 backdrop-blur-xl border border-white/10 px-6 py-2 flex gap-6 rounded-full z-50 shadow-2xl text-secondary">
-                    <Link to="/" aria-label="Directory home" className="min-h-11 min-w-11 flex flex-col items-center justify-center hover:text-white transition-colors">
-                        <svg className="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg><span className="text-[9px] font-bold uppercase tracking-widest">Home</span>
-                    </Link>
-                    <Link to="/blog" aria-label="Guides" className="min-h-11 min-w-11 flex flex-col items-center justify-center hover:text-white transition-colors">
-                        <svg className="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span className="text-[9px] font-bold uppercase tracking-widest">Guides</span>
-                    </Link>
-                    <Link to="/contact?topic=submit_vet" aria-label="Submit a vet" className="min-h-11 min-w-11 flex flex-col items-center justify-center hover:text-white transition-colors">
-                        <svg className="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg><span className="text-[9px] font-bold uppercase tracking-widest">Add Vet</span>
-                    </Link>
-                </nav>
-
+                <Footer />
                 {reportingVet && (
                     <ReportIssueDialog
                         vet={reportingVet}

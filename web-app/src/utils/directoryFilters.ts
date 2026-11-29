@@ -1,3 +1,4 @@
+import { evidenceFilter } from './directoryEvidence';
 import type { Vet } from '../types/vet';
 
 export const DIRECTORY_FILTER_KEYS = ['city', 's', 'q', 'verified', 'mobile', 'emergency', 'lat', 'lng', 'radius', 'where', 'page', 'district', 'evidence'] as const;
@@ -23,6 +24,7 @@ export function readDirectoryFilters(params: URLSearchParams, cities: readonly s
     const page = Number(params.get('page'));
     return {
         city: resolveDirectoryCity(params.get('city') ?? '', cities) ?? 'All',
+        evidence: evidenceFilter(params.get('evidence')),
         search: (params.get('s') ?? params.get('q') ?? '').slice(0, 200),
         where: (params.get('where') ?? '').slice(0, 200),
         verified: params.get('verified') !== '0',

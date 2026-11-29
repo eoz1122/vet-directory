@@ -22,6 +22,13 @@ function precedes(first: Element, second: Element) {
 beforeEach(() => vi.stubGlobal('fetch', vi.fn()));
 
 describe('compact card decision hierarchy', () => {
+    it('shows recorded provenance on the directory row and keeps contribution actions in a disclosure', () => {
+        const legacy = { ...vet, verification: { ...vet.verification, evidence_type: undefined } };
+        render(<MemoryRouter><VetCard vet={legacy} directoryLayout /></MemoryRouter>);
+        expect(screen.getByText('English support unconfirmed')).toBeTruthy();
+        expect(screen.getByText('Report or contribute').closest('details')).toBeTruthy();
+        expect(screen.queryByText('Community Confirmed')).toBeNull();
+    });
     it('gives the practice name the full header before location and distance, without a competing badge', () => {
         show();
         const header = screen.getByRole('article').querySelector('header');

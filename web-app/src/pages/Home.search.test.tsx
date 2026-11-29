@@ -7,7 +7,7 @@ import { useState, type ReactNode } from 'react';
 
 vi.mock('../data/vets.json', () => ({ default: [
     { id: 'one', practice_name: 'Berlin Practice', city: 'Berlin', district: 'Mitte', address: 'Example 1, 10115 Berlin', coordinates: { lat: 52.52, lng: 13.405 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [], last_scanned: '2026-01-01' } },
-    { id: 'two', practice_name: 'Hamburg Practice', city: 'Hamburg', district: 'Altona', address: 'Example 2, 22765 Hamburg', coordinates: { lat: 53.55, lng: 9.93 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', english_signals: [], last_scanned: '2026-01-01' } },
+    { id: 'two', practice_name: 'Hamburg Practice', city: 'Hamburg', district: 'Altona', address: 'Example 2, 22765 Hamburg', coordinates: { lat: 53.55, lng: 9.93 }, contact: {}, community_status: 'Verified', verification: { status: 'Verified', evidence_type: 'official_website', english_signals: [], last_scanned: '2026-01-01' } },
     { id: 'three', practice_name: 'Pending evidence practice', city: 'Berlin', district: 'Mitte', address: 'Example 3', coordinates: { lat: 52.53, lng: 13.4 }, contact: {}, community_status: 'Pending', verification: { status: 'Pending', english_signals: [], last_scanned: '' } },
 ] }));
 vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => {
@@ -30,6 +30,17 @@ function show(url = '/') {
 
 describe('homepage URL and search recovery', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); HTMLElement.prototype.scrollTo = vi.fn(); });
+    it('filters by the recorded English evidence and restores an evidence deep link', () => {
+        show('/?evidence=official_website&utm_source=local');
+        expect(screen.getAllByRole('article')).toHaveLength(1);
+        expect(screen.getByText('Hamburg Practice')).toBeTruthy();
+        fireEvent.change(screen.getByRole('combobox', { name: 'English evidence' }), { target: { value: 'unspecified' } });
+        expect(screen.getByText('Berlin Practice')).toBeTruthy();
+        expect(screen.queryByText('Hamburg Practice')).toBeNull();
+        expect(screen.getByLabelText('Current query').textContent).toContain('utm_source=local');
+        expect(screen.getByLabelText('Current query').textContent).toContain('evidence=unspecified');
+        expect(screen.getByRole('combobox', { name: 'City', exact: true })).toBeTruthy();
+    });
     it('lets users change URL-initialized filters and restores them with Back', async () => {
         show('/?city=Berlin&s=Practice');
         expect(screen.getByText('Berlin Practice')).toBeTruthy();

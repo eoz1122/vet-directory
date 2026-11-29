@@ -22,6 +22,14 @@ function makeVet(id: string, status: string): Vet {
 }
 
 describe('filterDisplayableVets', () => {
+    it('preserves unknown provenance in the directory and retains explicit evidence from an alias', () => {
+        const current = makeVet('current', 'Verified');
+        const alias = { ...makeVet('older', 'Verified'), canonical_listing_id: 'current' };
+        const options = { preserveMissingEvidence: true };
+        expect(filterDisplayableVets([current, alias], options)[0].verification.evidence_type).toBeUndefined();
+        alias.verification.evidence_type = 'community';
+        expect(filterDisplayableVets([current, alias], options)[0].verification.evidence_type).toBe('community');
+    });
     it('merges reviewed duplicate evidence without modifying original records', () => {
         const older = makeVet('Stuttgart-New-1', 'Verified');
         older.verification.english_signals = ['English confirmed by a visitor'];

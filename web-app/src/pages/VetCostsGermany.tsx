@@ -188,7 +188,7 @@ export default function VetCostsGermany() {
                         <ArticleHeader
                             eyebrow="Care guide"
                             title="What does a vet visit cost in Germany?"
-                            lead={<><strong>How much does a vet cost in Germany?</strong> A general examination has a GOT 1x base fee of €23.62 net for a dog, cat, or ferret. The final bill depends on the selected rate, other services, medicines, materials and VAT.</>}
+                            lead={<>A general examination has a GOT 1x base fee of €23.62 net for a dog, cat, or ferret. The final bill depends on the selected rate, other services, medicines, materials and VAT.</>}
                             review="Published 11 July 2026 · Periodic review: cost examples checked 9 November 2026"
                         />
 

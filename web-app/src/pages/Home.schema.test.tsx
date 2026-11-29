@@ -66,12 +66,12 @@ describe('Home WebSite structured data', () => {
         );
 
         expect(await screen.findByRole('main')).toBeTruthy();
-        expect(screen.getByText('Vets').className).toContain('text-accent-ink');
-        expect(screen.getByText('Practices available').className).toContain('text-primary/80');
-        expect(screen.getByText('of').className).toContain('text-primary/70');
-        const mobileHomeLink = screen.getByRole('link', { name: 'Directory home' });
-        expect(mobileHomeLink.closest('nav')?.className).toContain('text-secondary');
-        expect(mobileHomeLink.className).toContain('min-h-11');
+        const mast = screen.getByRole('navigation', { name: 'Main navigation' });
+        expect(mast.querySelector('[aria-current="page"]')?.textContent).toBe('Directory');
+        expect(mast.querySelectorAll('a')).toHaveLength(4);
+        const count = document.querySelector('.directory-tally');
+        expect(count?.getAttribute('role')).toBe('status');
+        expect(count?.textContent).toMatch(/practices? in Germany/);
     });
 
     it('uses document scrolling with a sticky map only on large desktops', () => {
@@ -84,15 +84,14 @@ describe('Home WebSite structured data', () => {
         );
 
         const main = screen.getByRole('main');
-        expect(main.className).toContain('xl:grid');
-        expect(main.className).toContain('xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]');
+        const columns = main.querySelector('.directory-columns');
+        expect(columns?.querySelector('[data-directory-shell]')).toBeTruthy();
+        expect(columns?.querySelector('[data-directory-map]')).toBeTruthy();
         const map = main.querySelector('[data-directory-map]')!;
         expect(map.className).toContain('xl:block');
         expect(map.className).toContain('xl:sticky');
         expect(map.className).toContain('xl:top-4');
         expect(map.className).not.toContain('lg:block');
-        expect(screen.getByRole('link', { name: 'Directory home' }).closest('nav')?.className)
-            .toContain('xl:hidden');
         expect(main.className).not.toMatch(/(?:h-dvh|h-screen|overflow-hidden)/);
         const list = main.querySelector('[data-directory-shell]')!;
         expect(list.className).not.toMatch(/(?:overflow-y|h-dvh|h-screen)/);
@@ -101,13 +100,8 @@ describe('Home WebSite structured data', () => {
         expect(main.getAttribute('aria-labelledby')).toBeTruthy();
         expect(main.contains(header)).toBe(false);
         expect(main.contains(document.querySelector('footer'))).toBe(false);
-        expect(header.className).toContain('xl:grid');
+        expect(header.contains(screen.getByRole('navigation', { name: 'Main navigation' }))).toBe(true);
         expect(header.className.split(' ')).not.toContain('sticky');
-        const navigation = screen.getByRole('link', { name: 'Directory home' }).closest('nav')!;
-        expect(navigation.className).toContain('bottom-[calc(1rem+env(safe-area-inset-bottom))]');
-        for (const link of Array.from(header.querySelectorAll('nav a'))) {
-            expect(link.className).toContain('min-h-11');
-        }
     });
 
     it('targets English-speaking vet searches with city paths and transparent trust copy', async () => {

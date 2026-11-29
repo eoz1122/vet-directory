@@ -32,10 +32,10 @@ afterEach(() => {
 describe('homepage document scroll history', () => {
     it('restores the page offset and applied filters after leaving and returning on desktop', async () => {
         render(<HelmetProvider><MemoryRouter initialEntries={[{ pathname: '/', search: '?city=Berlin&utm_source=scroll-test', key: 'home-document-offset' }]}>
-            <Routes><Route path="/" element={<Directory />} /><Route path="/about" element={<Back />} /></Routes>
+            <Routes><Route path="/" element={<Directory />} /><Route path="/contact" element={<Back />} /></Routes>
         </MemoryRouter></HelmetProvider>);
         window.scrollY = 900; fireEvent.scroll(window);
-        fireEvent.click(screen.getByRole('link', { name: 'About' }));
+        fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
         window.scrollY = 0;
         fireEvent.click(screen.getByRole('button', { name: 'Back to directory' }));
         await waitFor(() => expect(window.scrollY).toBe(900));
