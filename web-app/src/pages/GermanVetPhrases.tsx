@@ -2,7 +2,6 @@ import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 export default function GermanVetPhrases() {
@@ -168,8 +167,6 @@ export default function GermanVetPhrases() {
                                 Found a word we missed? Send us a message, and we’ll add it to the kit.
                             </p>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/german-vet-survival-kit-phrases" />
             </ArticleLayout>
         </div>
     );

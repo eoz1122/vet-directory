@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const ARTICLE_TITLE = 'Are Pit Bulls Banned in Germany? 2026 Rules for Pit Bulls & Rottweilers';
@@ -460,8 +459,6 @@ export default function BreedRestrictionsGermany() {
                                 </details>
                             ))}
                         </div>
-
-                        <RelatedPosts currentPath="/blog/breed-restrictions-germany" />
             </div>
         </ArticleLayout>
     );

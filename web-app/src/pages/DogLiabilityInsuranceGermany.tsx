@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 
 import AffiliateCallout from '../components/AffiliateCallout';
 import ArticleLayout from '../components/ArticleLayout';
-import RelatedPosts from '../components/RelatedPosts';
 import TableOfContents from '../components/TableOfContents';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
@@ -311,8 +310,6 @@ export default function DogLiabilityInsuranceGermany() {
                                 <li><a href="https://www.gesetze-bayern.de/Content/Document/BayLStVG-37" target="_blank" rel="noopener noreferrer">Bavarian dangerous-dog law</a></li>
                             </ul>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/dog-liability-insurance-germany" />
             </ArticleLayout>
         </div>
     );

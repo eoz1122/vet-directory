@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import ArticleHeader from '../components/ArticleHeader';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -303,8 +302,6 @@ export default function RestrictedDogLawsByCountry() {
                                 <p className="text-sm text-amber-950/80">This comparison is an orientation tool, not personalised legal advice. Laws and guidance can change. Recheck the official source and obtain written confirmation before you pay for transport or move the dog.</p>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/restricted-dog-laws-by-country" />
             </ArticleLayout>
         </div>
     );

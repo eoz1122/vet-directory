@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 export default function CatRegistrationGermany() {
@@ -232,8 +231,6 @@ export default function CatRegistrationGermany() {
                                 </ul>
                             </section>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/cat-registration-germany" />
             </ArticleLayout>
         </div>
     );

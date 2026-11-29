@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
-import RelatedPosts from '../components/RelatedPosts';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -152,8 +151,6 @@ export default function PetSittingGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/pet-sitting-germany" />
             </ArticleLayout>
         </div>
     );

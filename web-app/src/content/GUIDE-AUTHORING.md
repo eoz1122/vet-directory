@@ -1,6 +1,6 @@
 # Authoring a blog or guide article
 
-Register the canonical URL in `guideCatalog.ts` and `routes.tsx`. Use `ArticleLayout` for the reading column, masthead and sources rail. Use `ArticleHeader` for the title and review information, `TableOfContents` for longer articles, and `RelatedPosts` for recommendations. These components also serve existing articles.
+Register the canonical URL in `guideCatalog.ts` and `routes.tsx`. Use `ArticleLayout` for the reading column, masthead and sources rail. The layout automatically adds “More guides for expats” after the article body and selects up to four recommendations from the catalogue using the current route. Use `ArticleHeader` for the title and review information and `TableOfContents` for longer articles.
 
 Write headings, paragraphs and real lists in document order. Give a new subject a new paragraph. Most sections only need a heading and text. For sections that need more structure, use the classes in `src/components/guide-patterns.css`.
 

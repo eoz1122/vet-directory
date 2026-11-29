@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import AffiliateCallout from '../components/AffiliateCallout';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
@@ -219,8 +218,6 @@ export default function PublicTransportBerlin() {
                                 <Link to="/blog/public-transport-with-dogs-hamburg" className="text-accent underline ml-1 hover:text-primary">Check out our Hamburg Dog Transport Guide next.</Link>
                             </p>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/public-transport-with-dogs-berlin" />
             </ArticleLayout>
         </div>
     );

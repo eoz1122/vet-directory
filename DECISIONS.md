@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-29T22:11:24+01:00 - Article layout owns related guide recommendations
+
+Every catalogue article gets the shared recommendation list after its body. The layout uses the router pathname for the existing topic-based selection, including during prerendering and client navigation. The catalogue test checks that each article has exactly one list and excludes itself. This change applies to the local design branch.
+
 ## 2026-11-09T18:01:00+01:00 - Source-backed Cologne booking notes, local preview only
 
 **Context:** Cologne lost search impressions and clicks in the last comparison period, but remained indexed with a correct canonical and slightly improved average position. This does not establish a content-related cause. Ali requested targeted Cologne improvements and a local preview before deployment.

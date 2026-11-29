@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Dog & Cat Dental Care in Germany: Costs | EnglishSpeakingVets';
@@ -620,8 +619,6 @@ export default function PetDentalCareGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/pet-dental-care-germany" />
             </ArticleLayout>
         </div>
     );

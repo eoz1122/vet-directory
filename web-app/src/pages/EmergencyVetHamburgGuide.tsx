@@ -2,7 +2,6 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Hamburg (2026): Duty Number, Hours and English Help';
@@ -278,8 +277,6 @@ export default function EmergencyVetHamburgGuide() {
                                 This guide supports emergency preparation and does not replace veterinary assessment. Service assignments and availability can change, so always call first.
                             </p>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/emergency-vet-hamburg-english" />
             </ArticleLayout>
         </div>
     );

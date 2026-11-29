@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Dogs on Munich Public Transport: MVV Rules (2026)';
@@ -263,8 +262,6 @@ export default function PublicTransportMunich() {
                                 </ul>
                             </section>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/public-transport-with-dogs-munich" />
             </ArticleLayout>
         </div>
     );

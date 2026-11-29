@@ -4,7 +4,6 @@ import { trackAffiliateClick } from '../utils/analytics';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import AffiliateCallout from '../components/AffiliateCallout';
 import NewsletterSignup from '../components/NewsletterSignup';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
@@ -433,8 +432,6 @@ export default function CatFoodGermany() {
                                 ))}
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/best-cat-food-germany" />
             </div>
         </ArticleLayout>
     );

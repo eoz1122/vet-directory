@@ -1,7 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';
-import RelatedPosts from '../components/RelatedPosts';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -325,8 +324,6 @@ export default function FirstVetVisitGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/first-vet-visit-germany" />
             </ArticleLayout>
         </div>
     );

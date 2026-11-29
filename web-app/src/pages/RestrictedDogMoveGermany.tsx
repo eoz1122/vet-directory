@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const ARTICLE_TITLE = 'Moving to Germany With a Pit Bull: Restricted Dog Guide (2026)';
@@ -325,8 +324,6 @@ export default function RestrictedDogMoveGermany() {
                                 </details>
                             ))}
                         </div>
-
-                        <RelatedPosts currentPath="/blog/moving-to-germany-with-restricted-dog" />
             </ArticleLayout>
         </div>
     );

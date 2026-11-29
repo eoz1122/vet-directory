@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import ArticleHeader from '../components/ArticleHeader';
 import AffiliateCallout from '../components/AffiliateCallout';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
@@ -204,8 +203,6 @@ export default function PetGpsTrackerGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/pet-gps-tracker-germany" />
             </ArticleLayout>
         </div>
     );

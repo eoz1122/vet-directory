@@ -1,7 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';
-import RelatedPosts from '../components/RelatedPosts';
 import TableOfContents from '../components/TableOfContents';
 import ArticleHeader from '../components/ArticleHeader';
 import { generateArticleSchema } from '../utils/schema';
@@ -451,8 +450,6 @@ export default function PetFriendlyApartments() {
                                 </details>
                             ))}
                         </div>
-
-                        <RelatedPosts currentPath="/blog/pet-friendly-apartments-germany" />
             </ArticleLayout>
         </div>
     );

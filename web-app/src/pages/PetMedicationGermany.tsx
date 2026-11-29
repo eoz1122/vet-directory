@@ -4,7 +4,6 @@ import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { appendUTM } from '../utils/url';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -251,8 +250,6 @@ export default function PetMedicationGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/pet-medication-germany-guide" />
             </ArticleLayout>
         </div>
     );

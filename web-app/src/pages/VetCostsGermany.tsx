@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Vet Costs in Germany (2026): GOT Fees, Prices and Estimates';
@@ -515,8 +514,6 @@ export default function VetCostsGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/vet-costs-germany" />
             </div>
         </ArticleLayout>
     );

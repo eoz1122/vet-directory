@@ -4,7 +4,6 @@ import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = "Your Puppy's First Year in Germany: Timeline & Costs";
@@ -210,8 +209,6 @@ export default function PuppyFirstYearGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/puppy-first-year-germany" />
             </ArticleLayout>
         </div>
     );

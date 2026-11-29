@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -418,7 +417,6 @@ export default function PetEmergencyGermany() {
                         </div>
 
                         <GuideDisclaimer />
-                        <RelatedPosts currentPath="/guides/pet-emergency-germany" />
             </ArticleLayout>
         </div>
     );

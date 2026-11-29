@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleLayout from '../components/ArticleLayout';
-import RelatedPosts from '../components/RelatedPosts';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -302,7 +301,6 @@ export default function EmergencyVetCologneGuide() {
                         </div>
 
                         <GuideDisclaimer />
-                        <RelatedPosts currentPath="/guides/emergency-vets-cologne" />
             </ArticleLayout>
         </div>
     );

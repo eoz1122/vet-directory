@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import vetsData from '../data/vets.json';
 import type { Vet } from '../types/vet';
 import { filterDisplayableVets } from '../utils/activeVets';
@@ -196,8 +195,6 @@ export default function EnglishSpeakingVetBerlin() {
                         </div>
                     </section>
                 </div>
-
-                <RelatedPosts currentPath="/blog/english-speaking-vet-berlin" />
             </div>
         </ArticleLayout>
     );

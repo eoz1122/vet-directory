@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const ARTICLE_TITLE = 'Cat Microchipping in Germany: Rules & Registration (2026)';
@@ -193,7 +192,6 @@ const CatMicrochippingGermany: React.FC = () => {
                         </div>
 
                         <hr className="my-12 border-primary/10" />
-                        <RelatedPosts currentPath="/blog/cat-microchipping-germany" />
             </ArticleLayout>
         </div>
     );

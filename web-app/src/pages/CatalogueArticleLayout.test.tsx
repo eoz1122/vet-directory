@@ -23,6 +23,11 @@ describe('catalogue article layout', () => {
         );
         const page = new DOMParser().parseFromString(markup, 'text/html');
         expect(page.querySelectorAll('main article h1')).toHaveLength(1);
+        const recommendations = page.querySelectorAll('#related-guides');
+        expect(recommendations).toHaveLength(1);
+        expect(page.querySelector('main article')?.lastElementChild).toBe(recommendations[0]);
+        expect(recommendations[0].querySelectorAll('a')).toHaveLength(Math.min(4, GUIDE_CATALOG.length - 1));
+        expect(recommendations[0].querySelector(`a[href="${url}"]`)).toBeNull();
         expect(page.querySelector('header nav [aria-current="location"]')?.getAttribute('href')).toBe('/blog');
         expect(page.querySelector('main > aside a[href="/blog"]')).toBeTruthy();
         for (const link of page.querySelectorAll('main nav a[href^="#"], main > aside a[href^="#"]')) {

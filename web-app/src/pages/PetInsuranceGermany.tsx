@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import AffiliateCallout from '../components/AffiliateCallout';
 import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
@@ -565,8 +564,6 @@ export default function PetInsuranceGermany() {
                                 </details>
                             ))}
                         </div>
-
-                        <RelatedPosts currentPath="/blog/pet-insurance-germany" />
             </div>
         </ArticleLayout>
     );

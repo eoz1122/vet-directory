@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import ArticleHeader from '../components/ArticleHeader';
 import AffiliateBanner from '../components/AffiliateBanner';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
@@ -476,8 +475,6 @@ export default function MovingWithPetChecklist() {
                                 </details>
                             ))}
                         </div>
-
-                        <RelatedPosts currentPath="/blog/moving-to-germany-with-pet" />
                     </div>
         </ArticleLayout>
     );

@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const BestDogParksBerlin: React.FC = () => {
@@ -148,7 +147,6 @@ const BestDogParksBerlin: React.FC = () => {
                         </div>
 
                         <hr className="my-12 border-primary/10" />
-                        <RelatedPosts currentPath="/blog/best-dog-parks-berlin" />
             </ArticleLayout>
         </div>
     );

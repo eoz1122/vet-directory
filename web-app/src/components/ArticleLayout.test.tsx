@@ -2,11 +2,26 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
+import { GUIDE_CATALOG } from '../content/guideCatalog';
 import ArticleLayout from './ArticleLayout';
+import { pickRelated } from './relatedSelection';
 
 vi.mock('./Footer', () => ({ default: () => <footer /> }));
 
 describe('ArticleLayout', () => {
+    it('adds recommendations after the article body using its canonical path', () => {
+        const canonicalPath = '/blog/restricted-dog-laws-by-country';
+        render(<MemoryRouter initialEntries={[canonicalPath.toUpperCase() + '/?view=reader#related-guides']}>
+            <ArticleLayout><h1>Example article</h1><p>Final paragraph</p></ArticleLayout>
+        </MemoryRouter>);
+
+        const article = screen.getByRole('article');
+        const recommendations = within(article).getByRole('navigation', { name: 'More guides for expats' });
+        expect(article.lastElementChild).toBe(recommendations);
+        expect(within(recommendations).getAllByRole('link').map(link => link.getAttribute('href')))
+            .toEqual(pickRelated(GUIDE_CATALOG, canonicalPath, 4).map(guide => guide.url));
+    });
+
     it('uses the editorial frame and links back to the catalogue topic for this article', () => {
         render(<MemoryRouter initialEntries={['/guides/emergency-vets-berlin']}>
             <ArticleLayout><h1>Example guide</h1></ArticleLayout>

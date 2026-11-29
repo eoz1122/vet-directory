@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Dogs on Cologne Public Transport: KVB Rules (2026)';
@@ -306,8 +305,6 @@ export default function PublicTransportCologne() {
                                 ))}
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/public-transport-with-dogs-cologne" />
             </ArticleLayout>
         </div>
     );

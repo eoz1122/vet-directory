@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const faqSchema = {
@@ -311,8 +310,6 @@ export default function DogTaxGermany() {
                                 </details>
                             ))}
                         </div>
-
-                        <RelatedPosts currentPath="/blog/hundesteuer-dog-tax-germany" />
             </ArticleLayout>
         </div>
     );

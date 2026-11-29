@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = "Adopting a Pet from a German Tierheim: The Expat Guide";
@@ -199,8 +198,6 @@ export default function TierheimAdoptionGermany() {
                                 </Link>
                             </div>
                         </div>
-
-                        <RelatedPosts currentPath="/blog/adopting-pet-tierheim-germany" />
             </ArticleLayout>
         </div>
     );

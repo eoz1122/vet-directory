@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const ARTICLE_TITLE = '24-Hour Emergency Vet Berlin (2026): Verified Clinics and English Help';
@@ -284,8 +283,6 @@ export default function EmergencyVetBerlinGuide() {
                                 <Link to="/contact?topic=submit_vet" className="text-accent underline hover:text-primary">Tell us about it</Link>
                             </p>
                         </div>
-
-                        <RelatedPosts currentPath="/guides/emergency-vets-berlin" />
             </ArticleLayout>
         </div>
     );

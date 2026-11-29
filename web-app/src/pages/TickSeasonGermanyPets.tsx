@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import RelatedPosts from '../components/RelatedPosts';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Tick Season in Germany: Protect Dogs & Cats (2026)';
@@ -287,7 +286,6 @@ export default function TickSeasonGermanyPets() {
                         </div>
 
                         <hr className="my-12 border-primary/10" />
-                        <RelatedPosts currentPath="/blog/tick-season-germany-pets" />
             </ArticleLayout>
         </div>
     );
