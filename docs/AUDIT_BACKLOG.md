@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T15:37:46+01:00.
+Last status update: 2026-11-29T15:43:35+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -549,7 +549,7 @@ These R labels track release work only; they do not renumber the original audit:
 | R2 Blank scroll and compact map access | Final 863-test build and browser/keyboard/geometry checks pass; review P2 corrected and self-verified | Ali's preview approval; live defect remains until authorized rollout |
 | R3 Healthy Maps/Places integration | Exact 127.0.0.1:4173 origin authorized on 29 November; real tiles, Places neighborhood selection, cluster picker, info windows and List/Map state retention verified | Scoped local integration gate passed; no GPS/physical-device or production rollout claim; localhost remains unauthorized |
 | R4 Installed edge configuration | Actual VPS Nginx syntax/public-root validation pass; site config and root-owned helper match reviewed files; installed API snippet matches old a1f9323, not candidate | Install the reviewed candidate API snippet in an approved window, rerun nginx -t and validate before reload; leave other-site warnings out of scope |
-| R5 Storage and notification operations | 214 tests pass again; synthetic SQLite backup/restore passes; live confirmation log is root-owned 0644 and not writable by app user; no current submission-data backup verified | Fresh private backup/restore proof, targeted ownership repair, budget cutover, timer/dry-run and designated synthetic delivery approval; preserve confirmation-email disablement |
+| R5 Storage and notification operations | Private VPS backup and restore-copy verification complete; live confirmation log repaired to app-owned 0600 with unchanged contents and zero-write access proof; 214 local tests and synthetic SQLite recovery pass | Backup must be refreshed/rechecked at rollout if data changes; budget cutover, worker/timer, count-only dry-run and designated synthetic delivery gates remain; confirmation emails stay disabled |
 | R6 Live release and rollback attribution | VPS HEAD and success marker are a1f9323; current static release ID matches live response; retained release and older rollback inspected; poller enabled every 2 minutes | Baseline identified; preserve it immediately before approved rollout and recheck no concurrent deploy. No actual restore has been exercised |
 | R7 Indexing side effects | deploy.sh still unconditionally runs indexnow-submit.js | Explicitly skip that step in the approved rollout or obtain separate indexing approval; do not run deploy.sh unchanged under a no-indexing plan |
 | R8 Deployment authority | Preparation only | Local preview approval and explicit push/deployment approval remain required |
@@ -687,6 +687,46 @@ Ordered remaining rollout gates, not executed authority:
 The application and VPS were not changed by these checks. Only this repository's
 evidence documentation was updated. No deployment, private backup/restore,
 permission repair, Nginx reload, service/timer mutation or email has occurred.
+
+### 2026-11-29T15:43:35+01:00 - Approved private backup and permission repair
+
+Ali explicitly approved a private VPS backup, verification and only the confirmation
+log ownership/mode correction, with confirmation emails disabled and no deployment.
+Created `/var/backups/esv/submissions-20261129T144221Z-9fmx9hop` outside all public
+roots. The directory is root-owned 0700; its .env and confirmations.jsonl backup
+files, manifest.json and repair-verification.json are root-owned 0600.
+
+Existing file locks provided per-file consistent copies. Source identity/metadata
+and byte hashes were compared with each backup, then independently restored private
+copies were checked by hash and size. Absent optional newsletter/legacy budget
+files and canonical SQLite were recorded rather than created. No private contents
+or hashes were printed, downloaded or committed. This is a verified local-VPS
+file backup, not an off-host disaster-recovery snapshot or an atomic multi-file
+transaction snapshot. The two disposable restore copies were removed after
+verification; original backup files and manifests remain.
+
+Only after the backup passed, confirmations.jsonl was rechecked against the exact
+snapshot under its data-file lock, then changed from root:root 0644 to
+englishspeaking:www-data 0600 using its verified open file descriptor. Inode,
+bytes, size and mtime stayed unchanged. Ownership/mode changes necessarily change
+ctime. A real englishspeaking process successfully opened the log with append
+permissions and wrote zero bytes. An unrelated nobody process cannot read it.
+The app user cannot read the root-only .env backup.
+
+The live environment file remains byte-identical and its existing confirmation
+email disablement remains false. No record was appended, imported, replayed,
+promoted or deleted. No SMTP/API submission, code deployment, Nginx reload,
+service restart, timer change, indexing or push occurred. API health remains OK,
+the public log URL returns404, and the source revision remains a1f9323. Auto-deploy
+remains active; notification retry units remain absent.
+
+Rollback for this metadata-only repair is to restore only the original uid/gid
+and mode from the private manifest under the log lock, without copying an old
+backup over later submissions. The original values were root:root 0644; restoring
+them would intentionally reintroduce the write failure and should only happen
+under explicit operator direction. Keep this backup private; refresh/recheck it
+immediately before rollout if live data changes. Remaining worker/budget/mail,
+Nginx-snippet, IndexNow and deployment-approval gates are unchanged.
 
 ### Next milestone: prepare one audit release candidate
 
