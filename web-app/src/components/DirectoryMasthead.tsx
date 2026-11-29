@@ -11,7 +11,7 @@ export function DirectoryMasthead() {
             </Link>
             <nav aria-label="Main navigation">
                 <NavLink to="/" end>Directory</NavLink>
-                <NavLink to="/blog/vet-costs-germany">Cost guide</NavLink>
+                <NavLink to="/blog">Guides</NavLink>
                 <NavLink to="/quality-promise">Our method</NavLink>
                 <NavLink to="/contact">Contact</NavLink>
             </nav>

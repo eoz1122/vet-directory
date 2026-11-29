@@ -69,6 +69,7 @@ describe('Home WebSite structured data', () => {
         const mast = screen.getByRole('navigation', { name: 'Main navigation' });
         expect(mast.querySelector('[aria-current="page"]')?.textContent).toBe('Directory');
         expect(mast.querySelectorAll('a')).toHaveLength(4);
+        expect(within(mast).getByRole('link', { name: 'Guides' }).getAttribute('href')).toBe('/blog');
         const count = document.querySelector('.directory-tally');
         expect(count?.getAttribute('role')).toBe('status');
         expect(count?.textContent).toMatch(/practices? in Germany/);

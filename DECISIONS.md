@@ -2852,3 +2852,7 @@ Browser smoke verification covers30 homepage cards at1440/390/360px and26 city-g
 Implement the approved directory and editorial layouts on branch `codex/approved-design-20261129` from reviewed release `8c71ca3`. Use the existing listing data and Google Maps camera. A record without a recorded English-evidence type displays “English support unconfirmed”. The cost guide retains its URL, full article and official sources. The Leipzig identity and emergency-availability findings remain with the system audit.
 
 Ali authorized switching the read-only preview at `http://127.0.0.1:4173/` once the local checks pass. Serve the new build on loopback and keep the preview API disabled. To roll back locally, stop the listener after checking its process identity and restart `/private/tmp/vet-release-prep-qBNd63/preview.mjs` with Node. That helper serves the retained build from `esv-reviewed-release-20261129`.
+
+## 2026-11-29T19:45:45+01:00 Guides in the redesigned header
+
+Ali chose the full guides index at `/blog` for the local header. The veterinary cost guide stays in that collection at `/blog/vet-costs-germany`.
