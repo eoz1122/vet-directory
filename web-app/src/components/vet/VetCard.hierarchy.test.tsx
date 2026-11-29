@@ -52,6 +52,16 @@ describe('compact card decision hierarchy', () => {
         expect(screen.getAllByText('Berlin')).toHaveLength(1);
     });
 
+    it('lets long evidence use the full card width below the source instead of a permanent narrow column', () => {
+        const signal = 'The practice team page explicitly states that veterinarians Bernhard Regensburger and Daniela Haupt speak English, and that Julie Minner Viegas speaks fluent English';
+        show({ ...vet, verification: { ...vet.verification, english_signals: [signal] } });
+        const evidence = screen.getByRole('group', { name: 'English-language evidence' });
+        const badge = within(evidence).getByRole('button', { name: /Verification evidence/ });
+        expect(evidence.className).toContain('flow-root');
+        expect(badge.parentElement?.parentElement?.className).toContain('float-left');
+        expect(within(evidence).getByText(signal).className).not.toMatch(/line-clamp|truncate/);
+    });
+
     it('puts decision evidence and contact actions before contribution controls and check metadata', () => {
         show();
         const article = screen.getByRole('article');

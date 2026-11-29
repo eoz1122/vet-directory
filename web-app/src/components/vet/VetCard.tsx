@@ -147,8 +147,10 @@ export const VetCard: React.FC<VetCardProps> = ({
                     <span aria-hidden="true">🚑</span> 24h Emergency Service
                 </p>
             )}
-            <div role="group" aria-label="English-language evidence" className="mb-2 flex items-center gap-2">
-                <VerificationBadge vet={vet} />
+            <div role="group" aria-label="English-language evidence" className="mb-2 flow-root">
+                <div className="float-left mr-2">
+                    <VerificationBadge vet={vet} />
+                </div>
                 <p className="min-w-0 text-[12px] text-primary/80 leading-snug break-words">
                     {evidenceSignal ?? (isVetVerified(vet) ? 'Confirm English availability when booking.' : 'English availability needs confirmation.')}
                 </p>
