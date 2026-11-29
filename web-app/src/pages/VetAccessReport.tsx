@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import ArticleLayout from '../components/ArticleLayout';
+import TableOfContents from '../components/TableOfContents';
 import vetsData from '../data/vets.json';
 import { filterDisplayableVets } from '../utils/activeVets';
 import { slugify } from '../utils/url';
@@ -69,9 +69,7 @@ export default function VetAccessReport() {
                 </script>
             </Helmet>
 
-            <Header />
-
-            <main className="max-w-4xl mx-auto p-6 md:p-12 mb-12">
+            <ArticleLayout>
                 <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Coverage Snapshot</span>
                 <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-6 leading-tight">
                     Mapping English-Speaking Vets Across Germany
@@ -84,6 +82,13 @@ export default function VetAccessReport() {
                 <p className="text-lg text-primary/70 mb-10 leading-relaxed">
                     The directory currently contains {directoryCounts.mapped} mapped practices, including {directoryCounts.communityVerified} community-verified listings. Mapped means a public listing is available; community verified means its English-language evidence has also been confirmed by our community.
                 </p>
+
+                <TableOfContents items={[
+                    { id: 'coverage', label: 'What the map shows' },
+                    { id: 'cities', label: 'Cities we have mapped' },
+                    { id: 'reach', label: 'How far we have reached' },
+                    { id: 'methodology', label: 'Methodology and limits' },
+                ]} />
 
                 {/* Headline stats */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-10 not-prose">
@@ -100,7 +105,7 @@ export default function VetAccessReport() {
                     ))}
                 </div>
 
-                <h2 className="text-2xl font-bold text-primary mt-14 mb-4">What the map shows</h2>
+                <h2 id="coverage" className="text-2xl font-bold text-primary mt-14 mb-4">What the map shows</h2>
                 <ul className="space-y-3 text-primary/80 leading-relaxed list-disc pl-5">
                     <li><strong>Coverage tracks the biggest expat communities.</strong> Berlin alone accounts for roughly {s.berlinShare}% of everything we have mapped, with Frankfurt and Hamburg close behind, which mirrors where we have focused our research first.</li>
                     <li><strong>{s.single.length} cities currently have a single listed practice.</strong> These are usually places a community member flagged one vet, with more almost certainly out there to add.</li>
@@ -109,7 +114,7 @@ export default function VetAccessReport() {
                 </ul>
 
                 {/* Coverage ranking */}
-                <h2 className="text-2xl font-bold text-primary mt-14 mb-4">Cities we have mapped</h2>
+                <h2 id="cities" className="text-2xl font-bold text-primary mt-14 mb-4">Cities we have mapped</h2>
                 <p className="text-primary/70 mb-6">Practices per city, where we currently list two or more:</p>
                 <div className="space-y-2 my-6 not-prose">
                     {s.multi.map(([city, count]) => (
@@ -134,7 +139,7 @@ export default function VetAccessReport() {
                 )}
 
                 {/* Largest cities coverage */}
-                <h2 className="text-2xl font-bold text-primary mt-14 mb-4">How far we have reached</h2>
+                <h2 id="reach" className="text-2xl font-bold text-primary mt-14 mb-4">How far we have reached</h2>
                 <p className="text-primary/70 mb-6">Our coverage across Germany's twelve largest cities. The thin and blank rows are simply where our mapping has not reached yet, our priority list for expansion:</p>
                 <div className="overflow-x-auto not-prose">
                     <table className="w-full text-left border-collapse bg-white rounded-xl shadow-sm border border-primary/10">
@@ -160,7 +165,7 @@ export default function VetAccessReport() {
                 </div>
 
                 {/* Methodology */}
-                <h2 className="text-2xl font-bold text-primary mt-14 mb-4">Methodology & limits</h2>
+                <h2 id="methodology" className="text-2xl font-bold text-primary mt-14 mb-4">Methodology & limits</h2>
                 <p className="text-primary/70 leading-relaxed">
                     Figures come from the EnglishSpeakingVets directory, a community-sourced list of veterinary practices in Germany identified as English-speaking. Practices are added through expat recommendations and research, then checked for English-language signals such as an English website, English-language reviews, or international staff. Importantly, our research has so far concentrated on the cities with the largest international communities, so the map is densest there by design. A low or zero count for any city reflects how much we have mapped it, not how much English-speaking care exists there. These numbers therefore undercount true availability, particularly in cities we have not yet focused on.
                 </p>
@@ -178,9 +183,7 @@ export default function VetAccessReport() {
                 <p className="text-xs text-primary/40 mt-8 italic">
                     Free to cite with attribution to EnglishSpeakingVets (englishspeakinggermany.online), provided figures are described as our directory's current coverage rather than a national total. Last updated June 2026.
                 </p>
-            </main>
-
-            <Footer />
+            </ArticleLayout>
         </div>
     );
 }

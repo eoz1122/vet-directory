@@ -10,7 +10,7 @@
 .directory-mast nav { gap: .3rem clamp(.8rem, 2vw, 2rem); }
 .directory-mast a { display: inline-flex; align-items: center; min-height: 44px; }
 .directory-mast nav a { border-bottom: 2px solid transparent; font-weight: 550; }
-.directory-mast nav a[aria-current="page"] { border-color: #1b4332; }
+.directory-mast nav a[aria-current] { border-color: #1b4332; }
 .directory-brand { gap: .55rem; font: 750 1.25rem/1.1 Inter,sans-serif; letter-spacing: -.055em; }
 .directory-brand b { color: #9a3412; }
 .directory-kicker { color: #4d6b57; font: 600 .8125rem/1.45 Inter,sans-serif; margin-bottom: .55rem; }

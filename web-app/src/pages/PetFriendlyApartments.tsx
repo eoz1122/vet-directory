@@ -161,10 +161,14 @@ export default function PetFriendlyApartments() {
                 <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources" references={[
+                { href: BERLIN_STATE_LISTINGS_URL, name: 'Berlin state-owned housing portal' },
+                { href: BERLIN_WBS_URL, name: 'Berlin housing eligibility certificate (WBS)' },
+            ]}>
                         <ArticleHeader
                             eyebrow="Housing guide"
                             title="Pet-Friendly Apartments in Berlin: 2026 Rental Guide"
+                            lead="Build a complete application, read the lease, describe the specific animal, and put any required consent in writing."
                             review="Reviewed periodically. Last checked September 15, 2026"
                         />
 
@@ -172,7 +176,7 @@ export default function PetFriendlyApartments() {
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="border-l-4 border-accent pl-6 py-3 bg-accent/5 rounded-r-xl text-xl mb-8">
-                                Berlin&apos;s official welcome centre describes the housing search as difficult and often lengthy. A pet adds another question, but the practical answer is not to hunt for a supposedly pet-friendly district. Build a complete application, read the lease, describe the specific animal, and put any required consent in writing.
+                                Berlin&apos;s official welcome centre describes the housing search as difficult and often lengthy. A pet adds another question, but the practical answer is not to hunt for a supposedly pet-friendly district.
                             </p>
 
                             <aside className="bg-white border border-primary/10 rounded-2xl p-6 my-8 not-prose">

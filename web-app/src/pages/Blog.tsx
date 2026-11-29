@@ -6,6 +6,7 @@ import { DirectoryMasthead } from '../components/DirectoryMasthead';
 import './Guides.css';
 import Footer from '../components/Footer';
 import { GUIDE_CATALOG } from '../content/guideCatalog';
+import { FEATURED_POST_URLS, GUIDE_SECTION_DEFINITIONS } from '../content/guideTopics';
 
 const blogPosts = GUIDE_CATALOG;
 
@@ -15,52 +16,9 @@ function guideTitle(post: BlogPost) {
     return post.title.startsWith(post.emoji) ? post.title.slice(post.emoji.length).trimStart() : post.title;
 }
 
-const FEATURED_POST_URLS = [
-    '/guides/pet-emergency-germany',
-    '/blog/moving-to-germany-with-pet',
-    '/blog/pet-friendly-apartments-germany',
-];
-
 const TOPIC_LINKS = [
     ['#start-here', 'Start here'],
-    ['#emergency-vet-care', 'Emergency and vet care'],
-    ['#moving-paperwork', 'Moving and paperwork'],
-    ['#health-safety', 'Health and safety'],
-    ['#everyday-life', 'Everyday life'],
-    ['#new-pet-essentials', 'New pet essentials'],
-];
-
-const GUIDE_SECTION_DEFINITIONS = [
-    {
-        id: 'emergency-vet-care',
-        title: 'Emergency and vet care',
-        description: 'Know who to call, what to bring, and how German emergency and routine vet care works.',
-        categories: ['Emergency', 'Vet Care'],
-    },
-    {
-        id: 'moving-paperwork',
-        title: 'Moving and paperwork',
-        description: 'Handle entry rules, registration, insurance, fees, and the paperwork that follows a move.',
-        categories: ['Bureaucracy', 'Report', 'Moving'],
-    },
-    {
-        id: 'health-safety',
-        title: 'Health and safety',
-        description: 'Make informed decisions about prevention, medication, nutrition, tracking, and urgent warning signs.',
-        categories: ['Health', 'Safety'],
-    },
-    {
-        id: 'everyday-life',
-        title: 'Everyday life',
-        description: 'Navigate transport, housing, pet sitting, city rules, parks, and everyday etiquette.',
-        categories: ['Living', 'City Living', 'Transport'],
-    },
-    {
-        id: 'new-pet-essentials',
-        title: 'New pet essentials',
-        description: 'Start with a practical checklist for adoption, puppy care, and the first month at home.',
-        categories: ['New Pet'],
-    },
+    ...GUIDE_SECTION_DEFINITIONS.map(section => ['#' + section.id, section.title]),
 ];
 
 const blogPostByUrl = new Map(blogPosts.map((post) => [post.url, post]));

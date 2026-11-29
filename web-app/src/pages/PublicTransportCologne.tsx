@@ -114,7 +114,7 @@ export default function PublicTransportCologne() {
                 <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources">
                         <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">
                             Verified Cologne Transport Guide
                         </span>

@@ -114,7 +114,7 @@ export default function DogLiabilityInsuranceGermany() {
                 </script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources">
                         <span className="text-sm font-bold uppercase tracking-wider text-accent-ink">
                             Insurance and dog law
                         </span>

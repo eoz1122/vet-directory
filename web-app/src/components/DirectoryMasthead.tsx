@@ -2,7 +2,7 @@ import { NavLink, Link } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 import './directory-design.css';
 
-export function DirectoryMasthead() {
+export function DirectoryMasthead({ guideArticle = false }: { guideArticle?: boolean }) {
     return <header className="directory-mast">
         <div className="directory-frame">
             <Link to="/" className="directory-brand" aria-label="EnglishSpeakingVets home">
@@ -11,7 +11,9 @@ export function DirectoryMasthead() {
             </Link>
             <nav aria-label="Main navigation">
                 <NavLink to="/" end>Directory</NavLink>
-                <NavLink to="/blog">Guides</NavLink>
+                {guideArticle
+                    ? <Link to="/blog" aria-current="location">Guides</Link>
+                    : <NavLink to="/blog">Guides</NavLink>}
                 <NavLink to="/quality-promise">Our method</NavLink>
                 <NavLink to="/contact">Contact</NavLink>
             </nav>

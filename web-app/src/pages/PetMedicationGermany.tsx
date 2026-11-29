@@ -44,7 +44,7 @@ export default function PetMedicationGermany() {
                             { id: 'prescriptions', label: 'Getting a Prescription' },
                             { id: 'online-ordering', label: 'Ordering Online' },
                             { id: 'categories', label: 'Categories: OTC vs. Prescription' },
-                            { id: 'apotheke', label: 'Using Human Pharmacies' },
+                            { id: 'apotheke', label: 'After-hours pharmacies' },
                             { id: 'chronic', label: 'Saving on Chronic Meds' },
                             { id: 'emergency', label: 'Emergency Medication' }
                         ]} />
@@ -233,7 +233,7 @@ export default function PetMedicationGermany() {
                                     <p className="text-xs opacity-70 leading-relaxed italic">They dispense immediately on the spot. Expect to pay a €50 emergency fee + a higher multiplier for the meds.</p>
                                 </div>
                                 <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
-                                    <h4 className="font-bold text-primary mb-2 flex items-center gap-2">💊 Human Notdienst</h4>
+                                    <h4 id="apotheke" className="font-bold text-primary mb-2 flex items-center gap-2">💊 Human Notdienst</h4>
                                     <p className="text-xs opacity-70 leading-relaxed italic">Apotheke Notdienst can fill vet prescriptions IF the med is also used for humans (e.g. certain antibiotics). Call ahead first!</p>
                                 </div>
                             </div>

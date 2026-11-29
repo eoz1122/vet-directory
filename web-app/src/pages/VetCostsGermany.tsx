@@ -154,12 +154,9 @@ const COST_CONTROLS = [
 
 export default function VetCostsGermany() {
     return (
-        <ArticleLayout sources={<>
-            <h2 className="text-base font-semibold">Sources for this guide</h2>
-            <a href="https://www.gesetze-im-internet.de/got_2022/">German veterinary fee regulation</a>
-            <p><a href="#sources">All sources used in this guide</a></p>
-            <p><Link to="/blog">Browse all guides</Link></p>
-        </>}>
+        <ArticleLayout sourcesId="sources" references={[
+            { name: 'German veterinary fee regulation', href: 'https://www.gesetze-im-internet.de/got_2022/' },
+        ]}>
             <Helmet>
                 <title>{TITLE}</title>
                 <meta name="description" content={DESCRIPTION} />

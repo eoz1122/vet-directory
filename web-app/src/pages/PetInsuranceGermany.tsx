@@ -104,7 +104,7 @@ const POLICY_CHECKS = [
 
 export default function PetInsuranceGermany() {
     return (
-        <ArticleLayout>
+        <ArticleLayout sourcesId="sources">
             <Helmet>
                 <title>{TITLE}</title>
                 <meta name="description" content={DESCRIPTION} />

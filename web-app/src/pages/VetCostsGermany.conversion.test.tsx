@@ -7,7 +7,6 @@ import VetCostsGermany from './VetCostsGermany';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
-vi.mock('../components/BlogSidebar', () => ({ default: () => <aside /> }));
 vi.mock('../components/TableOfContents', () => ({ default: () => <nav aria-label="Table of Contents" /> }));
 vi.mock('../components/RelatedPosts', () => ({ default: () => null }));
 

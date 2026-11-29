@@ -2860,3 +2860,7 @@ Ali chose the full guides index at `/blog` for the local header. The veterinary 
 ## 2026-11-29T19:55:51+01:00 Full Guides index in the local design
 
 Use the shared masthead and editorial typography at `/blog`. Put the topic index beside the catalogue on desktop and above it on compact screens. Keep all article URLs, topic anchors, featured selections, sponsorship disclosure and search metadata. The photo uses the existing responsive WebP assets.
+
+## 2026-11-29T20:09:26+01:00 Shared reading layout for all catalogue articles
+
+Use the cost guide’s reading column, masthead and resource column for every article in the Guides catalogue, including the directory coverage report. Reuse each article’s section anchors and link to sources where the article collects them. Keep the directory topic and full catalogue available from the resource column. Use pet-friendly apartments as the local review example at 390 and 1440 px.

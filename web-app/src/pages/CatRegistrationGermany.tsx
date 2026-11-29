@@ -28,7 +28,7 @@ export default function CatRegistrationGermany() {
                 </script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources">
                         <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Expat Guide</span>
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-8 leading-tight">
                             🐱 Cat Registration in Germany: <br />Do You Need to Tell the Bürgeramt?
@@ -223,7 +223,7 @@ export default function CatRegistrationGermany() {
                             <hr className="my-12 border-primary/10" />
 
                             <section className="text-sm text-primary/60 not-prose">
-                                <h3 className="font-bold text-primary mb-4 text-base">📚 Official Sources & Further Reading</h3>
+                                <h3 id="sources" className="font-bold text-primary mb-4 text-base">📚 Official Sources & Further Reading</h3>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><a href="https://www.tasso.net" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-accent underline decoration-dotted">TASSO e.V. – Pet Registration</a></li>
                                     <li><a href="https://www.findefix.com" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-accent underline decoration-dotted">FINDEFIX – German Animal Welfare Registry</a></li>

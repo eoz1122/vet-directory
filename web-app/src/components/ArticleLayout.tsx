@@ -1,37 +1,20 @@
 import type { ReactNode } from 'react';
-
+import BlogSidebar, { type GuideResourcesProps } from './BlogSidebar';
 import { DirectoryMasthead } from './DirectoryMasthead';
-import BlogSidebar from './BlogSidebar';
 import Footer from './Footer';
-import Header from './Header';
+import './guide-articles.css';
 
-interface ArticleLayoutProps {
+interface ArticleLayoutProps extends GuideResourcesProps {
     children: ReactNode;
-    sources?: ReactNode;
 }
 
-/** Shared frame for evergreen guides and blog posts. Page-specific content stays inside the article column. */
-export default function ArticleLayout({ children, sources }: ArticleLayoutProps) {
-    if (sources) {
-        return <div className="min-h-screen bg-white font-sans text-primary">
-            <DirectoryMasthead />
-            <main className="cost-frame cost-grid">
-                <article>{children}</article>
-                <aside className="cost-sources" aria-label="Sources for this guide">{sources}</aside>
-            </main>
-            <Footer />
-        </div>;
-    }
+export default function ArticleLayout({ children, sourcesId, references }: ArticleLayoutProps) {
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary flex flex-col">
-            <Header />
-            <main className="w-full max-w-7xl mx-auto flex-1 p-6 md:p-12 mb-12">
-                <div className="flex flex-col lg:flex-row gap-12">
-                    <BlogSidebar />
-                    <article className="lg:flex-1 min-w-0 max-w-4xl">
-                        {children}
-                    </article>
-                </div>
+        <div className="min-h-screen bg-white font-sans text-primary">
+            <DirectoryMasthead guideArticle />
+            <main className="cost-frame cost-grid">
+                <article className="guide-article min-w-0">{children}</article>
+                <BlogSidebar sourcesId={sourcesId} references={references} />
             </main>
             <Footer />
         </div>

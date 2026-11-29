@@ -157,7 +157,7 @@ export default function PetDentalCareGermany() {
                 </script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources">
                         <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">
                             Health and money guide
                         </span>

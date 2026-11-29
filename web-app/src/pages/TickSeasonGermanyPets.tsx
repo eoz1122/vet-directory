@@ -105,7 +105,7 @@ export default function TickSeasonGermanyPets() {
                 <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources">
                         <div className="mb-4 text-sm font-bold text-accent-ink uppercase tracking-wider">
                             Evidence-Based Pet Health Guide
                         </div>

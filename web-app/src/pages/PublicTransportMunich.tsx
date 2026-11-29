@@ -88,7 +88,7 @@ export default function PublicTransportMunich() {
                 <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources">
                         <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Expat Guide</span>
                         <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
                             Dogs on Munich Public Transport: MVV Rules (2026)
@@ -253,7 +253,7 @@ export default function PublicTransportMunich() {
                             </section>
 
                             <section className="text-sm text-primary/70 mt-12 not-prose">
-                                <h2 className="font-bold text-primary mb-4 text-lg">Official sources</h2>
+                                <h2 id="sources" className="font-bold text-primary mb-4 text-lg">Official sources</h2>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><a href={MVV_RULES_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Official MVV dog carriage rules</a></li>
                                     <li><a href={MVV_CONDITIONS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Official MVV 2026 fare conditions</a></li>

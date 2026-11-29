@@ -28,7 +28,7 @@ export default function EUPetPassport() {
                 </script>
             </Helmet>
 
-            <ArticleLayout>
+            <ArticleLayout sourcesId="sources">
                         <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Expat Guide</span>
                         <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
                             EU Pet Passports: <br />Why You Need One and How to Get It
@@ -208,7 +208,7 @@ export default function EUPetPassport() {
                             <hr className="my-12 border-primary/10" />
 
                             <section className="text-sm text-primary/60 not-prose">
-                                <h3 className="font-bold text-primary mb-4 text-base">📚 Official Sources</h3>
+                                <h3 id="sources" className="font-bold text-primary mb-4 text-base">📚 Official Sources</h3>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><a href="https://food.ec.europa.eu/animals/movement-pets_en" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-accent underline decoration-dotted">European Commission – Travelling with Pets</a></li>
                                     <li><a href="https://www.cdc.gov/importation/bringing-an-animal-into-the-united-states/dogs.html" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-accent underline decoration-dotted">US CDC – Bringing a Dog into the United States</a></li>

@@ -145,7 +145,7 @@ const ExternalSourceLink = ({
 
 export default function PetFoodGermany() {
     return (
-        <ArticleLayout>
+        <ArticleLayout sourcesId="sources">
             <Helmet>
                 <title>{TITLE}</title>
                 <meta name="description" content={DESCRIPTION} />

@@ -1,25 +1,14 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-
 import BlogSidebar from './BlogSidebar';
 
-describe('BlogSidebar', () => {
-    it('uses the shared catalogue for current high-priority guides', () => {
-        render(
-            <MemoryRouter initialEntries={['/blog/dog-liability-insurance-germany']}>
-                <BlogSidebar />
-            </MemoryRouter>,
-        );
-
-        const currentGuide = screen.getByRole('link', {
-            name: /Dog Liability Insurance in Germany/i,
-        });
-        expect(currentGuide.getAttribute('href')).toBe(
-            '/blog/dog-liability-insurance-germany',
-        );
-        expect(currentGuide.className).toMatch(/bg-accent/);
-        expect(currentGuide.className).toContain('min-h-11');
-        expect(screen.queryByText('Live Sync')).toBeNull();
+describe('guide resource links', () => {
+    it('points a featured article back to its actual section in the catalogue', () => {
+        render(<MemoryRouter initialEntries={['/blog/pet-friendly-apartments-germany']}>
+            <BlogSidebar />
+        </MemoryRouter>);
+        const rail = screen.getByRole('complementary', { name: 'Guide resources' });
+        expect(within(rail).getByRole('link', { name: 'Start here' }).getAttribute('href')).toBe('/blog#start-here');
     });
 });

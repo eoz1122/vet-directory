@@ -1,29 +1,30 @@
-import type { ReactNode } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
 import ArticleLayout from './ArticleLayout';
 
-vi.mock('./Header', () => ({ default: () => <header data-testid="site-header" /> }));
-vi.mock('./Footer', () => ({ default: () => <footer data-testid="site-footer" /> }));
-vi.mock('./BlogSidebar', () => ({ default: () => <aside data-testid="guide-sidebar" /> }));
-
-const renderLayout = (children: ReactNode) => render(
-    <MemoryRouter>
-        <ArticleLayout>{children}</ArticleLayout>
-    </MemoryRouter>,
-);
+vi.mock('./Footer', () => ({ default: () => <footer /> }));
 
 describe('ArticleLayout', () => {
-    it('provides one consistent responsive article frame', () => {
-        renderLayout(<h1>Example guide</h1>);
+    it('uses the editorial frame and links back to the catalogue topic for this article', () => {
+        render(<MemoryRouter initialEntries={['/guides/emergency-vets-berlin']}>
+            <ArticleLayout><h1>Example guide</h1></ArticleLayout>
+        </MemoryRouter>);
+        const mast = screen.getByRole('navigation', { name: 'Main navigation' });
+        expect(within(mast).getByRole('link', { name: 'Guides' }).getAttribute('aria-current')).toBe('location');
+        expect(screen.getByRole('article').contains(screen.getByRole('heading', { name: 'Example guide' }))).toBe(true);
+        const rail = screen.getByRole('complementary', { name: 'Guide resources' });
+        expect(within(rail).getByRole('link', { name: 'Emergency and vet care' }).getAttribute('href')).toBe('/blog#emergency-vet-care');
+        expect(within(rail).getByRole('link', { name: 'Browse all guides' }).getAttribute('href')).toBe('/blog');
+    });
 
-        expect(screen.getByTestId('site-header')).toBeTruthy();
-        expect(screen.getByTestId('site-footer')).toBeTruthy();
-        expect(screen.getByTestId('guide-sidebar')).toBeTruthy();
-        expect(screen.getByRole('main').className).toContain('max-w-7xl');
-        expect(screen.getByRole('article').className).toContain('max-w-4xl');
-        expect(screen.getByRole('heading', { name: 'Example guide' })).toBeTruthy();
+    it('points to the supplied sources section and its named primary references', () => {
+        render(<MemoryRouter><ArticleLayout sourcesId="references" references={[{ href: 'https://example.test/source', name: 'Example source' }]}>
+            <h1>Guide</h1><h2 id="references">References</h2>
+        </ArticleLayout></MemoryRouter>);
+        const rail = screen.getByRole('complementary', { name: 'Sources for this guide' });
+        expect(within(rail).getByRole('link', { name: 'Example source' }).getAttribute('href')).toBe('https://example.test/source');
+        expect(within(rail).getByRole('link', { name: 'All sources used in this guide' }).getAttribute('href')).toBe('#references');
     });
 });
