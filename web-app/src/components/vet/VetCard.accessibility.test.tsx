@@ -28,6 +28,20 @@ const vet: VetWithDistance = {
 };
 
 describe('VetCard accessibility', () => {
+    it('labels evidence checks without upgrading a missing date or evidence source', () => {
+        const missingDate = { ...vet, verification: { ...vet.verification, last_scanned: '', evidence_type: 'community' as const } };
+        render(<MemoryRouter><VetCard vet={missingDate} /></MemoryRouter>);
+        expect(screen.getByText('Evidence checked: 2026')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Verification evidence: Community Confirmed' })).toBeTruthy();
+        expect(missingDate.verification.last_scanned).toBe('');
+        expect(screen.queryByText('Practice Confirmed')).toBeNull();
+    });
+
+    it('does not attach a check-year claim to an unconfirmed listing', () => {
+        render(<MemoryRouter><VetCard vet={{ ...vet, community_status: 'Community Sourced', verification: { ...vet.verification, status: 'Community Sourced', last_scanned: '' } }} /></MemoryRouter>);
+        expect(screen.getByText('English availability: confirm when booking')).toBeTruthy();
+        expect(screen.queryByText(/Evidence checked:/)).toBeNull();
+    });
     it('shows recorded 24h clinic availability even without English signal text', () => {
         render(<MemoryRouter><VetCard vet={{ ...vet, verification: { ...vet.verification, english_signals: [], emergency_services: '24/7 emergency clinic' } }} /></MemoryRouter>);
         expect(screen.getByText('24h Emergency Service')).toBeTruthy();
@@ -204,7 +218,7 @@ describe('VetCard accessibility', () => {
         const evidence = screen.getByText('English-speaking staff');
         expect(evidence.className).toContain('text-primary/80');
         expect(evidence.className).not.toContain('line-clamp');
-        expect(screen.getByText('Verified: Jul 2026').className).toContain('text-gray-600');
+        expect(screen.getByText('Evidence checked: Jul 2026').className).toContain('text-gray-600');
     });
 
     it('does not add a second pair of quotation marks around review evidence', () => {

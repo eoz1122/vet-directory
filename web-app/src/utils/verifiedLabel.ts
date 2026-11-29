@@ -1,16 +1,18 @@
 import type { Vet } from '../types/vet';
 
 /**
- * Card "Last Verified" label. Recent scans show month + year; older ones soften
- * to year-only so cards do not advertise their own staleness to visitors.
+ * Evidence-check date. Recent recorded dates show month and year; older dates
+ * retain their recorded year. This does not change the listing's evidence type.
  */
 const SIX_MONTHS_MS = 183 * 24 * 60 * 60 * 1000;
+// The owner confirmed this check year for legacy entries without a usable date.
+const LEGACY_CHECK_YEAR = '2026';
 
 export function formatVerifiedLabel(lastScanned: string | undefined, now: Date = new Date()): string {
-    const d = lastScanned ? new Date(lastScanned) : null;
-    if (!d || isNaN(d.getTime())) return '2025';
-    if (now.getTime() - d.getTime() > SIX_MONTHS_MS) return String(d.getFullYear());
-    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    const d = lastScanned && /^\d{4}-\d{2}-\d{2}$/.test(lastScanned) ? new Date(lastScanned) : null;
+    if (!d || isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== lastScanned || d > now) return LEGACY_CHECK_YEAR;
+    if (now.getTime() - d.getTime() > SIX_MONTHS_MS) return String(d.getUTCFullYear());
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
 export interface VerificationPresentation {

@@ -254,7 +254,7 @@ export const VetCard: React.FC<VetCardProps> = ({
             <div className="mt-3 flex justify-between items-center gap-3 pt-2 border-t border-primary/10">
                 <span className="text-[10px] text-gray-600">
                     {isVetVerified(vet)
-                        ? `Verified: ${formatVerifiedLabel(vet.verification?.last_scanned)}`
+                        ? `Evidence checked: ${formatVerifiedLabel(vet.verification?.last_scanned)}`
                         : 'English availability: confirm when booking'}
                 </span>
                 {onReportIssue ? (

@@ -8,6 +8,8 @@ import { normalizeContactFormTopic } from '../utils/analyticsDimensions';
 import { resolveReportIssue } from '../utils/reportIssue';
 import vetsData from '../data/vets.json';
 import type { Vet } from '../types/vet';
+import { filterDisplayableVets } from '../utils/activeVets';
+import { resolveDirectoryCity } from '../utils/directoryFilters';
 import { postJson, PublicRequestError } from '../utils/postJson';
 import { useEditableDraft } from '../hooks/useEditableDraft';
 import { FORM_LIMITS, fieldErrorMessage, normalizeContactDraft, validateContactDraft, type ContactDraft, type FieldErrors, type FormField } from '../utils/formValidation';
@@ -16,6 +18,12 @@ const EMPTY_CONTACT: ContactDraft = {
     name: '', email: '', topic: 'general', message: '',
     vetName: '', vetCity: '', otherCity: '', vetAddress: '', vetWebsite: '',
 };
+
+const contactCities = Array.from(new Set(
+    filterDisplayableVets(vetsData as Vet[])
+        .map(vet => vet.city?.trim())
+        .filter((city): city is string => Boolean(city) && city !== 'Unknown'),
+)).sort((left, right) => left.localeCompare(right, 'en'));
 
 export default function Contact() {
     const location = useLocation();
@@ -86,6 +94,13 @@ export default function Contact() {
         setSubmitError(null);
 
         const normalized = normalizeContactDraft(sent.value);
+        if (normalized.vetCity === 'Other') {
+            const city = resolveDirectoryCity(normalized.otherCity, contactCities);
+            if (city) {
+                normalized.vetCity = city;
+            }
+        }
+        if (normalized.vetCity !== 'Other') normalized.otherCity = '';
         const normalizedTopic = normalizeContactFormTopic(normalized.topic);
         const finalData = {
             ...normalized,
@@ -333,10 +348,7 @@ export default function Contact() {
                                                 className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
                                             >
                                                 <option value="">Select City...</option>
-                                                <option value="Berlin">Berlin</option>
-                                                <option value="Hamburg">Hamburg</option>
-                                                <option value="Frankfurt">Frankfurt</option>
-                                                <option value="Munich">Munich</option>
+                                                {contactCities.map(city => <option key={city} value={city}>{city}</option>)}
                                                 <option value="Other">Other (Type Below)</option>
                                             </select>
                                             {inlineError('vetCity')}
