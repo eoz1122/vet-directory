@@ -2845,3 +2845,10 @@ Live HTTP gates passed for homepage/API/sitemap/city200 and private/source/JSONL
 
 Browser smoke verification covers30 homepage cards at1440/390/360px and26 city-grid cards at768/390px, including long official evidence, with new hierarchy, retained2026 metadata and no horizontal overflow. Source tooltip, Escape dismissal and Tab-to-call verified; principal city actions remain at least44px. Desktop Maps healthy; compact List intentionally does not boot Maps. Clear temporary viewport overrides and retain the live card tab. No proof files, real forms, confirmation submissions, calls, external/affiliate clicks or indexing requests. Rollback is9461ffd plus retained release-7cb2ap4a, preserving all new private records and notification policies. Keep this docs-only follow-up local to avoid an unintended second deployment. A3 is deployed with bounded smoke evidence, not a whole-site certification or mail-delivery test.
 
+
+
+## 2026-11-29T19:34:19+01:00 Approved homepage and cost guide in the local app
+
+Implement the approved directory and editorial layouts on branch `codex/approved-design-20261129` from reviewed release `8c71ca3`. Use the existing listing data and Google Maps camera. A record without a recorded English-evidence type displays “English support unconfirmed”. The cost guide retains its URL, full article and official sources. The Leipzig identity and emergency-availability findings remain with the system audit.
+
+Ali authorized switching the read-only preview at `http://127.0.0.1:4173/` once the local checks pass. Serve the new build on loopback and keep the preview API disabled. To roll back locally, stop the listener after checking its process identity and restart `/private/tmp/vet-release-prep-qBNd63/preview.mjs` with Node. That helper serves the retained build from `esv-reviewed-release-20261129`.
