@@ -154,7 +154,12 @@ const COST_CONTROLS = [
 
 export default function VetCostsGermany() {
     return (
-        <ArticleLayout>
+        <ArticleLayout sources={<>
+            <h2 className="text-base font-semibold">Sources for this guide</h2>
+            <a href="https://www.gesetze-im-internet.de/got_2022/">German veterinary fee regulation</a>
+            <p><a href="#sources">All sources used in this guide</a></p>
+            <p><Link to="/blog">Browse all guides</Link></p>
+        </>}>
             <Helmet>
                 <title>{TITLE}</title>
                 <meta name="description" content={DESCRIPTION} />
@@ -181,38 +186,29 @@ export default function VetCostsGermany() {
 
             <div className="article-content">
                         <ArticleHeader
-                            eyebrow="Money and bureaucracy guide"
-                            title="Vet Costs in Germany (2026): GOT Fees, Prices and Estimates"
+                            eyebrow="Care guide"
+                            title="What does a vet visit cost in Germany?"
+                            lead={<><strong>How much does a vet cost in Germany?</strong> A general examination has a GOT 1x base fee of €23.62 net for a dog, cat, or ferret. The final bill depends on the selected rate, other services, medicines, materials and VAT.</>}
                             review="Published 11 July 2026 · Periodic review: cost examples checked 9 November 2026"
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="text-xl leading-relaxed text-primary mb-8">
-                                <strong>How much does a vet cost in Germany?</strong> A general examination has a GOT 1x base fee of €23.62 net for a dog, cat, or ferret, but the final bill depends on the selected rate, other services, medicine, materials, expenses, and VAT. Use this guide to understand the calculation and request an estimate before planned treatment.
-                            </p>
-
-                            <nav aria-label="Related vet-cost guides" className="mb-8 rounded-xl border border-primary/10 bg-white p-4 not-prose">
-                                <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Plan for the cost and the visit</p>
-                                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                                    <Link to="/blog/pet-insurance-germany" className="text-accent-ink hover:underline">Compare pet insurance</Link>
-                                    <Link to="/blog/first-vet-visit-germany" className="text-accent-ink hover:underline">Prepare for your first vet visit</Link>
-                                    <Link to="/guides/pet-emergency-germany" className="text-accent-ink hover:underline">Prepare for a pet emergency</Link>
-                                    <Link to="/blog/pet-vaccination-costs-germany" className="inline-flex min-h-11 items-center text-accent-ink hover:underline">Vaccination cost guide</Link>
-                                    <Link to="/blog/neutering-cost-germany" className="inline-flex min-h-11 items-center text-accent-ink hover:underline">Neutering cost guide</Link>
-                                </div>
+                            <nav className="cost-jumps" aria-label="Guide tasks">
+                                <a href="#exam-price-heading">Examination fees</a>
+                                <a href="#estimate">Ask for an estimate</a>
+                                <a href="#invoice">Read your invoice</a>
                             </nav>
 
-                            <section aria-labelledby="exam-price-heading" className="not-prose mb-8 rounded-2xl border border-primary/10 bg-white p-5 sm:p-6">
+                            <section aria-labelledby="exam-price-heading" className="not-prose mb-8 border-b border-primary/15 pb-5">
                                 <h2 id="exam-price-heading" className="text-xl font-bold text-primary">What the examination line can cost</h2>
                                 <p className="mt-2 text-sm leading-relaxed text-primary/75">For a dog, cat or ferret, GOT item 16 is €23.62 net at 1x. With 19% VAT, the ordinary 1x to 3x examination range works out as:</p>
-                                <dl className="mt-4 grid grid-cols-3 gap-2">
-                                    {[['1x', '€28.11'], ['2x', '€56.22'], ['3x', '€84.32']].map(([rate, amount]) => (
-                                        <div key={rate} className="min-w-0 rounded-xl bg-primary/5 p-3">
-                                            <dt className="text-xs font-bold text-primary/70">{rate} incl. VAT</dt>
-                                            <dd className="mt-1 text-lg font-black text-primary sm:text-2xl">{amount}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
+                                <table className="cost-rates">
+                                    <caption>Examination only, including 19% VAT</caption>
+                                    <thead><tr><th scope="col">Rate</th><th scope="col">Fee</th></tr></thead>
+                                    <tbody>{[['1×', '€28.11'], ['2×', '€56.22'], ['3×', '€84.32']].map(([rate, amount]) => (
+                                        <tr key={rate}><th scope="row">{rate}</th><td>{amount}</td></tr>
+                                    ))}</tbody>
+                                </table>
                                 <p className="mt-4 text-sm leading-relaxed text-primary/75"><strong>Examination only, not a complete visit price.</strong> Tests, treatment, medicines and other items are additional when needed. Emergency billing follows the separate rules below.</p>
                                 <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-accent-ink underline underline-offset-4">Check GOT examination item 16</a>
                             </section>
@@ -230,6 +226,17 @@ export default function VetCostsGermany() {
                                     ))}
                                 </div>
                             </section>
+
+                            <nav aria-label="Related vet-cost guides" className="mb-8 rounded-xl border border-primary/10 bg-white p-4 not-prose">
+                                <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Plan for the cost and the visit</p>
+                                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                                    <Link to="/blog/pet-insurance-germany" className="text-accent-ink hover:underline">Compare pet insurance</Link>
+                                    <Link to="/blog/first-vet-visit-germany" className="text-accent-ink hover:underline">Prepare for your first vet visit</Link>
+                                    <Link to="/guides/pet-emergency-germany" className="text-accent-ink hover:underline">Prepare for a pet emergency</Link>
+                                    <Link to="/blog/pet-vaccination-costs-germany" className="inline-flex min-h-11 items-center text-accent-ink hover:underline">Vaccination cost guide</Link>
+                                    <Link to="/blog/neutering-cost-germany" className="inline-flex min-h-11 items-center text-accent-ink hover:underline">Neutering cost guide</Link>
+                                </div>
+                            </nav>
 
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 

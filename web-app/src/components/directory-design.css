@@ -1,0 +1,40 @@
+.directory-frame {
+    width: min(84rem, calc(100% - 2rem));
+    margin-inline: auto;
+}
+.directory-mast { background: white; border-bottom: 1px solid #cfdbd0; }
+.directory-mast .directory-frame, .directory-mast nav, .directory-brand {
+    display: flex; align-items: center; flex-wrap: wrap;
+}
+.directory-mast .directory-frame { justify-content: space-between; gap: .4rem 2rem; padding-block: .65rem; }
+.directory-mast nav { gap: .3rem clamp(.8rem, 2vw, 2rem); }
+.directory-mast a { display: inline-flex; align-items: center; min-height: 44px; }
+.directory-mast nav a { border-bottom: 2px solid transparent; font-weight: 550; }
+.directory-mast nav a[aria-current="page"] { border-color: #1b4332; }
+.directory-brand { gap: .55rem; font: 750 1.25rem/1.1 Inter,sans-serif; letter-spacing: -.055em; }
+.directory-brand b { color: #9a3412; }
+.directory-kicker { color: #4d6b57; font: 600 .8125rem/1.45 Inter,sans-serif; margin-bottom: .55rem; }
+.directory-intro { padding: 1.5rem 0 1rem; }
+.directory-intro h1 { font-size: clamp(1.4rem,2.2vw,1.9rem); line-height: 1.12; letter-spacing: -.035em; }
+.directory-intro > p:last-child { max-width: 65ch; margin-top: .5rem; }
+.directory-intro a, .cost-jumps a, .cost-sources a { display: inline-flex; align-items:center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.cost-frame { width:min(67.5rem,calc(100% - 2rem)); margin-inline:auto; padding-block:clamp(2rem,5vw,4rem); }
+.cost-grid { display:grid; align-items:start; gap:2rem; }
+.cost-grid article { min-width:0; overflow-wrap:anywhere; }
+.cost-grid header h1 { font-size:clamp(2rem,4vw,3.1rem); max-width:19ch; line-height:1.12; letter-spacing:-.035em; }
+.cost-lead { max-width:65ch; font-size:1.18rem; line-height:1.5; margin-block:.8rem 1rem; }
+.cost-sources { border-top:2px solid #1b4332; padding-top:.55rem; }
+.cost-jumps { display:flex; flex-wrap:wrap; gap:.2rem 1rem; border-block:1px solid #cfdbd0; margin-bottom:1.25rem; }
+.cost-rates { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin-block: .75rem; }
+.cost-rates caption, .cost-rates th { text-align:left; font-weight:600; }
+.cost-rates caption { padding-block:.5rem; }
+.cost-rates thead { background:#f5f3ed; }
+.cost-rates th, .cost-rates td { border-bottom:1px solid #cfdbd0; padding:.55rem; }
+.cost-rates td, .cost-rates thead th:last-child { text-align:right; }
+@media (max-width:650px) {
+    .directory-mast nav { width:100%; justify-content:space-between; gap:.3rem; }
+}
+@media (min-width:900px) {
+    .cost-grid { grid-template-columns:minmax(0,65ch) minmax(13rem,1fr); gap:4rem; }
+    .cost-sources { margin-top:3rem; }
+}

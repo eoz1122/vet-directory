@@ -20,6 +20,19 @@ const renderPage = () => render(
 );
 
 describe('VetCostsGermany conversion structure', () => {
+    it('places a scoped examination table before related reading and links the key tasks', () => {
+        renderPage();
+        expect(screen.getByRole('heading', { name: 'What does a vet visit cost in Germany?', level: 1 })).toBeTruthy();
+        const table = screen.getByRole('table', { name: 'Examination only, including 19% VAT' });
+        expect(within(table).getByRole('columnheader', { name: 'Fee' })).toBeTruthy();
+        expect(within(table).getByRole('rowheader', { name: '1×' })).toBeTruthy();
+        expect(table.compareDocumentPosition(screen.getByRole('navigation', { name: 'Related vet-cost guides' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getByRole('complementary', { name: 'Sources for this guide' })).toBeTruthy();
+        const tasks = screen.getByRole('navigation', { name: 'Guide tasks' });
+        for (const link of within(tasks).getAllByRole('link')) {
+            expect(document.getElementById(link.getAttribute('href')!.slice(1))).toBeTruthy();
+        }
+    });
     it('shows a direct cost summary and periodic review marker', () => {
         renderPage();
 

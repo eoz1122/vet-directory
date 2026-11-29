@@ -1,15 +1,27 @@
 import type { ReactNode } from 'react';
 
+import { DirectoryMasthead } from './DirectoryMasthead';
 import BlogSidebar from './BlogSidebar';
 import Footer from './Footer';
 import Header from './Header';
 
 interface ArticleLayoutProps {
     children: ReactNode;
+    sources?: ReactNode;
 }
 
 /** Shared frame for evergreen guides and blog posts. Page-specific content stays inside the article column. */
-export default function ArticleLayout({ children }: ArticleLayoutProps) {
+export default function ArticleLayout({ children, sources }: ArticleLayoutProps) {
+    if (sources) {
+        return <div className="min-h-screen bg-white font-sans text-primary">
+            <DirectoryMasthead />
+            <main className="cost-frame cost-grid">
+                <article>{children}</article>
+                <aside className="cost-sources" aria-label="Sources for this guide">{sources}</aside>
+            </main>
+            <Footer />
+        </div>;
+    }
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary flex flex-col">
             <Header />

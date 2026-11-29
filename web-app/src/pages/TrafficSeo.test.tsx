@@ -1358,7 +1358,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Vet Costs in Germany (2026): GOT Fees, Prices and Estimates',
+            name: 'What does a vet visit cost in Germany?',
         })).toBeTruthy();
 
         const articleText = document.body.textContent || '';

@@ -5,10 +5,11 @@ interface ArticleHeaderProps {
     eyebrow: string;
     title: string;
     review: ReactNode;
+    lead?: ReactNode;
 }
 
 /** Shared hierarchy for guide titles, category labels and freshness metadata. */
-export default function ArticleHeader({ eyebrow, title, review }: ArticleHeaderProps) {
+export default function ArticleHeader({ eyebrow, title, review, lead }: ArticleHeaderProps) {
     return (
         <header className="mb-8">
             <p className="text-accent-ink font-bold tracking-wider text-sm uppercase">
@@ -17,6 +18,7 @@ export default function ArticleHeader({ eyebrow, title, review }: ArticleHeaderP
             <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-4 leading-tight">
                 {title}
             </h1>
+            {lead && <p className="cost-lead">{lead}</p>}
             <p className="text-sm leading-relaxed text-primary/80">
                 {review}
             </p>
