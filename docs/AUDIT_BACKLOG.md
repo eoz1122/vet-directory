@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T16:52:10+01:00.
+Last status update: 2026-11-29T17:00:01+01:00.
 
 ## Current live release - 2026-11-29T16:39:09+01:00
 
@@ -422,7 +422,7 @@ These were present in the detailed source audits. A IDs are assigned here for tr
 
 | ID | Finding | Original severity | Status | Deployed |
 |---|---|---|---|---|
-| A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Fixed/tested/reviewed/previewed locally; owner-confirmed 2026 fallback | No |
+| A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Fixed/tested/reviewed/previewed locally; all confirmed cards last checked2026 | No |
 | A2 | Recommendation form offers only four named cities | Medium / P2 | Fixed/tested/reviewed/previewed locally | No |
 | A3 | Card decision signals compete with contribution metadata | Medium / P2 | Open; preserve approved density | No |
 
@@ -430,9 +430,9 @@ These were present in the detailed source audits. A IDs are assigned here for tr
 
 Files: [verifiedLabel.ts](</Users/aliemreozen/Documents/Vet Directory/web-app/src/utils/verifiedLabel.ts>); [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>).
 
-Ali approved A1/A2 locally and explicitly confirmed2026 as the last check year. This supersedes the proposed unavailable-date fallback: use fixed2026 only for missing, malformed, impossible-calendar or future dates, never the moving current year. Valid recorded dates remain unchanged. Cards now say Evidence checked rather than implying direct clinician verification. Unconfirmed listings still invite booking-time confirmation and do not acquire a check-year claim. No catalog dates, evidence types or verification statuses were changed.
+Ali clarified that2026 is the directory's last checked year for every confirmed listing, not merely a fallback. All confirmed cards now say Last checked:2026, using explicit DIRECTORY_LAST_CHECKED_YEAR rather than historical source dates or the current calendar. The stored source dates remain intact for provenance; they no longer determine this display label. Unconfirmed listings still invite booking-time confirmation and do not acquire a check-year claim. No catalog dates, evidence types or verification statuses were changed. This clarification supersedes the earlier fallback-only interpretation.
 
-Closure checks: Test missing, invalid, recent, old and future dates. Do not change evidence dates or labels to imply a fresh review.
+Closure checks: Consistent owner-confirmed2026 check year across old/recent/empty/invalid/future source dates, with unchanged source data/statuses and no check-year claim for unconfirmed listings. The year must change only after another confirmed directory review, not automatically with the calendar.
 
 ### A2: Recommendation form offers only four named cities
 
@@ -475,6 +475,29 @@ deployment, VPS mutation, real submission, SMTP, affiliate click or indexing.
 Local rollback is the isolated pre-change `589188f` baseline; production remains
 `fcff71f` with all email/IndexNow holds unchanged. Obtain preview approval before
 any deployment. A3 and L1-L4 remain open/partial as recorded.
+
+### 2026-11-29T17:00:01+01:00 - A1 check-year clarification verified locally
+
+Ali explicitly corrected the fallback-only interpretation. Runtime
+`550e3b93c662a156685b33fcc8b67765de1f4299` now uses a fixed owner-confirmed
+directory review year on every confirmed card: Last checked:2026. Removed the
+unused historical date formatter and its obsolete formatting tests; parameterized
+card tests instead cover old/recent/empty/invalid/future source dates and unchanged
+listing data. Seven intended assertions failed before the correction. All887
+frontend tests/133 files, lint, TypeScript/Vite,316 prerenders and153 sitemap URLs
+pass. One focused exact-head custom reviewer returned CLEAN with31 passing cases.
+A2, API/deployment/policies and the catalog are byte-identical to the previous
+reviewed local candidate; no fresh backend or delivery proof is claimed.
+
+Refreshed the same open local directory tab and observed ten confirmed Leipzig
+cards all showing Last checked:2026, with no old Evidence checked labels. Desktop
+1460px and mobile390px have no horizontal overflow; existing Maps still loads.
+Cleared viewport overrides and retained the local preview for Ali. The read-only
+preview still rejects API writes. No submission, source-date mutation, provider
+restriction change, push, deployment or VPS mutation. This supersedes only the
+fallback/display-date policy in the16:52 handoff; its A2 verification remains
+valid. Local rollback baseline is `c3500ed`, without losing A2; production remains
+`fcff71f` with the email/IndexNow holds unchanged.
 
 ### A3: Card decision signals compete with contribution metadata
 
