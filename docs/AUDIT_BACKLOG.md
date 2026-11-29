@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T17:19:59+01:00.
+Last status update: 2026-11-29T17:48:09+01:00.
 
 ## Current live release - 2026-11-29T17:19:59+01:00
 
@@ -457,7 +457,7 @@ These were present in the detailed source audits. A IDs are assigned here for tr
 |---|---|---|---|---|
 | A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Deployed and live-verified; all confirmed cards last checked2026 | Yes |
 | A2 | Recommendation form offers only four named cities | Medium / P2 | Deployed and live-verified | Yes |
-| A3 | Card decision signals compete with contribution metadata | Medium / P2 | Open; preserve approved density | No |
+| A3 | Card decision signals compete with contribution metadata | Medium / P2 | Fixed and tested locally; awaiting preview approval | No |
 
 ### A1: Unknown or invalid evidence dates display an invented 2025
 
@@ -536,9 +536,15 @@ valid. Local rollback baseline is `c3500ed`, without losing A2; production remai
 
 Files: [VetCard.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VetCard.tsx>); [VerificationBadge.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/VerificationBadge.tsx>); [ConfirmEnglish.tsx](</Users/aliemreozen/Documents/Vet Directory/web-app/src/components/vet/ConfirmEnglish.tsx>).
 
-Remaining work: Keep a scannable order: practice name, neighborhood/distance, English evidence and emergency scope, contact actions, then contribute/report. Review essential 9px/11px metadata for readability without enlarging the approved desktop/mobile cards indiscriminately.
+Local implementation: Full-width practice name, quieter neighborhood/distance, distinct emergency scope, readable English evidence with a restrained source badge, primary contact actions, then a quiet patient/practice contribution row and secondary check/report metadata. Duplicate city/district chips are omitted. Source labels, full evidence wording, strict emergency classification, 2026 check-year policy and submission behavior are preserved. Card padding/radii are not increased; actions retain44px minimum targets. Named card-container sizing prevents narrow city-grid cards inheriting desktop-wide contribution widths. Evidence flows below its source badge instead of being trapped in a permanent narrow column.
 
-Closure checks: Use the current compact cards as the baseline. Check long names, absent phone/site, mobile practices, emergency/non-emergency, unconfirmed evidence, keyboard use and 360/390px wrapping.
+### 2026-11-29T17:48:09+01:00 - A3 local verification and preview
+
+Runtime `a251c09e0abdcabf8fc37208d5e3bb88ee6f13df` on `codex/a3-card-hierarchy-preview-20261129` passes898 frontend tests/134 files, lint, TypeScript/Vite,316 prerenders and153 sitemap URLs. Seven initial hierarchy RED cases, container-width RED cases and a final long-evidence RED case preceded their fixes. One exact-head custom reviewer returned CLEAN for `d6da487` after39 focused cases. A later small evidence-flow regression found by city-grid measurement was corrected test-first and self-reviewed; no duplicate independent review was run for that low-risk CSS delta.
+
+Browser comparison:88 card/viewport cases at360/390/768/1440px across homepage Leipzig listings, long Berlin and unconfirmed Hamburg names, and all13 Leipzig city-grid cards. All measured widths are unchanged and heights are6.15625-79.875px shorter than the existing baseline, with no horizontal overflow. Cases include absent contact details, mobile practices, emergency/non-emergency and long official evidence. Source tooltip opens, Escape sets expanded=false and Tab proceeds to the call action. Measured principal desktop actions are44px; mobile wrapping and visible focus are checked. Maps remains healthy. A synthetic local503 confirmation failure communicates that nothing was submitted without changing the evidence badge; no live submission or email was generated. This is bounded card QA, not a whole-site accessibility certification.
+
+Existing authorized read-only preview remains at `http://127.0.0.1:4173/?city=Leipzig`; `/api/*` returns503 with no submission. Temporary viewport overrides are cleared. Keep the build/server for Ali's review; remove only task-created config/dependency symlinks and generated internal CSV. API/catalog/deployment/policy bytes are unchanged, so prior257 backend/operations cases are reused, not rerun. No push, deployment, VPS/provider setting, real form, external contact, affiliate click or indexing request. Live remains `9461ffd` with public notification delivery held, confirmations disabled and IndexNow off. Local rollback baseline is `8a9e55a`, without resetting the other chat's work. A3 awaits Ali's local approval; L1-L4 remain separate/partial.
 
 
 ## X1: cold-load Maps/blank-page investigation
