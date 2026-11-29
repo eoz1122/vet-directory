@@ -1,8 +1,8 @@
 export const AFFILIATE_LINKS = {
     figo: {
-        blogHubBanner: 'https://www.awin1.com/cread.php?awinmid=13775&awinaffid=2707844&campaign=Aktion%3A+30+%E2%82%AC+Rabatt+sichern&clickref=blog_hub_banner',
-        insuranceMidArticle: 'https://www.awin1.com/cread.php?awinmid=13775&awinaffid=2707844&campaign=Aktion%3A+30+%E2%82%AC+Rabatt+sichern&clickref=pet_insurance_mid_article',
-        insuranceCommercialLinks: 'https://www.awin1.com/cread.php?awinmid=13775&awinaffid=2707844&campaign=Aktion%3A+30+%E2%82%AC+Rabatt+sichern&clickref=pet_insurance_commercial_links',
+        blogHubBanner: 'https://www.awin1.com/cread.php?awinmid=13775&awinaffid=2707844&clickref=blog_hub_banner',
+        insuranceMidArticle: 'https://www.awin1.com/cread.php?awinmid=13775&awinaffid=2707844&clickref=pet_insurance_mid_article',
+        insuranceCommercialLinks: 'https://www.awin1.com/cread.php?awinmid=13775&awinaffid=2707844&clickref=pet_insurance_commercial_links',
     },
     zooplus: {
         dogFoodMidArticle: 'https://www.awin1.com/cread.php?awinmid=11330&awinaffid=2707844&clickref=dog_food_mid_article&ued=https%3A%2F%2Fwww.zooplus.de%2Fshop%2Fhunde',
@@ -24,5 +24,12 @@ export const AFFILIATE_LINKS = {
         movingBanner: 'https://www.awin1.com/cread.php?awinmid=22115&awinaffid=2707844&clickref=hund_unterwegs_moving_banner&ued=https%3A%2F%2Fhund-unterwegs.de%2F',
         transportGuide: 'https://www.awin1.com/cread.php?awinmid=22115&awinaffid=2707844&clickref=hund_unterwegs_transport_guide&ued=https%3A%2F%2Fhund-unterwegs.de%2F',
         dogFoodGuide: 'https://www.awin1.com/cread.php?awinmid=22115&awinaffid=2707844&clickref=hund_unterwegs_dog_food_guide&ued=https%3A%2F%2Fhund-unterwegs.de%2F',
+    },
+    medpets: {
+        medicationGuide: 'https://www.awin1.com/cread.php?awinmid=14419&awinaffid=2707844&clickref=pet_medication_medpets',
+    },
+    helden: {
+        insuranceCommercialLinks: 'https://www.awin1.com/cread.php?awinmid=14361&awinaffid=2707844&clickref=pet_insurance_helden_commercial_links&ued=https%3A%2F%2Fhelden.de%2Fprodukte%2Ftierversicherung%2Fhundehaftpflicht%2F',
+        puppyLiability: 'https://www.awin1.com/cread.php?awinmid=14361&awinaffid=2707844&clickref=puppy_first_year_helden_liability&ued=https%3A%2F%2Fhelden.de%2Fprodukte%2Ftierversicherung%2Fhundehaftpflicht%2F',
     },
 } as const;

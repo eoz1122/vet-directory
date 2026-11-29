@@ -286,10 +286,10 @@ export default function Blog() {
                                 <span>Sponsored partner</span>
                             </div>
                             <h2 className="text-xl font-bold text-primary md:text-2xl">
-                                Save 30€ on Pet Health Insurance
+                                Explore Figo Pet Health Insurance
                             </h2>
                             <p className="max-w-xl text-sm leading-relaxed text-primary/70 md:text-base">
-                                Explore Figo&apos;s current €30 affiliate campaign for pet health insurance, then check the policy terms, exclusions, and price before choosing.
+                                Review Figo&apos;s pet health insurance options, then compare the policy terms, exclusions, and price before choosing.
                             </p>
                         </div>
 

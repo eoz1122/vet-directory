@@ -109,7 +109,8 @@ describe('Blog guide discovery', () => {
             & Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
         expect(within(sponsoredOffer).getByText('Sponsored partner')).toBeTruthy();
-        expect(sponsoredOffer.textContent).toMatch(/current €30 affiliate campaign/i);
+        expect(sponsoredOffer.textContent).not.toMatch(/€\s*30|30\s*€/);
+        expect(sponsoredOffer.textContent).toMatch(/policy terms/i);
         expect(sponsoredOffer.textContent).not.toMatch(/speaks your language/i);
 
         const sponsoredUrl = new URL(sponsoredOffer.getAttribute('href') || '');

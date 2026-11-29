@@ -1299,7 +1299,7 @@ describe('traffic-focused search metadata', () => {
         });
         expect(within(midArticleCallout).getByText(/advertising link/i)).toBeTruthy();
         const midArticleFigo = within(midArticleCallout).getByRole('link', {
-            name: 'Review the current Figo campaign',
+            name: 'Review Figo policy details',
         });
         expectAwinPlacement(midArticleFigo, '13775', 'pet_insurance_mid_article');
         expect(

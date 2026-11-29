@@ -10,6 +10,8 @@ import DogLiabilityInsuranceGermany from './DogLiabilityInsuranceGermany';
 import PetFoodGermany from './PetFoodGermany';
 import PetGpsTrackerGermany from './PetGpsTrackerGermany';
 import PetInsuranceGermany from './PetInsuranceGermany';
+import PetMedicationGermany from './PetMedicationGermany';
+import PuppyFirstYearGermany from './PuppyFirstYearGermany';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
@@ -88,7 +90,7 @@ describe('newly approved Awin programmes', () => {
             'pet_insurance_agila_commercial_links',
         );
         for (const [name, merchantId, clickref] of [
-            ['Helden commercial dog liability link', '14361', null],
+            ['Helden commercial dog liability link', '14361', 'pet_insurance_helden_commercial_links'],
             ['Feather commercial pet health link', null, null],
             ['Figo commercial pet health link', '13775', 'pet_insurance_commercial_links'],
             ['AGILA commercial pet insurance link', '9295', 'pet_insurance_agila_commercial_links'],
@@ -103,7 +105,7 @@ describe('newly approved Awin programmes', () => {
         expect(trackAffiliateClick).toHaveBeenCalledWith('Feather', 'PetInsurance_CommercialLinks');
         expect(trackAffiliateClick).toHaveBeenCalledWith('Figo', 'PetInsurance_CommercialLinks');
         expect(trackAffiliateClick).toHaveBeenCalledWith('AGILA', 'PetInsurance_CommercialLinks');
-        expect(screen.getByText(/affiliate links updated 10 September 2026/i)).toBeTruthy();
+        expect(screen.getByText(/affiliate links updated 29 November 2026/i)).toBeTruthy();
         expect(getArticleSchema().dateModified).toBe('2026-09-10');
     });
 
@@ -143,5 +145,55 @@ describe('newly approved Awin programmes', () => {
         expectAwinLink(dinnerLink, '11945', 'dog_food_dinner_for_dogs');
         expect(new URL(dinnerLink.getAttribute('href') || '').searchParams.get('ued'))
             .toBe('https://www.dinner-for-dogs.com');
+    });
+
+    it('uses the approved Medpets link with disclosure and preserved analytics', () => {
+        renderPage(<PetMedicationGermany />);
+        const link = screen.getByRole('heading', { name: 'Medpets.de' }).closest('a');
+        expect(link).not.toBeNull();
+        expectAwinLink(link!, '14419', 'pet_medication_medpets');
+        expect(link!.getAttribute('target')).toBe('_blank');
+        expect(link!.getAttribute('rel')).toContain('noopener');
+        expect(link!.getAttribute('rel')).toContain('noreferrer');
+        expect(within(link!).getByText('Affiliate link')).toBeTruthy();
+        expect(document.querySelector('a[href^="https://www.medpets.de"]')).toBeNull();
+        link!.addEventListener('click', event => event.preventDefault());
+        link!.click();
+        expect(trackAffiliateClick).toHaveBeenCalledWith('Medpets', 'PetMedication_Page');
+    });
+
+    it('gives the puppy helden.de placement its own clickref without changing its destination', () => {
+        renderPage(<PuppyFirstYearGermany />);
+        const link = screen.getByRole('link', { name: /Compare Dog Liability Cover at helden.de/i });
+        expectAwinLink(link, '14361', 'puppy_first_year_helden_liability');
+        expect(new URL(link.getAttribute('href') || '').searchParams.get('ued'))
+            .toBe('https://helden.de/produkte/tierversicherung/hundehaftpflicht/');
+        link.addEventListener('click', event => event.preventDefault());
+        link.click();
+        expect(trackAffiliateClick).toHaveBeenCalledWith('Helden', 'PuppyFirstYear_Week1');
+    });
+
+    it('uses Figo default tracking without an unverified campaign parameter', () => {
+        for (const href of Object.values(AFFILIATE_LINKS.figo)) {
+            const url = new URL(href);
+            expect(url.searchParams.get('awinmid')).toBe('13775');
+            expect(url.searchParams.get('awinaffid')).toBe('2707844');
+            expect(url.searchParams.has('campaign')).toBe(false);
+            expect(url.searchParams.get('clickref')).toBeTruthy();
+        }
+    });
+
+    it('keeps placement identifiers unique across every configured Awin link', () => {
+        const urls = Object.values(AFFILIATE_LINKS).flatMap(group => Object.values(group));
+        const refs = urls.map(href => new URL(href).searchParams.get('clickref'));
+        expect(refs.every(Boolean)).toBe(true);
+        expect(new Set(refs).size).toBe(urls.length);
+    });
+
+    it('does not claim an unverified Figo discount in the insurance callout', () => {
+        renderPage(<PetInsuranceGermany />);
+        const callout = screen.getByRole('region', { name: 'Sponsored pet-insurance option' });
+        expect(callout.textContent).not.toMatch(/€\s*30|30\s*€/);
+        expect(callout.textContent).toMatch(/policy wording/i);
     });
 });

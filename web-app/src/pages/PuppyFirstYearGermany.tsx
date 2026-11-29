@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
+import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import RelatedPosts from '../components/RelatedPosts';
@@ -113,7 +114,7 @@ export default function PuppyFirstYearGermany() {
                                 <h3 className="text-lg font-bold text-primary mb-2">🛡️ Need Hundehaftpflicht?</h3>
                                 <p className="text-sm text-primary/70 mb-4">It is item two on the week-one list, and puppies are precisely when accidents happen. Coverage from around 5 EUR/month; the site is in German, but sign-up is a short digital form.</p>
                                 <a
-                                    href="https://www.awin1.com/cread.php?awinmid=14361&awinaffid=2707844&ued=https%3A%2F%2Fhelden.de%2Fprodukte%2Ftierversicherung%2Fhundehaftpflicht%2F"
+                                    href={AFFILIATE_LINKS.helden.puppyLiability}
                                     onClick={() => trackAffiliateClick('Helden', 'PuppyFirstYear_Week1')}
                                     target="_blank"
                                     rel="noopener noreferrer sponsored"

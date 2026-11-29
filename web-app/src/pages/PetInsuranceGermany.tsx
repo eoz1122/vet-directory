@@ -133,7 +133,7 @@ export default function PetInsuranceGermany() {
                         <ArticleHeader
                             eyebrow="Insurance guide"
                             title="Pet Insurance in Germany (2026): Dog, Cat, GOT and Liability Guide"
-                            review="Published 1 January 2025 · Content reviewed periodically 10 September 2026 · Affiliate links updated 10 September 2026"
+                            review="Published 1 January 2025 · Content reviewed periodically 10 September 2026 · Affiliate links updated 29 November 2026"
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
@@ -303,9 +303,9 @@ export default function PetInsuranceGermany() {
 
                             <AffiliateCallout
                                 ariaLabel="Sponsored pet-insurance option"
-                                description="Figo currently advertises a €30 campaign through Awin. Compare the full policy wording, waiting periods, exclusions, reimbursement limits, and price against other options before buying."
+                                description="Explore Figo pet health insurance. Compare the full policy wording, waiting periods, exclusions, reimbursement limits, and price against other options before buying."
                                 href={AFFILIATE_LINKS.figo.insuranceMidArticle}
-                                linkLabel="Review the current Figo campaign"
+                                linkLabel="Review Figo policy details"
                                 provider="Figo"
                                 title="Ready to compare one current option?"
                                 trackingLocation="PetInsurance_MidArticle"
@@ -446,7 +446,7 @@ export default function PetInsuranceGermany() {
                                 </p>
                                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                                     <a
-                                        href="https://www.awin1.com/cread.php?awinmid=14361&awinaffid=2707844&ued=https%3A%2F%2Fhelden.de%2Fprodukte%2Ftierversicherung%2Fhundehaftpflicht%2F"
+                                        href={AFFILIATE_LINKS.helden.insuranceCommercialLinks}
                                         onClick={() => trackAffiliateClick('Helden', 'PetInsurance_CommercialLinks')}
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
