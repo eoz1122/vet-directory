@@ -42,6 +42,20 @@ def test_failed_attempts_consume_budget_and_back_off(store):
     assert store.claim(first['id'], hourly_limit=1, now=3701)
 
 
+def test_zero_budget_defers_without_consuming_attempts_until_explicitly_resumed(store):
+    item = prepare(store)
+    assert store.claim(item['id'], hourly_limit=0, now=100) is None
+    row = store.get(item['id'])
+    assert row['status'] == 'pending'
+    assert row['attempts'] == 0
+    assert row['next_attempt_at'] == 3700
+    assert store.claim(item['id'], hourly_limit=10, now=3699) is None
+    assert store.claim(item['id'], hourly_limit=0, now=3700) is None
+    assert store.get(item['id'])['next_attempt_at'] == 7300
+    assert store.claim(item['id'], hourly_limit=10, now=7300)
+    assert store.get(item['id'])['attempts'] == 1
+
+
 def test_confirmation_budget_is_separate_and_shared_across_workers(store):
     first = prepare(store, 'first', 'confirmation')
     second = prepare(store, 'second', 'confirmation')

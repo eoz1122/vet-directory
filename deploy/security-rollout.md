@@ -87,3 +87,113 @@ reverting its header does not immediately remove an already cached policy.
   remove only explicitly identified superseded releases through maintenance.
 - The minimatch override is limited to the lint toolchain and can be removed
   when typescript-eslint adopts the patched dependency upstream.
+
+## Approved cutover design, awaiting live execution approval
+
+On 29 November, Ali selected available forms with public notification emails
+queued for at least one hour, rather than an hour of submission maintenance.
+Confirmation emails and IndexNow remain disabled. The API changeover can briefly
+make submissions unavailable; the existing static site stays available during
+the build. Queue admission is bounded at 500 pending/leased records, not unlimited.
+The following is an operator plan, not a script to run automatically.
+
+### Freeze and prepare
+
+1. Use only the exact reviewed release commit recorded in docs/AUDIT_BACKLOG.md.
+   Exclude the separately owned, uncommitted article/affiliate work. Never deploy
+   a dirty working directory or substitute a newer branch tip without review.
+2. After final rollout approval, stop esv-deploy.timer and confirm no deployment
+   is in flight before pushing/fetching that commit. Do not stop an active deploy
+   mid-publication. Retain the current a1f9323 source, public release-h13yl4en,
+   success marker, environment, private data and installed Nginx snippet/config.
+   Recheck/refresh the verified private backup if any live data changed.
+   Prepare root-owned0700 `/var/backups/esv/release-staging-20261129` from the
+   pinned commit's three assets: api/nginx_vet_api.conf,
+   deploy/esv-notification-hold.conf and deploy/esv-notification-hold.env. Verify
+   their pinned checksums before installation. This staging step must not change
+   the running API checkout, its environment or its dependencies.
+3. Install the new reviewed API snippet as root-owned0644, using its pinned
+   artifact checksum; do not change the already-matching site configuration or
+   unrelated hosted sites. Run nginx -t and the public-root gate before reload.
+   If validation fails, restore only the saved snippet and do not reload.
+
+### Hold delivery without rejecting saved forms
+
+Use the two non-secret committed assets, never edit or display SMTP credentials.
+Install the environment file root-owned0600 and the drop-ins root-owned0644.
+First assert these three exact destinations do not already exist (including
+symlinks); if they exist, stop and reconcile rather than overwrite an unknown
+operator configuration. Parent directories must be root-owned and not writable
+by the application account. The paths below are the complete install targets:
+
+```sh
+set -eu
+umask 077
+test ! -e /etc/esv/notification-hold.env && test ! -L /etc/esv/notification-hold.env
+test ! -e /etc/systemd/system/vet-api.service.d/99-esv-notification-hold.conf
+test ! -L /etc/systemd/system/vet-api.service.d/99-esv-notification-hold.conf
+test ! -e /etc/systemd/system/vet-notifications.service.d/99-esv-notification-hold.conf
+test ! -L /etc/systemd/system/vet-notifications.service.d/99-esv-notification-hold.conf
+# Create missing parent directories without altering existing directory modes.
+mkdir -p /etc/esv /etc/systemd/system/vet-api.service.d /etc/systemd/system/vet-notifications.service.d
+install -o root -g root -m 0600 /var/backups/esv/release-staging-20261129/esv-notification-hold.env /etc/esv/notification-hold.env
+install -o root -g root -m 0644 /var/backups/esv/release-staging-20261129/esv-notification-hold.conf /etc/systemd/system/vet-api.service.d/99-esv-notification-hold.conf
+install -o root -g root -m 0644 /var/backups/esv/release-staging-20261129/esv-notification-hold.conf /etc/systemd/system/vet-notifications.service.d/99-esv-notification-hold.conf
+systemctl daemon-reload
+```
+
+Execute guarded commands only in a fail-fast operator shell, after pinned source
+and destination checks. Verify installed checksums and loaded drop-in ordering.
+The later EnvironmentFile sets MAX_PUBLIC_EMAILS_PER_HOUR=0 and
+CONFIRMATION_EMAILS_ENABLED=false without clearing the original API .env.
+EnvironmentFile assignments override Environment assignments, and later files
+override earlier ones, per [systemd.exec](https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html).
+Stop if any later override changes either hold value. A missing hold file must
+fail service startup; do not prefix its path with the optional-file '-' marker.
+
+Stop/drain the old API before changing its checkout/dependencies. Record the UTC
+time T0 only after all old workers have exited, so no old SMTP attempt can outlive
+the start of the quiet window. Keep retry workers stopped. Stage all reviewed
+API modules together, then invoke the reviewed deployment path as englishspeaking
+with site-only Node22.23.4 and ESV_SUBMIT_INDEXNOW=0. Do not run the old VPS copy
+of deploy.sh or build as root. Validate the exact source revision before running;
+its fetch/reset must resolve to the same approved origin/main revision.
+
+After the new API starts with the hold, valid forms commit records and compatible
+JSONL projections. Public notification rows stay pending with zero SMTP attempts;
+confirmation notifications stay suppressed. Count-only dry-run can initialize
+the new private database and reports aggregate statuses, not delivery proof:
+
+```sh
+cd /home/englishspeaking/englishspeakinggermany.online/api
+runuser -u englishspeaking -- env MAX_PUBLIC_EMAILS_PER_HOUR=0 CONFIRMATION_EMAILS_ENABLED=false venv/bin/flask --app main retry-notifications --dry-run
+```
+
+Confirm database/journal/projection/lock/index permissions, API health, live
+release identity, private-path denials and the UI. Install the reviewed retry
+unit/timer only under approved operator authority, but leave its timer disabled
+while mail delivery is unapproved. Do not generate real submissions as smoke
+tests without explicit synthetic-record scope and a designated recipient.
+
+### Resume delivery and rollback
+
+Do not remove the hold or enable retries merely because an hour has passed.
+Require current UTC >= T0+3600, healthy storage, preserved budgets, an explicitly
+approved synthetic recipient/delivery check, and separate mail-activation approval.
+Then remove only the two exact hold drop-ins installed above, reload systemd and
+restart the API coherently. Keep confirmation emails disabled in the original
+environment and preserve all deferred timestamps, attempts and suppression states.
+Do not clear the queue or force every next_attempt_at to zero. Only after both
+units no longer reference it may the exact temporary hold environment file be
+removed. Recheck effective policy before enabling the retry timer. Pending rows
+may wait longer than the minimum quiet hour because their own retry timestamps
+remain authoritative.
+
+If the rollout fails, retain/restore the hold and leave automatic deployment and
+retry timers stopped while investigating. Repoint only the public static symlink
+to the saved public release and restore the prior approved API code if needed;
+keep Nginx public-root isolation, the repaired log ownership and all new SQLite/
+JSONL records. Never copy an old database over accepted new records or replay
+historical confirmations. Stop on an unknown release identity or a failed restore
+validation rather than resuming automation. Completion still requires live checks;
+mail activation remains a distinct gate if no delivery test is authorized.

@@ -106,6 +106,29 @@ def test_confirmation_kill_switch_also_blocks_retry_worker(monkeypatch):
     assert stored(main)[0]['status'] == 'suppressed'
 
 
+@pytest.mark.parametrize('route,payload', [
+    ('/api/contact', OWNER), ('/api/newsletter', NEWSLETTER),
+])
+def test_zero_public_budget_saves_forms_without_email_or_attempts(monkeypatch, route, payload):
+    monkeypatch.setattr(main, 'MAX_PUBLIC_EMAILS_PER_HOUR', 0)
+    monkeypatch.setattr(main, 'CONFIRMATION_EMAILS_ENABLED', False)
+    sent = []
+    monkeypatch.setattr(main, 'send_email', lambda *a, **kw: sent.append(a))
+    response = main.app.test_client().post(route, json=payload)
+    assert response.status_code == 200
+    assert response.get_json()['success'] is True
+    main.drain_notifications(limit=10)
+    rows = stored(main)
+    assert len(rows) == 1
+    assert rows[0]['status'] == 'pending'
+    assert rows[0]['attempts'] == 0
+    assert rows[0]['projected'] == 1
+    assert json.loads(rows[0]['payload'])['email'] == payload['email']
+    assert sent == []
+    with sqlite3.connect(main.SUBMISSION_DB) as db:
+        assert db.execute('SELECT COUNT(*) FROM notification_attempts').fetchone()[0] == 0
+
+
 def test_disabled_confirmations_do_not_block_other_forms_at_queue_capacity(monkeypatch):
     import submission_store
     monkeypatch.setattr(submission_store, 'MAX_PENDING_SUBMISSIONS', 2)
