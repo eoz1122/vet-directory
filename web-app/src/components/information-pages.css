@@ -1,3 +1,4 @@
+.info-page .directory-mast[data-sticky-site-header] { position: sticky; top: 0; z-index: 30; }
 .info-page {
     --info-rule: #cbd6c9;
     --info-muted: var(--color-readable-muted);
@@ -15,7 +16,7 @@
 .info-frame :is(a,button,summary,select,input,textarea):focus-visible, .info-admin :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .info-grid { display: grid; align-items: start; gap: 2rem; margin-top: 1.5rem; }
 .info-body { min-width: 0; max-width: 70ch; }
-.info-section { padding-block: 1.5rem; border-bottom: 1px solid var(--info-rule); scroll-margin-top: 1rem; }
+.info-section { padding-block: 1.5rem; border-bottom: 1px solid var(--info-rule); scroll-margin-top: var(--site-anchor-offset); }
 .info-section:first-child { padding-top: 0; }
 .info-section h2, .info-rail h2, .info-body .related-guides h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.24; margin-bottom: .75rem; }
 .info-section :is(p,ul,ol), .info-rail p { color: var(--info-muted); font-size: 1rem; line-height: 1.65; }

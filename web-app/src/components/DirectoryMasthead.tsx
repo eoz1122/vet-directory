@@ -1,9 +1,10 @@
+import type { Ref } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 import './directory-design.css';
 
-export function DirectoryMasthead({ guideArticle = false, directoryArea = false }: { guideArticle?: boolean; directoryArea?: boolean }) {
-    return <header className="directory-mast">
+export function DirectoryMasthead({ guideArticle = false, directoryArea = false, stickyRef }: { stickyRef?: Ref<HTMLElement>; guideArticle?: boolean; directoryArea?: boolean }) {
+    return <header className="directory-mast" ref={stickyRef} data-sticky-site-header={stickyRef ? true : undefined}>
         <div className="directory-frame">
             <Link to="/" className="directory-brand" aria-label="EnglishSpeakingVets home">
                 <BrandLogo alt="" priority className="size-10" />
