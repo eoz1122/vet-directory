@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import InformationPage from '../components/InformationPage';
 import { sendGAEvent } from '../utils/analytics';
 import { normalizeContactFormTopic } from '../utils/analyticsDimensions';
 import { resolveReportIssue } from '../utils/reportIssue';
@@ -171,7 +170,7 @@ export default function Contact() {
     ) : null;
 
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <>
             <Helmet>
                 <title>Contact Us | The Pack</title>
                 <meta name="description" content="Get in touch with The Pack. Submit a vet recommendation, report an issue, or ask a question." />
@@ -196,21 +195,12 @@ export default function Contact() {
                 <meta property="og:url" content="https://englishspeakinggermany.online/contact" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
             </Helmet>
-            {/* Header / Nav */}
-            <Header />
-
-            <main className="max-w-2xl mx-auto p-6 md:p-12 space-y-8">
-
-                <section className="text-center space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
-                        Get in Touch
-                    </h1>
-                    <p className="text-lg text-primary/70 font-serif italic">
-                        "Whether you have a correction, a new vet to suggest, or just want to say hello."
-                    </p>
-                </section>
-
-                <div className="bg-white p-8 rounded-2xl shadow-sm border border-primary/5">
+            <InformationPage title="Get in Touch" lead="Send a correction, suggest a practice or ask a question about the directory." aside={<>
+                <h2>Directory information</h2>
+                <Link to="/quality-promise">How we check listings</Link>
+                <Link to="/impressum">Operator and contact details</Link>
+            </>}>
+                <div className="info-form">
                     {report.notice && <div role="status" className="mb-6 rounded-xl border border-primary/15 bg-secondary/60 p-4 text-sm text-primary">
                         <p>{report.notice}</p>
                         {report.status === 'invalid' && <Link to="/" className="mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Find the practice in the directory</Link>}
@@ -234,8 +224,8 @@ export default function Contact() {
                             tabIndex={-1}
                             className="text-center py-12 space-y-4"
                         >
-                            <span className="text-6xl">💌</span>
-                            <h3 className="text-2xl font-bold text-primary">Message Sent!</h3>
+
+                            <h2>Message Sent!</h2>
                             <p className="text-primary/70">
                                 Thank you for reaching out. We'll get back to you as soon as possible.
                             </p>
@@ -308,10 +298,10 @@ export default function Contact() {
 
                             {/* Dynamic Fields for Vet Submission or Practice Confirmation */}
                             {(formData.topic === 'submit_vet' || formData.topic === 'vet_owner') && (
-                                <div className="p-6 bg-primary/5 rounded-xl space-y-4 border border-primary/5 animate-fade-in">
-                                    <h4 className="font-bold text-accent text-sm uppercase tracking-wider mb-2">
+                                <div className="info-form-fields space-y-4">
+                                    <h2>
                                         {formData.topic === 'vet_owner' ? 'Practice confirmation' : 'Practice details'}
-                                    </h4>
+                                    </h2>
                                     {formData.topic === 'vet_owner' && (
                                         <p className="text-sm leading-relaxed text-primary/70">
                                             Practice representatives can confirm English support directly. Please use an official practice email or include a link to the relevant practice page. We review this evidence before changing the public label.
@@ -460,10 +450,7 @@ export default function Contact() {
                         </form>
                     )}
                 </div>
-
-            </main>
-
-            <Footer />
-        </div>
+            </InformationPage>
+        </>
     );
 }

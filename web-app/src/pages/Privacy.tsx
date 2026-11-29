@@ -1,10 +1,9 @@
 import { Helmet } from 'react-helmet-async';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import InformationPage, { InformationSection } from '../components/InformationPage';
 
 export default function Privacy() {
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <>
             <Helmet>
                 <title>Privacy Policy (Datenschutz) | EnglishSpeakingVets</title>
                 <meta name="description" content="Privacy policy and Datenschutzerklaerung for EnglishSpeakingVets: what data we process, why, and your rights under the GDPR." />
@@ -14,28 +13,16 @@ export default function Privacy() {
                 <meta property="og:url" content="https://englishspeakinggermany.online/privacy" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
             </Helmet>
-            {/* Header */}
-            {/* Header */}
-            <Header />
-
-            <main className="max-w-3xl mx-auto break-words p-6 md:p-12">
-                <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-8 leading-tight">
-                    <span lang="de">Datenschutzerklärung</span> / Privacy Policy
-                </h1>
-
-                <div className="prose prose-stone max-w-none text-primary/90 space-y-8">
-
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">1. Datenschutz auf einen Blick</h2>
+            <InformationPage title={<><span lang="de">Datenschutzerklärung</span> / Privacy Policy</>} bodyLanguage="de">
+                    <InformationSection id="overview" title={'1. Datenschutz auf einen Blick'}>
                         <h3 className="text-lg font-bold mb-2">Allgemeine Hinweise</h3>
                         <p className="text-sm">
                             Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert,
                             wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.
                         </p>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">2. Datenerfassung auf dieser Website</h2>
+                    <InformationSection id="data-collection" title={'2. Datenerfassung auf dieser Website'} shortTitle="Datenerfassung">
 
                         <h3 className="text-lg font-bold mb-2">Wer ist verantwortlich für die Datenerfassung auf dieser Website?</h3>
                         <p className="text-sm mb-4">
@@ -66,10 +53,9 @@ export default function Privacy() {
                             Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen.
                             Wenn Sie eine Einwilligung zur Datenverarbeitung erteilt haben, können Sie diese Einwilligung jederzeit für die Zukunft widerrufen.
                         </p>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">3. Hosting</h2>
+                    <InformationSection id="hosting" title={'3. Hosting'}>
                         <p className="text-sm">
                             Wir hosten die Inhalte unserer Website bei folgendem Anbieter:
                         </p>
@@ -90,10 +76,9 @@ export default function Privacy() {
                                 https://www.hostinger.com/privacy-policy
                             </a>
                         </p>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">4. Allgemeine Hinweise und Pflichtinformationen</h2>
+                    <InformationSection id="rights-and-notices" title={'4. Allgemeine Hinweise und Pflichtinformationen'} shortTitle="Allgemeine Hinweise">
 
                         <h3 className="text-lg font-bold mb-2">Datenschutz</h3>
                         <p className="text-sm mb-4">
@@ -119,10 +104,9 @@ export default function Privacy() {
                             Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel
                             der Verarbeitung von personenbezogenen Daten (z.B. Namen, E-Mail-Adressen o. Ä.) entscheidet.
                         </p>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">5. Datenerfassung auf dieser Website</h2>
+                    <InformationSection id="site-data" title={'5. Datenerfassung auf dieser Website'} shortTitle="Log-Dateien und Kontaktformular">
 
                         <h3 className="text-lg font-bold mb-2">Server-Log-Dateien</h3>
                         <p className="text-sm mb-4">
@@ -152,10 +136,9 @@ export default function Privacy() {
                             oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse
                             an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO).
                         </p>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">6. Ihre Rechte</h2>
+                    <InformationSection id="your-rights" title={'6. Ihre Rechte'} shortTitle="Ihre Rechte">
                         <p className="text-sm mb-4">Sie haben folgende Rechte:</p>
                         <ul className="list-disc pl-5 text-sm space-y-2">
                             <li><strong>Auskunftsrecht:</strong> Sie können Auskunft über Ihre von uns verarbeiteten personenbezogenen Daten verlangen.</li>
@@ -166,10 +149,9 @@ export default function Privacy() {
                             <li><strong>Widerspruchsrecht:</strong> Sie können der Verarbeitung Ihrer personenbezogenen Daten jederzeit widersprechen.</li>
                             <li><strong>Beschwerderecht:</strong> Sie haben das Recht, sich bei einer Aufsichtsbehörde zu beschweren.</li>
                         </ul>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">7. Google Analytics</h2>
+                    <InformationSection id="analytics" title={'7. Google Analytics'} shortTitle="Google Analytics">
                         <p className="text-sm mb-4">
                             Diese Website nutzt Funktionen des Webanalysedienstes Google Analytics. Anbieter ist die Google Ireland Limited („Google"), Gordon House, Barrow Street, Dublin 4, Irland.
                         </p>
@@ -188,10 +170,9 @@ export default function Privacy() {
                                 https://support.google.com/analytics/answer/6004245
                             </a>
                         </p>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">8. Google Maps</h2>
+                    <InformationSection id="maps" title={'8. Google Maps'} shortTitle="Google Maps">
                         <p className="text-sm mb-4">
                             Diese Seite nutzt den Kartendienst Google Maps. Anbieter ist die Google Ireland Limited („Google"), Gordon House, Barrow Street, Dublin 4, Irland.
                         </p>
@@ -209,10 +190,9 @@ export default function Privacy() {
                                 https://policies.google.com/privacy
                             </a>
                         </p>
-                    </section>
+                    </InformationSection>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-primary mb-4">9. Affiliate-Programme (Awin)</h2>
+                    <InformationSection id="affiliates" title={'9. Affiliate-Programme (Awin)'} shortTitle="Affiliate-Programme">
                         <p className="text-sm mb-4">
                             Diese Website nimmt am Affiliate-Netzwerk der AWIN AG teil. Einzelne externe Links sind als Werbung
                             oder Affiliate-Link gekennzeichnet. Wenn Sie einen solchen Link anklicken und beim verlinkten Anbieter
@@ -250,12 +230,8 @@ export default function Privacy() {
                                 Awin Tracking-Opt-out
                             </a>.
                         </p>
-                    </section>
-
-                </div>
-            </main>
-
-            <Footer />
-        </div>
+                    </InformationSection>
+            </InformationPage>
+        </>
     );
 }

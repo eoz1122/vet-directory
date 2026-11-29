@@ -1,0 +1,70 @@
+.info-page {
+    --info-rule: #cbd6c9;
+    --info-muted: var(--color-readable-muted);
+    min-height: 100dvh; display: flex; flex-direction: column; background: white; color: var(--color-primary);
+}
+.info-frame { flex: 1; width: min(72rem, calc(100% - 2rem)); margin-inline: auto; padding-block: clamp(2rem, 4vw, 3.6rem) clamp(3rem, 6vw, 6rem); overflow-wrap: anywhere; }
+.info-heading { border-bottom: 2px solid var(--color-primary); padding-bottom: clamp(1.25rem, 2.5vw, 2.1rem); }
+.info-heading h1, .info-admin h1 { max-width: 25ch; font-size: clamp(2rem, 4vw, 3.35rem); font-weight: 670; line-height: 1.08; letter-spacing: -.045em; }
+.info-heading p { max-width: 60ch; margin-top: .8rem; font-size: clamp(1.03rem, 1.45vw, 1.2rem); line-height: 1.55; color: var(--info-muted); }
+.info-heading-media { display: grid; align-items: center; gap: 1.3rem; }
+.info-heading-media img { width: 100%; height: auto; aspect-ratio: 1.9; object-fit: cover; object-position: center bottom; }
+.info-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; margin-top: 1.15rem; }
+.info-frame a { color: var(--color-primary); text-decoration: underline; text-underline-offset: .2em; }
+.info-frame .info-primary, .info-form button[type=submit], .info-admin button[type=submit] { display: inline-flex; min-height: 44px; justify-content: center; align-items: center; border-radius: .25rem; background: var(--color-primary); color: white; padding: .55rem 1.15rem; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.info-frame :is(a,button,summary,select,input,textarea):focus-visible, .info-admin :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.info-grid { display: grid; align-items: start; gap: 2rem; margin-top: 1.5rem; }
+.info-body { min-width: 0; max-width: 70ch; }
+.info-section { padding-block: 1.5rem; border-bottom: 1px solid var(--info-rule); scroll-margin-top: 1rem; }
+.info-section:first-child { padding-top: 0; }
+.info-section h2, .info-rail h2, .info-body .related-guides h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.24; margin-bottom: .75rem; }
+.info-section :is(p,ul,ol), .info-rail p { color: var(--info-muted); font-size: 1rem; line-height: 1.65; }
+.info-section :is(p,ul,ol) + :is(p,ul,ol), .info-section > a { margin-top: .8rem; }
+.info-section strong { color: var(--color-primary); }
+.info-section h3, .info-form h2 { margin-block: 1.2rem .35rem; color: var(--color-primary); font-size: 1.08rem; line-height: 1.35; font-weight: 650; }
+.info-section p, .info-section ul { margin-bottom: 0; }
+.info-section > a, .info-actions a, .info-rail a { display: inline-flex; align-items: center; min-height: 44px; }
+.info-mobile-contents { border-bottom: 1px solid var(--info-rule); }
+.info-mobile-contents summary { width: fit-content; min-height: 44px; align-content: center; font-weight: 600; cursor: pointer; }
+.info-contents { display: grid; }
+.info-contents a, .info-rail > a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--info-rule); padding-block: .4rem; font-weight: 550; line-height: 1.4; }
+.info-rail { min-width: 0; border-top: 2px solid var(--color-primary); padding-top: .8rem; }
+.info-desktop-contents { display: none; }
+.info-rail h2 { font-size: 1.15rem; }
+.info-method-steps { display: grid; gap: .9rem 1.6rem; margin-top: 1.4rem; }
+.info-method-steps > div { border-top: 1px solid var(--info-rule); padding-top: .7rem; }
+.info-method-steps h3 { margin-top: 0; }
+.info-body .related-guides { margin-top: 2rem; }
+.info-form :is(input:not([type=checkbox]),select,textarea), .info-admin :is(input:not([type=checkbox]),select,textarea) {
+    min-width: 0; width: 100%; min-height: 44px; border: 1px solid #879c8b; border-radius: .25rem; background: white; padding: .6rem .75rem; color: var(--color-primary); font-size: 1rem;
+}
+.info-form :is(input,textarea)::placeholder { color: var(--info-muted); }
+.info-form :is(input,textarea,select)[aria-invalid=true] { border-color: #983c32; }
+.info-form [role=alert] { border-radius: .25rem; }
+.info-form button[type=submit] { width: fit-content; transform: none; box-shadow: none; }
+.info-form button[aria-disabled=true] { opacity: .7; }
+.info-form .info-form-fields { padding: 1.25rem 0; border-block: 1px solid var(--info-rule); }
+.info-form-fields h2 { margin-top: 0; }
+.info-admin-form { max-width: 28rem; }
+.info-admin-form label { display: grid; gap: .4rem; font-weight: 600; }
+@media (min-width: 800px) {
+    .info-frame .info-heading-media { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+    .info-heading-media img { max-width: 28rem; justify-self: end; }
+    .info-grid { grid-template-columns: minmax(0, 70ch) minmax(12rem, 1fr); gap: clamp(2rem, 6vw, 6rem); margin-top: 2.25rem; }
+    .info-desktop-contents { display: block; }
+    .info-mobile-contents { display: none; }
+    .info-method-steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+.info-admin-toolbar { padding-bottom: 1.2rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--color-primary); }
+.info-admin button { min-height: 44px; border-radius: .25rem; }
+.info-admin-toolbar button { padding-inline: .85rem; color: var(--color-primary); background: white; border: 1px solid #879c8b; }
+.info-admin-stats > div { padding: .7rem 0; border: 0; border-bottom: 1px solid var(--info-rule); border-radius: 0; box-shadow: none; }
+.info-admin-stats > div > span { font-size: .875rem; letter-spacing: 0; text-transform: none; color: var(--info-muted); }
+.info-admin-stats p { color: var(--color-primary); }
+.info-admin-filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
+.info-admin .info-frame > div:has(table) { border: 0; border-top: 2px solid var(--color-primary); border-radius: 0; box-shadow: none; }
+.info-admin td button { padding-inline: .75rem; }
+@media (max-width: 650px) {
+    .info-admin-filters { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .info-admin-filters > div { width: 100%; min-width: 0; }
+}

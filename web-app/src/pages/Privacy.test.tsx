@@ -38,16 +38,15 @@ describe('Privacy affiliate disclosure', () => {
         expect(policyText).not.toMatch(/Admitad/i);
     });
 
-    it('allows long legal terms and policy URLs to wrap on mobile', () => {
+    it('uses the shared reading layout and identifies the German title', () => {
         renderPrivacy();
 
-        expect(screen.getByRole('main').classList.contains('break-words')).toBe(true);
+        expect(screen.getByRole('main').classList.contains('info-frame')).toBe(true);
         const heading = screen.getByRole('heading', {
             level: 1,
             name: 'Datenschutzerklärung / Privacy Policy',
         });
-        expect(heading.className).toContain('text-3xl');
-        expect(heading.className).toContain('sm:text-4xl');
+        expect(heading.closest('.info-heading')).toBeTruthy();
         expect(screen.getByText('Datenschutzerklärung').getAttribute('lang')).toBe('de');
     });
 

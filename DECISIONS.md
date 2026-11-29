@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-29T23:42:21+01:00 - Shared layout for information and service pages
+
+The remaining local pages use the approved directory masthead and shared heading, reading width, spacing and form controls. Long pages build their section navigation from the headings rendered on the page. The archived comparison uses real browser captures at 390 and 1440 px.
+
 ## 2026-11-29T23:20:48+01:00 - Shared city and district directory layouts
 
 City and district routes use the approved Berlin and Mitte layouts in the local preview. The templates populate names, practice counts, evidence and contact details per location. District navigation follows the existing index policy. Cities without a district rail show nearby directories where available. Emergency links use published guides, with the Germany guide as the fallback. The native district picker supports wrapped names.

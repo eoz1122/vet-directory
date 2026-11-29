@@ -1,3 +1,5 @@
+import InformationPage from '../components/InformationPage';
+import { DirectoryMasthead } from '../components/DirectoryMasthead';
 import React, { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import type { Vet } from '../types/vet';
@@ -85,42 +87,45 @@ const Admin: React.FC = () => {
 
     if (!isAuthenticated) {
         return (
-            <div className="min-h-screen bg-secondary flex items-center justify-center p-4">
+            <>
                 <Helmet>
                     <title>Admin Login | The Pack</title>
                     <meta name="robots" content="noindex, nofollow" />
                 </Helmet>
-                <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-primary/5">
-                    <h1 className="text-2xl font-black text-primary mb-6 text-center">Admin Access</h1>
-                    <form onSubmit={handleLogin} className="space-y-4">
+                <InformationPage title="Admin Access" footer={false}>
+                    <form onSubmit={handleLogin} className="info-form info-admin-form space-y-4">
+                        <label>Access Code
                         <input
                             type="password"
                             value={password}
                             onChange={e => setPassword(e.target.value)}
-                            placeholder="Access Code"
+                            autoComplete="current-password"
                             aria-label="Access Code"
                             className="w-full px-4 py-3 rounded-xl border border-primary/10 focus:ring-2 focus:ring-accent/20 focus:outline-none"
                         />
+                        </label>
                         <button type="submit" className="w-full py-3 bg-primary text-secondary font-bold rounded-xl hover:bg-primary/90 transition-colors">
                             Enter Dashboard
                         </button>
                     </form>
-                </div>
-            </div>
+                </InformationPage>
+            </>
         );
     }
 
     return (
-        <div className="min-h-screen bg-secondary/30 pb-20">
+        <div className="info-page info-admin">
             <Helmet>
                 <title>Admin Dashboard | The Pack</title>
                 <meta name="robots" content="noindex, nofollow" />
             </Helmet>
 
             {/* Header */}
-            <header className="bg-white border-b border-primary/5 sticky top-0 z-30">
-                <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                    <h1 className="text-xl font-black text-primary">The Pack <span className="text-accent">Admin</span></h1>
+            <DirectoryMasthead />
+            <main className="info-frame">
+            <header className="info-admin-toolbar">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <h1>Directory admin</h1>
                     <div className="flex items-center gap-4">
                         {showUnsavedChanges && (
                             <span className="text-xs font-bold text-amber-500 animate-pulse">● Unsaved Changes</span>
@@ -129,7 +134,7 @@ const Admin: React.FC = () => {
                             onClick={handleExport}
                             className="px-4 py-2 bg-accent text-white text-xs font-bold rounded-lg hover:bg-accent/90 transition-colors flex items-center gap-2"
                         >
-                            <span>💾</span> Export JSON
+                            Export JSON
                         </button>
                         <button
                             onClick={handleLogout}
@@ -141,9 +146,9 @@ const Admin: React.FC = () => {
                 </div>
             </header>
 
-            <main className="max-w-7xl mx-auto px-6 py-8">
+
                 {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div className="info-admin-stats grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                     <div className="bg-white p-4 rounded-xl border border-primary/5 shadow-sm">
                         <span className="text-[10px] uppercase tracking-widest text-primary/40 font-bold">Total Vets</span>
                         <p className="text-2xl font-black text-primary">{vets.length}</p>
@@ -169,7 +174,7 @@ const Admin: React.FC = () => {
                 </div>
 
                 {/* Toolbar */}
-                <div className="mb-6 flex gap-4">
+                <div className="info-admin-filters">
                     <div className="flex-1 relative">
                         <input
                             type="text"
@@ -179,9 +184,9 @@ const Admin: React.FC = () => {
                             aria-label="Search vets"
                             className="w-full pl-10 pr-4 py-3 bg-white border border-primary/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/20"
                         />
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+                        <span aria-hidden="true" className="hidden">🔍</span>
                     </div>
-                    <div className="w-1/3 min-w-[200px]">
+                    <div className="min-w-0 md:w-1/3">
                         <select
                             value={filterType}
                             onChange={(e) => setFilterType(e.target.value as FilterType)}

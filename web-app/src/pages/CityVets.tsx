@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { hasEmergencyCare } from '../utils/emergency';
 
 import { DirectoryMasthead } from '../components/DirectoryMasthead';
+import InformationPage from '../components/InformationPage';
 import { LocalDirectoryHeading } from '../components/vet/LocalDirectoryHeading';
 import { directoryEmergencyGuide } from '../content/directoryEmergencyGuide';
 import Footer from '../components/Footer';
@@ -165,17 +166,14 @@ export default function CityVets() {
 
     if (!summary) {
         return (
-            <div className="min-h-screen bg-secondary flex items-center justify-center">
+            <>
                 <Helmet>
                     <title>City Not Found | The Pack</title>
                     <meta name="robots" content="noindex" />
                 </Helmet>
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold text-primary mb-4">City Not Found</h1>
-                    <p className="text-primary/60 mb-6">We currently don't have any verified vets listed for {capitalizedCity}.</p>
-                    <Link to="/" className="text-accent hover:underline">← Back to Directory</Link>
-                </div>
-            </div>
+                <InformationPage title="City Not Found" lead={`We currently don't have any verified vets listed for ${capitalizedCity}.`}
+                    actions={<Link className="info-primary" to="/">Back to Directory</Link>} />
+            </>
         );
     }
 
