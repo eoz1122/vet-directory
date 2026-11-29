@@ -1,9 +1,42 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-29T17:00:01+01:00.
+Last status update: 2026-11-29T17:19:59+01:00.
 
-## Current live release - 2026-11-29T16:39:09+01:00
+## Current live release - 2026-11-29T17:19:59+01:00
+
+Ali approved the local A1/A2 preview and authorized deployment while keeping
+public notification emails held, confirmation emails disabled and IndexNow off.
+Exact `9461ffdd295113f5ae913484a31b7ca502a4174f` is now VPS source, origin/main and
+successful deployment marker. Public release `release-7cb2ap4a` has UUID
+`b49a12afc6bc4a2bb08634a71bbaf7da`. Immediate rollback is source `fcff71f` and
+`release-67bvnws_`, UUID `1e64504eefda4907a1586d8fa5a9da2d`. Preserve private data
+and all notification policies on rollback; do not restore old submissions over
+new ones. The canonical SQLite online backup and private rollout receipts are
+root-only under `/var/backups/esv/a1-a2-release-9461ffd-20261129` on the VPS.
+
+The VPS pipeline passed887 frontend tests/133 files, lint, TypeScript/Vite,
+316 prerenders,153 sitemap URLs,176 API tests and81 deployment/maintenance tests.
+Previously CLEAN A1/A2 runtime bytes are unchanged by the documentation-only
+release head; no duplicate review was run. Live verification confirmed source/
+marker/public identity, homepage/API200, private/source/log/SQLite paths404,
+native Nginx syntax, private0600 storage and mandatory policy order after restart.
+Browser verification at1460px and390px confirms Last checked:2026 on all displayed
+confirmed cards, healthy Maps, no horizontal overflow,65 active city options plus
+Other, direct Leipzig selection and conditional Other input. No real form,
+confirmation, affiliate link or email was submitted during live verification.
+
+Public mail budget0 and confirmationfalse remain effective in the restarted API;
+the retry timer stays disabled/inactive. The notification store remains empty
+with zero email attempts. These holds concern site-generated administrator alerts
+from contact/recommendation/correction/newsletter submissions and English-support
+confirmation buttons, not Ali's personal inbox or Awin mail. The normal deployment
+watcher was restored after final identity checks. IndexNow was explicitly0 and
+skipped. Real-email delivery/activation remains a separately authorized open gate,
+even though the earlier one-hour minimum has elapsed. This release supersedes
+the older local-only A1/A2 deployment statuses below. A3 and L1-L4 remain as tracked.
+
+## Earlier live releases - 2026-11-29T16:39:09+01:00
 
 Ali authorized and completed two sequential releases: reviewed audit candidate
 `4665fd3532b6d1f6c85e04e029c02ac00e884e9d`, then the other chat's approved
@@ -422,8 +455,8 @@ These were present in the detailed source audits. A IDs are assigned here for tr
 
 | ID | Finding | Original severity | Status | Deployed |
 |---|---|---|---|---|
-| A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Fixed/tested/reviewed/previewed locally; all confirmed cards last checked2026 | No |
-| A2 | Recommendation form offers only four named cities | Medium / P2 | Fixed/tested/reviewed/previewed locally | No |
+| A1 | Unknown or invalid evidence dates display an invented 2025 | Medium / P2 | Deployed and live-verified; all confirmed cards last checked2026 | Yes |
+| A2 | Recommendation form offers only four named cities | Medium / P2 | Deployed and live-verified | Yes |
 | A3 | Card decision signals compete with contribution metadata | Medium / P2 | Open; preserve approved density | No |
 
 ### A1: Unknown or invalid evidence dates display an invented 2025
