@@ -1,7 +1,7 @@
 # Audit remediation backlog
 
 Created and reconciled: 2026-11-23T01:41:00+01:00.
-Last status update: 2026-11-28T19:46:27+01:00.
+Last status update: 2026-11-29T15:27:00+01:00.
 
 This is the single working backlog for the four recent frontend performance, local-discovery/maps, forms/reliability, and accessibility/design-system audits. It preserves the original **H1-H9, M1-M15 and L1-L4** IDs recovered from the original consolidated chat response. There are no original H10-H12 items.
 
@@ -547,18 +547,60 @@ These R labels track release work only; they do not renumber the original audit:
 |---|---|---|
 | R1 Catalog inclusion | Approved, reviewed and included in final 8f477d7 build; exact blob retained | Complete locally; no trust promotion |
 | R2 Blank scroll and compact map access | Final 863-test build and browser/keyboard/geometry checks pass; review P2 corrected and self-verified | Ali's preview approval; live defect remains until authorized rollout |
-| R3 Healthy Maps/Places integration | Normal-config 127.0.0.1 and localhost both report RefererNotAllowedMapError; readable fallback verified | Authorize a narrowly scoped test origin or approved staging origin, then test healthy Maps/Places/clusters; do not weaken keys or CSP |
+| R3 Healthy Maps/Places integration | Exact 127.0.0.1:4173 origin authorized on 29 November; real tiles, Places neighborhood selection, cluster picker, info windows and List/Map state retention verified | Scoped local integration gate passed; no GPS/physical-device or production rollout claim; localhost remains unauthorized |
 | R4 Installed edge configuration | Native isolated snippet syntax/error behavior now passes | Operator validates actual root-owned VPS TLS/site/snippet using nginx -t before any reload |
 | R5 Storage and notification operations | 214 local tests; private-index/outbox controls reviewed | Approved backup/restore, budget cutover, permissions, timer/dry-run and designated synthetic delivery check; no historical replay |
 | R6 Live release and rollback attribution | Public UUID, remote SHA and health observed | Confirm actual VPS commit/release/rollback and current timer/kill-switch state through authorized access |
 | R7 Indexing side effects | deploy.sh still unconditionally runs indexnow-submit.js | Explicitly skip that step in the approved rollout or obtain separate indexing approval; do not run deploy.sh unchanged under a no-indexing plan |
 | R8 Deployment authority | Preparation only | Local preview approval and explicit push/deployment approval remain required |
 
-No root-owned configuration, DNS, key restriction, billing, consent policy,
+During the 28 November preparation, no root-owned configuration, DNS, key restriction, billing, consent policy,
 live service, submission, notification or indexing state was changed. The local
 preview is read-only and deliberately rejects API writes rather than forwarding
 them to the unrelated macOS process on port 5000. No claim that local source
 changes have fixed the current production layout until rollout is verified.
+
+### 2026-11-29T15:27:00+01:00 - Authorized local Maps integration
+
+Ali explicitly approved adding only the exact preview origin and testing without
+deployment. Added `http://127.0.0.1:4173` to the existing browser referrer allowlist.
+The original `englishspeakinggermany.online` entry and all ten API targets remain
+byte-for-byte unchanged in the restrictions metadata comparison. No key value was
+revealed, rotated or copied; no billing, CSP or API-enablement changes were made.
+
+The Cloud Console save dialog warned about active Geocoding API usage. That save
+was cancelled and a reload confirmed the original allowlist was still saved.
+The authenticated CLI's `--allowed-referrers` operation uses only the
+`restrictions.browser_key_restrictions` field mask; it avoided resubmitting API
+targets. Before/after metadata comparison confirmed exactly one added referrer
+and no other restriction delta. Rollback is to remove only the new loopback
+origin, retaining the original production referrer and API targets.
+
+Using the unchanged final runtime `8f477d7` and existing production-style build:
+
+- Real Google map tiles and clustered practices render on the authorized origin.
+- At 973px, keyboard List/Map switching retains the Berlin URL filter and an
+  unapplied Charlottenburg draft, with focus returning to the chosen switch.
+- At 1100px, card selection opens the matching practice info window on Map.
+- Real Places suggestions for Berlin Charlottenburg can be chosen with keyboard;
+  the resulting label, coordinates and 25km radius appear in the URL and map.
+- A 22-practice cluster opens its chooser. Selecting Tierarztpraxis Anne Gamalski
+  opens its actual info window; List then marks the same practice selected.
+- Declining analytics, reloading at 390px, and opening Map still works. No Maps
+  script is loaded on that compact cold List view before Map is chosen.
+- 360/390/768/973/1100/1460px checks show no horizontal overflow in the exercised
+  states. Compact switch buttons are 44px high; wide layout hides the switch and
+  retains the side-by-side map. Temporary scoped viewport overrides were cleared.
+- All 863 frontend tests in 132 files passed again on Node 22.23.4 (14.63s).
+  Backend/runtime bytes were unchanged; no new backend run is claimed.
+
+The preview was restarted only after confirming port 4173 was free. It binds to
+127.0.0.1 and rejects API requests, with no proxy to the unrelated port 5000.
+The local preview is left open at its root with no test query or draft. Its
+analytics preference is now declined. No screenshots or fixture data were saved
+in the repository. No GPS permission, real submission/email, affiliate visit,
+indexing, push, deployment or live application change occurred. R4-R8 remain open;
+this is not blanket release approval or cross-browser/device certification.
 
 ### Next milestone: prepare one audit release candidate
 
