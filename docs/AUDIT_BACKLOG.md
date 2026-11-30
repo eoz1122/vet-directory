@@ -1727,3 +1727,37 @@ The 15-page retest had 0/90 individual HTTP/1.1 visits and 0/90 HTTP/2 visits ov
 With network and CPU throttling applied during browser loading, the six baseline route medians ranged from 0.92 to 1.02 seconds. The candidate range was 0.75 to 0.77 seconds. React mounted 0.10 to 0.15 seconds later, measured from the ready page replacing its static snapshot.
 
 The locked build, lint and all 1,089 frontend tests passed. Hint policies changed on exactly six of 317 HTML documents. The static consent marker was present in the 316 application snapshots. Chromium and WebKit compared all 15 routes at 390 and 1440 pixels, including search and filters, first-time consent, both saved choices, blocked storage, unrecognized values and reopened settings. The guide design suite checked the index and all 56 articles at both widths. Read-only review identified a mismatch for unrecognized consent values. The follow-up correction passed a failing-first regression check and a focused review of the change, followed by the full candidate retest. The earlier unattributed release transition remains unverified.
+
+## 2026-12-01T00:36:01+01:00 Production deployment of 5b90f7d and 180 cold mobile visits
+
+Published `5b90f7dd930072a163eb76c98f25652a1e6e320d`. The VPS checkout and success marker matched the approved commit. Public static files and API health reported `fd01c00134ab42b7b322eb051b03ea49`, served from `release-g0jm7x8c`. The retained rollback pair is `4b369f5c6c7aa6eadccd036f3f9ba07008ca220d` in `release-we0ko32h`, ID `e322b0d23227435f954717d64078f6cf`. Use the paired recovery procedure and preserve newer submissions. Before publication the private archive and separate privacy decisions backup matched the live records and passed integrity checks. The deployment watcher resumed with the mail holds intact and IndexNow skipped.
+
+Each cell is the median largest contentful paint in seconds for six cold visits to the public URL on the given protocol. The 180 runs used Lighthouse 13.4.0 with Chromium 152 at 390 by 844 pixels, 2x density, 150 ms simulated RTT, 1,638.4 Kbps and 4x CPU slowdown. Each document returned 200 and negotiated the requested protocol. Optional external providers were blocked and analytics consent was declined. The target uses unrounded medians of at most 2.50 seconds.
+
+| Public route | HTTP/1.1 median, s | HTTP/2 median, s |
+| --- | ---: | ---: |
+| `/` | 1.68 | 1.69 |
+| `/vets/stuttgart` | 1.70 | 1.69 |
+| `/vets/leipzig` | 1.55 | 1.54 |
+| `/vets/cologne` | 1.68 | 1.55 |
+| `/vets/stuttgart/stuttgart-west` | 1.96 | 1.68 |
+| `/blog/vet-costs-germany` | 1.56 | 1.54 |
+| `/blog/moving-to-germany-with-pet` | 1.81 | 1.68 |
+| `/blog/best-dog-food-germany` | 1.81 | 2.20 |
+| `/blog/best-cat-food-germany` | 1.70 | 1.55 |
+| `/blog/pet-medication-germany-guide` | 1.81 | 1.68 |
+| `/blog/pet-insurance-germany` | 1.56 | 1.56 |
+| `/guides/pet-emergency-germany` | 1.55 | 1.54 |
+| `/about` | 1.81 | 1.57 |
+| `/quality-promise` | 1.81 | 1.56 |
+| `/contact` | 1.83 | 1.62 |
+
+HTTP/1.1 passed on 15/15 route medians with 1/90 individual visits over target. HTTP/2 passed on 15/15 route medians with 0/90 individual visits over target. The slowest single load was 2.782 seconds on HTTP/1.1 and 2.280 on HTTP/2.
+
+| Individual over-target visit | Protocol | Visit | LCP, s | Observed LCP before simulation, ms | React bundle finished, ms from navigation |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `/quality-promise` | HTTP/1.1 | 5 | 2.782 | 241 | 205 |
+
+The public HTML check verified the expected font and stylesheet order on the six changed routes and the application markup on all 15. These are controlled mobile lab measurements of the public site. Real-visitor performance remains unmeasured. The historical unattributed release transition remains unverified.
+
+All 72 visits to the six changed routes met the target. The VPS passed 1,089 frontend tests, 215 API tests and 138 deployment and maintenance tests. At 390 px in WebKit and 1440 px in Chromium, the five consent states, reopening settings and Leipzig filtering passed. The deployment watcher reported `Up to date (5b90f7d)`. GitHub quality and security checks passed. [GitHub run](https://github.com/eoz1122/vet-directory/actions/runs/46536195908)
