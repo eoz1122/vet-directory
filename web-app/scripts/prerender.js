@@ -26,6 +26,7 @@ import {
     resolvePrerenderDistDir,
     resolveStaticRequestPath,
     shouldKeepModulePreload,
+    prioritizeSnapshotAssets,
 } from './prerender-readiness.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -257,6 +258,7 @@ async function prerender() {
             // React 19 hoists live metadata into <head>. Mark the static route
             // copies so the client bootstrap can release them before mounting.
             await page.evaluate(markPrerenderRouteMetadata);
+            await page.evaluate(prioritizeSnapshotAssets);
 
             const html = await page.content();
 

@@ -152,6 +152,13 @@ export function assertPrerenderComplete({ rendered, failed, total }) {
     }
 }
 
+// A saved HTML page can paint and scroll while its interactive modules download.
+export function prioritizeSnapshotAssets(root = document) {
+    for (const element of root.querySelectorAll('script[type="module"][src], link[rel="modulepreload"]')) {
+        element.setAttribute('fetchpriority', 'low');
+    }
+}
+
 export function shouldKeepModulePreload(route, href) {
     if (/\/(Map|maps-vendor|GoogleMapsProvider|PlaceAutocomplete)-/.test(href)) return false;
 

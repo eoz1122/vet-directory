@@ -13,9 +13,16 @@ import {
     resolvePrerenderDistDir,
     resolveStaticRequestPath,
     shouldKeepModulePreload,
+    prioritizeSnapshotAssets,
 } from './prerender-readiness.js';
 
 describe('prerender readiness', () => {
+    it('prioritizes styles and fonts over enhancement modules on a readable snapshot', () => {
+        const doc = new DOMParser().parseFromString('<head><script type="module" src="/assets/main.js"></script><link rel="modulepreload" href="/assets/route.js"><link rel="stylesheet" href="/assets/page.css"><link rel="preload" as="font" href="/fonts/body.woff2"></head>', 'text/html');
+        prioritizeSnapshotAssets(doc);
+        const priorities = Array.from(doc.querySelectorAll('script, link'), el => el.getAttribute('fetchpriority'));
+        expect(priorities).toEqual(['low', 'low', null, null]);
+    });
     it('accepts committed content labelled by its full-width page heading', () => {
         document.body.innerHTML = '<div id="root"><div data-route-ready><header><h1 id="directory-title">Directory</h1></header><main aria-labelledby="directory-title"><article>Practice</article></main></div></div>';
         expect(isRouteContentReady()).toBe(true);

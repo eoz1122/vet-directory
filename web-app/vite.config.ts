@@ -32,10 +32,21 @@ export default defineConfig({
     },
   },
   build: {
+    cssCodeSplit: false,
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
+          'react-vendor': ['react', 'react-dom/client', 'react-router-dom', 'react-helmet-async'],
+          'page-layout': [
+            './src/components/Header.tsx', './src/components/Footer.tsx', './src/utils/schema.ts',
+            './src/components/ArticleLayout.tsx', './src/components/ArticleHeader.tsx',
+            './src/components/RelatedPosts.tsx', './src/components/TableOfContents.tsx',
+            './src/components/InformationPage.tsx',
+          ],
+          'directory-listings': [
+            './src/components/vet/VetCard.tsx', './src/utils/directoryFilters.ts',
+            './src/hooks/useDirectoryScrollRestore.ts', './src/utils/vetDirectoryStats.ts',
+          ],
           'maps-vendor': ['@vis.gl/react-google-maps']
         }
       }

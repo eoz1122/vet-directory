@@ -2932,3 +2932,9 @@ Use the approved design as the integration base for Gunicorn 26.0.0, the restric
 ## 2026-11-30T02:53:55+01:00 Production retention and deployment controls
 
 Use the daily site-specific expiry timer, protected decisions journal, bounded submission backups and paired release recovery for deployed source `319aeda23121dde895c9e5c9fec01463162731a5`. The operator receipt records mailbox routing, host backup cadence, exact serving and rollback identities, test results and the notification holds. [Production audit entry](docs/AUDIT_BACKLOG.md)
+
+## 2026-11-30T03:17:19+01:00 Mobile first paint
+
+Prerendered pages give their styles and fonts network priority over interactive modules. Vite groups shared layout and directory code and emits one stylesheet. Maps and individual guides continue to load on demand. Compact, self-hosted Inter and Work Sans faces cover common text, including German practice names. The original licensed files supply the remaining glyphs. The optional font generator runs offline and the checked-in assets keep the production build independent of Python font tooling.
+
+The rollback baseline is the deployed pair at source `319aeda23121dde895c9e5c9fec01463162731a5`. Revert this mobile change and rebuild, or use the paired release recovery procedure. Preserve current submissions.
