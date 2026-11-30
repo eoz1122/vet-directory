@@ -32,6 +32,15 @@ describe('CookieConsent accessibility', () => {
         expect(screen.getByRole('region').hasAttribute('data-prerender-consent')).toBe(false);
     });
 
+    it('lets a visitor choose when the stored value is unrecognized', () => {
+        localStorage.setItem('cookie-consent', 'unknown');
+        render(<MemoryRouter><CookieConsent /></MemoryRouter>);
+        expect(screen.getByRole('region', { name: 'Cookie Settings' })).toBeTruthy();
+        expect(window.gtag).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole('button', { name: 'Decline analytics' }));
+        expect(localStorage.getItem('cookie-consent')).toBe('declined');
+    });
+
     it('uses a readable foreground and background for the accept action', () => {
         render(
             <MemoryRouter>

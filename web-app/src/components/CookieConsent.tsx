@@ -2,7 +2,10 @@ import { useState, useEffect, useCallback, useId } from 'react';
 import { Link } from 'react-router-dom';
 
 function readConsent() {
-    try { return localStorage.getItem('cookie-consent'); } catch { return null; }
+    try {
+        const choice = localStorage.getItem('cookie-consent');
+        return choice === 'accepted' || choice === 'declined' ? choice : null;
+    } catch { return null; }
 }
 
 function storeConsent(value: string) {
