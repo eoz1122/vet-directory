@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
-import { DIRECTORY_LAST_CHECKED_YEAR, isVetVerified, reviewedCommunityReport } from '../../utils/verifiedLabel';
+import { englishEvidenceFragments, DIRECTORY_LAST_CHECKED_YEAR, isVetVerified, reviewedCommunityReport } from '../../utils/verifiedLabel';
 import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { ConfirmEnglish } from './ConfirmEnglish';
 import { PracticeFocus } from './PracticeFocus';
@@ -36,16 +36,9 @@ function hasMobileAddress(vet: Vet): boolean {
 }
 
 function formatEvidenceSignal(rawSignals: string[]): string | null {
-    const parts = rawSignals
-        .flatMap((rawSignal) => rawSignal.split(';'))
-        .map((part) => part.trim())
-        .filter(part => part && !/^confirmed via google review:/i.test(part));
-    const englishSignals = parts.filter(
-        (part) => /\benglish\b/i.test(part) && !/^verified english support$/i.test(part),
-    );
-    const signal = englishSignals.sort((first, second) => second.length - first.length)[0]
-        ?? parts[0]
-        ?? '';
+    const parts = englishEvidenceFragments(rawSignals);
+    const signal = parts.filter(part => !/^verified english support$/i.test(part))
+        .sort((first, second) => second.length - first.length)[0] ?? parts[0];
 
     if (!signal) return null;
 

@@ -16,7 +16,8 @@ describe('performance assets', () => {
 
         expect(indexCss).not.toContain('fonts.googleapis.com');
         expect(indexHtml).not.toContain('fonts.googleapis.com'); expect(indexHtml).not.toContain('fonts.gstatic.com');
-        expect(indexHtml).toContain('<link rel="stylesheet" href="/fonts/fonts-v1.css" />');
+        expect(indexHtml).not.toContain('<link rel="stylesheet" href="/fonts/fonts-v1.css"');
+        expect(indexCss).toContain('@import "../public/fonts/fonts-v1.css"');
         expect(indexHtml).toContain('href="/fonts/inter-latin-v20.woff2" as="font" type="font/woff2" crossorigin');
         expect(indexHtml).toContain('href="/fonts/work-sans-latin-v24.woff2" as="font" type="font/woff2" crossorigin');
         expect(indexHtml.match(/as="font"/g)).toHaveLength(2);

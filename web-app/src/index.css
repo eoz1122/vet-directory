@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../public/fonts/fonts-v1.css";
 
 :root {
   --site-anchor-offset: calc(var(--site-header-height, 0px) + 1rem);

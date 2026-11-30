@@ -1,6 +1,7 @@
 import type { Vet } from '../types/vet';
 import { hasEmergencyCare } from './emergency';
 import {
+    englishEvidenceFragments,
     isGovernmentSourceConfirmed,
     isOfficialWebsiteConfirmed,
     isPracticeConfirmed,
@@ -60,20 +61,9 @@ export function generateDistrictContent(
         .map(v => v.practice_name)
         .filter(n => !emergencyNames.includes(n));
 
-    // Signals can be combined strings ("Verified English Support; Confirmed via
-    // Google Review: ...") or raw review quotes. Split on ';' and drop any fragment
-    // that references a review so quotes never leak into the prose.
     const rawSignals = vets.filter(v => isVetVerified(v) && v.verification.evidence_type !== 'community')
         .flatMap(v => v.verification.english_signals);
-    const signals = Array.from(
-        new Set(
-            rawSignals
-                .flatMap(s => s.split(';'))
-                .map(s => s.trim())
-                .filter(s => s && !/google review/i.test(s))
-                .map(s => s.toLowerCase()),
-        ),
-    );
+    const signals = [...new Set(englishEvidenceFragments(rawSignals).map(part => part.toLowerCase()))];
 
     const paragraphs: string[] = [];
 
@@ -92,7 +82,7 @@ export function generateDistrictContent(
                     ? `${names[0]} is the community-confirmed veterinary practice we currently list in ${district}, ${city}. ` +
                         `Community members have confirmed English availability, but it is still worth confirming who will be available when you book.`
                     : `${names[0]} is the community-sourced veterinary practice we currently list in ${district}, ${city}. ` +
-                        `Its listing contains an English-language signal, but English availability has not yet been confirmed through our community process. Review the evidence shown and confirm when booking.`,
+                        `English availability has not been confirmed. Ask the practice when booking.`,
         );
     } else {
         const shown = names.slice(0, 4);
@@ -158,7 +148,7 @@ export function generateDistrictContent(
             ? `We do not yet list a confirmed English-speaking vet directly in ${district}. Check nearby districts in ${city} for the closest English-friendly practice.`
             : verifiedNames.length
                 ? `Yes. We list ${count} English-speaking veterinary ${count === 1 ? 'practice' : 'practices'} in ${district}. ${officialNames.length ? `${officialNames.length} ${officialNames.length === 1 ? 'is' : 'are'} confirmed by ${officialNames.length === 1 ? 'its official website' : 'their official websites'}. ` : ''}${governmentNames.length ? `${governmentNames.length} ${governmentNames.length === 1 ? 'is' : 'are'} confirmed by a government veterinary source. ` : ''}${practiceConfirmedNames.length ? `${practiceConfirmedNames.length} ${practiceConfirmedNames.length === 1 ? 'is' : 'are'} confirmed directly by the practice. ` : ''}${communityConfirmedNames.length ? `${communityConfirmedNames.length} ${communityConfirmedNames.length === 1 ? 'is' : 'are'} community-confirmed. ` : ''}The listings include ${prose(names.slice(0, 3))}${count > 3 ? ', among others' : ''}.`
-                : `We list ${count} ${count === 1 ? 'practice' : 'practices'} in ${district} that our community has flagged as English-speaking${count <= 3 ? ` (${prose(names)})` : ''}. These are community-sourced rather than independently Verified, so it is worth confirming when you book.`,
+                : `We list ${count} ${count === 1 ? 'practice' : 'practices'} in ${district}${count <= 3 ? ` (${prose(names)})` : ''}. These are community-sourced rather than independently Verified, so it is worth confirming when you book.`,
     };
 
     const emergencyFaq: DistrictFaq | null = emergencyNames.length

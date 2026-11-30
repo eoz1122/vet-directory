@@ -17,9 +17,7 @@ export function generateVetExampleSchema(vet: Vet) {
             "longitude": vet.coordinates.lng
         },
         "url": vet.contact.website,
-        "telephone": vet.contact.phone,
-        "image": "https://englishspeakinggermany.online/logo.png", // Fallback image
-        "priceRange": "$$"
+        "telephone": vet.contact.phone
     };
 }
 

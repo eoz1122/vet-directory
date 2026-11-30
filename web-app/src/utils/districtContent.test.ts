@@ -176,3 +176,12 @@ describe('generateDistrictContent', () => {
         );
     });
 });
+
+it('only quotes language evidence in district copy', () => {
+    const listing = mk({ verification: { status: 'Verified', last_scanned: '2026-01-01',
+        evidence_type: 'official_website', english_signals: ['Centrally located; Our vets speak English.'] } });
+    expect(generateDistrictContent('West', 'Stuttgart', [listing]).intro).toContain('our vets speak english');
+    expect(generateDistrictContent('West', 'Stuttgart', [listing]).intro).not.toContain('centrally located');
+    listing.verification.english_signals = ['Near the English Garden', 'Located in English Garden district', 'Central location'];
+    expect(generateDistrictContent('West', 'Stuttgart', [listing]).intro).not.toContain('signals such as');
+});

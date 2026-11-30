@@ -323,3 +323,9 @@ describe('VetCard accessibility', () => {
         expect(onReportIssue).toHaveBeenCalledWith(vet, reportButton);
     });
 });
+
+it('omits location-only notes from a practice evidence summary', () => {
+    const listing = { ...vet, verification: { ...vet.verification, english_signals: ['Centrally located'] } };
+    render(<MemoryRouter><VetCard vet={listing} /></MemoryRouter>);
+    expect(screen.queryByText('Centrally located')).toBeNull();
+});

@@ -96,10 +96,22 @@ def serve(path, incoming, outgoing, *, dry_run=False):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in ([], ["--dry-run"]):
+    args = sys.argv[1:]
+    path = LOG
+    if args == ["--ssh"]:
+        operation = os.environ.get("SSH_ORIGINAL_COMMAND")
+        if os.geteuid() == 0 or operation not in ("inspect", "sweep"):
+            sys.exit("The confirmation key requires a non-root account and an inspect or sweep request.")
+        dry_run = operation == "inspect"
+    elif len(args) == 2 and args[0] == "--preview-file":
+        path = Path(args[1])
+        dry_run = True
+    elif args in ([], ["--dry-run"]):
+        dry_run = bool(args)
+    else:
         sys.exit("Unexpected confirmation sweep arguments")
     try:
-        serve(LOG, sys.stdin, sys.stdout, dry_run=bool(sys.argv[1:]))
+        serve(path, sys.stdin, sys.stdout, dry_run=dry_run)
     except BlockingIOError:
         sys.exit("Another confirmation sweep is in progress. Retry later.")
     except FileNotFoundError:

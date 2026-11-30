@@ -10,7 +10,12 @@ import { appRoutes } from './routes';
 function RouteContent() {
   const content = useRoutes(appRoutes);
   useLayoutEffect(() => {
-    document.documentElement.removeAttribute('data-directory-pending');
+    const root = document.documentElement;
+    if (root.hasAttribute('data-directory-pending')) {
+      root.removeAttribute('data-directory-pending');
+      root.removeAttribute('data-directory-unavailable');
+      window.dispatchEvent(new Event('directory-ready'));
+    }
   });
   return <div data-route-ready>{content}</div>;
 }

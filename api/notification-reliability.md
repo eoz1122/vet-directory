@@ -159,6 +159,33 @@ median wall time, not a production latency/throughput SLA.
 
 ### Importing confirmations for human review
 
+From the repository root, preview a local JSONL fixture with
+`python3 scripts/maintenance/sweep_confirmations.py --dry-run --input FILE`.
+This runs the snapshot reader locally, validates the records against the local
+catalog and exits before acknowledgement. A missing or unreadable file is an
+error. The local input option requires `--dry-run`.
+
+Remote maintenance uses a dedicated SSH key at `~/.ssh/esv-confirmations`
+for the non-root `englishspeaking` service account. Before enabling the key,
+an administrator must verify the server host key out of band and the operator
+must have that verified key in their known-hosts file. Install the matching
+helper and authorize the dedicated public key with this forced-command entry,
+replacing `<DEDICATED_PUBLIC_KEY>` with the public key's encoded value.
+
+```text
+restrict,command="/usr/bin/timeout 90s /usr/bin/python3 -E -S -B -u /home/englishspeaking/englishspeakinggermany.online/api/confirmation_sweep.py --ssh" ssh-ed25519 <DEDICATED_PUBLIC_KEY> esv-confirmations
+```
+
+Use the key exclusively for this entry. The helper, its imported modules and
+the key restriction need to be managed through a trusted administrative path.
+The server must support restricted keys and permit the forced command for this
+account. The key accepts only the exact requests `inspect` and `sweep`. Both
+use the service account's existing access to the fixed confirmation queue.
+Remote preview uses `python3 scripts/maintenance/sweep_confirmations.py --dry-run`.
+After reviewing the preview, the same command without `--dry-run` imports known
+records. For access rollback, pause remote imports and revoke the dedicated key.
+Offline inspection remains available. [OpenSSH authorized key restrictions](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)
+
 The operator script and the API-side `confirmation_sweep.py` helper must use the
 same protocol. The helper runs as `englishspeaking` against the existing private
 confirmation projection. A writing session takes an exclusive, nonblocking

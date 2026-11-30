@@ -59,16 +59,13 @@ export default function ReportIssueDialog({ vet, onClose, returnFocusTo }: Repor
         );
         if (focusableElements.length === 0) return;
 
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
-
-        if (event.shiftKey && document.activeElement === firstElement) {
-            event.preventDefault();
-            lastElement.focus();
-        } else if (!event.shiftKey && document.activeElement === lastElement) {
-            event.preventDefault();
-            firstElement.focus();
-        }
+        // WebKit's keyboard preferences can skip links during native Tab traversal.
+        event.preventDefault();
+        const current = focusableElements.indexOf(document.activeElement as HTMLElement);
+        const next = event.shiftKey
+            ? (current <= 0 ? focusableElements.length - 1 : current - 1)
+            : (current + 1) % focusableElements.length;
+        focusableElements[next].focus();
     };
 
     const options = [

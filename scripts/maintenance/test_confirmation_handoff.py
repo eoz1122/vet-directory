@@ -55,17 +55,17 @@ def test_overlapping_operators_new_arrival_and_retry(monkeypatch, tmp_path):
         with monkeypatch.context() as second:
             second.setattr(sweep, "VETS_JSON", str(second_catalog))
             second.setattr(sweep, "write_vets_atomically", original_write)
-            busy_codes.append(sweep.main())
+            busy_codes.append(sweep.main([]))
         return original_write(destination, updated)
 
     monkeypatch.setattr(sweep, "write_vets_atomically", overlap)
-    assert sweep.main() == 0
+    assert sweep.main([]) == 0
     assert busy_codes == [1]
     assert json.loads(second_catalog.read_bytes()) == vets
     assert [json.loads(line)["vetId"] for line in path.read_text().splitlines()] == ["B"]
     monkeypatch.setattr(sweep, "write_vets_atomically", original_write)
-    assert sweep.main() == 0
-    assert sweep.main() == 0
+    assert sweep.main([]) == 0
+    assert sweep.main([]) == 0
     result = json.loads(catalog.read_text())
     assert path.read_bytes() == b""
     for vet in result[:2]:
@@ -87,12 +87,12 @@ def test_review_save_then_lost_ack_can_retry_with_mixed_legacy_rows(monkeypatch,
               "import sys,json; print(json.dumps(open(sys.argv[1]).read().splitlines()),flush=True); "
               "sys.stdin.readline(); sys.exit(1)", str(path)]
     monkeypatch.setattr(sweep, "remote_command", lambda dry_run: broken)
-    assert sweep.main() == 1
+    assert sweep.main([]) == 1
     assert path.read_bytes() == legacy + unknown
     saved = catalog.read_bytes()
     assert len(json.loads(saved)[0]["pending_community_confirmations"]) == 1
     monkeypatch.setattr(sweep, "remote_command", lambda dry_run: process_command(path, dry_run))
-    assert sweep.main() == 0
+    assert sweep.main([]) == 0
     assert path.read_bytes() == unknown
     assert catalog.read_bytes() == saved
 
@@ -192,12 +192,12 @@ def test_lost_completion_reply_after_ack_is_idempotent(monkeypatch, tmp_path):
     command = process_command(path)
     command[2] += "; sys.exit(1)"
     monkeypatch.setattr(sweep, "remote_command", lambda dry_run: command)
-    assert sweep.main() == 1
+    assert sweep.main([]) == 1
     assert path.read_bytes() == b""
     saved = catalog.read_bytes()
     assert len(json.loads(saved)[0]["pending_community_confirmations"]) == 1
     monkeypatch.setattr(sweep, "remote_command", lambda dry_run: process_command(path, dry_run))
-    assert sweep.main() == 0
+    assert sweep.main([]) == 0
     assert catalog.read_bytes() == saved
 
 
@@ -209,7 +209,7 @@ def test_no_success_without_a_durable_acknowledgement(monkeypatch, tmp_path):
                "import json,sys; print(json.dumps([sys.argv[1]]), flush=True); sys.stdin.readline()",
                json.dumps(record("A"))]
     monkeypatch.setattr(sweep, "remote_command", lambda dry_run: command)
-    assert sweep.main() == 1
+    assert sweep.main([]) == 1
     assert len(json.loads(catalog.read_text())[0]["pending_community_confirmations"]) == 1
 
 @pytest.mark.parametrize("dry_run", [False, True])

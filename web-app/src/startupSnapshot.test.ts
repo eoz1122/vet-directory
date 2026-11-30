@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DIRECTORY_FILTER_KEYS } from './utils/directoryFilters';
 
 const html = readFileSync('index.html', 'utf8');
@@ -28,4 +28,19 @@ describe('filtered snapshot first paint', () => {
         new Function('location', 'document', source!)({ pathname: '/blog/vet-costs-germany', search: '?s=test' }, document);
         expect(document.documentElement.hasAttribute('data-directory-pending')).toBe(false);
     });
+});
+
+it('offers independent recovery when the saved-filter entry never executes', () => {
+    vi.useFakeTimers();
+    try {
+        const source = html.match(/<script data-directory-bootstrap>([\s\S]*?)<\/script>/)![1];
+        new Function('location', 'document', source)({ pathname: '/vets/stuttgart', search: '?emergency=1' }, document);
+        vi.advanceTimersByTime(21_000);
+        expect(document.documentElement.hasAttribute('data-directory-unavailable')).toBe(true);
+        expect(html).toMatch(/<noscript>[\s\S]*?href="\/cities"[\s\S]*?<\/noscript>/);
+    } finally {
+        document.documentElement.removeAttribute('data-directory-unavailable');
+        document.documentElement.removeAttribute('data-directory-pending');
+        vi.useRealTimers();
+    }
 });

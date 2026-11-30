@@ -221,12 +221,13 @@ export default function Contact() {
                         <div
                             ref={resultRef}
                             role="status"
+                            aria-labelledby="contact-success-heading"
                             aria-live="polite"
                             tabIndex={-1}
                             className="text-center py-12 space-y-4"
                         >
 
-                            <h2>Message Sent!</h2>
+                            <h2 id="contact-success-heading">Message Sent!</h2>
                             <p className="text-primary/70">
                                 Thank you for reaching out. We'll get back to you as soon as possible.
                             </p>

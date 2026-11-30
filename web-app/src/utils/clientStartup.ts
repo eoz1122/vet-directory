@@ -15,6 +15,10 @@ export async function startClient(prepare: () => Promise<unknown>, mount: () => 
         mount();
     } catch {
         // Preserve the readable snapshot, never report a successful interactive boot.
+        if (document.documentElement.hasAttribute('data-directory-pending') && document.getElementById('directory-recovery')) {
+            document.documentElement.setAttribute('data-directory-unavailable', '');
+            return;
+        }
         const notice = document.createElement('div');
         notice.setAttribute('role', 'alert');
         notice.className = 'startup-error';

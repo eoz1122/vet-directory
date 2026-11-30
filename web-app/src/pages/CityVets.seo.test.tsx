@@ -323,6 +323,12 @@ describe('CityVets search and trust contract', () => {
         }).getAttribute('href')).toBe('/guides/emergency-vets-bremen');
     });
 
+    it('keeps the withdrawn Taucha listing out of Leipzig travel guidance', () => {
+        renderCity('/vets/leipzig');
+
+        expect(screen.queryByText(/Taucha/i)).toBeNull();
+    });
+
     it('links Leipzig readers to the local emergency guide', () => {
         renderCity('/vets/leipzig');
 

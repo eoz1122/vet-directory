@@ -39,7 +39,7 @@ export const LOCAL_CITY_CARE: Record<string, LocalCityCare> = {
         ],
     },
     Leipzig: {
-        locationNote: 'Compare the actual address as well as the district: the directory includes a Taucha listing in the greater Leipzig area and mobile services. Ask a mobile provider whether it covers your address; do not assume its listed address is a walk-in clinic.',
+        locationNote: 'Check the full address before travelling. For a mobile service, ask whether it visits your address and where you can bring your pet if an examination at a clinic is needed.',
         emergencyGuide: '/guides/emergency-vets-leipzig',
         sources: [
             {

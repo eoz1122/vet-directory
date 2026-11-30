@@ -71,7 +71,7 @@ describe('contact field validation and editable submission drafts', () => {
         const payload = JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string);
         expect(payload.name).toBe('Example Tester'); expect(payload.message).toBe('A directory question.');
         await finish();
-        expect((await screen.findByRole('status')).textContent).toContain('Message Sent!');
+        expect(document.activeElement).toBe(await screen.findByRole('status', { name: 'Message Sent!' }));
     });
 
     it('does not clear or hide newer edits when an older draft succeeds', async () => {

@@ -75,3 +75,18 @@ describe('ReportIssueDialog', () => {
         trigger.remove();
     });
 });
+
+it('moves through each report action even if the browser skips links on Tab', () => {
+    renderDialog();
+    const dialog = screen.getByRole('dialog');
+    const close = screen.getByRole('button', { name: 'Close report issue dialog' });
+    const links = Array.from(dialog.querySelectorAll('a'));
+    for (const target of [...links, close]) {
+        fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+        expect(document.activeElement).toBe(target);
+    }
+    for (const target of [...links].reverse()) {
+        fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey: true });
+        expect(document.activeElement).toBe(target);
+    }
+});

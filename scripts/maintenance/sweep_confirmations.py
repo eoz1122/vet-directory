@@ -11,9 +11,10 @@ The API appends each confirmation as a JSONL line to
   3. acknowledges the saved entries within that same batch,
   4. prints a summary. Committing/pushing is left to the caller.
 
-Usage: python3 scripts/maintenance/sweep_confirmations.py [--dry-run]
-Run from the repo root. Requires SSH access to root@72.62.95.46.
+Run from the repo root. Use --dry-run to preview via the restricted SSH key,
+or --dry-run --input FILE to preview a local confirmation file offline.
 """
+import argparse
 import fcntl
 import json
 import os
@@ -25,8 +26,8 @@ from contextlib import suppress
 from datetime import date
 from pathlib import Path
 
-VPS = "root@72.62.95.46"
-REMOTE_HELPER = "/home/englishspeaking/englishspeakinggermany.online/api/confirmation_sweep.py"
+SWEEP_HOST = "englishspeaking@72.62.95.46"
+LOCAL_HELPER = Path(__file__).resolve().parents[2] / "api" / "confirmation_sweep.py"
 VETS_JSON = "web-app/src/data/vets.json"
 MAX_BATCH_LINES = 1_000
 MAX_LINE_BYTES = 4_096
@@ -188,15 +189,14 @@ def apply_confirmations(vets: list, records: list) -> tuple[list, list]:
 
 
 def remote_command(dry_run: bool) -> list[str]:
-    command = [
-        "ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
-        "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=3", VPS,
-        "runuser", "-u", "englishspeaking", "--", "timeout", "90s",
-        "python3", "-u", REMOTE_HELPER,
+    return [
+        "ssh", "-F", "/dev/null", "-T",
+        "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
+        "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=3",
+        "-o", "IdentitiesOnly=yes", "-o", "IdentityFile=~/.ssh/esv-confirmations",
+        "-o", "PreferredAuthentications=publickey", "-o", "StrictHostKeyChecking=yes",
+        "-o", "ClearAllForwardings=yes", SWEEP_HOST, "inspect" if dry_run else "sweep",
     ]
-    if dry_run:
-        command.append("--dry-run")
-    return command
 
 
 def review_batch(lines: list[str], dry_run: bool) -> list[int]:
@@ -236,10 +236,20 @@ def review_batch(lines: list[str], dry_run: bool) -> list[int]:
         os.close(directory)
 
 
-def main() -> int:
-    dry_run = "--dry-run" in sys.argv
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Import or preview confirmation records.", allow_abbrev=False)
+    parser.add_argument("--dry-run", action="store_true", help="preview without saving or acknowledging")
+    parser.add_argument("--input", type=Path, metavar="FILE", help="use a local file offline (requires --dry-run)")
+    args = parser.parse_args(argv)
+    dry_run = args.dry_run
+    if args.input is None:
+        command = remote_command(dry_run)
+    else:
+        if not dry_run:
+            parser.error("--input requires --dry-run")
+        command = [sys.executable, "-E", "-S", "-B", "-u", str(LOCAL_HELPER), "--preview-file", str(args.input)]
     try:
-        with subprocess.Popen(remote_command(dry_run), stdin=subprocess.PIPE,
+        with subprocess.Popen(command, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, text=True, encoding="utf-8") as helper:
             try:
                 # JSON escaping can expand one input byte to six ASCII characters.

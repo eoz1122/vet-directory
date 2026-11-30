@@ -48,3 +48,12 @@ it('presents Shop-Apotheke as a direct editorial link and preserves the Medpets 
         spy.mockRestore();
     }
 });
+
+it('links each contents entry to a unique section heading', () => {
+    render(<HelmetProvider><MemoryRouter><PetMedicationGermany /></MemoryRouter></HelmetProvider>);
+    for (const link of screen.getByRole('navigation', { name: /table of contents/i }).querySelectorAll('a')) {
+        const targets = document.querySelectorAll(link.hash);
+        expect(targets, link.hash).toHaveLength(1);
+        expect(targets[0].tagName).toMatch(/^H[1-6]$/);
+    }
+});
