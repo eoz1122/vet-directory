@@ -1,6 +1,6 @@
 # EnglishSpeakingVets local release candidate
 
-**Release status: UNVERIFIED.** The candidate for a release decision is `75464e7a071b075143eb68b710df69952511aff2` on `codex/local-release-candidate-20261129`. Local verification finished on 30 November 2026. Production deployment needs separate approval. The earlier change observed on the public site still has no verified source revision.
+**Deployed and verified on 30 November 2026.** The production source is `319aeda23121dde895c9e5c9fec01463162731a5` and the matching public frontend and API release ID is `4629830c63f240978063069e832313f7`. Design signed off and the operator completed the live checks. The earlier unexplained public release transition remains unverified. [Production verification and rollback record](AUDIT_BACKLOG.md)
 
 ## Findings
 
@@ -24,7 +24,7 @@
 - Frontend lint, TypeScript, production build and **1,064 frontend tests** passed. The API, deployment and maintenance suite passed **353 tests**. A focused 32-test rerun covered paired rollback, privacy maintenance, Gunicorn and restricted import. The API restart failure after frontend publication restored the old frontend and compatible API and retained newer synthetic submissions.
 - The release artifact contains **449 regular files**, including 316 HTML routes and a 153-URL sitemap. Every route returned the expected built bytes on loopback Nginx. The full artifact SHA-256 is `38e1d5df29eb3e6c7040560c16997c584552be106d15ca9323b4c6c46b1ecee5`. Sort POSIX relative paths lexically, then hash the UTF-8 sequence of each file's SHA-256, two spaces, its path and a newline. The candidate checkout's `web-app/dist` matches this figure. The separately served design preview at port 4173 has its own artifact.
 
-## Owner decisions and pre-launch conditions
+## Owner decisions and conditions recorded before deployment
 
 1. **Release identity and rollback.** Obtain approval for the exact frontend/API pair. Verify the actual deployed revision and served release marker, a restorable backup and compatible rollback target, the installed Node/Python/Gunicorn runtime, Nginx rules, public root and service configuration. Verify frontend and API health during the authorized rollout. [Guarded rollout and paired rollback](../deploy/security-rollout.md)
 2. **Private records (F17).** Ali approved the retention schedule and owns deletion requests. The policy and synthetic expiry, erasure and post-restore tests are in the candidate. Before launch, verify that the published inbox reaches Ali, the daily expiry job actually runs, and the backup provider enforces the 30-day lifecycle across retained copies. Record operational evidence without copying private records into the audit. [Privacy operations](../api/privacy-operations.md)
@@ -33,6 +33,6 @@
 
 ## Follow-up and local rollback
 
-The mobile lab LCP range improved from **4.05 to 6.75 seconds** on the replayed preview to **2.40 to 3.60 seconds** on candidate Nginx. The homepage improved from 6.00 to 3.04 seconds. Both sides of this comparison used Lighthouse 13.4.0. The historical audit used 13.6.0. Production LCP and INP remain unmeasured. Further speed tuning, previously cached favicon copies, minor guide polish and the owner-deferred participant exercise are follow-ups. The Dr. Erdmute Lipper address discrepancy remains withheld from website-evidence credit. [Per-route measurements and audit ledger](AUDIT_BACKLOG.md#local-candidate-performance)
+The mobile lab LCP range improved from **4.05 to 6.75 seconds** on the replayed preview to **2.40 to 3.60 seconds** on candidate Nginx. The homepage improved from 6.00 to 3.04 seconds. Both sides of this comparison used Lighthouse 13.4.0. The historical audit used 13.6.0. Production field LCP and INP remain unmeasured. Further speed tuning, previously cached favicon copies, minor guide polish and the owner-deferred participant exercise are follow-ups. The Dr. Erdmute Lipper address discrepancy remains withheld from website-evidence credit. [Per-route measurements and audit ledger](AUDIT_BACKLOG.md#local-candidate-performance)
 
 The previous candidate source is `a28007be5736660ece4ea8446402b3f6b4a20872`. For a local source rollback, revert the implementation commit on the candidate branch and rebuild using that revision's locks. The prior local build is retained in `~/.codex/local-previews/esv-release-rollback-20261130-a28007b` with manifest SHA-256 `6ccab444a0b7644496dce442cb932c1335acf20404ee9df25b88fc5afb46dfa4`. To restore the local artifact, exchange that directory with the candidate checkout's `web-app/dist`. The production rollout and rollback procedure remains a separate operator action.

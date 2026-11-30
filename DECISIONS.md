@@ -2928,3 +2928,7 @@ The local preview includes the separately updated medication shipping copy and p
 Use a plain HTML city index generated from the same city links as the national directory. When the entry script or route fails with saved filters, explain the failure and link to the native index. Keep the catalog and client-side filtering as their existing sources of truth. The report dialog explicitly cycles keyboard focus, and the contact success region takes its accessible name from its visible heading.
 
 Use the approved design as the integration base for Gunicorn 26.0.0, the restricted confirmation importer, the guarded release documentation and the remaining visitor fixes. Stable asset URLs revalidate. Only fingerprinted Vite JS and CSS receive the one-year immutable policy. The tested implementation is `75464e7a071b075143eb68b710df69952511aff2`. The previous local build is retained for rollback. Record the distinct local, provider and production evidence before a separate release decision. [Candidate handoff](docs/LOCAL_RELEASE_CANDIDATE.md)
+
+## 2026-11-30T02:53:55+01:00 Production retention and deployment controls
+
+Use the daily site-specific expiry timer, protected decisions journal, bounded submission backups and paired release recovery for deployed source `319aeda23121dde895c9e5c9fec01463162731a5`. The operator receipt records mailbox routing, host backup cadence, exact serving and rollback identities, test results and the notification holds. [Production audit entry](docs/AUDIT_BACKLOG.md)
