@@ -92,6 +92,8 @@ export default function PetGpsTrackerGermany() {
                             Affiliate links updated 10 September 2026.
                         </p>
 
+                        <p>Is your pet missing now? <Link to="/blog/lost-dog-cat-germany">Report a missing dog or cat in Germany</Link> and get the phone numbers for both registries.</p>
+
                         <TableOfContents items={[
                             { id: 'why', label: 'Why Expat Pets Get Lost More' },
                             { id: 'how-they-work', label: 'GPS vs AirTag: Know the Difference' },
