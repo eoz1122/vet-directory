@@ -1673,3 +1673,57 @@ Six individual HTTP/1.1 cold loads exceeded 2.50 seconds. Each occurred once in 
 | `/blog/pet-insurance-germany` | 2.56 |
 
 Directory search, saved filters and the guide’s fees link worked in 390 px WebKit and 1440 px Chromium. The VPS passed 1,077 frontend, 215 API and 138 deployment and maintenance tests. The resumed watcher reported `Up to date (4b369f5)`. GitHub quality and security checks passed. [GitHub run](https://github.com/eoz1122/vet-directory/actions/runs/46528544074)
+
+## 2026-12-01T00:20:50+01:00 Six HTTP/1.1 cold-load outliers and local retest
+
+Local candidate `5b90f7dd930072a163eb76c98f25652a1e6e320d` was built against the application serving as `4b369f5`. Prior receipts have the six individual LCP values but do not retain the corresponding network traces. The following diagnosis uses new read-only measurements and comparisons on the same six routes. No production release was made.
+
+On the public site, 4 of 84 new cold HTTP/1.1 Lighthouse visits exceeded 2.50 seconds. In 5 traces the roughly 80 KB shared React bundle finished transferring before the browser recorded the largest paint. Of those, 4 exceeded the target. In the other 79 traces there were 0 misses. For Cologne, one slow simulated graph ended at the React bundle around 2.56 seconds. A faster trace for that same heading ended at the Inter font around 1.96 seconds. The cat-food guide also registered a later paint of its text in slow traces. These are simulated mobile times derived from real public navigations.
+
+| Public route | New HTTP/1.1 visits | Over 2.50 s | Median, s | Highest, s |
+| --- | ---: | ---: | ---: | ---: |
+| `/vets/stuttgart` | 12 | 0 | 2.11 | 2.16 |
+| `/vets/leipzig` | 12 | 0 | 1.96 | 2.00 |
+| `/vets/cologne` | 18 | 2 | 1.96 | 2.57 |
+| `/blog/vet-costs-germany` | 12 | 0 | 1.81 | 1.83 |
+| `/blog/best-cat-food-germany` | 18 | 2 | 1.81 | 2.56 |
+| `/blog/pet-insurance-germany` | 12 | 0 | 1.81 | 2.45 |
+
+The six snapshots previously announced both fonts and multiple JavaScript files before the render-blocking CSS. Reordering the stylesheet alone helped on the private TLS preview but left misses in a controlled browser replay of the public resources. Suppressing the saved consent panel alone also left misses. The selected resource change moves CSS ahead of the hints and preloads Inter for the three directory headings or Work Sans for the three article leads. The other font remains available through CSS. The JavaScript module hints are preserved. In a separate check, the saved consent panel supplied the largest paint on the three city pages despite a prior decline. The initial document now hides only its static panel when the visitor already has a valid choice.
+
+In a separate read-only browser experiment using public assets, a locally edited copy of the public HTML used the candidate’s hint order and hid the static prompt for the saved choice. The edited responses had 0/12 HTTP/1.1 misses. The unmodified HTML run through the same interception had 4/18. Document interception affects absolute timings, so these runs are additional evidence for the local decision.
+
+The full local comparison used Lighthouse 13.4.0, Chromium 152, a 390 by 844 mobile viewport at 2x density, 150 ms simulated RTT, 1,638.4 Kbps throughput, 4x CPU slowdown, a declined analytics choice and blocked external services. The built candidate used gzip over a private HTTPS preview with 15 ms added transport delay per direction. Each cell below uses six cold navigations. Every main document returned 200 and negotiated the specified protocol. Cutoffs use unrounded numbers.
+
+| Candidate route | HTTP/1.1 median, s | HTTP/1.1 max, s | HTTP/2 median, s | HTTP/2 max, s |
+| --- | ---: | ---: | ---: | ---: |
+| `/` | 1.27 | 1.27 | 1.08 | 1.08 |
+| `/vets/stuttgart` | 1.56 | 1.57 | 1.08 | 1.08 |
+| `/vets/leipzig` | 1.56 | 2.31 | 1.08 | 1.08 |
+| `/vets/cologne` | 1.56 | 1.57 | 1.08 | 1.08 |
+| `/vets/stuttgart/stuttgart-west` | 2.31 | 2.32 | 1.83 | 1.83 |
+| `/blog/vet-costs-germany` | 1.56 | 1.57 | 1.08 | 1.08 |
+| `/blog/moving-to-germany-with-pet` | 2.32 | 2.46 | 1.76 | 1.76 |
+| `/blog/best-dog-food-germany` | 2.32 | 2.46 | 1.76 | 1.76 |
+| `/blog/best-cat-food-germany` | 1.56 | 1.57 | 1.08 | 1.08 |
+| `/blog/pet-medication-germany-guide` | 2.32 | 2.32 | 1.76 | 1.76 |
+| `/blog/pet-insurance-germany` | 1.56 | 2.46 | 1.08 | 1.68 |
+| `/guides/pet-emergency-germany` | 1.75 | 1.75 | 1.08 | 1.08 |
+| `/about` | 2.32 | 2.47 | 1.76 | 1.76 |
+| `/quality-promise` | 2.35 | 2.35 | 1.98 | 1.98 |
+| `/contact` | 2.31 | 2.32 | 1.83 | 1.83 |
+
+The 15-page retest had 0/90 individual HTTP/1.1 visits and 0/90 HTTP/2 visits over target. The highest medians were 2.35 and 1.98 seconds, respectively. In six more interleaved candidate visits per affected route, 0/36 HTTP/1.1 visits missed. In a separate fresh-visitor check across the six routes, 0/24 candidate visits exceeded 2.50 seconds with no stored consent choice.
+
+| Affected route | Paired HTTP/1.1 baseline median, s | Candidate median, s | Candidate maximum, s |
+| --- | ---: | ---: | ---: |
+| `/vets/stuttgart` | 2.31 | 1.56 | 1.57 |
+| `/vets/leipzig` | 2.32 | 1.56 | 1.57 |
+| `/vets/cologne` | 2.32 | 1.56 | 1.57 |
+| `/blog/vet-costs-germany` | 2.31 | 1.56 | 1.57 |
+| `/blog/best-cat-food-germany` | 2.32 | 1.56 | 1.57 |
+| `/blog/pet-insurance-germany` | 2.32 | 1.56 | 1.57 |
+
+With network and CPU throttling applied during browser loading, the six baseline route medians ranged from 0.92 to 1.02 seconds. The candidate range was 0.75 to 0.77 seconds. React mounted 0.10 to 0.15 seconds later, measured from the ready page replacing its static snapshot.
+
+The locked build, lint and all 1,089 frontend tests passed. Hint policies changed on exactly six of 317 HTML documents. The static consent marker was present in the 316 application snapshots. Chromium and WebKit compared all 15 routes at 390 and 1440 pixels, including search and filters, first-time consent, both saved choices, blocked storage, unrecognized values and reopened settings. The guide design suite checked the index and all 56 articles at both widths. Read-only review identified a mismatch for unrecognized consent values. The follow-up correction passed a failing-first regression check and a focused review of the change, followed by the full candidate retest. The earlier unattributed release transition remains unverified.
