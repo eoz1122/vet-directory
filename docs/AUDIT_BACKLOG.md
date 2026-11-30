@@ -1461,3 +1461,33 @@ The signed-in EnglishSpeakingVets Awin publisher profile offered Join Programme 
 Ali approved the private-submission retention periods and deletion ownership. The local candidate includes and exercises scoped erasure and replay on synthetic data. Production activation is outstanding for the actual inbox, archive lifecycle and restore procedure. [Operator procedure](../api/privacy-operations.md)
 
 The owner then authorized applying for Shop Apotheke DE and accepting its programme terms. The publisher application for the registered website was submitted and Awin displayed Pending Approval. The local link stays editorial. Additional F17 tests cover rejected database commits, interrupted file publication and a busy SQLite checkpoint. The command records exactly which projections still need cleanup and reports whether the database already committed.
+
+## 2026-11-30T02:31:34+01:00 Assembled local candidate
+
+**Release UNVERIFIED.** The latest decisions and disposition of all 29 findings apply to candidate `75464e7a071b075143eb68b710df69952511aff2`. Older open counts describe their dated snapshots. F11 has an authorized merchant application with approval pending and an ordinary link. F17 has an approved schedule and a named deletion owner. The real inbox, daily expiry job and backup provider's 30-day lifecycle are still pre-launch checks. [Candidate handoff and launch conditions](LOCAL_RELEASE_CANDIDATE.md)
+
+The final local run passed 1,064 frontend and 353 backend, deployment and maintenance tests. Names and counts from all 65 city pages matched the catalog and structured data. Browser checks covered the directory and private forms at 390 and 1440 CSS pixels, lost or stalled scripts at both directory entry points, native 200% zoom and the VoiceOver contact-success announcement. Loopback Nginx served all 316 HTML routes from the candidate. Its hashed JS/CSS responses carry immutable caching. The favicon, stable font CSS and HTML revalidate, and a missing hashed asset returns 404 without immutable caching.
+
+### Local candidate performance
+
+The original audit reported mobile LCP medians of 4.20 to 6.15 seconds. This comparison replayed the original 15 routes on the local design preview and on the assembled release artifact served by the candidate Nginx rules. Each side used three fresh browser contexts for each route and profile, 90 runs per side. Both sides of the paired replay used Lighthouse 13.4.0 and Chromium 152 with simulated throttling. The historical audit reported Lighthouse 13.6.0. Mobile used 390 by 844, 150 ms RTT, 1,638.4 kbps and 4x CPU slowdown. Desktop used 1440 by 900, 40 ms RTT, 10,240 kbps and 1x CPU. Third-party services were unavailable. The delivery comparison includes both the site changes and the difference between the preview server and configured Nginx. All values below are three-run medians.
+
+The cold request chain included the HTML, site CSS and an additional blocking font stylesheet. The candidate bundles the local font declarations with the site CSS and negotiates gzip. Homepage HTML transferred 13,844 bytes compressed versus 115,004 bytes with identity encoding. The main stylesheet transferred 12,420 versus 72,523 bytes. The medians improved for all 15 routes on both profiles. Fourteen mobile medians still exceed 2.5 seconds. These lab observations leave production LCP and interaction latency unverified.
+
+| Route | Mobile before / candidate (s) | Desktop before / candidate (s) | Candidate CLS mobile / desktop | Candidate TBT mobile / desktop (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| `/` | 6.00 / 3.04 | 1.21 / 0.70 | 0.000 / 0.000 | 0 / 0 |
+| `/vets/stuttgart` | 6.75 / 3.60 | 1.24 / 0.73 | 0.000 / 0.000 | 0 / 0 |
+| `/vets/leipzig` | 6.01 / 3.16 | 1.12 / 0.68 | 0.000 / 0.000 | 0 / 0 |
+| `/vets/cologne` | 5.85 / 3.01 | 1.13 / 0.64 | 0.000 / 0.000 | 0 / 0 |
+| `/vets/stuttgart/stuttgart-west` | 5.56 / 2.86 | 1.04 / 0.57 | 0.000 / 0.000 | 0 / 0 |
+| `/blog/vet-costs-germany` | 4.50 / 2.70 | 0.88 / 0.56 | 0.000 / 0.000 | 0 / 0 |
+| `/blog/moving-to-germany-with-pet` | 4.50 / 2.70 | 0.88 / 0.56 | 0.000 / 0.000 | 0 / 0 |
+| `/blog/best-dog-food-germany` | 4.65 / 2.70 | 0.92 / 0.60 | 0.000 / 0.000 | 0 / 0 |
+| `/blog/best-cat-food-germany` | 4.50 / 2.70 | 0.88 / 0.56 | 0.000 / 0.000 | 0 / 0 |
+| `/blog/pet-medication-germany-guide` | 4.35 / 2.70 | 0.88 / 0.56 | 0.000 / 0.000 | 0 / 0 |
+| `/blog/pet-insurance-germany` | 4.65 / 2.70 | 0.92 / 0.60 | 0.000 / 0.000 | 0 / 0 |
+| `/guides/pet-emergency-germany` | 4.50 / 2.70 | 0.88 / 0.56 | 0.000 / 0.000 | 0 / 0 |
+| `/about` | 4.05 / 2.40 | 0.76 / 0.52 | 0.000 / 0.000 | 0 / 0 |
+| `/quality-promise` | 4.80 / 3.00 | 0.88 / 0.56 | 0.000 / 0.000 | 0 / 0 |
+| `/contact` | 5.10 / 3.00 | 0.96 / 0.60 | 0.000 / 0.000 | 0 / 0 |

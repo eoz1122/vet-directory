@@ -2922,3 +2922,9 @@ Use a single labelled list for the recommendations at the end of an article. Eac
 Use one editorial palette and semantic reading patterns for every blog and guide. Source links, checklist entries and FAQs have a flat reading layout. Warnings, comparisons, urgent actions and advertising disclosures keep distinct roles. The existing quality workflow opens the catalogue and its articles at 390 and 1440 px after building. The authoring instructions live in `web-app/src/content/GUIDE-AUTHORING.md`.
 
 The local preview includes the separately updated medication shipping copy and private form handling. Roll back the design by reverting this design commit and rebuilding the local preview. The previous design commit is `3daae33`.
+
+## 2026-11-30T02:31:34+01:00 Local directory recovery and release candidate
+
+Use a plain HTML city index generated from the same city links as the national directory. When the entry script or route fails with saved filters, explain the failure and link to the native index. Keep the catalog and client-side filtering as their existing sources of truth. The report dialog explicitly cycles keyboard focus, and the contact success region takes its accessible name from its visible heading.
+
+Use the approved design as the integration base for Gunicorn 26.0.0, the restricted confirmation importer, the guarded release documentation and the remaining visitor fixes. Stable asset URLs revalidate. Only fingerprinted Vite JS and CSS receive the one-year immutable policy. The tested implementation is `75464e7a071b075143eb68b710df69952511aff2`. The previous local build is retained for rollback. Record the distinct local, provider and production evidence before a separate release decision. [Candidate handoff](docs/LOCAL_RELEASE_CANDIDATE.md)
