@@ -1537,3 +1537,33 @@ A second check applied Chrome network and CPU throttling during page loads and r
 GitHub quality and security checks passed for the approved commit. The VPS passed 1,066 frontend, 215 API and 138 deployment and maintenance tests. Source, success marker, API health and public HTML release identity match `c9bb393d77291eebc1c2bb1fa4e0fecb77c5a380` and `f64a62da93e9492ca3fac2f9b76ccd31` in `release-5zc7a6ba`. All five public font subsets matched the reviewed files byte for byte. Read-only public WebKit at 390 px and Chromium at 1440 px confirmed page layout, directory controls, Leipzig emergency filtering, the 12 restored listings and private-form navigation. The mobile map/list switch responded. External providers were blocked in these smoke checks.
 
 The managed private archive and the separate privacy decisions backup passed integrity checks before publication. The previous compatible pair is source `319aeda23121dde895c9e5c9fec01463162731a5`, directory `release-dezlhvqv`, ID `4629830c63f240978063069e832313f7`. Follow the paired rollback procedure and preserve newer submissions and the current decisions journal. The deployment watcher resumed and reported `Up to date (c9bb393)`. Privacy expiry is active, public mail budget is zero, confirmation mail is disabled and IndexNow was skipped. The historically unattributed release transition remains unverified. [GitHub quality run](https://github.com/eoz1122/vet-directory/actions/runs/46340532281)
+
+## 2026-11-30T15:41:43+01:00 HTTP/1.1 mobile follow-up
+
+The local implementation `cde3ed7ca0fb9caa622f3b74cb8a6547d9221c43` includes the missing-pet guide and was compared with production source `d3090ade9569760cef935760b539c211172e544a`. Each value below is the median largest contentful paint in seconds from three cold Lighthouse 13.4.0 runs per route, per revision, per protocol. Both builds used the same loopback gzip server and Chromium 152. The mobile profile used a 390 by 844 viewport, 150 ms simulated RTT, 1,638 Kbps throughput and 4x CPU slowdown. External providers were blocked.
+
+| Route | HTTP/1.1 before | HTTP/1.1 after | HTTP/2 before | HTTP/2 after |
+| --- | ---: | ---: | ---: | ---: |
+| `/` | 2.44 | 2.44 | 2.10 | 2.10 |
+| `/vets/stuttgart` | 2.61 | 2.25 | 2.10 | 1.80 |
+| `/vets/leipzig` | 2.55 | 2.25 | 1.95 | 1.80 |
+| `/vets/cologne` | 2.55 | 2.25 | 2.03 | 1.80 |
+| `/vets/stuttgart/stuttgart-west` | 2.44 | 2.25 | 2.10 | 1.80 |
+| `/blog/vet-costs-germany` | 2.10 | 2.10 | 1.80 | 1.80 |
+| `/blog/moving-to-germany-with-pet` | 2.25 | 2.25 | 1.80 | 1.80 |
+| `/blog/best-dog-food-germany` | 2.25 | 2.25 | 1.80 | 1.80 |
+| `/blog/best-cat-food-germany` | 2.25 | 2.25 | 1.80 | 1.80 |
+| `/blog/pet-medication-germany-guide` | 2.25 | 2.25 | 1.80 | 1.80 |
+| `/blog/pet-insurance-germany` | 2.25 | 2.25 | 1.80 | 1.80 |
+| `/guides/pet-emergency-germany` | 2.25 | 2.25 | 1.80 | 1.80 |
+| `/about` | 2.10 | 2.10 | 1.80 | 1.80 |
+| `/quality-promise` | 2.70 | 2.25 | 2.25 | 1.95 |
+| `/contact` | 2.40 | 2.40 | 2.03 | 2.10 |
+
+HTTP/1.1 improved from 11/15 routes at or below 2.50 seconds to 15/15. The highest candidate route median was 2.44 seconds. All 45 individual candidate HTTP/1.1 runs were below 2.50 seconds, with Lighthouse performance scores of at least 98. HTTP/2 passed 15/15. These are lab measurements. No real visitor data was collected.
+
+The earlier homepage regression reproduced with throttling applied during browser loading. On the deployed build Chromium painted the saved introduction, then counted a slightly larger paint of the same paragraph when React split its text around the city count. With every other asset held constant, rendering the introduction as one text run eliminated the second candidate. Discovering the actual homepage stylesheet before the inline bootstrap and font requests brought first paint forward. Across five cold HTTP/2 visits per revision, median homepage LCP went from 1.66 to 0.80 seconds. In the isolated text-only experiment the median was 1.24 seconds. The homepage text, fonts and consent actions are preserved.
+
+City and district routes share a single parent-city payload with its listings, nearby cities and summary. It derives those values from the existing alias, verification and proximity rules at build time. All 65 city snapshots retained 282 listing cards in total, including 12 in Leipzig. The audited city and district pages loaded only their city payload in both browsers. The generated routes for all 65 cities and 187 districts were checked against the build registry. The quality promise page now ships the same bottom crop that its CSS displayed. At the tested mobile density its photograph is 41,692 bytes.
+
+The locked frontend build produced 317 HTML pages and a 154-URL sitemap. All 1,075 frontend tests and lint passed. Chromium and WebKit checked the 15 routes at 390 and 1440 pixels against the guide-release baseline. The checks compared visible main text, headings, canonicals, overflow and photo geometry. They also exercised city-to-city navigation, back navigation, saved filters, emergency filtering and the recovery link when a city chunk could not load. In WebKit, an automated click immediately after jumping to the offscreen Stuttgart-West link could miss while the list settled on both revisions. Scrolling the link into view and waiting for its position to stabilize allowed an ordinary click at both widths. The guide index and all 56 articles also passed the guide design checks at both widths. This follow-up was tested locally. The earlier unattributed release remains unverified.
