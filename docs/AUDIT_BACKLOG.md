@@ -1634,3 +1634,42 @@ An additional experiment fetched the deployed pages and assets from the public o
 With throttling applied during actual browser loading, the first viewport also painted earlier. The shared React controls mounted roughly 0.3 seconds later. On a cold slow connection the existing optional font faces can use the system fallback for that visit. Directory search, saved-filter recovery to the static city index and the guide’s section links passed browser checks. Both target pages retained readable content with JavaScript disabled.
 
 The locked build, lint and all 1,077 frontend tests passed. Chromium and WebKit checked the 15 routes at 390 and 1440 pixels, including directory search, saved filters, the guide table of contents and visible content with JavaScript disabled on the two focus routes. The guide design suite checked the index and all 56 articles at both widths. The exact candidate received an independent code review with no actionable findings. The earlier unattributed release transition remains unverified.
+
+## 2026-11-30T23:43:49+01:00 Production deployment of 4b369f5 and mobile results
+
+Published `4b369f5c6c7aa6eadccd036f3f9ba07008ca220d`. The VPS checkout and success marker matched the approved commit. Public static files and API health reported `e322b0d23227435f954717d64078f6cf` from `release-we0ko32h`. The retained previous release is `cde3ed7ca0fb9caa622f3b74cb8a6547d9221c43` in `release-1umik0m9`, ID `a9c6e9f5869a4a3d9bea81d0ee035614`. For rollback use the paired recovery procedure and preserve newer submissions. Before publication the private archive and separate privacy decisions backup matched the live records and passed integrity checks. The deployment watcher resumed with the mail holds intact and IndexNow skipped.
+
+Each entry is the median largest contentful paint in seconds for three cold visits to the public URL on the indicated protocol. The 90 runs used Lighthouse 13.4.0 with Chromium 152 at 390 by 844 pixels, 2x density, 150 ms simulated RTT, 1,638.4 Kbps and 4x CPU slowdown. Each document returned 200 and negotiated the requested protocol. Optional external providers were blocked and analytics consent was declined. The pass criterion uses the unrounded median at or below 2.50 seconds.
+
+| Public route | HTTP/1.1 | HTTP/2 |
+| --- | ---: | ---: |
+| `/` | 1.68 | 1.53 |
+| `/vets/stuttgart` | 2.11 | 1.71 |
+| `/vets/leipzig` | 1.97 | 1.68 |
+| `/vets/cologne` | 1.96 | 1.68 |
+| `/vets/stuttgart/stuttgart-west` | 1.96 | 1.68 |
+| `/blog/vet-costs-germany` | 2.41 | 1.68 |
+| `/blog/moving-to-germany-with-pet` | 1.81 | 1.68 |
+| `/blog/best-dog-food-germany` | 1.82 | 2.28 |
+| `/blog/best-cat-food-germany` | 1.81 | 2.28 |
+| `/blog/pet-medication-germany-guide` | 1.81 | 2.13 |
+| `/blog/pet-insurance-germany` | 2.41 | 2.13 |
+| `/guides/pet-emergency-germany` | 1.53 | 1.53 |
+| `/about` | 1.84 | 1.68 |
+| `/quality-promise` | 1.81 | 1.56 |
+| `/contact` | 1.86 | 1.70 |
+
+HTTP/1.1 passed on 15/15 routes. HTTP/2 passed on 15/15. The live HTML check confirmed the expected stylesheet, entry module, canonical and preload policy on every page. These are controlled mobile lab measurements of the public site. Real-visitor performance remains unmeasured. The historical unattributed release transition remains unverified.
+
+Six individual HTTP/1.1 cold loads exceeded 2.50 seconds. Each occurred once in three visits to the corresponding page. All 45 HTTP/2 visits were within target.
+
+| Individual HTTP/1.1 miss | Seconds |
+| --- | ---: |
+| `/vets/stuttgart` | 2.71 |
+| `/vets/leipzig` | 2.63 |
+| `/vets/cologne` | 2.56 |
+| `/blog/vet-costs-germany` | 2.56 |
+| `/blog/best-cat-food-germany` | 2.56 |
+| `/blog/pet-insurance-germany` | 2.56 |
+
+Directory search, saved filters and the guide’s fees link worked in 390 px WebKit and 1440 px Chromium. The VPS passed 1,077 frontend, 215 API and 138 deployment and maintenance tests. The resumed watcher reported `Up to date (4b369f5)`. GitHub quality and security checks passed. [GitHub run](https://github.com/eoz1122/vet-directory/actions/runs/46528544074)
