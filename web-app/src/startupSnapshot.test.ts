@@ -44,3 +44,18 @@ it('offers independent recovery when the saved-filter entry never executes', () 
         vi.useRealTimers();
     }
 });
+
+describe('consent snapshot first paint', () => {
+    it.each([['declined', true], ['accepted', true], [null, false], ['unknown', false]])(
+        'uses the saved choice %s only to hide the static panel',
+        (choice, hidden) => {
+            const source = html.match(/<script data-directory-bootstrap>([\s\S]*?)<\/script>/)![1];
+            const doc = document.implementation.createHTMLDocument();
+            const storage = { getItem: vi.fn().mockReturnValue(choice) };
+            new Function('location', 'document', 'localStorage', source)(new URL('https://example.test/'), doc, storage);
+            expect(storage.getItem).toHaveBeenCalledWith('cookie-consent');
+            expect(doc.documentElement.hasAttribute('data-saved-analytics-choice')).toBe(hidden);
+            expect(html).toContain('[data-saved-analytics-choice] [data-prerender-consent] { display: none; }');
+        },
+    );
+});

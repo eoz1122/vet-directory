@@ -152,14 +152,20 @@ export function assertPrerenderComplete({ rendered, failed, total }) {
     }
 }
 
-export function prioritizeHomeStylesheet(root = document) {
-    const bootstrap = root.querySelector('script[data-directory-bootstrap]');
-    const stylesheet = root.querySelector('link[rel="stylesheet"]');
-    if (bootstrap && stylesheet) bootstrap.before(stylesheet);
-}
-
 // A saved HTML page can paint and scroll while its interactive modules download.
 export function prioritizeSnapshotAssets(route, root = document) {
+    const cityHeading = ['/vets/stuttgart', '/vets/leipzig', '/vets/cologne'].includes(route);
+    const articleLead = ['/blog/vet-costs-germany', '/blog/best-cat-food-germany', '/blog/pet-insurance-germany'].includes(route);
+    if (route === '/' || cityHeading || articleLead) {
+        const bootstrap = root.querySelector('script[data-directory-bootstrap]');
+        const stylesheet = root.querySelector('link[rel="stylesheet"]');
+        if (bootstrap && stylesheet) bootstrap.before(stylesheet);
+    }
+    if (cityHeading || articleLead) {
+        // Preload the face used by the largest text. CSS still loads the other face as needed.
+        const secondaryFace = cityHeading ? 'work-sans' : 'inter';
+        root.querySelector(`link[rel="preload"][as="font"][href^="/fonts/${secondaryFace}-"]`)?.remove();
+    }
     // These text-led snapshots paint sooner when CSS and the module entry
     // request their own dependencies instead of racing speculative downloads.
     if (route === '/' || route === '/guides/pet-emergency-germany') {

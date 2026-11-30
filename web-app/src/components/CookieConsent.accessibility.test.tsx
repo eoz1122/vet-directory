@@ -19,6 +19,19 @@ describe('CookieConsent accessibility', () => {
         window.gtag = vi.fn();
     });
 
+    it('marks only the prerendered panel so reopened live settings remain visible', () => {
+        vi.stubGlobal('__ESV_PRERENDER__', true);
+        try {
+            const saved = render(<MemoryRouter><CookieConsent /></MemoryRouter>);
+            expect(screen.getByRole('region').hasAttribute('data-prerender-consent')).toBe(true);
+            saved.unmount();
+        } finally { vi.unstubAllGlobals(); }
+        localStorage.setItem('cookie-consent', 'declined');
+        render(<MemoryRouter><CookieConsent /></MemoryRouter>);
+        act(() => window.dispatchEvent(new Event('open-cookie-settings')));
+        expect(screen.getByRole('region').hasAttribute('data-prerender-consent')).toBe(false);
+    });
+
     it('uses a readable foreground and background for the accept action', () => {
         render(
             <MemoryRouter>

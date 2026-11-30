@@ -27,7 +27,6 @@ import {
     resolveStaticRequestPath,
     shouldKeepModulePreload,
     prioritizeSnapshotAssets,
-    prioritizeHomeStylesheet,
 } from './prerender-readiness.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -237,21 +236,13 @@ async function prerender() {
                 // 3. Remove Google Maps scripts injected at runtime
                 document.querySelectorAll('script[src*="maps.googleapis.com"]').forEach(s => s.remove());
 
-                // 4. Remove cookie consent overlay (should mount fresh)
-                document.querySelectorAll('[class*="cookie"], [class*="consent"]').forEach(el => {
-                    // Only remove the fixed overlay, not inline mentions
-                    if (el.classList.contains('fixed') || getComputedStyle(el).position === 'fixed') {
-                        el.remove();
-                    }
-                });
-
-                // 5. Keep route-critical preload hints, but let interactive map chunks load
+                // 4. Keep route-critical preload hints, but let interactive map chunks load
                 //    only when the desktop map or mobile location search requests them.
                 document.querySelectorAll('link[rel="modulepreload"]').forEach(l => {
                     if (preloadsToDrop.includes(l.getAttribute('href') || '')) l.remove();
                 });
 
-                // 6. Remove generic homepage metadata from the static route snapshot.
+                // 5. Remove generic homepage metadata from the static route snapshot.
                 //    Helmet has already emitted the route-specific replacements.
                 document.querySelectorAll(fallbackMetadataSelector).forEach(meta => meta.remove());
             }, preloadsToDrop, PRERENDER_FALLBACK_SELECTOR);
@@ -260,7 +251,6 @@ async function prerender() {
             // copies so the client bootstrap can release them before mounting.
             await page.evaluate(markPrerenderRouteMetadata);
             await page.evaluate(prioritizeSnapshotAssets, route);
-            if (route === '/') await page.evaluate(prioritizeHomeStylesheet);
 
             const html = await page.content();
 

@@ -6,6 +6,12 @@
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script data-directory-bootstrap>
+    try {
+      const choice = localStorage.getItem('cookie-consent');
+      if (choice === 'accepted' || choice === 'declined') {
+        document.documentElement.setAttribute('data-saved-analytics-choice', '');
+      }
+    } catch { /* Storage can be blocked. Keep the consent prompt available. */ }
     // The path snapshot has no saved filters. Do not paint unrelated results.
     if ((location.pathname === '/' || location.pathname.startsWith('/vets/')) &&
         ['city', 's', 'q', 'verified', 'mobile', 'emergency', 'lat', 'lng', 'radius', 'where', 'page', 'district', 'evidence']
@@ -27,6 +33,7 @@
     }
   </script>
   <style>
+    [data-saved-analytics-choice] [data-prerender-consent] { display: none; }
     [data-directory-pending] [data-directory-results] { visibility: hidden; }
     [data-directory-pending]:not([data-directory-unavailable]) [data-directory-shell]::before {
       content: 'Applying saved filters...'; display: block; padding: 1rem;

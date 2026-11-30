@@ -2954,3 +2954,11 @@ The baseline is the missing-pet guide release `d3090ad`. The frontend can be res
 The two static entry pages let their stylesheet discover fonts and their module entry discover JavaScript dependencies. In paired cold-load trials, speculative downloads competed with the first viewport even with low-priority module hints. The tested change removes hints only after the two routes have been rendered. Styles, font files, the application entry, saved-filter protection and link targets keep their existing load paths. Other routes keep their existing preload policy.
 
 The deployment baseline is `cde3ed7`. Reverting the prerender change and rebuilding both snapshots restores their earlier hints. This change requires no service configuration or data migration.
+
+## 2026-12-01T00:09:48+01:00 First-paint resource order for the six HTTP/1.1 outliers
+
+The Stuttgart, Leipzig and Cologne city snapshots discover site CSS first and preload Inter for the directory heading. The vet costs, cat food and pet insurance guides do the same with Work Sans for the lead paragraph. The other face remains available through the existing CSS. Both groups retain their JavaScript module hints. A live Lighthouse trace for Cologne put the shared React bundle at the end of the slow simulated paint path. In the faster trace for the same route, the font completed that path. Changing only stylesheet order produced inconsistent results in a public-asset replay. Moving the stylesheet and preloading only the font needed by the largest text provided a consistent improvement in the focused comparison.
+
+On a returning visitor's first paint, the shared saved HTML previously displayed a consent prompt even after that visitor had chosen. Only the prerendered copy of the panel now carries a marker. A stored accepted or declined choice hides that copy before the body paints. New visitors and visitors with unavailable storage retain the prompt. React still owns the live settings panel and all consent updates.
+
+The release baseline is `4b369f5`. Reverting this change and rebuilding restores both prior behaviors. This is a local frontend change with no service or data migration.

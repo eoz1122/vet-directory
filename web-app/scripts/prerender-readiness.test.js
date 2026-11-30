@@ -14,13 +14,12 @@ import {
     resolveStaticRequestPath,
     shouldKeepModulePreload,
     prioritizeSnapshotAssets,
-    prioritizeHomeStylesheet,
 } from './prerender-readiness.js';
 
 describe('prerender readiness', () => {
     it('discovers the homepage stylesheet before fonts and the saved-filter bootstrap', () => {
         const doc = new DOMParser().parseFromString('<head><meta charset="utf-8"><meta name="viewport"><script data-directory-bootstrap></script><link rel="preload" as="font"><link rel="stylesheet" href="/assets/site.css"></head>', 'text/html');
-        prioritizeHomeStylesheet(doc);
+        prioritizeSnapshotAssets('/', doc);
         expect(doc.querySelector('meta[name="viewport"]').nextElementSibling).toBe(doc.querySelector('link[rel="stylesheet"]'));
         expect(doc.querySelectorAll('link[rel="stylesheet"]')).toHaveLength(1);
     });
@@ -29,6 +28,19 @@ describe('prerender readiness', () => {
         prioritizeSnapshotAssets('/about', doc);
         const priorities = Array.from(doc.querySelectorAll('script, link'), el => el.getAttribute('fetchpriority'));
         expect(priorities).toEqual(['low', 'low', null, null]);
+    });
+    it.each([
+        ['/vets/stuttgart', 'inter'], ['/vets/leipzig', 'inter'], ['/vets/cologne', 'inter'],
+        ['/blog/vet-costs-germany', 'work-sans'], ['/blog/best-cat-food-germany', 'work-sans'],
+        ['/blog/pet-insurance-germany', 'work-sans'],
+    ])('discovers the stylesheet first and preloads the largest text font on %s', (route, family) => {
+        const doc = new DOMParser().parseFromString(`<head><meta charset="utf-8"><script data-directory-bootstrap></script>
+            <link rel="preload" as="font" href="/fonts/inter-latin.woff2"><link rel="preload" as="font" href="/fonts/work-sans-latin.woff2">
+            <link rel="modulepreload" href="/assets/route.js"><link rel="stylesheet" href="/assets/site.css"></head>`, 'text/html');
+        prioritizeSnapshotAssets(route, doc);
+        expect(doc.head.children[1]).toBe(doc.querySelector('link[rel="stylesheet"]'));
+        expect(Array.from(doc.querySelectorAll('link[as="font"]'), link => link.getAttribute('href'))).toEqual([`/fonts/${family}-latin.woff2`]);
+        expect(doc.querySelector('link[rel="modulepreload"]').getAttribute('fetchpriority')).toBe('low');
     });
     it.each(['/', '/guides/pet-emergency-germany'])('lets the stylesheet and module entry discover dependencies on %s', route => {
         const doc = new DOMParser().parseFromString(`

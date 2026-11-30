@@ -61,6 +61,7 @@ export default function CookieConsent() {
 
     return (
         <div
+            data-prerender-consent={window.__ESV_PRERENDER__ ? '' : undefined}
             role="region"
             aria-labelledby={titleId}
             className="fixed bottom-0 left-0 right-0 z-[100] max-h-[45vh] overflow-y-auto p-4 sm:p-6 animate-in fade-in slide-in-from-bottom-10 duration-500"
