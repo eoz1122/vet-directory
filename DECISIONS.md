@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-30T02:03:19+01:00 - Recover interrupted erasure across submission copies
+
+Commit record IDs and canonical deletion together before changing the compatibility files. Keep the IDs until file publication and checkpoint verification finish. A failed database commit preserves the original projections, and post-commit errors give the operator a specific restart instruction.
+
 ## 2026-11-30T01:56:47+01:00 - Private submission retention and Shop Apotheke attribution
 
 Ali approved the 90-day enquiry and report policy, immediate newsletter withdrawal, 30-day backup expiry and his responsibility for deletion requests. The local candidate uses an offline operator workflow with a separate decisions journal so restore cannot silently undo withdrawals. The Shop Apotheke link is an ordinary resource. Awin offered this publisher the option to join, and the owner-authorized mailbox search found no separate agreement. Production activation requires checking actual mail and backup handling. [Operator procedure](api/privacy-operations.md)

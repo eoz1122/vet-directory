@@ -218,6 +218,40 @@ def staged_log(path, kind, policy, deleted, confirmation_times, write):
             tmp.unlink(missing_ok=True)
 
 
+class PrivacyRecoveryRequired(RuntimeError):
+    """The canonical transaction committed and offline reconciliation must finish."""
+
+
+def pending_projection_ids(db):
+    table = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='privacy_pending_projection'"
+    ).fetchone()
+    if not table:
+        return set()
+    return {
+        row[0]
+        for row in db.execute("SELECT submission_id FROM privacy_pending_projection")
+    }
+
+
+def finish_projection_cleanup(db, directory, staged, derived):
+    try:
+        for path in derived:
+            path.unlink()
+        for replacement, destination in staged:
+            os.replace(replacement, destination)
+        sync_directory(directory)
+        if db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]:
+            raise RuntimeError("Offline checkpoint was busy")
+        db.execute("DELETE FROM privacy_pending_projection")
+        db.commit()
+    except (OSError, RuntimeError, sqlite3.Error) as error:
+        raise PrivacyRecoveryRequired(
+            "Database changes committed. Keep writers and sending paused. "
+            "Rerun apply to finish file cleanup and durability checks."
+        ) from error
+
+
 def run_policy(directory, journal, now, write):
     directory = Path(directory)
     path = directory / "submissions.sqlite3"
@@ -251,12 +285,14 @@ def run_policy(directory, journal, now, write):
         for stale in stale_staging:
             safe_file(stale)
         deleted, confirmation_times = read_rows(db, policy)
+        pending = pending_projection_ids(db)
+        projection_ids = deleted | pending
         staged = []
         indexes = []
         for name, kind in LOGS.items():
             log = directory / name
             tmp, count = stack.enter_context(
-                staged_log(log, kind, policy, deleted, confirmation_times, write)
+                staged_log(log, kind, policy, projection_ids, confirmation_times, write)
             )
             result[kind + "_log"] = count
             if count:
@@ -271,11 +307,15 @@ def run_policy(directory, journal, now, write):
                     indexes.append(index)
         if write:
             journal.preserve_withdrawals(policy.discovered_withdrawals)
-            for derived in stale_staging + indexes:
-                derived.unlink()
-            for tmp, path_out in staged:
-                os.replace(tmp, path_out)
-            sync_directory(directory)
+            # Persist exact IDs with the canonical deletion so a retry does not
+            # need private fields that have already been erased from the database.
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS privacy_pending_projection (submission_id TEXT PRIMARY KEY)"
+            )
+            db.executemany(
+                "INSERT OR IGNORE INTO privacy_pending_projection VALUES (?)",
+                [(key,) for key in deleted],
+            )
             for ref in policy.withdrawals:
                 if policy.suppressed(ref):
                     db.execute(
@@ -294,10 +334,8 @@ def run_policy(directory, journal, now, write):
                 [(key,) for key in deleted],
             )
             db.commit()
-            if db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]:
-                raise RuntimeError(
-                    "Offline checkpoint was busy. Retry before starting services."
-                )
+            finish_projection_cleanup(db, directory, staged, stale_staging + indexes)
+        result["pending_projection_ids"] = 0 if write else len(pending)
         result["submissions"] = len(deleted)
         return result
 

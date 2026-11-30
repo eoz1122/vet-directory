@@ -260,3 +260,98 @@ def test_interrupted_staging_files_are_removed_on_successful_offline_retry(files
     assert stale.exists()
     apply_policy(data, journal, NOW)
     assert not stale.exists() and unrelated.read_text() == "keep"
+
+
+def test_failed_canonical_commit_preserves_logs_and_index(files, monkeypatch):
+    from contextlib import contextmanager
+    import sqlite3
+
+    data, journal, store = files
+    record = put(store, "newsletter", {"email": TARGET}, email_key(TARGET), NOW - DAY)
+    log = data / "newsletter_subscribers.jsonl"
+    append_record(
+        log,
+        {"email": TARGET, "date": "2026-11-29", "submission_id": record},
+        ("email",),
+    )
+    index = data / (log.name + ".index.sqlite3")
+    before = (log.read_bytes(), index.read_bytes())
+    journal.record("unsubscribe", TARGET, NOW)
+    original_connection = SubmissionStore.connection
+
+    class FailCommit:
+        def __init__(self, db):
+            self.db = db
+
+        def __getattr__(self, key):
+            return getattr(self.db, key)
+
+        def commit(self):
+            raise sqlite3.OperationalError("injected disk failure")
+
+    @contextmanager
+    def broken(self):
+        with original_connection(self) as db:
+            yield FailCommit(db)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(SubmissionStore, "connection", broken)
+        with pytest.raises(sqlite3.OperationalError):
+            apply_policy(data, journal, NOW)
+    assert record in ids(store)
+    assert (log.read_bytes(), index.read_bytes()) == before
+    apply_policy(data, journal, NOW)
+    assert not ids(store) and not log.read_bytes()
+
+
+def test_interrupted_publication_replays_id_for_projection_without_address(
+    files, monkeypatch
+):
+    import os
+
+    data, journal, store = files
+    record = put(store, "confirmation", {"vetId": "v", "email": TARGET}, "v", NOW - DAY)
+    log = data / "confirmations.jsonl"
+    append_record(
+        log,
+        {"date": "2026-11-29", "vetId": "v", "submission_id": record},
+        ("date", "vetId"),
+    )
+    journal.record("erase", TARGET, NOW)
+
+    def fail_replace(*args):
+        raise OSError("injected replace failure")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "replace", fail_replace)
+        with pytest.raises(RuntimeError, match="committed"):
+            apply_policy(data, journal, NOW)
+    assert record not in ids(store)
+    assert record in log.read_text()
+    assert plan_policy(data, journal, NOW)["pending_projection_ids"] == 1
+    apply_policy(data, journal, NOW)
+    assert (
+        not log.read_text()
+        and plan_policy(data, journal, NOW)["pending_projection_ids"] == 0
+    )
+
+
+def test_busy_wal_retains_recovery_receipt_and_can_finish(files):
+    from contextlib import closing
+    import sqlite3
+
+    data, journal, store = files
+    record = put(store, "contact", {"email": TARGET}, "c", NOW - DAY)
+    journal.record("erase", TARGET, NOW)
+    with closing(sqlite3.connect(store.path)) as reader:
+        reader.execute("PRAGMA journal_mode=WAL")
+        reader.execute("BEGIN")
+        assert reader.execute("SELECT id FROM submissions").fetchone()[0] == record
+        with pytest.raises(RuntimeError, match="committed"):
+            apply_policy(data, journal, NOW)
+    assert (
+        not ids(store)
+        and plan_policy(data, journal, NOW)["pending_projection_ids"] == 1
+    )
+    apply_policy(data, journal, NOW)
+    assert plan_policy(data, journal, NOW)["pending_projection_ids"] == 0

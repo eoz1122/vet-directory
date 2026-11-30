@@ -24,7 +24,7 @@ Leipzig has 12 listings. Four cite practice websites and eight are unconfirmed. 
 
 ## Verification on the assembled build
 
-- Frontend lint, type checking and production-mode build passed. All 1,057 frontend tests and 332 API, deployment and maintenance tests passed locally.
+- Frontend lint, type checking and production-mode build passed. All 1,057 frontend tests and 335 API, deployment and maintenance tests passed locally.
 - All 315 public HTML routes returned HTTP 200 and matched the built bytes. Each has the approved header and a page heading. This includes 65 city pages and 187 district pages. The sitemap has 153 unique URLs.
 - The prior candidate browser checks in Chromium and WebKit exercised the Leipzig city, nine districts, both emergency-filter entry points and recovery, the withdrawn route, the emergency guide, coverage report and medication guide at 390 and 1440 CSS pixels. These checks used a read-only loopback server with external browser requests blocked.
 - This revision passed Chromium and WebKit checks at 390 and 1440 pixels for the privacy periods, deletion contact, ordinary Shop Apotheke link, Medpets disclosure, Leipzig city and national coverage. Targeted synthetic tests exercised contact closure, report expiry, erasure across copies, unsubscribe, restore replay, interruption recovery and the exact 30-day backup cutoff.
@@ -32,7 +32,7 @@ Leipzig has 12 listings. Four cite practice websites and eight are unconfirmed. 
 
 ## Owner decisions and activation
 
-- **Shop Apotheke (F11).** The signed-in EnglishSpeakingVets publisher account showed Join Programme for advertiser 13808. The authorized search in Ali’s personal Gmail found no evidence of a separate paid arrangement. The local guide uses an ordinary direct link with no affiliate tracking or delivery superlative. Update the placement if a separate agreement is later identified. [Local medication guide](http://127.0.0.1:4173/blog/pet-medication-germany-guide)
+- **Shop Apotheke (F11).** Ali authorized the application and acceptance of the Shop Apotheke DE programme terms for EnglishSpeakingVets. Awin now shows Pending Approval for advertiser 13808. The authorized search in Ali’s personal Gmail found no evidence of a separate paid arrangement. The local guide uses an ordinary direct link with no affiliate tracking or delivery superlative. Review the placement after merchant approval or evidence of a separate agreement. [Local medication guide](http://127.0.0.1:4173/blog/pet-medication-germany-guide)
 - **Private submissions (F17).** Ali approved the retention schedule and owns deletion requests via the published contact inbox. The local operator workflow and synthetic restore drill are implemented. Production activation still requires configuring and verifying the real mailbox, daily maintenance, and backup provider. [Local privacy notice](http://127.0.0.1:4173/privacy) · [Operator procedure](../api/privacy-operations.md)
 - **Production release.** Separate approval is pending once remaining engineering items have been resolved or accepted. Keep public email queued, confirmation mail disabled and IndexNow off unless separately approved.
 

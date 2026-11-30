@@ -11,6 +11,7 @@ import time
 
 from privacy_maintenance import (
     PrivacyJournal,
+    PrivacyRecoveryRequired,
     apply_policy,
     expire_backups,
     plan_policy,
@@ -82,6 +83,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except PrivacyRecoveryRequired as error:
+        print(str(error), file=sys.stderr)
+        sys.exit(1)
     except (OSError, sqlite3.Error, ValueError, RuntimeError, EOFError) as error:
         print(
             f"Privacy operation incomplete ({type(error).__name__}). Check paths, storage and file formats. "
