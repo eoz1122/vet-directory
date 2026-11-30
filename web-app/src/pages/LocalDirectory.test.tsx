@@ -2,8 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
-import CityVets from './CityVets';
-import DistrictVets from './DistrictVets';
+import CityVets, { DistrictVetsFixture as DistrictVets } from '../../tests/CityVetsFixture';
 
 function open(path: string) {
     window.scrollTo = vi.fn();

@@ -7,8 +7,6 @@ import InformationPage from '../components/InformationPage';
 import { LocalDirectoryHeading } from '../components/vet/LocalDirectoryHeading';
 import { directoryEmergencyGuide } from '../content/directoryEmergencyGuide';
 import Footer from '../components/Footer';
-import vetsData from '../data/vets.json';
-import { filterDisplayableVets } from '../utils/activeVets';
 import { slugify, titleCaseSlug } from '../utils/url';
 import {
     isGovernmentSourceConfirmed,
@@ -17,18 +15,15 @@ import {
     isVetVerified,
 } from '../utils/verifiedLabel';
 import { parseCityContent, type Block } from '../utils/cityMarkdown';
-import { generateCitySummary } from '../utils/citySummary';
+import type { CityPageData } from '../utils/cityPageData';
 import type { Vet } from '../types/vet';
 import { NearbyCityLinks } from '../components/vet/NearbyCityLinks';
 import { CityVetFinder } from '../components/vet/CityVetFinder';
 import { CityEvidenceOverview } from '../components/vet/CityEvidenceOverview';
 import { LocalCityCare } from '../components/vet/LocalCityCare';
 import { LOCAL_CITY_CARE } from '../content/localCityCare';
-import { buildNearbyCityMap } from '../utils/nearbyCities';
 import { shouldIndexDistrict } from '../utils/directoryIndexPolicy';
 
-const vets = filterDisplayableVets(vetsData as Vet[]);
-const nearbyCitiesByCity = buildNearbyCityMap(vets);
 
 function renderBlocks(blocks: Block[]) {
     const seg = (s: { bold: boolean; text: string }, k: number) =>
@@ -119,18 +114,13 @@ const EVIDENCE_FIRST_CITIES = new Set([
     'Leipzig',
 ]);
 
-export default function CityVets() {
-    const { city } = useParams<{ city: string }>();
-
-    const cityKey = city?.toLowerCase() || '';
-
-    const cityVets = vets.filter(vet =>
-        slugify(vet.city) === cityKey
-    );
-
-    // Prefer the real city name from the data ("Bad Homburg"); fall back to a titled slug.
+export default function CityVets({ data }: { data?: CityPageData }) {
+    const { city } = useParams();
+    const cityKey = data?.cityKey ?? city?.toLowerCase() ?? '';
+    const cityVets = data?.cityVets ?? [];
+    const nearbyCities = data?.nearbyCities ?? [];
+    const summary = data?.summary;
     const capitalizedCity = cityVets[0]?.city || titleCaseSlug(cityKey);
-    const nearbyCities = nearbyCitiesByCity.get(capitalizedCity) ?? [];
     const verifiedCount = cityVets.filter(isVetVerified).length;
     const officialWebsiteCount = cityVets.filter(isOfficialWebsiteConfirmed).length;
     const governmentSourceCount = cityVets.filter(isGovernmentSourceConfirmed).length;
@@ -162,7 +152,6 @@ export default function CityVets() {
         ? `Browse ${cityVets.length} verified English-speaking veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} in ${capitalizedCity}. Compare official website, government, practice and community evidence, contact details, and emergency information.`
         : `Browse ${cityVets.length} English-speaking veterinary practices in ${capitalizedCity}; ${officialWebsiteCount} have official website confirmation, ${governmentSourceCount} have government-source confirmation, ${practiceConfirmedCount} have direct practice confirmation and ${communityConfirmedCount} are community-confirmed. Compare districts and confirm English when booking.`;
 
-    const summary = cityVets.length > 0 ? generateCitySummary(capitalizedCity, cityVets, vets) : null;
 
     if (!summary) {
         return (

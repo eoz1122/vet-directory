@@ -59,9 +59,11 @@ describe('performance assets', () => {
 
     it('keeps responsive hero assets substantially below the original PNG size', () => {
         for (const width of [480, 768, 1024]) {
-            const data = readFileSync(resolve(`public/images/cat-hero-${width}.webp`));
+            const original = readFileSync(resolve(`public/images/cat-hero-${width}.webp`));
+            expect(original.length).toBeLessThan(150_000);
+            const data = readFileSync(resolve(`public/images/quality-cat-${width}.webp`));
             expect(data.subarray(0, 4).toString()).toBe('RIFF');
-            expect(data.length).toBeLessThan(150_000);
+            expect(data.length).toBeLessThan(width <= 768 ? 45_000 : 75_000);
         }
     });
 

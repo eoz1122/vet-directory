@@ -3,7 +3,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
 
-import CityVets from './CityVets';
+import CityVets from '../../tests/CityVetsFixture';
 import Home from './Home';
 
 vi.mock('../data/vets.json', () => ({

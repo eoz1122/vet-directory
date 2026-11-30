@@ -14,9 +14,16 @@ import {
     resolveStaticRequestPath,
     shouldKeepModulePreload,
     prioritizeSnapshotAssets,
+    prioritizeHomeStylesheet,
 } from './prerender-readiness.js';
 
 describe('prerender readiness', () => {
+    it('discovers the homepage stylesheet before fonts and the saved-filter bootstrap', () => {
+        const doc = new DOMParser().parseFromString('<head><meta charset="utf-8"><meta name="viewport"><script data-directory-bootstrap></script><link rel="preload" as="font"><link rel="stylesheet" href="/assets/site.css"></head>', 'text/html');
+        prioritizeHomeStylesheet(doc);
+        expect(doc.querySelector('meta[name="viewport"]').nextElementSibling).toBe(doc.querySelector('link[rel="stylesheet"]'));
+        expect(doc.querySelectorAll('link[rel="stylesheet"]')).toHaveLength(1);
+    });
     it('prioritizes styles and fonts over enhancement modules on a readable snapshot', () => {
         const doc = new DOMParser().parseFromString('<head><script type="module" src="/assets/main.js"></script><link rel="modulepreload" href="/assets/route.js"><link rel="stylesheet" href="/assets/page.css"><link rel="preload" as="font" href="/fonts/body.woff2"></head>', 'text/html');
         prioritizeSnapshotAssets(doc);

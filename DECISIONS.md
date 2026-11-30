@@ -2942,3 +2942,9 @@ The rollback baseline is the deployed pair at source `319aeda23121dde895c9e5c9fe
 ## 2026-11-30T03:36:27+01:00 Publish the approved mobile performance update
 
 Ali approved publication of `c9bb393`. GitHub quality checks, the VPS pipeline and the live browser checks passed. The public frontend and API share the new release ID, and the watcher is active. The mobile measurements and compatible rollback pair are recorded in [the audit ledger](docs/AUDIT_BACKLOG.md).
+
+## 2026-11-30T15:32:08+01:00 City data and mobile first paint
+
+City and district pages share one city catalogue slice, nearby links and summary using the same verification and distance functions as the national directory. The homepage emits one text run before and after React mounts. Its stylesheet precedes the saved-filter bootstrap in the static document. The quality-page photograph uses the existing bottom-aligned crop. Its three WebP files were encoded from `cat-hero.png` with a 1024 by 539 crop at (0, 485), resized to 480, 768 and 1024 pixels wide, using cwebp quality 49, method 6 and sharp YUV conversion.
+
+The baseline is the missing-pet guide release `d3090ad`. The frontend can be restored by reverting this follow-up and rebuilding from the existing lockfile. No database migration or service configuration is involved.

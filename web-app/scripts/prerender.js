@@ -27,6 +27,7 @@ import {
     resolveStaticRequestPath,
     shouldKeepModulePreload,
     prioritizeSnapshotAssets,
+    prioritizeHomeStylesheet,
 } from './prerender-readiness.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -259,6 +260,7 @@ async function prerender() {
             // copies so the client bootstrap can release them before mounting.
             await page.evaluate(markPrerenderRouteMetadata);
             await page.evaluate(prioritizeSnapshotAssets);
+            if (route === '/') await page.evaluate(prioritizeHomeStylesheet);
 
             const html = await page.content();
 

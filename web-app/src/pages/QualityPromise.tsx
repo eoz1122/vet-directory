@@ -18,11 +18,11 @@ export default function QualityPromise() {
             </Helmet>
             <InformationPage title="Our Quality Promise" lead="How we check evidence of English-language support and how you can help keep a listing up to date." media={
                         <img
-                            src="/images/cat-hero-768.webp"
-                            srcSet="/images/cat-hero-480.webp 480w, /images/cat-hero-768.webp 768w, /images/cat-hero-1024.webp 1024w"
+                            src="/images/quality-cat-768.webp"
+                            srcSet="/images/quality-cat-480.webp 480w, /images/quality-cat-768.webp 768w, /images/quality-cat-1024.webp 1024w"
                             sizes="(min-width: 1120px) 448px, (min-width: 800px) 38vw, calc(100vw - 32px)"
                             width={1024}
-                            height={1024}
+                            height={539}
                             loading="eager"
                             fetchPriority="high"
                             decoding="async"

@@ -152,6 +152,12 @@ export function assertPrerenderComplete({ rendered, failed, total }) {
     }
 }
 
+export function prioritizeHomeStylesheet(root = document) {
+    const bootstrap = root.querySelector('script[data-directory-bootstrap]');
+    const stylesheet = root.querySelector('link[rel="stylesheet"]');
+    if (bootstrap && stylesheet) bootstrap.before(stylesheet);
+}
+
 // A saved HTML page can paint and scroll while its interactive modules download.
 export function prioritizeSnapshotAssets(root = document) {
     for (const element of root.querySelectorAll('script[type="module"][src], link[rel="modulepreload"]')) {

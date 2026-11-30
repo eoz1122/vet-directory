@@ -4,18 +4,14 @@ import { useState } from 'react';
 import { DirectoryMasthead } from '../components/DirectoryMasthead';
 import { DistrictDirectory } from '../components/vet/DistrictDirectory';
 import Footer from '../components/Footer';
-import vetsData from '../data/vets.json';
-import { filterDisplayableVets } from '../utils/activeVets';
 import { slugify, titleCaseSlug } from '../utils/url';
 import { isVetVerified } from '../utils/verifiedLabel';
 import { generateDistrictContent } from '../utils/districtContent';
+import type { CityPageData } from '../utils/cityPageData';
 import type { Vet } from '../types/vet';
 import { NearbyCityLinks } from '../components/vet/NearbyCityLinks';
 import { shouldIndexDistrict } from '../utils/directoryIndexPolicy';
-import { buildNearbyCityMap } from '../utils/nearbyCities';
 
-const vets = filterDisplayableVets(vetsData as Vet[]);
-const nearbyCitiesByCity = buildNearbyCityMap(vets);
 
 interface DistrictContent {
     title: string;
@@ -231,15 +227,16 @@ Our directory connects you with verified practices in Schwabing that welcome int
     }
 };
 
-export default function DistrictVets() {
+export default function DistrictVets({ data }: { data?: CityPageData }) {
     const { city, district } = useParams<{ city: string; district: string }>();
 
     // Normalize params
-    const cityKey = city?.toLowerCase() || '';
+    const cityKey = data?.cityKey ?? city?.toLowerCase() ?? '';
+    const cityVetsAll = data?.cityVets ?? [];
     const districtSlug = district?.toLowerCase() || '';            // raw URL slug == canonical form
     const districtSpace = districtSlug.replace(/-/g, ' ');         // spaced form for DISTRICT_CONTENT lookup
     // Prefer real names from the data ("Friedrichshain / Others"); fall back to titled slugs.
-    const sampleVet = vets.find(v => slugify(v.city) === cityKey && slugify(v.district) === districtSlug);
+    const sampleVet = cityVetsAll.find(v => slugify(v.district) === districtSlug);
     const cityDisplay = sampleVet?.city || titleCaseSlug(cityKey);
     const districtRaw = sampleVet?.district || titleCaseSlug(districtSlug);
     const districtDisplay = districtRaw.charAt(0).toUpperCase() + districtRaw.slice(1);
@@ -248,8 +245,7 @@ export default function DistrictVets() {
     const [showMobileOnly, setShowMobileOnly] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
 
-    const districtVets = vets.filter(vet =>
-        slugify(vet.city) === cityKey &&
+    const districtVets = cityVetsAll.filter(vet =>
         slugify(vet.district) === districtSlug &&
         ((vet.practice_name || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             (vet.address || "").toLowerCase().includes(searchTerm.toLowerCase())) &&
@@ -258,14 +254,13 @@ export default function DistrictVets() {
     );
 
     // Generate unique, data-driven content + FAQs (used for non-curated districts).
-    const cityVetsAll = vets.filter(v => slugify(v.city) === cityKey);
     const districtVetsAll = cityVetsAll.filter(v => slugify(v.district) === districtSlug);
     const generated = generateDistrictContent(districtDisplay, cityDisplay, districtVetsAll, cityVetsAll);
 
     const vetNames = districtVetsAll.slice(0, 3).map(v => v.practice_name).join(', ');
     const count = districtVetsAll.length;
     const verifiedCount = districtVetsAll.filter(isVetVerified).length;
-    const nearbyCities = nearbyCitiesByCity.get(cityDisplay) ?? [];
+    const nearbyCities = data?.nearbyCities ?? [];
 
     const listingContent: DistrictContent = {
         title: count > 0

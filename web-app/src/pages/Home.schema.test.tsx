@@ -27,6 +27,14 @@ describe('Home WebSite structured data', () => {
         window.scrollTo = vi.fn();
     });
 
+    it('keeps the introduction text runs identical before and after client mount', () => {
+        const { container } = render(<HelmetProvider><MemoryRouter><Home /></MemoryRouter></HelmetProvider>);
+        const lead = container.querySelector('.directory-intro > p:last-child')!;
+        const parsed = new DOMParser().parseFromString(lead.outerHTML, 'text/html').body.firstElementChild!;
+        const parts = (element: Element) => Array.from(element.childNodes, child => [child.nodeType, child.textContent]);
+        expect(parts(lead)).toEqual(parts(parsed));
+    });
+
     it('keeps site identity without advertising the retired sitelinks search box', async () => {
         render(
             <HelmetProvider>

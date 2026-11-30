@@ -269,8 +269,7 @@ const Home: React.FC = () => {
                     <header className="directory-intro">
                         <p className="directory-kicker">Veterinary directory</p>
                         <h1 id="directory-title">Find an English-Speaking Vet in Germany</h1>
-                        <p>Search by practice, city or postcode across {directoryCounts.cities} German cities.
-                            {' '}Confirm English availability when booking. <Link to="/quality-promise">How we verify listings</Link>
+                        <p>{`Search by practice, city or postcode across ${directoryCounts.cities} German cities. Confirm English availability when booking. `}<Link to="/quality-promise">How we verify listings</Link>
                         </p>
                     </header>
                         <VetFilters
