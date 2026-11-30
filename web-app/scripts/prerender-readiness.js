@@ -155,13 +155,13 @@ export function assertPrerenderComplete({ rendered, failed, total }) {
 // A saved HTML page can paint and scroll while its interactive modules download.
 export function prioritizeSnapshotAssets(route, root = document) {
     const cityHeading = ['/vets/stuttgart', '/vets/leipzig', '/vets/cologne'].includes(route);
-    const articleLead = ['/blog/vet-costs-germany', '/blog/best-cat-food-germany', '/blog/pet-insurance-germany'].includes(route);
-    if (route === '/' || cityHeading || articleLead) {
+    const bodyText = ['/blog/vet-costs-germany', '/blog/best-cat-food-germany', '/blog/pet-insurance-germany', '/quality-promise'].includes(route);
+    if (route === '/' || cityHeading || bodyText) {
         const bootstrap = root.querySelector('script[data-directory-bootstrap]');
         const stylesheet = root.querySelector('link[rel="stylesheet"]');
         if (bootstrap && stylesheet) bootstrap.before(stylesheet);
     }
-    if (cityHeading || articleLead) {
+    if (cityHeading || bodyText) {
         // Preload the face used by the largest text. CSS still loads the other face as needed.
         const secondaryFace = cityHeading ? 'work-sans' : 'inter';
         root.querySelector(`link[rel="preload"][as="font"][href^="/fonts/${secondaryFace}-"]`)?.remove();
@@ -178,6 +178,7 @@ export function prioritizeSnapshotAssets(route, root = document) {
 }
 
 export function shouldKeepModulePreload(route, href) {
+    if (route === '/quality-promise') return false;
     if (/\/(Map|maps-vendor|GoogleMapsProvider|PlaceAutocomplete)-/.test(href)) return false;
 
     const isDirectoryRoute = route === '/' || route.startsWith('/vets/');

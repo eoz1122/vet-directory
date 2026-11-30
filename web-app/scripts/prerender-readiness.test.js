@@ -29,10 +29,17 @@ describe('prerender readiness', () => {
         const priorities = Array.from(doc.querySelectorAll('script, link'), el => el.getAttribute('fetchpriority'));
         expect(priorities).toEqual(['low', 'low', null, null]);
     });
+    it('lets the Quality Promise entry request its modules while the snapshot paints', () => {
+        for (const href of ['/assets/react-vendor-abc.js', '/assets/page-layout-abc.js', '/assets/QualityPromise-abc.js']) {
+            expect(shouldKeepModulePreload('/quality-promise', href)).toBe(false);
+            expect(shouldKeepModulePreload('/about', href)).toBe(true);
+        }
+    });
     it.each([
         ['/vets/stuttgart', 'inter'], ['/vets/leipzig', 'inter'], ['/vets/cologne', 'inter'],
         ['/blog/vet-costs-germany', 'work-sans'], ['/blog/best-cat-food-germany', 'work-sans'],
         ['/blog/pet-insurance-germany', 'work-sans'],
+        ['/quality-promise', 'work-sans'],
     ])('discovers the stylesheet first and preloads the largest text font on %s', (route, family) => {
         const doc = new DOMParser().parseFromString(`<head><meta charset="utf-8"><script data-directory-bootstrap></script>
             <link rel="preload" as="font" href="/fonts/inter-latin.woff2"><link rel="preload" as="font" href="/fonts/work-sans-latin.woff2">
