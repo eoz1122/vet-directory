@@ -159,7 +159,13 @@ export function prioritizeHomeStylesheet(root = document) {
 }
 
 // A saved HTML page can paint and scroll while its interactive modules download.
-export function prioritizeSnapshotAssets(root = document) {
+export function prioritizeSnapshotAssets(route, root = document) {
+    // These text-led snapshots paint sooner when CSS and the module entry
+    // request their own dependencies instead of racing speculative downloads.
+    if (route === '/' || route === '/guides/pet-emergency-germany') {
+        root.querySelectorAll('link[rel="preload"][as="font"], link[rel="modulepreload"]')
+            .forEach(hint => hint.remove());
+    }
     for (const element of root.querySelectorAll('script[type="module"][src], link[rel="modulepreload"]')) {
         element.setAttribute('fetchpriority', 'low');
     }

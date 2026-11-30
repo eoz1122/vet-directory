@@ -259,7 +259,7 @@ async function prerender() {
             // React 19 hoists live metadata into <head>. Mark the static route
             // copies so the client bootstrap can release them before mounting.
             await page.evaluate(markPrerenderRouteMetadata);
-            await page.evaluate(prioritizeSnapshotAssets);
+            await page.evaluate(prioritizeSnapshotAssets, route);
             if (route === '/') await page.evaluate(prioritizeHomeStylesheet);
 
             const html = await page.content();

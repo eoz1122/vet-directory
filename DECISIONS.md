@@ -2948,3 +2948,9 @@ Ali approved publication of `c9bb393`. GitHub quality checks, the VPS pipeline a
 City and district pages share one city catalogue slice, nearby links and summary using the same verification and distance functions as the national directory. The homepage emits one text run before and after React mounts. Its stylesheet precedes the saved-filter bootstrap in the static document. The quality-page photograph uses the existing bottom-aligned crop. Its three WebP files were encoded from `cat-hero.png` with a 1024 by 539 crop at (0, 485), resized to 480, 768 and 1024 pixels wide, using cwebp quality 49, method 6 and sharp YUV conversion.
 
 The baseline is the missing-pet guide release `d3090ad`. The frontend can be restored by reverting this follow-up and rebuilding from the existing lockfile. No database migration or service configuration is involved.
+
+## 2026-11-30T23:28:25+01:00 Resource hints on the directory homepage and national emergency guide
+
+The two static entry pages let their stylesheet discover fonts and their module entry discover JavaScript dependencies. In paired cold-load trials, speculative downloads competed with the first viewport even with low-priority module hints. The tested change removes hints only after the two routes have been rendered. Styles, font files, the application entry, saved-filter protection and link targets keep their existing load paths. Other routes keep their existing preload policy.
+
+The deployment baseline is `cde3ed7`. Reverting the prerender change and rebuilding both snapshots restores their earlier hints. This change requires no service configuration or data migration.

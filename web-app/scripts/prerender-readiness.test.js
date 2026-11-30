@@ -26,9 +26,24 @@ describe('prerender readiness', () => {
     });
     it('prioritizes styles and fonts over enhancement modules on a readable snapshot', () => {
         const doc = new DOMParser().parseFromString('<head><script type="module" src="/assets/main.js"></script><link rel="modulepreload" href="/assets/route.js"><link rel="stylesheet" href="/assets/page.css"><link rel="preload" as="font" href="/fonts/body.woff2"></head>', 'text/html');
-        prioritizeSnapshotAssets(doc);
+        prioritizeSnapshotAssets('/about', doc);
         const priorities = Array.from(doc.querySelectorAll('script, link'), el => el.getAttribute('fetchpriority'));
         expect(priorities).toEqual(['low', 'low', null, null]);
+    });
+    it.each(['/', '/guides/pet-emergency-germany'])('lets the stylesheet and module entry discover dependencies on %s', route => {
+        const doc = new DOMParser().parseFromString(`
+            <head><script data-directory-bootstrap></script>
+            <link rel="stylesheet" href="/assets/site.css">
+            <link rel="preload" as="font" href="/fonts/body.woff2">
+            <link rel="modulepreload" href="/assets/shared.js">
+            <link rel="canonical" href="https://englishspeakinggermany.online/">
+            <script type="module" src="/assets/main.js"></script></head>`, 'text/html');
+        prioritizeSnapshotAssets(route, doc);
+        expect(doc.querySelectorAll('link[as="font"], link[rel="modulepreload"]')).toHaveLength(0);
+        expect(doc.querySelector('link[rel="stylesheet"]').getAttribute('href')).toBe('/assets/site.css');
+        expect(doc.querySelector('script[type="module"]').getAttribute('src')).toBe('/assets/main.js');
+        expect(doc.querySelector('script[data-directory-bootstrap]')).not.toBeNull();
+        expect(doc.querySelector('link[rel="canonical"]')).not.toBeNull();
     });
     it('accepts committed content labelled by its full-width page heading', () => {
         document.body.innerHTML = '<div id="root"><div data-route-ready><header><h1 id="directory-title">Directory</h1></header><main aria-labelledby="directory-title"><article>Practice</article></main></div></div>';
