@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-11-30T01:56:47+01:00 - Private submission retention and Shop Apotheke attribution
+
+Ali approved the 90-day enquiry and report policy, immediate newsletter withdrawal, 30-day backup expiry and his responsibility for deletion requests. The local candidate uses an offline operator workflow with a separate decisions journal so restore cannot silently undo withdrawals. The Shop Apotheke link is an ordinary resource. Awin offered this publisher the option to join, and the owner-authorized mailbox search found no separate agreement. Production activation requires checking actual mail and backup handling. [Operator procedure](api/privacy-operations.md)
+
 ## 2026-11-30T00:03:12+01:00 - Freeze the approved design and verified system fixes together
 
 Build the local candidate from design commit `619934c` and the system audit entries through F24 on 29 November at 23:58 CET. Keep this snapshot on its own branch. The production decision stays separate from the local review. Record the artifact fingerprint, directory reconciliation, browser coverage, owner decisions and local recovery in [the candidate handoff](docs/LOCAL_RELEASE_CANDIDATE.md).

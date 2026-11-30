@@ -452,6 +452,8 @@ def accept_submission(kind, key, payload, subject, body, reply_to, success_messa
             store.suppress_confirmations()
         row = store.prepare(kind, key, payload, subject, body, reply_to,
                             notification_enabled=kind != 'confirmation' or CONFIRMATION_EMAILS_ENABLED)
+        if row is None:
+            return jsonify({'success': True, 'message': success_message})
         if not project_submission(store, row):
             raise OSError('Compatibility projection unavailable')
     except Exception as error:

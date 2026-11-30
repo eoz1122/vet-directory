@@ -48,6 +48,7 @@ class SubmissionStore:
                 );
                 CREATE INDEX IF NOT EXISTS submissions_due
                     ON submissions(status, next_attempt_at, created_at);
+                CREATE TABLE IF NOT EXISTS newsletter_optouts (email_key TEXT PRIMARY KEY);
                 CREATE TABLE IF NOT EXISTS notification_attempts (
                     submission_id TEXT NOT NULL,
                     category TEXT NOT NULL,
@@ -70,6 +71,10 @@ class SubmissionStore:
         """Commit the canonical payload and its pending notification together."""
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
+            if kind == 'newsletter' and db.execute(
+                'SELECT 1 FROM newsletter_optouts WHERE email_key = ?', (key,)
+            ).fetchone():
+                return None
             existing = db.execute('SELECT * FROM submissions WHERE kind = ? AND dedupe_key = ?',
                                   (kind, key)).fetchone()
             if existing:

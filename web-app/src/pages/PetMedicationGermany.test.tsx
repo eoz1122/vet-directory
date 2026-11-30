@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
+import * as analytics from '../utils/analytics';
 import PetMedicationGermany from './PetMedicationGermany';
 
 it('explains emergency service fees and separate medicine charges in the clinic advice', () => {
@@ -30,4 +31,20 @@ it('compares like-for-like medication costs without promising a saving', () => {
     expect(onlineAdvice).toMatch(/delivery/i);
     expect(document.body.textContent).toMatch(/prescription fee/i);
     expect(document.body.textContent).not.toMatch(/usually cheaper|massive discounts/i);
+});
+
+it('presents Shop-Apotheke as a direct editorial link and preserves the Medpets disclosure', () => {
+    const spy = vi.spyOn(analytics, 'trackAffiliateClick').mockImplementation(() => undefined);
+    try {
+        render(<HelmetProvider><MemoryRouter><PetMedicationGermany /></MemoryRouter></HelmetProvider>);
+        const ordinary = screen.getByRole('link', { name: /Shop-Apotheke/i });
+        expect(ordinary.getAttribute('href')).toBe('https://www.shop-apotheke.com/');
+        expect(ordinary.textContent).not.toMatch(/fastest delivery|affiliate/i);
+        ordinary.addEventListener('click', event => event.preventDefault());
+        fireEvent.click(ordinary);
+        expect(spy).not.toHaveBeenCalled();
+        expect(screen.getByRole('link', { name: /Medpets.de Affiliate link/i }).getAttribute('rel')).toContain('sponsored');
+    } finally {
+        spy.mockRestore();
+    }
 });

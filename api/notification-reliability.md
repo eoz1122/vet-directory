@@ -136,8 +136,7 @@ Restart all old API/retry workers onto the new version before using this stable
 lock for maintenance. A healthy index rebuilds after replacement. Deduplication
 is scoped to the active JSONL file, as before; archives are not silently searched
 or replayed. The canonical store still owns accepted-submission deduplication.
-No automatic rotation, deletion, archive policy or historical notification is
-introduced. Agree retention/deletion and disk monitoring separately.
+Follow the approved [retention and deletion procedure](privacy-operations.md) for expiry, opt-outs and recovery. It runs as an offline operator action. Keep disk monitoring separate.
 
 Corrupt/unknown-format indexes are not deleted automatically. They retain safe
 scan fallback and a payload-free warning. For repair, pause writers, preserve a

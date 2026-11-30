@@ -136,6 +136,16 @@ export default function Privacy() {
                             oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse
                             an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO).
                         </p>
+                        <div className="mt-6">
+                            <h3 className="text-lg font-bold mb-2">Speicherfristen für Einsendungen</h3>
+                            <ul className="list-disc pl-5 space-y-2 text-sm">
+                                <li>Gewöhnliche Kontaktanfragen löschen wir 90 Tage nach Abschluss der Anfrage, einschließlich der zugehörigen E-Mails.</li>
+                                <li>Hinweise zur Sprachunterstützung einer Praxis prüfen wir innerhalb von 90 Tagen nach Eingang. Danach löschen wir die ursprüngliche Einsendung. Ein Ergebnis ohne Angaben zur meldenden Person und das Prüfdatum können bei der Praxis bleiben.</li>
+                                <li>Newsletter-Adressen verwenden wir für die Dauer des Abonnements. Nach einer Abmeldung stoppen wir den Versand sofort und entfernen die Adresse aus der aktiven Liste. Ein geschützter Sperrvermerk verhindert versehentliche weitere Zusendungen.</li>
+                                <li>Sicherungskopien privater Einsendungen laufen nach 30 Tagen ab. Bei einer Wiederherstellung wenden wir frühere Löschungen und Abmeldungen vor der weiteren Nutzung erneut an.</li>
+                            </ul>
+                            <p className="text-sm mt-3">Löschanfragen und Abmeldungen bearbeitet Ali Emre Özen unter <a className="underline" href="mailto:contact@englishspeakinggermany.online">contact@englishspeakinggermany.online</a>.</p>
+                        </div>
                     </InformationSection>
 
                     <InformationSection id="your-rights" title={'6. Ihre Rechte'} shortTitle="Ihre Rechte">

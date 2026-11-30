@@ -15,7 +15,6 @@ import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
-import { appendUTM } from '../utils/url';
 import { generateArticleSchema } from '../utils/schema';
 
 export default function PetMedicationGermany() {
@@ -163,9 +162,8 @@ export default function PetMedicationGermany() {
                                     <p className="text-sm text-primary/80 mb-4 leading-relaxed">Browse pet-care products. Check suitability, availability and delivery terms before ordering.</p>
                                     <span className="text-accent text-[10px] font-black uppercase tracking-widest">Visit Site →</span>
                                 </a>
-                                <a href={appendUTM("https://www.shop-apotheke.com")} onClick={() => trackAffiliateClick('ShopApotheke', 'PetMedication_Page')} target="_blank" rel="noopener" className="guide-resource block transition-all group">
+                                <a href="https://www.shop-apotheke.com/" target="_blank" rel="noopener noreferrer" className="guide-resource block transition-all group">
                                     <h4 className="font-bold text-primary text-xl group-hover:text-accent transition-colors">Shop-Apotheke</h4>
-                                    <p className="text-xs text-primary/70 mb-4">Fastest Delivery (App available)</p>
                                     <p className="text-sm text-primary/70 mb-4 leading-relaxed">Check the price for the quantity your pet needs and any delivery charge.</p>
                                     <span className="text-accent text-[10px] font-black uppercase tracking-widest">Visit Site →</span>
                                 </a>

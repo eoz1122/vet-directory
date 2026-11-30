@@ -62,3 +62,13 @@ describe('Privacy affiliate disclosure', () => {
         expect(analyticsSection?.textContent).not.toMatch(/berechtigtes Interesse/i);
     });
 });
+
+it('publishes the approved retention periods and the deletion contact', () => {
+    renderPrivacy();
+    const section = screen.getByRole('heading', { name: 'Speicherfristen für Einsendungen' }).parentElement!;
+    expect(section.textContent).toMatch(/90 Tage nach Abschluss/);
+    expect(section.textContent).toMatch(/innerhalb von 90 Tagen/);
+    expect(section.textContent).toMatch(/Abmeldung.*sofort/);
+    expect(section.textContent).toMatch(/30 Tage/);
+    expect(section.querySelector('a')?.getAttribute('href')).toBe('mailto:contact@englishspeakinggermany.online');
+});

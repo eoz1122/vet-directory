@@ -1453,3 +1453,9 @@ The F23 helper already reads the complete file and checks line boundaries and UT
 Both checkouts passed end-to-end command-line checks using synthetic files, local pipes in place of SSH and OS-blocked networking. In ordinary and dry-run mode, a missing file, a real permission denial, a disk-read error injected after the first record and invalid UTF-8 all exited with status 1. In every case the byte count sent back for acknowledgement was zero, the local catalog stayed unchanged, no backup was created, and an existing queue remained byte-for-byte intact. A missing file stayed missing. Errors disclosed no test record content. The empty-file, blank-only and healthy two-record controls also passed. Regression tests cover a failed session following an empty snapshot and protect the F23 overlap and retry behavior.
 
 The full local API, deployment and maintenance suites passed (307 main, 322 design). Updates were applied against the pre-edit contents of each checkout. For local rollback, revert only the F24 reporting, test and runbook changes together, preserving the F23 protocol, review catalog and pending queue.
+
+### 2026-11-30T01:56:47+01:00 F11 and F17 local release candidate update
+
+The signed-in EnglishSpeakingVets Awin publisher profile offered Join Programme for Shop Apotheke DE, advertiser 13808. A targeted owner-authorized Gmail search found no direct merchant agreement or merchant-specific approval. The release candidate treats the placement as editorial, removes its affiliate event and unsupported delivery comparison, and preserves the separately disclosed Medpets placement. Reassess if an agreement is produced.
+
+Ali approved the private-submission retention periods and deletion ownership. The local candidate includes and exercises scoped erasure and replay on synthetic data. Production activation is outstanding for the actual inbox, archive lifecycle and restore procedure. [Operator procedure](../api/privacy-operations.md)
