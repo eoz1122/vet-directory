@@ -1567,3 +1567,33 @@ The earlier homepage regression reproduced with throttling applied during browse
 City and district routes share a single parent-city payload with its listings, nearby cities and summary. It derives those values from the existing alias, verification and proximity rules at build time. All 65 city snapshots retained 282 listing cards in total, including 12 in Leipzig. The audited city and district pages loaded only their city payload in both browsers. The generated routes for all 65 cities and 187 districts were checked against the build registry. The quality promise page now ships the same bottom crop that its CSS displayed. At the tested mobile density its photograph is 41,692 bytes.
 
 The locked frontend build produced 317 HTML pages and a 154-URL sitemap. All 1,075 frontend tests and lint passed. Chromium and WebKit checked the 15 routes at 390 and 1440 pixels against the guide-release baseline. The checks compared visible main text, headings, canonicals, overflow and photo geometry. They also exercised city-to-city navigation, back navigation, saved filters, emergency filtering and the recovery link when a city chunk could not load. In WebKit, an automated click immediately after jumping to the offscreen Stuttgart-West link could miss while the list settled on both revisions. Scrolling the link into view and waiting for its position to stabilize allowed an ordinary click at both widths. The guide index and all 56 articles also passed the guide design checks at both widths. This follow-up was tested locally. The earlier unattributed release remains unverified.
+
+## 2026-11-30T18:06:03+01:00 Production deployment and 15-page mobile retest
+
+Published the approved `cde3ed7ca0fb9caa622f3b74cb8a6547d9221c43`. The VPS checkout and success marker matched the commit. Public files and API health returned release ID `a9c6e9f5869a4a3d9bea81d0ee035614`, served from `release-1umik0m9`. The retained rollback pair is `d3090ade9569760cef935760b539c211172e544a`, `release-_m1eykt0`, ID `069c2351c85843a5b4dc384b8990c3e1`. Paired rollback must preserve newer submissions and the current privacy journal. The managed private archive and separate decisions backup matched live data and passed database integrity checks before publication. The deployment watcher resumed. Public and confirmation mail remain on hold. IndexNow was skipped.
+
+Each cell is the median largest contentful paint in seconds over three cold Lighthouse 13.4.0 mobile visits to the public URL. Chromium 152 used a 390 by 844 viewport at 2x density, with 150 ms simulated RTT, 1,638.4 Kbps throughput and 4x CPU slowdown. The document response confirmed the protocol in every run. Optional external providers were blocked and analytics consent was declined.
+
+| Public route | HTTP/1.1 | HTTP/2 |
+| --- | ---: | ---: |
+| `/` | 2.94 | 2.73 |
+| `/vets/stuttgart` | 2.12 | 1.72 |
+| `/vets/leipzig` | 1.97 | 1.69 |
+| `/vets/cologne` | 1.96 | 1.68 |
+| `/vets/stuttgart/stuttgart-west` | 1.96 | 1.68 |
+| `/blog/vet-costs-germany` | 1.82 | 2.28 |
+| `/blog/moving-to-germany-with-pet` | 1.83 | 1.68 |
+| `/blog/best-dog-food-germany` | 1.81 | 2.28 |
+| `/blog/best-cat-food-germany` | 1.81 | 1.69 |
+| `/blog/pet-medication-germany-guide` | 1.81 | 2.28 |
+| `/blog/pet-insurance-germany` | 1.81 | 1.77 |
+| `/guides/pet-emergency-germany` | 2.56 | 1.69 |
+| `/about` | 1.67 | 1.68 |
+| `/quality-promise` | 1.81 | 1.56 |
+| `/contact` | 1.85 | 1.57 |
+
+HTTP/1.1 met the 2.50-second target on 13/15 routes. HTTP/2 met it on 14/15. Across five additional cold homepage visits with network and CPU throttling applied in the browser, median HTTP/2 LCP was 0.86 seconds. These are lab results on the live site. Field performance remains unmeasured.
+
+All 15 pages returned HTTP 200, loaded an interactive main view and passed canonical and overflow checks in 390 px WebKit and 1440 px Chromium. Audited city and district pages loaded their city bundles. The Quality Promise page loaded the cropped image. Leipzig emergency filtering, the 12 listings after reset, and the missing-pet guide passed on both browsers. The earlier unattributed release transition remains unverified.
+
+The VPS passed 1,075 frontend tests, 215 API tests and 138 deployment and maintenance tests. The resumed watcher reported `Up to date (cde3ed7)`. GitHub quality and security checks also passed. [GitHub run](https://github.com/eoz1122/vet-directory/actions/runs/46467467286)
