@@ -1597,3 +1597,40 @@ HTTP/1.1 met the 2.50-second target on 13/15 routes. HTTP/2 met it on 14/15. Acr
 All 15 pages returned HTTP 200, loaded an interactive main view and passed canonical and overflow checks in 390 px WebKit and 1440 px Chromium. Audited city and district pages loaded their city bundles. The Quality Promise page loaded the cropped image. Leipzig emergency filtering, the 12 listings after reset, and the missing-pet guide passed on both browsers. The earlier unattributed release transition remains unverified.
 
 The VPS passed 1,075 frontend tests, 215 API tests and 138 deployment and maintenance tests. The resumed watcher reported `Up to date (cde3ed7)`. GitHub quality and security checks also passed. [GitHub run](https://github.com/eoz1122/vet-directory/actions/runs/46467467286)
+
+## 2026-11-30T23:32:09+01:00 Homepage and national emergency guide mobile paint retest
+
+Local candidate `4b369f5c6c7aa6eadccd036f3f9ba07008ca220d` changes the saved HTML for the homepage and Germany pet emergency guide. Both pages let CSS discover the fonts and the application entry discover module dependencies. All 317 generated pages were compared with the previous build. Only the two target routes changed their resource hint lists. The source and release baseline is `cde3ed7`.
+
+Each number is the median largest contentful paint in seconds for three cold HTTPS navigations to the built candidate, for a total of 90 runs. Lighthouse 13.4.0 and Chromium 152 used a 390 by 844 viewport at 2x density, 150 ms simulated RTT, 1,638.4 Kbps and 4x CPU slowdown. The private TLS preview used gzip and 15 ms added transport latency per direction. Each document returned 200 and negotiated the specified protocol. External providers were blocked, and analytics consent was declined.
+
+| Candidate route | HTTP/1.1 | HTTP/2 |
+| --- | ---: | ---: |
+| `/` | 1.26 | 1.08 |
+| `/vets/stuttgart` | 2.31 | 1.83 |
+| `/vets/leipzig` | 2.31 | 1.83 |
+| `/vets/cologne` | 2.32 | 1.83 |
+| `/vets/stuttgart/stuttgart-west` | 2.32 | 1.83 |
+| `/blog/vet-costs-germany` | 2.32 | 1.68 |
+| `/blog/moving-to-germany-with-pet` | 2.32 | 1.76 |
+| `/blog/best-dog-food-germany` | 2.47 | 1.76 |
+| `/blog/best-cat-food-germany` | 2.47 | 1.76 |
+| `/blog/pet-medication-germany-guide` | 2.32 | 1.76 |
+| `/blog/pet-insurance-germany` | 2.32 | 1.76 |
+| `/guides/pet-emergency-germany` | 1.75 | 1.08 |
+| `/about` | 2.32 | 1.76 |
+| `/quality-promise` | 2.35 | 1.98 |
+| `/contact` | 2.32 | 1.83 |
+
+All 15 candidate routes met the 2.50-second target on both protocols.
+
+An additional experiment fetched the deployed pages and assets from the public origin and removed just the hints in the local browser’s document response. The control response went through the same interception. This is a read-only experiment. Its absolute timings cannot be compared directly with ordinary public navigations.
+
+| Browser experiment | HTTP/1.1 control | HTTP/1.1 candidate | HTTP/2 control | HTTP/2 candidate |
+| --- | ---: | ---: | ---: | ---: |
+| `/` | 3.21 | 2.16 | 3.44 | 2.16 |
+| `/guides/pet-emergency-germany` | 2.00 | 1.71 | 2.51 | 1.73 |
+
+With throttling applied during actual browser loading, the first viewport also painted earlier. The shared React controls mounted roughly 0.3 seconds later. On a cold slow connection the existing optional font faces can use the system fallback for that visit. Directory search, saved-filter recovery to the static city index and the guide’s section links passed browser checks. Both target pages retained readable content with JavaScript disabled.
+
+The locked build, lint and all 1,077 frontend tests passed. Chromium and WebKit checked the 15 routes at 390 and 1440 pixels, including directory search, saved filters, the guide table of contents and visible content with JavaScript disabled on the two focus routes. The guide design suite checked the index and all 56 articles at both widths. The exact candidate received an independent code review with no actionable findings. The earlier unattributed release transition remains unverified.
