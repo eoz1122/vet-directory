@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GUIDE_CATALOG } from '../content/guideCatalog';
+import { FEATURED_POST_URLS, GUIDE_SECTION_DEFINITIONS } from '../content/guideTopics';
 import Blog from './Blog';
 
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
@@ -79,23 +80,18 @@ describe('Blog guide discovery', () => {
     it('shows every guide once in the approved task-based hierarchy', () => {
         renderBlog();
 
-        const sectionCounts = {
-            'start-here': 3,
-            'emergency-vet-care': 20,
-            'moving-paperwork': 10,
-            'health-safety': 10,
-            'everyday-life': 9,
-            'new-pet-essentials': 3,
-        };
         const allGuideUrls = guideUrlsIn(document);
 
         expect(allGuideUrls).toHaveLength(GUIDE_CATALOG.length);
         expect(new Set(allGuideUrls).size).toBe(GUIDE_CATALOG.length);
 
-        Object.entries(sectionCounts).forEach(([sectionId, count]) => {
-            const section = document.getElementById(sectionId);
+        GUIDE_SECTION_DEFINITIONS.forEach(({ id, categories }) => {
+            const section = document.getElementById(id);
             expect(section).toBeTruthy();
-            expect(guideUrlsIn(section as HTMLElement)).toHaveLength(count);
+            const expected = GUIDE_CATALOG
+                .filter(guide => categories.includes(guide.category) && !FEATURED_POST_URLS.includes(guide.url))
+                .map(guide => guide.url);
+            expect(guideUrlsIn(section as HTMLElement).sort()).toEqual(expected.sort());
         });
 
         const emergencySection = screen.getByRole('region', { name: 'Emergency and vet care' });

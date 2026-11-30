@@ -44,6 +44,8 @@ export default function CatRegistrationGermany() {
                             🐱 Cat Registration in Germany: <br />Do You Need to Tell the Bürgeramt?
                         </h1>
 
+                        <p>If your cat is missing now, use the <Link to="/blog/lost-dog-cat-germany">missing-pet checklist and German messages for neighbours</Link>.</p>
+
                         <TableOfContents items={[
                             { id: 'no-tax', label: 'The Good News: No Cat Tax' },
                             { id: 'mandatory-rules', label: 'Rules for Free-Roaming Cats' },
