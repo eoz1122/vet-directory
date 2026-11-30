@@ -2938,3 +2938,7 @@ Use the daily site-specific expiry timer, protected decisions journal, bounded s
 Prerendered pages give their styles and fonts network priority over interactive modules. Vite groups shared layout and directory code and emits one stylesheet. Maps and individual guides continue to load on demand. Compact, self-hosted Inter and Work Sans faces cover common text, including German practice names. The original licensed files supply the remaining glyphs. The optional font generator runs offline and the checked-in assets keep the production build independent of Python font tooling.
 
 The rollback baseline is the deployed pair at source `319aeda23121dde895c9e5c9fec01463162731a5`. Revert this mobile change and rebuild, or use the paired release recovery procedure. Preserve current submissions.
+
+## 2026-11-30T03:36:27+01:00 Publish the approved mobile performance update
+
+Ali approved publication of `c9bb393`. GitHub quality checks, the VPS pipeline and the live browser checks passed. The public frontend and API share the new release ID, and the watcher is active. The mobile measurements and compatible rollback pair are recorded in [the audit ledger](docs/AUDIT_BACKLOG.md).

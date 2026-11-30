@@ -1503,3 +1503,37 @@ Hostinger displayed weekly automatic backups dated 16 and 23 November and an act
 Previous source `0881ad5894d3632fddd6c84da639a2b1e388bef7`, serving ID `b60d720b9fc54e85a81f175edc235638` and `release-e3gyvqkc` constitute the prior pair. The protected baseline runtime, launcher, Nginx configuration and privacy service installation receipts are under `/var/backups/esv/candidate-319aeda-20261130` on the VPS. For rollback, pause the watcher, hold the deploy lock, restore the compatible frontend, API and dependencies, and verify both serving identities before resuming. Preserve all current private records, the privacy decisions journal and the mail holds. Never restore a historical store over newer submissions.
 
 The watcher resumed and its poll reported `Up to date (319aeda)`. The retry timer is disabled. All three API workers and the master retained zero public email budget and disabled confirmations. IndexNow was skipped. Remote confirmation sweeps have no dedicated operator key installed. Their activation, future field performance measurements and participant testing are separate follow-ups.
+
+## 2026-11-30T03:24:31+01:00 Mobile performance verification
+
+The approved mobile implementation is `c9bb393d77291eebc1c2bb1fa4e0fecb77c5a380`. The deployment baseline is `319aeda23121dde895c9e5c9fec01463162731a5`. The new checkout retains the earlier deployment receipt and the changes are limited to frontend asset delivery. The independent exact-head review was clean. The local locked frontend, 1,066 tests, lint, 316 static HTML pages and the 153-URL sitemap passed. Chromium and WebKit verified all 15 routes at 390 and 1440 pixels. The Chromium guide check covered the guides index and 55 articles at both widths.
+
+The table gives median largest contentful paint in seconds over three cold loads per route per revision and protocol. Lighthouse 13.4.0 used a 390 by 844 viewport, 150 ms round trip, 1,638 Kbps throughput and 4x simulated CPU slowdown. Both revisions used the same local gzip server, Chromium, settings and blocked external providers. Public production headers confirmed HTTP/2 and gzip. The original HTTP/1.1 audit setup and the HTTP/2 replay have separate before-and-after measurements.
+
+| Route | HTTP/1.1 before | HTTP/1.1 mobile fix | HTTP/2 before | HTTP/2 mobile fix |
+| --- | ---: | ---: | ---: | ---: |
+| `/` | 2.89 | 2.45 | 2.40 | 2.10 |
+| `/vets/stuttgart` | 3.45 | 2.55 | 2.85 | 2.10 |
+| `/vets/leipzig` | 3.00 | 2.61 | 2.25 | 1.95 |
+| `/vets/cologne` | 3.00 | 2.61 | 2.25 | 2.03 |
+| `/vets/stuttgart/stuttgart-west` | 2.86 | 2.44 | 2.33 | 2.10 |
+| `/blog/vet-costs-germany` | 2.70 | 2.10 | 2.10 | 1.80 |
+| `/blog/moving-to-germany-with-pet` | 2.70 | 2.25 | 2.10 | 1.80 |
+| `/blog/best-dog-food-germany` | 2.70 | 2.25 | 2.10 | 1.80 |
+| `/blog/best-cat-food-germany` | 2.70 | 2.25 | 2.10 | 1.80 |
+| `/blog/pet-medication-germany-guide` | 2.70 | 2.25 | 2.10 | 1.80 |
+| `/blog/pet-insurance-germany` | 2.70 | 2.25 | 2.10 | 1.80 |
+| `/guides/pet-emergency-germany` | 2.70 | 2.25 | 2.10 | 1.80 |
+| `/about` | 2.40 | 2.10 | 1.95 | 1.80 |
+| `/quality-promise` | 3.00 | 2.70 | 2.55 | 2.25 |
+| `/contact` | 3.00 | 2.40 | 2.25 | 1.95 |
+
+All 15 routes met 2.5 seconds in the HTTP/2 replay, up from 13. The route medians ranged from 1.80 to 2.25 seconds. In the HTTP/1.1 replay 11 met the target, up from one. Stuttgart, Leipzig, Cologne and the quality promise still took 2.55 to 2.70 seconds. Across the 15 routes the median first paint in that replay improved from 2.25 to 1.05 seconds. The two preloaded font files shrank from 98,956 to 43,132 bytes. The remaining licensed glyphs still have local font coverage.
+
+A second check applied Chrome network and CPU throttling during page loads and read the browser's LCP entries. Over three cold loads per revision, the homepage changed from 1.12 to 1.68 seconds, Stuttgart from 1.47 to 1.18 seconds and the quality promise from 2.05 to 1.03 seconds. All three passed the target in that check. Real visitor LCP and INP are unmeasured.
+
+### 2026-11-30T03:36:27+01:00 Production release verification
+
+GitHub quality and security checks passed for the approved commit. The VPS passed 1,066 frontend, 215 API and 138 deployment and maintenance tests. Source, success marker, API health and public HTML release identity match `c9bb393d77291eebc1c2bb1fa4e0fecb77c5a380` and `f64a62da93e9492ca3fac2f9b76ccd31` in `release-5zc7a6ba`. All five public font subsets matched the reviewed files byte for byte. Read-only public WebKit at 390 px and Chromium at 1440 px confirmed page layout, directory controls, Leipzig emergency filtering, the 12 restored listings and private-form navigation. The mobile map/list switch responded. External providers were blocked in these smoke checks.
+
+The managed private archive and the separate privacy decisions backup passed integrity checks before publication. The previous compatible pair is source `319aeda23121dde895c9e5c9fec01463162731a5`, directory `release-dezlhvqv`, ID `4629830c63f240978063069e832313f7`. Follow the paired rollback procedure and preserve newer submissions and the current decisions journal. The deployment watcher resumed and reported `Up to date (c9bb393)`. Privacy expiry is active, public mail budget is zero, confirmation mail is disabled and IndexNow was skipped. The historically unattributed release transition remains unverified. [GitHub quality run](https://github.com/eoz1122/vet-directory/actions/runs/46340532281)

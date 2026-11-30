@@ -1,6 +1,6 @@
 # EnglishSpeakingVets local release candidate
 
-**Deployed and verified on 30 November 2026.** The production source is `319aeda23121dde895c9e5c9fec01463162731a5` and the matching public frontend and API release ID is `4629830c63f240978063069e832313f7`. Design signed off and the operator completed the live checks. The earlier unexplained public release transition remains unverified. [Production verification and rollback record](AUDIT_BACKLOG.md)
+**Mobile performance update deployed and verified on 30 November 2026.** The live source is `c9bb393d77291eebc1c2bb1fa4e0fecb77c5a380`. The public frontend and API share release ID `f64a62da93e9492ca3fac2f9b76ccd31`. All 15 mobile routes met 2.5 seconds in the HTTP/2 lab replay. Eleven met it over HTTP/1.1. The previous production pair at `319aeda` is retained for rollback. The earlier unexplained release change remains unverified. [Measurements, live checks and rollback record](AUDIT_BACKLOG.md#2026-11-30t0324310100-mobile-performance-verification)
 
 ## Findings
 
