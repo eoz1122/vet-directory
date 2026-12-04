@@ -12,5 +12,24 @@
     "website_host": "tierhotel-rhein-main.de",
     "google_place_id": "ChIJD5VI_PpyvUcRKBT7j3sZ4nA",
     "reason": "Pet boarding facility"
+  },
+  {
+    "id": "Hamburg-101",
+    "name": "ProPferd Hamburg Pferdeosteopathie & mobiler Reitunterricht",
+    "aliases": [
+      "ProPferd Hamburg"
+    ],
+    "website_host": "propferdhamburg.com",
+    "google_place_id": "ChIJraYwW9IhskcRJNss1dLdKBo",
+    "reason": "Horse training and equine osteopathy",
+    "source_url": "https://propferdhamburg.com/leistungen-preise/"
+  },
+  {
+    "id": "Munich-Tiermed-Tierschutz",
+    "name": "Tiermedizinische GmbH - Tierschutz München",
+    "website_host": "tiermed-muenchen.de",
+    "google_place_id": "ChIJiUEGp7AKnkcROHd4xpuiGaE",
+    "reason": "Shelter veterinary service closed to privately owned pets",
+    "source_url": "https://tiermed-muenchen.de/"
   }
 ]

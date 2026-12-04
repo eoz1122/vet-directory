@@ -9,8 +9,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = Path("web-app/src/data/vets.json")
 MANIFEST = Path("api/valid_vet_ids.json")
-RETIRED_IDS = {"Frankfurt-127", "Frankfurt-129"}
-NAMES = {"Flynn Family Medicine", "Tierhotel Rhein-Main"}
+RETIRED_IDS = {"Frankfurt-127", "Frankfurt-129", "Hamburg-101", "Munich-Tiermed-Tierschutz"}
+NAMES = {"Flynn Family Medicine", "Tierhotel Rhein-Main", "Tiermedizinische GmbH - Tierschutz München",
+         "ProPferd Hamburg Pferdeosteopathie & mobiler Reitunterricht"}
 
 
 def test_removed_businesses_are_absent_from_catalogue_and_confirmation_ids():
@@ -32,6 +33,10 @@ def test_import_excludes_old_identities_before_matching_or_allocating_ids(tmp_pa
         {"name": "Tierhotel Rhein Main"},
         {"name": "Renamed business", "website": "https://www.flynnsmedical.com/contact"},
         {"name": "Boarding kennels", "google_maps": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJD5VI_PpyvUcRKBT7j3sZ4nA"},
+        {"name": "ProPferd Hamburg"},
+        {"name": "Renamed horse business", "website": "https://propferdhamburg.com/leistungen-preise/"},
+        {"name": "Tiermedizinische GmbH - Tierschutz München"},
+        {"name": "Shelter department", "google_maps": "https://www.google.com/maps/search/?query_place_id=ChIJiUEGp7AKnkcROHd4xpuiGaE"},
         {"name": "Frankfurt neighbourhood vet"},
         {"name": "Another Frankfurt vet"},
     ]

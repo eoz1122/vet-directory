@@ -5,7 +5,6 @@ Click the **Review Link** to open the Google Reviews modal directly. Check for '
 | Vet Name | Review Link | Search Link |
 | :--- | :--- | :--- |
 | **Kleintierklinik der LMU München** | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJXWmbYJR1nkcRuM4sZpHFcJI) | [Google Search 🔍](https://www.google.com/search?q=Kleintierklinik der LMU München+Munich+reviews+english) |
-| **Tiermedizinische GmbH - Tierschutz München** | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJiUEGp7AKnkcROHd4xpuiGaE) | [Google Search 🔍](https://www.google.com/search?q=Tiermedizinische GmbH - Tierschutz München+Munich+reviews+english) |
 | **Tierarztpraxis Christian Kießling** | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJEa52SBd2nkcRq7Kvb_QaKZY) | [Google Search 🔍](https://www.google.com/search?q=Tierarztpraxis Christian Kießling+Munich+reviews+english) |
 | **Tierarzt Dipl. Vet. Med. Michael Umanski | Tierarztpraxis in München** | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJU2rd-FvfnUcRBVe4n1Q5PWk) | [Google Search 🔍](https://www.google.com/search?q=Tierarzt Dipl. Vet. Med. Michael Umanski | Tierarztpraxis in München+Munich+reviews+english) |
 | **aktion tier Tierrettung München e.V.** | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJfaqT1Np1nkcREXDS9pgNDe4) | [Google Search 🔍](https://www.google.com/search?q=aktion tier Tierrettung München e.V.+Munich+reviews+english) |

@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-04T21:36:53+01:00 - Exclude two services outside the public vet directory
+
+Retire Hamburg-101 and Munich-Tiermed-Tierschutz from the catalogue and confirmation IDs. ProPferd Hamburg advertises riding lessons, horse training and equine osteopathy. The Munich shelter clinic explicitly directs private owners elsewhere. Keep both identities in the import exclusions, including the Hamburg provider’s short trading name. [ProPferd services](https://propferdhamburg.com/leistungen-preise/) · [Munich clinic access policy](https://tiermed-muenchen.de/)
+
 ## 2026-12-04T11:08:11+01:00 - Preserve exclusions when rebuilding the practice catalogue
 
 Flynn Family Medicine (Frankfurt-127) treats people. Tierhotel Rhein-Main (Frankfurt-129) boards animals. The December 2025 cleanup in `6131ff0` removed them. Nineteen minutes later, `62d5177` rebuilt the catalogue from the internal CSV, which still had both records. The sync omitted both exclusions. Keep their IDs reserved and their business identities in `data/excluded_practices.json`. The CSV importers check candidates before merging or assigning new IDs. All listing importers validate the complete catalogue before writing it. The deployment test also checks the catalogue after any direct restore. Archived inputs remain available for provenance.

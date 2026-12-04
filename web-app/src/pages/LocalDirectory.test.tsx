@@ -51,7 +51,7 @@ describe('Local directory design', () => {
     it('filters Hamburg by the same evidence category shown on each row', () => {
         const { container } = open('/vets/hamburg?evidence=unspecified');
         const rows = container.querySelectorAll('main [data-directory-row]');
-        expect(rows).toHaveLength(31);
+        expect(rows).toHaveLength(30);
         for (const row of rows) expect(row.textContent).toContain('English support unconfirmed');
     });
 

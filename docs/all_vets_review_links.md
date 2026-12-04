@@ -139,7 +139,6 @@ List of all vets in the database with links to check reviews.
 | Hamburg | **Kleintierklinik im Mühlenfeld** | Verified | [Google Search 🔍](https://www.google.com/search?q=Kleintierklinik%20im%20M%C3%BChlenfeld%20Hamburg%20reviews%20english) | Search (Fallback) |
 | Hamburg | **Kleintierzentrum Kotzian** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJQccA9eWIsUcRoCzzcMkdFQM) | Direct (Place ID) |
 | Hamburg | **Medivet Tierarztpraxis Hamburg-Stellingen** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJLe6o-PqFsUcRb0wKJ08-9Ow) | Direct (Place ID) |
-| Hamburg | **ProPferd Hamburg Pferdeosteopathie & mobiler Reitunterricht** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJraYwW9IhskcRJNss1dLdKBo) | Direct (Place ID) |
 | Hamburg | **Rex Tierarztpraxis (Winterhude & Ottensen)** | Verified | [Google Search 🔍](https://www.google.com/search?q=Rex%20Tierarztpraxis%20%28Winterhude%20%26%20Ottensen%29%20Hamburg%20reviews%20english) | Search (Fallback) |
 | Hamburg | **Tierarztpraxis Dr. Stefanie Möller** | Verified but No Website Found | [Google Search 🔍](https://www.google.com/search?q=Tierarztpraxis%20Dr.%20Stefanie%20M%C3%B6ller%20Hamburg%20reviews%20english) | Search (Fallback) |
 | Hamburg | **Tierarztpraxis Dr. von Marnitz** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJOVtOIFWGsUcRi5qKoW8RZIg) | Direct (Place ID) |

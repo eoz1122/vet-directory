@@ -2688,31 +2688,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Hamburg-101",
-    "practice_name": "ProPferd Hamburg Pferdeosteopathie & mobiler Reitunterricht",
-    "city": "Hamburg",
-    "district": "Unknown",
-    "address": "Dorfstraße 6, 25451 Quickborn",
-    "coordinates": {
-      "lat": 53.5488282,
-      "lng": 9.987170299999999
-    },
-    "contact": {
-      "phone": "0174 4929182",
-      "website": "http://www.propferdhamburg.com/",
-      "google_maps": "https://www.google.com/maps/place/ProPferd+Hamburg+Pferdeosteopathie+%26+mobiler+Reitunterricht/data=!4m7!3m6!1s0x47b221d25b30a6ad:0x1a28ddd2d52cdb24!8m2!3d51.175807!4d10.4541194!16s%2Fg%2F11h4_f7hsh!19sChIJraYwW9IhskcRJNss1dLdKBo?authuser=0&hl=en&rclk=1"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-25",
-      "english_signals": [
-        "Confirmed via Google Review: \"English speaking too.\""
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Hamburg-102",
     "practice_name": "Cats Only veterinary practice for Cats",
     "city": "Hamburg",
@@ -4505,32 +4480,6 @@
       "english_signals": [
         "Community Recommendation",
         "Mobile Service"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Munich-Tiermed-Tierschutz",
-    "practice_name": "Tiermedizinische GmbH - Tierschutz München",
-    "city": "Munich",
-    "district": "Riem",
-    "address": "Brukenthalstraße 4, 81829 München",
-    "coordinates": {
-      "lat": 48.1397,
-      "lng": 11.6682
-    },
-    "contact": {
-      "phone": "089 92100040",
-      "website": "https://tiermed-muenchen.de/",
-      "google_maps": "https://www.google.com/maps/place/Tiermedizinische+GmbH+-+Tierschutz+M%C3%BCnchen/data=!4m7!3m6!1s0x479e0ab0a7064189:0xa119a29bc6787738!8m2!3d48.1397193!4d11.6682756!16s%2Fg%2F11b6dqrcmb!19sChIJiUEGp7AKnkcROHd4xpuiGaE?authuser=0&hl=en&rclk=1"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "English-speaking staff identified (Natalie Lawrence & Dr. Jane Radjai-Binder)",
-        "Positive community feedback on international communication"
       ],
       "emergency_services": ""
     },

@@ -21,7 +21,7 @@ def _host(url):
 
 
 _ids = {row["id"].casefold() for row in _entries}
-_names = {_name_key(row["name"]) for row in _entries}
+_names = {_name_key(name) for row in _entries for name in (row["name"], *row.get("aliases", []))}
 _hosts = {row["website_host"] for row in _entries}
 _places = {row["google_place_id"] for row in _entries}
 

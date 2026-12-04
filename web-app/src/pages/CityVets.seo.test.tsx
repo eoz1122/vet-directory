@@ -26,8 +26,8 @@ describe('CityVets search and trust contract', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); });
     it.each([
         ['berlin', 'Berlin', 7, 0, 55],
-        ['hamburg', 'Hamburg', 4, 0, 31],
-        ['munich', 'Munich', 5, 0, 21],
+        ['hamburg', 'Hamburg', 4, 0, 30],
+        ['munich', 'Munich', 5, 0, 20],
         ['cologne', 'Cologne', 1, 0, 5],
         ['frankfurt', 'Frankfurt', 5, 2, 20],
         ['stuttgart', 'Stuttgart', 2, 0, 13],
@@ -196,9 +196,9 @@ describe('CityVets search and trust contract', () => {
             level: 2,
             name: 'Find a practice',
         })).toBeTruthy();
-        expect(screen.getByText('35 practices shown')).toBeTruthy();
-        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(31);
-        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(31);
+        expect(screen.getByText('34 practices shown')).toBeTruthy();
+        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(30);
+        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(30);
 
         await waitFor(() => {
             const faqSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -209,7 +209,7 @@ describe('CityVets search and trust contract', () => {
                 .join(' ');
 
             expect(answers).toContain('4 have official website confirmation');
-            expect(answers).toContain('0 are community-confirmed and 31 are community-listed');
+            expect(answers).toContain('0 are community-confirmed and 30 are community-listed');
             expect(answers).not.toContain('community-Verified');
             expect(answers).not.toContain('Every listed vet has been confirmed');
         });
