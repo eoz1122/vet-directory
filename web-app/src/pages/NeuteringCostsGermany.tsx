@@ -1,219 +1,92 @@
 /* @guide
 {
     "url": "/blog/neutering-cost-germany",
-    "title": "✂️ Neutering & Spaying Costs",
+    "title": "Neutering and spaying costs in Germany",
     "emoji": "✂️",
     "category": "Health",
-    "desc": "Realistic Kastration prices for cats and dogs, what quotes include, mandatory neutering rules for outdoor cats, and how to compare estimates.",
+    "desc": "Look up the surgery fee for a cat or dog, compare itemised estimates and check local rules for free-roaming cats.",
     "topics": ["health", "vet-care", "costs", "dog", "cat"],
     "order": 39
 }
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = "Neutering & Spaying Costs in Germany (Kastration Guide)";
-const DESCRIPTION = "What neutering or spaying really costs in Germany: realistic price ranges for cats and dogs under the GOT fee schedule, what is included, mandatory cat neutering rules, and how to budget for it.";
-const URL = "https://englishspeakinggermany.online/blog/neutering-cost-germany";
-
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "How much does it cost to neuter a cat in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Neutering a male cat typically costs 60 to 150 EUR all-in. Spaying a female cat is more invasive surgery and typically runs 120 to 250 EUR, with complex cases or higher GOT multipliers pushing it toward 300 EUR or more."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "How much does it cost to neuter a dog in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Castrating a male dog typically costs 150 to 350 EUR. Spaying a female dog is a bigger operation and usually costs 300 to 600 EUR, depending on the dog's size, the clinic's GOT multiplier, and pre-op diagnostics."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Is neutering mandatory in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Not nationally. But hundreds of German municipalities have a Kastrationspflicht (mandatory neutering rule) for outdoor cats, and animal shelters normally neuter every animal before adoption or require you to do it. For dogs there is no general legal requirement."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Why did I get quoted such different prices by two vets?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The GOT surgical fee is fixed, but each practice picks a multiplier from 1x to 3x and adds anesthesia, materials, pain medication, and aftercare, which are billed as separate GOT items. Ask both practices for a written Kostenvoranschlag listing what is included, then compare like for like."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Does pet insurance cover neutering in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Usually not. Neutering is an elective procedure, so standard health and surgery policies exclude it. Some premium policies contribute a fixed yearly budget for preventive care that can be used toward it. Check the policy wording for 'Kastration' before assuming coverage."
-            }
-        }
-    ]
-};
+const title = 'Neutering and spaying costs in Germany';
+const description = 'Compare official German surgery fees for dogs and cats, see a worked cat spay example and ask for an estimate including anaesthesia, medicines and VAT.';
+const url = 'https://englishspeakinggermany.online/blog/neutering-cost-germany';
+const surgeryFees = [
+    ['Male cat', 'Removal of testicles', '378', '€30.32'],
+    ['Male dog', 'Removal of testicles', '377', '€70.60'],
+    ['Female cat', 'Removal of ovaries', '601', '€56.48'],
+    ['Female cat', 'Removal of ovaries and uterus', '605', '€89.00'],
+    ['Female dog', 'Removal of ovaries', '600', '€128.27'],
+    ['Female dog', 'Removal of ovaries and uterus', '604', '€192.00'],
+];
+const faqs = [
+    { question: 'Does the fee in the table cover the whole operation?', answer: 'It covers the surgical procedure at the basic rate. A practice estimate can also include the examination, anaesthesia, monitoring, medicines, materials, follow-up care and VAT. Ask for the expected total for your animal.' },
+    { question: 'Will my pet insurance pay?', answer: 'Check the terms for Kastration and ask the insurer whether it covers the reason for the operation. If the insurer requests a vet’s estimate, send it before you book.' },
+];
 
 export default function NeuteringCostsGermany() {
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <ArticleLayout>
             <Helmet>
-                <title>{`${TITLE} | EnglishSpeakingVets`}</title>
-                <meta name="description" content={DESCRIPTION} />
-                <meta name="keywords" content="neutering cost Germany, spaying cost Germany, Kastration Kosten, cat neutering Germany, dog neutering price Germany, Kastrationspflicht" />
-                <meta property="og:title" content={TITLE} />
-                <meta property="og:description" content={DESCRIPTION} />
+                <title>{title + ' | EnglishSpeakingVets'}</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <meta property="og:url" content={URL} />
-                <link rel="canonical" href={URL} />
-                <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-07-11"))}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify(faqSchema)}
-                </script>
+                <meta property="og:url" content={url} />
+                <link rel="canonical" href={url} />
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-04'))}</script>
+                <script type="application/ld+json">{JSON.stringify({
+                    '@context': 'https://schema.org', '@type': 'FAQPage',
+                    mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+                })}</script>
             </Helmet>
+            <ArticleHeader eyebrow="Vet costs" title={title} review="Sources checked 4 December 2026"
+                lead="If a practice quotes €56.48 for spaying a female cat, ask what that figure covers. It is the basic fee for removing the ovaries alone. Before booking, ask for a written estimate that includes the examination, anaesthesia, pain relief, materials and VAT." />
+            <TableOfContents items={[
+                { id: 'prices', label: 'Surgery fees' }, { id: 'whats-included', label: 'A cat spay estimate' },
+                { id: 'mandatory', label: 'Local cat rules' }, { id: 'kastration-vs', label: 'German terms' },
+                { id: 'budgeting', label: 'Comparing quotes' }, { id: 'faq', label: 'Costs and insurance' },
+            ]} />
+            <div className="prose">
+                <h2 id="prices">Which surgery fee applies?</h2>
+                <p>Germany’s veterinary fee schedule (<em>Gebührenordnung für Tierärztinnen und Tierärzte</em>, or GOT) gives each procedure an item number. For routine care, vets generally charge between one and three times the basic fee for a service, taking account of factors such as time and difficulty. For a female animal, ask which of the two operations your vet proposes. <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html">Official GOT procedure list</a> · <a href="https://www.gesetze-im-internet.de/got_2022/BJNR140100022.html">How the rates and additional charges work, sections 1, 2 and 7</a></p>
+                <div className="guide-table overflow-x-auto"><table>
+                    <caption>Surgery alone at the basic (1×) rate, before VAT</caption>
+                    <thead><tr><th scope="col">Animal</th><th scope="col">Procedure</th><th scope="col">GOT item</th><th scope="col">Fee</th></tr></thead>
+                    <tbody>{surgeryFees.map(([animal, procedure, item, fee]) => (
+                        <tr key={item}><th scope="row">{animal}</th><td>{procedure}</td><td>{item}</td><td>{fee}</td></tr>
+                    ))}</tbody>
+                </table></div>
 
-            <ArticleLayout>
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Money & Health Guide</span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-8 leading-tight">
-                            ✂️ Neutering & Spaying Costs <br />in Germany
-                        </h1>
+                <h2 id="whats-included">How €56.48 becomes part of a larger cat spay bill</h2>
+                <p>The German Federal Veterinary Chamber illustrates a routine spay with four services at the basic rate. The examination is €23.62, an injection €11.50, injectable anaesthesia €23.44 and removal of the ovaries €56.48. Those four services total <strong>€115.04 before VAT</strong>. Medicines and consumables still need to be added.</p>
+                <p>Ask what monitoring the practice plans, whether your pet needs pre-operative tests, and whether you pay separately for take-home pain relief and the wound check. A different anaesthetic plan or an unexpected finding can change the total. <a href="https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.1_Von_A_bis_Z/Informationen_GOT-allgemein_Tierhalterinnen.pdf">Veterinary chamber’s worked example (German PDF)</a> · <Link to="/blog/vet-costs-germany">How to read a vet bill</Link></p>
 
-                        <TableOfContents items={[
-                            { id: 'prices', label: 'The Price Table' },
-                            { id: 'whats-included', label: 'What the Quote Includes (and What It Does Not)' },
-                            { id: 'mandatory', label: 'Is It Mandatory? The Kastrationspflicht' },
-                            { id: 'kastration-vs', label: 'Kastration vs Sterilisation: A Language Trap' },
-                            { id: 'budgeting', label: 'How to Budget and Compare Quotes' },
-                            { id: 'faq', label: 'FAQ' },
-                        ]} />
+                <h2 id="mandatory">Does my cat have to be neutered?</h2>
+                <p>Check the rules where the cat goes outdoors. Section 13b of Germany’s Animal Welfare Act allows restrictions in designated areas to protect free-living cats. In Berlin, for example, a fertile cat aged five months or older must be kept from roaming beyond the handler’s control. The city also explains the identification and registration requirements for cats given uncontrolled outdoor access. Your local veterinary authority (<em>Veterinäramt</em>) can tell you which rule applies at your address. <a href="https://www.gesetze-im-internet.de/tierschg/__13b.html">Federal legal basis</a> · <a href="https://www.berlin.de/sen/verbraucherschutz/aufgaben/tierschutz/katzenschutzverordnung/artikel.1206331.php">Berlin’s cat protection rules</a></p>
+                <p>For a dog or an indoor cat, discuss the reason and timing with your vet. Section 6 sets out the permitted grounds for the intervention, including veterinary indications and preventing uncontrolled reproduction. If you are <Link to="/blog/adopting-pet-tierheim-germany">adopting from a shelter</Link>, check the animal’s records and your adoption agreement. <a href="https://www.gesetze-im-internet.de/tierschg/__6.html">Animal Welfare Act, section 6</a></p>
 
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl mb-8">
-                                Neutering is usually the first big planned vet bill an expat pet owner faces in Germany, and the quotes can vary confusingly between practices. Here is what the surgery really costs, why the numbers differ, and the one German word mix-up that trips up almost every English speaker.
-                            </p>
+                <h2 id="kastration-vs">Why a vet says “Kastration” for a female cat</h2>
+                <p><em>Kastration</em> means removal of the testicles or ovaries. For females, <em>Ovarektomie</em> means removal of the ovaries and <em>Ovariohysterektomie</em> means removal of the ovaries and uterus. <em>Sterilisation</em> blocks reproduction while leaving the ovaries or testicles in place. Knowing the name of the operation makes the fee easier to find.</p>
 
-                            <h2 id="prices" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">The Price Table</h2>
-                            <p>
-                                All German vets bill from the <Link to="/blog/vet-costs-germany" className="text-accent-ink font-bold hover:underline">GOT fee schedule</Link>, so prices move within a regulated band rather than being freely set. Realistic all-in ranges (surgery, anesthesia, materials, VAT):
-                            </p>
+                <h2 id="budgeting">What to ask when comparing two estimates</h2>
+                <p>Ask each practice for a <em>Kostenvoranschlag</em> (estimate) for the same procedure. One useful question is <span lang="de">“Was kostet der Eingriff einschließlich Narkose, Schmerzmitteln, Nachkontrolle und Mehrwertsteuer?”</span> This asks for the cost including anaesthesia, pain medication, the follow-up check and VAT.</p>
+                <p>Compare the GOT items, the rate used and what you would pay on the day. If an item is missing from one estimate, ask whether it is included elsewhere or billed later. If you have <Link to="/blog/pet-insurance-germany">pet insurance</Link>, check your cover before agreeing to the procedure.</p>
 
-                            <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Procedure</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Typical all-in cost</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Why the spread</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/5">
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Male cat (Kater)</td>
-                                            <td className="p-4 text-accent font-bold">60-150 EUR</td>
-                                            <td className="p-4 text-primary/70 text-sm">Quick routine surgery; spread is mostly the multiplier</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Female cat (Kätzin)</td>
-                                            <td className="p-4 text-accent font-bold">120-250 EUR</td>
-                                            <td className="p-4 text-primary/70 text-sm">Abdominal surgery, longer anesthesia</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Male dog (Rüde)</td>
-                                            <td className="p-4 text-accent font-bold">150-350 EUR</td>
-                                            <td className="p-4 text-primary/70 text-sm">Size-dependent anesthesia dose and time</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Female dog (Hündin)</td>
-                                            <td className="p-4 text-accent font-bold">300-600 EUR</td>
-                                            <td className="p-4 text-primary/70 text-sm">The most involved of the four; big dogs cost more</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p className="text-sm text-primary/60 italic">
-                                Ranges reflect common 1x-2x GOT billing in 2026. Pre-op blood work (recommended for older animals) adds roughly 50-100 EUR and is worth saying yes to.
-                            </p>
-
-                            <h2 id="whats-included" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">What the Quote Includes (and What It Does Not)</h2>
-                            <p>A "Kastration" quote is not one GOT line item; it stacks several. When comparing practices, check whether the quote covers:</p>
-                            <ul className="space-y-2">
-                                <li>✅ The surgery itself (the headline GOT item)</li>
-                                <li>✅ Anesthesia (billed separately, size-dependent)</li>
-                                <li>✅ Materials, consumables, and medication</li>
-                                <li>❓ Pre-op examination (sometimes a separate visit)</li>
-                                <li>❓ Pain medication to take home</li>
-                                <li>❓ The follow-up check and stitch removal</li>
-                                <li>❓ A protective collar or body suit</li>
-                            </ul>
-                            <p>
-                                Two quotes that differ by 80 EUR often just differ in how many of those boxes are in the printed price. Ask for a written <strong>Kostenvoranschlag</strong> that lists the items.
-                            </p>
-
-                            <h2 id="mandatory" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">Is It Mandatory? The Kastrationspflicht</h2>
-                            <p>
-                                There is no national neutering law, but <strong>hundreds of German municipalities require outdoor cats to be neutered and registered</strong> (a Kastrationspflicht, often combined with microchip and registration duties). Berlin, many NRW cities, and much of Lower Saxony have such rules. If your cat goes outside, check your city's regulations; fines apply.
-                            </p>
-                            <p>
-                                Adopting from a shelter? The Tierheim will almost always have neutered the animal already (it is baked into the <Link to="/blog/adopting-pet-tierheim-germany" className="text-accent-ink font-bold hover:underline">Schutzgebühr adoption fee</Link>) or will contractually require you to do it, which makes adoption one of the cheapest routes to a neutered pet.
-                            </p>
-
-                            <h2 id="kastration-vs" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">Kastration vs Sterilisation: A Language Trap</h2>
-                            <div className="guide-entry my-8 not-prose">
-                                <p className="text-primary/80 text-sm leading-relaxed">
-                                    In English, "neutering" is for males and "spaying" for females. German splits differently: <strong>Kastration</strong> means removing the gonads (testicles OR ovaries, so it applies to both sexes), while <strong>Sterilisation</strong> means only cutting the ducts, leaving hormones intact, and is rarely performed. When a German vet says your female cat needs a Kastration, that is the normal spay, not a mistranslation.
-                                </p>
-                            </div>
-
-                            <h2 id="budgeting" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">How to Budget and Compare Quotes</h2>
-                            <ul className="space-y-3">
-                                <li><strong>Get two written estimates</strong> for a planned neutering; it is normal and no vet will be offended.</li>
-                                <li><strong>Do not chase the absolute cheapest quote.</strong> Below-1x billing is not legal, so an implausibly low number usually means items were left out of the estimate.</li>
-                                <li><strong>Insurance will not pay for it</strong> in most policies (elective procedure), so plan it as an out-of-pocket cost. Some premium policies contribute a preventive-care budget; see our <Link to="/blog/pet-insurance-germany" className="text-accent-ink font-bold hover:underline">insurance guide</Link>.</li>
-                                <li><strong>Time it sensibly:</strong> it is a routine weekday procedure. Never book anything elective at emergency rates.</li>
-                            </ul>
-
-                            <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Neutering in Germany</h2>
-                            <div className="space-y-4 my-8 not-prose">
-                                {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="guide-faq group">
-                                        <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                            {q.name}
-                                            <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
-                                        </summary>
-                                        <p className="text-primary/70 text-sm mt-3 leading-relaxed">{q.acceptedAnswer.text}</p>
-                                    </details>
-                                ))}
-                            </div>
-
-                            <div className="guide-note my-16 text-center not-prose">
-                                <h3 className="text-2xl font-bold text-primary mb-4">Discuss it in English, decide with confidence</h3>
-                                <p className="mb-8 text-primary/80">
-                                    Timing, risks, aftercare: neutering raises real questions. Find a vet who can answer them in English near you.
-                                </p>
-                                <Link
-                                    to="/"
-                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
-                                >
-                                    Browse English-Speaking Vets →
-                                </Link>
-                            </div>
-                        </div>
-            </ArticleLayout>
-        </div>
+                <h2 id="faq">Costs and insurance</h2>
+                {faqs.map(({ question, answer }) => <details className="guide-faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+                <p><Link to="/">Find a vet to discuss the procedure and request an estimate</Link>.</p>
+            </div>
+        </ArticleLayout>
     );
 }
