@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-04T01:15:43+01:00 - Show the full city directory before filtering by verification
+
+Selecting a city on the homepage includes every displayable practice in that city, matching its directory page. The Verified filter is opt-in. An explicit `verified=1` link selects it, and existing `verified=0` links continue to show all evidence levels. When a filter narrows the list, the tally shows the number of matches and the city or national total. Each practice retains its existing English-evidence label.
+
 ## 2026-11-30T02:03:19+01:00 - Recover interrupted erasure across submission copies
 
 Commit record IDs and canonical deletion together before changing the compatibility files. Keep the IDs until file publication and checkpoint verification finish. A failed database commit preserves the original projections, and post-commit errors give the operator a specific restart instruction.

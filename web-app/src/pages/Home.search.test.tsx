@@ -30,6 +30,27 @@ function show(url = '/') {
 
 describe('homepage URL and search recovery', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); HTMLElement.prototype.scrollTo = vi.fn(); });
+    it('shows the full city and narrows it only when the visitor selects Verified', () => {
+        show('/');
+        const selectedCity = screen.getByRole('combobox', { name: 'City', exact: true });
+        fireEvent.change(selectedCity, { target: { value: 'Berlin' } });
+        expect(screen.getAllByRole('article')).toHaveLength(2);
+        expect(screen.getByText('Pending evidence practice')).toBeTruthy();
+        const tally = document.querySelector('.directory-tally')!;
+        expect(tally.textContent).toContain('2 practices in Berlin');
+        const refine = screen.getByRole('button', { name: /Refine results/ });
+        expect(refine.textContent).not.toContain('active');
+        fireEvent.click(refine);
+        const verified = screen.getByRole('button', { name: /Verified/ });
+        fireEvent.click(verified);
+        expect(screen.getAllByRole('article')).toHaveLength(1);
+        expect(tally.textContent).toContain('1 of 2 practices in Berlin');
+        expect(refine.textContent).toContain('1 active');
+        expect(screen.getByLabelText('Current query').textContent).toContain('verified=1');
+        fireEvent.click(verified);
+        expect(tally.textContent).toContain('2 practices in Berlin');
+        expect(screen.getByLabelText('Current query').textContent).toBe('?city=Berlin');
+    });
     it('filters by the recorded English evidence and restores an evidence deep link', () => {
         show('/?evidence=official_website&utm_source=local');
         expect(screen.getAllByRole('article')).toHaveLength(1);
@@ -50,7 +71,7 @@ describe('homepage URL and search recovery', () => {
         fireEvent.click(screen.getByRole('button', { name: 'History back' }));
         expect(screen.getByText('Berlin Practice')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Unfiltered URL' }));
-        expect(screen.getAllByRole('article')).toHaveLength(2);
+        expect(screen.getAllByRole('article')).toHaveLength(3);
     });
     it('applies a typed postal code without loading Google Maps', () => {
         show();
@@ -68,7 +89,7 @@ describe('homepage URL and search recovery', () => {
         expect(reset.compareDocumentPosition(guides) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         fireEvent.click(reset);
         await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(3));
-        expect(screen.getByLabelText('Current query').textContent).toBe('?utm_source=test&verified=0');
+        expect(screen.getByLabelText('Current query').textContent).toBe('?utm_source=test');
         expect(screen.getByRole('button', { name: '✅ Verified' }).getAttribute('aria-pressed')).toBe('false');
         expect(screen.queryByText(/Within 1km/)).toBeNull();
     });

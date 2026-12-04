@@ -115,12 +115,12 @@ const Home: React.FC = () => {
     const resetFilters = () => {
         setSearchResetVersion(version => version + 1);
         setSelectedVet(null);
-        setSearchParams(patchDirectoryParams(searchParams, { verified: '0' }, true), { preventScrollReset: true });
+        setSearchParams(patchDirectoryParams(searchParams, {}, true), { preventScrollReset: true });
     };
     const setSelectedCity = (city: string) => updateFilters({ city: city === 'All' ? null : city, lat: null, lng: null, radius: null, where: null });
     const setSearchTerm = (text: string) => updateFilters({ s: text }, true);
     const setShowVerifiedOnly = (value: boolean) => updateFilters({
-        verified: value ? null : '0',
+        verified: value ? '1' : null,
         ...(value && filters.evidence === 'unspecified' ? { evidence: null } : {}),
     });
     const setShowMobileOnly = (value: boolean) => updateFilters({ mobile: value ? '1' : null });
@@ -134,8 +134,8 @@ const Home: React.FC = () => {
     const lastNoResultsSignatureRef = useRef<string | null>(null);
 
     // Filter logic
-    const filteredVets = vets.filter(vet => {
-        const matchesCity = selectedCity === 'All' || vet.city === selectedCity;
+    const cityVets = selectedCity === 'All' ? vets : vets.filter(vet => vet.city === selectedCity);
+    const filteredVets = cityVets.filter(vet => {
         const matchesText = (vet.practice_name || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             (vet.address || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             (vet.district || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -156,7 +156,7 @@ const Home: React.FC = () => {
         }
 
         const matchesLocationText = userLocation || matchDirectoryLocation(vet, locationText);
-        return (!filters.evidence || directoryEvidence(vet) === filters.evidence) && matchesCity && matchesText && matchesVerification && matchesDistance && matchesMobile && matchesEmergency && matchesLocationText;
+        return (!filters.evidence || directoryEvidence(vet) === filters.evidence) && matchesText && matchesVerification && matchesDistance && matchesMobile && matchesEmergency && matchesLocationText;
     });
 
     // Sort logic
@@ -320,7 +320,10 @@ const Home: React.FC = () => {
                         />
 
                     <div className="directory-tally" role="status">
-                        <span><strong>{sortedVets.length}</strong> {sortedVets.length === 1 ? 'practice' : 'practices'} in {selectedCity === 'All' ? 'Germany' : selectedCity}</span>
+                        <span>
+                            <strong>{sortedVets.length}</strong>{sortedVets.length < cityVets.length && ` of ${cityVets.length}`}{' '}
+                            {cityVets.length === 1 ? 'practice' : 'practices'} in {selectedCity === 'All' ? 'Germany' : selectedCity}
+                        </span>
                         {totalPages > 0 && <span>Page {currentPage} of {totalPages}</span>}
                     </div>
                     <DirectoryViewSwitch view={compactView} onChange={changeView} containerRef={viewSwitchRef}

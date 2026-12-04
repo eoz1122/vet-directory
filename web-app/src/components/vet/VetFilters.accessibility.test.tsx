@@ -6,7 +6,7 @@ import { VetFilters } from './VetFilters';
 vi.mock('@vis.gl/react-google-maps', () => ({ useMapsLibrary: () => null }));
 const props = {
     vets: [{ city: 'Berlin' }, { city: 'Hamburg' }] as Vet[], selectedCity: 'All', setSelectedCity: vi.fn(),
-    searchTerm: '', setSearchTerm: vi.fn(), showVerifiedOnly: true, setShowVerifiedOnly: vi.fn(),
+    searchTerm: '', setSearchTerm: vi.fn(), showVerifiedOnly: false, setShowVerifiedOnly: vi.fn(),
     showMobileOnly: false, setShowMobileOnly: vi.fn(), showEmergencyOnly: false, setShowEmergencyOnly: vi.fn(),
     userLocation: null, setUserLocation: vi.fn(), searchRadius: null, setSearchRadius: vi.fn(),
     onPlaceSelect: vi.fn(), onResetPagination: vi.fn(), mapsEnabled: false,

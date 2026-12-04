@@ -9,8 +9,17 @@ describe('directory URL filters', () => {
     });
     it('fails safely on malformed URL values and missing parameters', () => {
         expect(readDirectoryFilters(new URLSearchParams('city=unknown&page=-1&lat=Infinity&lng=13&radius=5000'), ['Berlin']))
-            .toEqual({ city: 'All', evidence: '', search: '', verified: true, mobile: false, emergency: false,
+            .toEqual({ city: 'All', evidence: '', search: '', verified: false, mobile: false, emergency: false,
                 location: null, radius: null, where: '', page: 1 });
+    });
+    it.each([
+        ['city=Berlin', false],
+        ['city=Berlin&verified=0', false],
+        ['city=Berlin&verified=1', true],
+        ['city=Berlin&verified=no', false],
+        ['city=Berlin&verified=1&evidence=unspecified', false],
+    ])('only restricts to verified practices when explicitly requested in %s', (query, expected) => {
+        expect(readDirectoryFilters(new URLSearchParams(query), ['Berlin']).verified).toBe(expected);
     });
     it('updates atomically, removes legacy aliases and resets only filter parameters', () => {
         const params = new URLSearchParams('city=Berlin&q=old&page=2&utm_source=test&emergency=1');

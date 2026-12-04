@@ -59,8 +59,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     onLocationDraftChange,
 }) => {
     const [showRefine, setShowRefine] = useState(false);
-    const activeRefinements = [!showVerifiedOnly, showMobileOnly, showEmergencyOnly,
-        Boolean(userLocation || locationText), Boolean(searchRadius)].filter(Boolean).length;
+    const activeRefinements = [showVerifiedOnly, showMobileOnly, showEmergencyOnly,
+        Boolean(userLocation || (selectedCity === 'All' && locationText)), Boolean(searchRadius)].filter(Boolean).length;
     const instanceId = useId();
     const locationInputId = `${instanceId}-location`;
     const locationLabelId = `${instanceId}-location-label`;
