@@ -4,6 +4,11 @@ import re
 import os
 import glob
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from directory_exclusions import is_excluded, next_available_number
 
 # Configuration
 INPUT_DIR = os.path.join('data', 'input')
@@ -68,6 +73,9 @@ def process_csv(filename, vets, next_id_num, today):
         website = row.get('website', '').strip()
         google_maps = row.get('google_maps', '').strip()
         reviews = row.get('reviews', '').strip()
+        if is_excluded(listing_id=row.get('id') or row.get('ID'), name=name,
+                       website=website, google_maps=google_maps):
+            continue
         
         # Check for English signals in reviews
         review_text = reviews.lower()
@@ -140,6 +148,7 @@ def process_csv(filename, vets, next_id_num, today):
         else:
             # Add new
             # print(f"Adding New: {name}")
+            next_id_num = next_available_number(city, next_id_num)
             new_vet = {
                 "id": f"{city}-{next_id_num}",
                 "practice_name": name,

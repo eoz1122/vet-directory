@@ -94,7 +94,6 @@ List of all vets in the database with links to check reviews.
 | Frankfurt | **Dr.med.vet. Kirsten König Tierärztin** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJDZO6XTafvUcR7i0-3hEBl-4) | Direct (Place ID) |
 | Frankfurt | **Felmo Mobiler Tierarzt (Frankfurt)** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJyZTnMxAPvUcR5hbcDlcFwqY) | Direct (Place ID) |
 | Frankfurt | **Filu Vet Nordend** | Verified | [Google Search 🔍](https://www.google.com/search?q=Filu%20Vet%20Nordend%20Frankfurt%20reviews%20english) | Search (Fallback) |
-| Frankfurt | **Flynn Family Medicine** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJ8VfCtsALlkcRn1ycehE05pE) | Direct (Place ID) |
 | Frankfurt | **Katzenklinik Frankfurt** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJXfYNRaQTc0ERuHyYCCECGFo) | Direct (Place ID) |
 | Frankfurt | **Kleintierklinik Frankfurt Bockenheim** | Verified | [Google Search 🔍](https://www.google.com/search?q=Kleintierklinik%20Frankfurt%20Bockenheim%20Frankfurt%20reviews%20english) | Search (Fallback) |
 | Frankfurt | **Kleintierpraxis Dr. Corinne Martin** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJT2-dtubAl0cRPexE2ys4rOA) | Direct (Place ID) |
@@ -113,7 +112,6 @@ List of all vets in the database with links to check reviews.
 | Frankfurt | **Tierarztpraxis Sonja Krämer** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJ78BYz_oJvUcRbzRdIyzKU-M) | Direct (Place ID) |
 | Frankfurt | **Tierarztpraxis Susann Gaudlitz - Bad Vilbel** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJgwaj5IAFvUcR5hale91ILZI) | Direct (Place ID) |
 | Frankfurt | **Tierarztpraxis am Kurfürstenplatz (Bockenheim)** | Verified | [Google Search 🔍](https://www.google.com/search?q=Tierarztpraxis%20am%20Kurf%C3%BCrstenplatz%20%28Bockenheim%29%20Frankfurt%20reviews%20english) | Search (Fallback) |
-| Frankfurt | **Tierhotel Rhein-Main** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJD5VI_PpyvUcRKBT7j3sZ4nA) | Direct (Place ID) |
 | Frankfurt | **Tierklinik Kalbach (Kleintierklinik am Nordpark)** | Verified | [Google Search 🔍](https://www.google.com/search?q=Tierklinik%20Kalbach%20%28Kleintierklinik%20am%20Nordpark%29%20Frankfurt%20reviews%20english) | Search (Fallback) |
 | Frankfurt | **Tierklinik Neu-Isenburg** | Verified | [Open Reviews 🌟](https://search.google.com/local/reviews?placeid=ChIJbXEpHMcNvUcR7cBd6PUnS_U) | Direct (Place ID) |
 | Frankfurt | **Tierklinik Trillig (Obertshausen)** | Verified | [Google Search 🔍](https://www.google.com/search?q=Tierklinik%20Trillig%20%28Obertshausen%29%20Frankfurt%20reviews%20english) | Search (Fallback) |

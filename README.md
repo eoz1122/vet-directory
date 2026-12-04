@@ -90,7 +90,7 @@ This project requires a Google Maps API key for the location search feature.
 
 ### Data Management
 
-- **Ingestion**: Place new CSV files in `data/input/`. Run `python scripts/ingestion/ingest_vets.py` to merge them into `web-app/src/data/vets.json`.
+- **Ingestion**: Place new CSV files in `data/input/`. Run `python scripts/ingestion/ingest_vets.py` to merge them into `web-app/src/data/vets.json`. Permanently ineligible businesses are recorded in `data/excluded_practices.json`. The importer checks their names, IDs, website hosts and Google place IDs before merging.
 - **Confirmations** can be previewed offline from the repo root with `python3 scripts/maintenance/sweep_confirmations.py --dry-run --input FILE`. For a remote preview or import, use the dedicated key and follow the [confirmation handoff procedure](api/notification-reliability.md#importing-confirmations-for-human-review). A successful catalog update preserves the previous version at `web-app/src/data/vets.json.bak`.
 - **Maintenance tests**: Run `api/venv/bin/python -m pytest -q scripts/maintenance` before using a maintenance workflow.
 

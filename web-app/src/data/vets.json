@@ -1711,56 +1711,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Frankfurt-127",
-    "practice_name": "Flynn Family Medicine",
-    "city": "Frankfurt",
-    "district": "Unknown",
-    "address": "Schulstraße 2",
-    "coordinates": {
-      "lat": 50.1054571,
-      "lng": 8.6873342
-    },
-    "contact": {
-      "phone": "06371 9527070",
-      "website": "http://www.flynnsmedical.com/",
-      "google_maps": "https://www.google.com/maps/place/Flynn+Family+Medicine/data=!4m7!3m6!1s0x47960bc0b6c257f1:0x91e634117a9c5c9f!8m2!3d49.44555!4d7.55746!16s%2Fg%2F11kvpc_6h8!19sChIJ8VfCtsALlkcRn1ycehE05pE?authuser=0&hl=en&rclk=1"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-25",
-      "english_signals": [
-        "Confirmed via Google Review: \"English speaking doctors and caters to Americans.\""
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Frankfurt-129",
-    "practice_name": "Tierhotel Rhein-Main",
-    "city": "Frankfurt",
-    "district": "Unknown",
-    "address": "Teichstraße 201",
-    "coordinates": {
-      "lat": 50.1030275,
-      "lng": 8.694155
-    },
-    "contact": {
-      "phone": "0177 2787657",
-      "website": "http://www.tierhotel-rhein-main.de/",
-      "google_maps": "https://www.google.com/maps/place/Tierhotel+Rhein-Main/data=!4m7!3m6!1s0x47bd72fafc48950f:0x70e2197b8ffb1428!8m2!3d49.9893189!4d8.6931289!16s%2Fg%2F11clljnfhq!19sChIJD5VI_PpyvUcRKBT7j3sZ4nA?authuser=0&hl=en&rclk=1"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-25",
-      "english_signals": [
-        "Confirmed via Google Review: \"speaking English\""
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Frankfurt-46",
     "practice_name": "filu Veterinary Frankfurt Nordend",
     "city": "Frankfurt",

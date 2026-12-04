@@ -2,6 +2,11 @@ import csv
 import json
 import re
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from directory_exclusions import is_excluded, next_available_number
 
 def normalize(s):
     return "".join(filter(str.isalnum, s.lower()))
@@ -50,6 +55,8 @@ def process_csv(filename, vets, next_id_num, today):
         print(f"Error reading {filename}: {e}")
         return next_id_num, 0, 0
 
+    header = rows[0] if rows else []
+    website_columns = [header.index("lcr4fd href")] if "lcr4fd href" in header else [12, 13]
     for row in rows:
         if len(row) < 5: continue
         row_str = " ".join(row).lower()
@@ -59,6 +66,11 @@ def process_csv(filename, vets, next_id_num, today):
             name = row[1]
             if not name or name == "qBF1Pd" or len(name) < 3: continue
             
+            if is_excluded(name=name, google_maps=row[0]) or any(
+                is_excluded(website=row[index]) for index in website_columns if index < len(row)
+            ):
+                continue
+
             # Simple heuristic for Address/Phone/Website
             address = ""
             phone = None
@@ -127,6 +139,7 @@ def process_csv(filename, vets, next_id_num, today):
                     if "vet" not in name.lower() and "tierarzt" not in name.lower():
                         continue
 
+                next_id_num = next_available_number(city, next_id_num)
                 new_vet = {
                     "id": f"{city}-{next_id_num}",
                     "practice_name": name,

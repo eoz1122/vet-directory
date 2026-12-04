@@ -454,29 +454,5 @@
       "Confirmed via Google Review: \"and appointments are always fast and easy.\""
     ],
     "current_status": "Active in Frankfurt"
-  },
-  {
-    "practice_name": "Flynn Family Medicine",
-    "id": "Frankfurt-127",
-    "address": "Schulstraße 2, 60594 Frankfurt am Main",
-    "phone": "06371 9527070",
-    "google_maps_url": null,
-    "website": "http://www.flynnsmedical.com/",
-    "verification_signals": [
-      "Confirmed via Google Review: \"English speaking doctors and caters to Americans.\""
-    ],
-    "current_status": "Relocated to Landstuhl"
-  },
-  {
-    "practice_name": "Tierhotel Rhein-Main",
-    "id": "Frankfurt-129",
-    "address": "Teichstraße, 60594 Frankfurt am Main-Frankfurt-Süd",
-    "phone": "0177 2787657",
-    "google_maps_url": null,
-    "website": "http://www.tierhotel-rhein-main.de/",
-    "verification_signals": [
-      "Confirmed via Google Review: \"speaking English\""
-    ],
-    "current_status": "Active in Frankfurt"
   }
 ]

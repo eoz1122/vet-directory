@@ -880,16 +880,6 @@
     "status": "Found New Info"
   },
   {
-    "practice_name": "Tierhotel Rhein-Main",
-    "city": "Frankfurt",
-    "current_address": "Teichstraße 201, Frankfurt",
-    "found_maps_url": "https://www.google.com/maps/place/Tierhotel+Rhein-Main/data=!4m7!3m6!1s0x47bd72fafc48950f:0x70e2197b8ffb1428!8m2!3d49.9893189!4d8.6931289!16s%2Fg%2F11clljnfhq!19sChIJD5VI_PpyvUcRKBT7j3sZ4nA?authuser=0&hl=en&rclk=1",
-    "found_website": null,
-    "address_flag": "OK",
-    "mismatch_details": "",
-    "status": "Found New Info"
-  },
-  {
     "practice_name": "Tierklinik Kalbach (Kleintierklinik am Nordpark)",
     "city": "Frankfurt",
     "current_address": "Max-Holder-Straße 4 (Am Nordpark 10), 60437 Frankfurt am Main",
@@ -1278,16 +1268,6 @@
     "address_flag": "OK",
     "mismatch_details": "",
     "status": "No Info Found In CSVs"
-  },
-  {
-    "practice_name": "Flynn Family Medicine",
-    "city": "Landstuhl",
-    "current_address": "Schulstraße 2, Landstuhl",
-    "found_maps_url": "https://www.google.com/maps/place/Flynn+Family+Medicine/data=!4m7!3m6!1s0x47960bc0b6c257f1:0x91e634117a9c5c9f!8m2!3d49.44555!4d7.55746!16s%2Fg%2F11kvpc_6h8!19sChIJ8VfCtsALlkcRn1ycehE05pE?authuser=0&hl=en&rclk=1",
-    "found_website": null,
-    "address_flag": "OK",
-    "mismatch_details": "",
-    "status": "Found New Info"
   },
   {
     "practice_name": "AniCura Tierklinik Haar",

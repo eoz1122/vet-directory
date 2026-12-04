@@ -1,0 +1,16 @@
+[
+  {
+    "id": "Frankfurt-127",
+    "name": "Flynn Family Medicine",
+    "website_host": "flynnsmedical.com",
+    "google_place_id": "ChIJ8VfCtsALlkcRn1ycehE05pE",
+    "reason": "Human medical practice"
+  },
+  {
+    "id": "Frankfurt-129",
+    "name": "Tierhotel Rhein-Main",
+    "website_host": "tierhotel-rhein-main.de",
+    "google_place_id": "ChIJD5VI_PpyvUcRKBT7j3sZ4nA",
+    "reason": "Pet boarding facility"
+  }
+]

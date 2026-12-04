@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-04T11:08:11+01:00 - Preserve exclusions when rebuilding the practice catalogue
+
+Flynn Family Medicine (Frankfurt-127) treats people. Tierhotel Rhein-Main (Frankfurt-129) boards animals. The December 2025 cleanup in `6131ff0` removed them. Nineteen minutes later, `62d5177` rebuilt the catalogue from the internal CSV, which still had both records. The sync omitted both exclusions. Keep their IDs reserved and their business identities in `data/excluded_practices.json`. Both Frankfurt CSV import paths check candidates before merging. The deployment test checks the resulting catalogue after any import or direct restore. Archived inputs remain available for provenance.
+
 ## 2026-12-04T01:15:43+01:00 - Show the full city directory before filtering by verification
 
 Selecting a city on the homepage includes every displayable practice in that city, matching its directory page. The Verified filter is opt-in. An explicit `verified=1` link selects it, and existing `verified=0` links continue to show all evidence levels. When a filter narrows the list, the tally shows the number of matches and the city or national total. Each practice retains its existing English-evidence label.
