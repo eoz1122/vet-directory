@@ -3,6 +3,11 @@ import json
 import re
 import os
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from directory_exclusions import eligible_maps_rows, validate_catalogue
 
 def normalize_string(s):
     if not s: return ""
@@ -47,7 +52,7 @@ def process_csv(filename, vets, next_id_num, today):
         print(f"Error reading {filename}: {e}")
         return next_id_num, 0, 0
 
-    for row in rows:
+    for row, website in eligible_maps_rows(rows):
         if len(row) < 5: continue
         row_str = " ".join(row).lower()
         
@@ -59,7 +64,6 @@ def process_csv(filename, vets, next_id_num, today):
             # Simple heuristic for Address/Phone/Website
             address = ""
             phone = None
-            website = None
             
             # Address search
             for i in [7, 8, 9, 6]:
@@ -71,12 +75,6 @@ def process_csv(filename, vets, next_id_num, today):
             for i in range(len(row)):
                 if re.search(r'\+?\d{8,}', row[i].replace(" ", "")) or (len(row[i]) > 7 and row[i].startswith('040')):
                     phone = row[i]
-                    break
-            
-            # Website search
-            for i in range(len(row)):
-                if row[i].startswith('http') and ".google.com" not in row[i]:
-                    website = row[i]
                     break
             
             # Extract review fragment
@@ -167,6 +165,7 @@ def main():
     if os.path.exists('hamburg.csv'):
         next_id_num, n1, u1 = process_csv('hamburg.csv', vets, next_id_num, today)
         if (n1 + u1) > 0:
+            validate_catalogue(vets)
             with open(vets_file, 'w', encoding='utf-8') as f:
                 json.dump(vets, f, indent=2, ensure_ascii=False)
             print(f"\nTotal Summary: Added {n1} new, Updated {u1} existing.")

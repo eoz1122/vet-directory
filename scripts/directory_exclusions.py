@@ -42,3 +42,28 @@ def next_available_number(city, number):
     while f"{city}-{number}".casefold() in _ids:
         number += 1
     return number
+
+
+def is_excluded_record(record):
+    contact = record.get("contact") or {}
+    return is_excluded(listing_id=record.get("id"), name=record.get("practice_name"),
+                       website=contact.get("website"), google_maps=contact.get("google_maps"))
+
+
+def eligible_maps_rows(rows):
+    """The two historical Maps CSV formats put the website in different columns."""
+    header = rows[0] if rows else []
+    website_columns = [header.index("lcr4fd href")] if "lcr4fd href" in header else [11, 12, 13]
+    for row in rows:
+        if len(row) < 2 or is_excluded(name=row[1], google_maps=row[0]):
+            continue
+        website = next((row[i] for i in website_columns
+                        if i < len(row) and row[i].startswith(("http://", "https://"))), None)
+        if not is_excluded(website=website):
+            yield row, website
+
+
+def validate_catalogue(records):
+    for record in records:
+        if is_excluded_record(record):
+            raise ValueError(f"Excluded practice in catalogue: {record.get('id')} {record.get('practice_name')}")

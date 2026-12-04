@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from directory_exclusions import is_excluded, next_available_number
+from directory_exclusions import eligible_maps_rows, next_available_number, validate_catalogue
 
 def normalize(s):
     return "".join(filter(str.isalnum, s.lower()))
@@ -55,9 +55,7 @@ def process_csv(filename, vets, next_id_num, today):
         print(f"Error reading {filename}: {e}")
         return next_id_num, 0, 0
 
-    header = rows[0] if rows else []
-    website_columns = [header.index("lcr4fd href")] if "lcr4fd href" in header else [12, 13]
-    for row in rows:
+    for row, website in eligible_maps_rows(rows):
         if len(row) < 5: continue
         row_str = " ".join(row).lower()
         
@@ -66,15 +64,9 @@ def process_csv(filename, vets, next_id_num, today):
             name = row[1]
             if not name or name == "qBF1Pd" or len(name) < 3: continue
             
-            if is_excluded(name=name, google_maps=row[0]) or any(
-                is_excluded(website=row[index]) for index in website_columns if index < len(row)
-            ):
-                continue
-
             # Simple heuristic for Address/Phone/Website
             address = ""
             phone = None
-            website = None
             
             # Address search
             for i in [6, 7, 8, 9]:
@@ -86,12 +78,6 @@ def process_csv(filename, vets, next_id_num, today):
             for i in [10, 11, 12, 13]:
                 if i < len(row) and re.search(r'\+?\d{5,}', row[i].replace(" ", "")):
                     phone = row[i]
-                    break
-            
-            # Website search
-            for i in range(len(row)):
-                if row[i].startswith('http'):
-                    website = row[i]
                     break
             
             # Extract review fragment
@@ -180,6 +166,7 @@ def main():
     next_id_num, n2, u2 = process_csv('frankfurt2.csv', vets, next_id_num, today)
 
     if (n1 + n2 + u1 + u2) > 0:
+        validate_catalogue(vets)
         with open(vets_file, 'w', encoding='utf-8') as f:
             json.dump(vets, f, indent=2, ensure_ascii=False)
         print(f"\nTotal Summary: Added {n1+n2} new, Updated {u1+u2} existing vets.")

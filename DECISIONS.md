@@ -6,7 +6,7 @@ As per the Global AI Directives, every entry here prevents logic drift and serve
 
 ## 2026-12-04T11:08:11+01:00 - Preserve exclusions when rebuilding the practice catalogue
 
-Flynn Family Medicine (Frankfurt-127) treats people. Tierhotel Rhein-Main (Frankfurt-129) boards animals. The December 2025 cleanup in `6131ff0` removed them. Nineteen minutes later, `62d5177` rebuilt the catalogue from the internal CSV, which still had both records. The sync omitted both exclusions. Keep their IDs reserved and their business identities in `data/excluded_practices.json`. Both Frankfurt CSV import paths check candidates before merging. The deployment test checks the resulting catalogue after any import or direct restore. Archived inputs remain available for provenance.
+Flynn Family Medicine (Frankfurt-127) treats people. Tierhotel Rhein-Main (Frankfurt-129) boards animals. The December 2025 cleanup in `6131ff0` removed them. Nineteen minutes later, `62d5177` rebuilt the catalogue from the internal CSV, which still had both records. The sync omitted both exclusions. Keep their IDs reserved and their business identities in `data/excluded_practices.json`. The CSV importers check candidates before merging or assigning new IDs. All listing importers validate the complete catalogue before writing it. The deployment test also checks the catalogue after any direct restore. Archived inputs remain available for provenance.
 
 ## 2026-12-04T01:15:43+01:00 - Show the full city directory before filtering by verification
 

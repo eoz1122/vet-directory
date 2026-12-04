@@ -2,6 +2,11 @@ import csv
 import json
 import re
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from directory_exclusions import eligible_maps_rows, is_excluded_record, validate_catalogue
 
 def parse_new_csv():
     filepath = 'english speaking search.csv'
@@ -19,7 +24,7 @@ def parse_new_csv():
     
     confirmed_from_csv = []
     
-    for row in rows:
+    for row, _ in eligible_maps_rows(rows):
         if len(row) < 5: continue
         name = row[1]
         url = row[0]
@@ -62,6 +67,9 @@ def parse_new_csv():
     
     # Process potential list first
     for v in potential_vets:
+        if is_excluded_record(v):
+            remaining_potentials.append(v)
+            continue
         v_norm = normalize(v['practice_name'])
         match = None
         for c in confirmed_from_csv:
@@ -97,6 +105,7 @@ def parse_new_csv():
                     print(f"📝 Added review signal to: {v['practice_name']}")
 
     if moved > 0 or updated_existing > 0:
+        validate_catalogue(vets)
         with open('web-app/src/data/vets.json', 'w', encoding='utf-8') as f:
             json.dump(vets, f, indent=2, ensure_ascii=False)
         with open('processed_berlin_potential.json', 'w', encoding='utf-8') as f:

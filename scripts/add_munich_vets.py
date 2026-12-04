@@ -1,5 +1,6 @@
 import json
 import os
+from directory_exclusions import validate_catalogue
 
 def update_vets():
     veth_path = 'web-app/src/data/vets.json'
@@ -116,6 +117,7 @@ def update_vets():
 
     if new_vets:
         vets.extend(new_vets)
+        validate_catalogue(vets)
         with open(veth_path, 'w', encoding='utf-8') as f:
             json.dump(vets, f, indent=2, ensure_ascii=False)
         print(f"Successfully added {len(new_vets)} new vets.")

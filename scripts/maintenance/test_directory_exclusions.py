@@ -79,3 +79,43 @@ def test_no_excluded_identity_can_ship_even_after_a_direct_catalogue_restore():
 def test_removed_businesses_are_absent_from_source_review_lists(filename):
     rows = json.loads((ROOT / CATALOG.parent / filename).read_text())
     assert not {row["practice_name"] for row in rows} & NAMES
+
+
+@pytest.mark.parametrize(("script", "infile"), [
+    ("process_hamburg_csv.py", "hamburg english speaking.csv"),
+    ("process_hamburg_new.py", "hamburg.csv"),
+    ("process_review_csv.py", "english speaking search.csv"),
+])
+def test_other_city_imports_cannot_relabel_excluded_businesses(tmp_path, script, infile):
+    catalog = tmp_path / CATALOG
+    catalog.parent.mkdir(parents=True)
+    catalog.write_text("[]")
+    candidates = [
+        {"practice_name": "Flynn Family Medicine"},
+        {"practice_name": "Renamed hotel", "contact": {"website": "https://tierhotel-rhein-main.de/"}},
+        {"practice_name": "Eligible local practice"},
+    ]
+    with (tmp_path / infile).open("w", newline="") as out:
+        writer = csv.writer(out)
+        writer.writerow(["hfpxzc href", "qBF1Pd"] + [""] * 11 + ["lcr4fd href", "", "Review"])
+        for row in candidates:
+            writer.writerow(["", row["practice_name"], "", "", "Veterinarian", "", "Clinic 1, Hamburg",
+                             "", "", "", "", "", "", row.get("contact", {}).get("website", ""), "", "English spoken"])
+    (tmp_path / "processed_berlin_potential.json").write_text(json.dumps(candidates))
+    subprocess.run([sys.executable, str(ROOT / "scripts/legacy" / script)], cwd=tmp_path, check=True)
+    assert [row["practice_name"] for row in json.loads(catalog.read_text())] == ["Eligible local practice"]
+
+
+def test_import_fails_before_writing_if_the_input_catalogue_is_stale(tmp_path):
+    catalog = tmp_path / CATALOG
+    catalog.parent.mkdir(parents=True)
+    original = '[{"id": "Frankfurt-129", "practice_name": "Old snapshot", "contact": {}}]'
+    catalog.write_text(original)
+    csv_file = tmp_path / "data/input/new.csv"
+    csv_file.parent.mkdir(parents=True)
+    csv_file.write_text("name,city_hint\nA legitimate practice,Berlin\n")
+    result = subprocess.run([sys.executable, str(ROOT / "scripts/ingestion/ingest_vets.py")],
+                            cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "Frankfurt-129" in result.stderr
+    assert catalog.read_text() == original

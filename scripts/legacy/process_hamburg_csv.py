@@ -2,6 +2,11 @@ import csv
 import json
 import re
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from directory_exclusions import eligible_maps_rows, validate_catalogue
 
 def process_hamburg():
     csv_file = 'hamburg english speaking.csv'
@@ -29,7 +34,7 @@ def process_hamburg():
     def normalize(s):
         return "".join(filter(str.isalnum, s.lower()))
 
-    for row in rows:
+    for row, website in eligible_maps_rows(rows):
         if len(row) < 5: continue
         row_str = " ".join(row).lower()
         
@@ -40,17 +45,10 @@ def process_hamburg():
             # Simple heuristic for Address/Phone/Website based on observations
             address = ""
             phone = None
-            website = None
             
             # Address is usually in index 6 or 7
             if len(row) > 7 and len(row[7]) > 5: address = row[7]
             elif len(row) > 6 and len(row[6]) > 5: address = row[6]
-            
-            # Website usually starts with http at 11 or 12
-            for i in [11, 12, 13]:
-                if i < len(row) and row[i].startswith('http'):
-                    website = row[i]
-                    break
             
             # Phone is usually index 10
             if len(row) > 10 and re.search(r'\d{3,}', row[10]):
@@ -102,6 +100,7 @@ def process_hamburg():
                 print(f"✅ Added New Hamburg Vet: {name}")
 
     if new_vets_count > 0 or updated_vets_count > 0:
+        validate_catalogue(vets)
         with open(vets_file, 'w', encoding='utf-8') as f:
             json.dump(vets, f, indent=2, ensure_ascii=False)
         print(f"\nSummary: Added {new_vets_count} new, Updated {updated_vets_count} existing Hamburg vets.")

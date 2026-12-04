@@ -5,6 +5,11 @@ Fill in the vet information below and run this script to add them to vets.json
 
 import json
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from directory_exclusions import validate_catalogue
 
 # Template for Dresden vets - fill this in as you research
 DRESDEN_VETS = [
@@ -47,12 +52,14 @@ def add_dresden_vets():
         max_id = 0
     
     # Add new Dresden vets with sequential IDs
+    validate_catalogue(DRESDEN_VETS)
     for i, vet in enumerate(DRESDEN_VETS, start=1):
         vet['id'] = f"Dresden-{max_id + i}"
         vet['city'] = "Dresden"
         vets.append(vet)
     
     # Save back to file
+    validate_catalogue(vets)
     with open('web-app/src/data/vets.json', 'w', encoding='utf-8') as f:
         json.dump(vets, f, indent=2, ensure_ascii=False)
     

@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from directory_exclusions import is_excluded, next_available_number
+from directory_exclusions import is_excluded, next_available_number, validate_catalogue
 
 # Configuration
 INPUT_DIR = os.path.join('data', 'input')
@@ -214,6 +214,7 @@ def main():
     
     if total_new + total_updated > 0:
         print(f"Saving {total_new} new and {total_updated} updated records to {VETS_FILE}...")
+        validate_catalogue(vets)
         with open(VETS_FILE, 'w', encoding='utf-8') as f:
             json.dump(vets, f, indent=2, ensure_ascii=False)
         print("Done.")
