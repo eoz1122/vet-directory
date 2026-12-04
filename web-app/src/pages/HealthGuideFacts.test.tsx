@@ -38,3 +38,32 @@ it('explains the entry and re-entry timelines where a rabies antibody test is re
     expect(section.textContent).toMatch(/90 days.*certificate/i);
     expect(section.nextElementSibling?.textContent).toMatch(/before.*leaves the EU/i);
 });
+
+it('explains when a primary or lapsed rabies vaccination becomes valid for entry into Germany', () => {
+    const article = guide(VaccinationCostsGermany, 'pet-vaccination-costs-germany');
+    const rules = article.getByText(/Have the vet read or implant the microchip/i).closest('ol')!;
+    expect(rules.textContent).toMatch(/at least 12 weeks old/);
+    expect(rules.textContent).toMatch(/at least 21 days after completion of the primary course/);
+    expect(rules.textContent).toMatch(/Germany does not accept the young-animal exemption/);
+    expect(rules.textContent).toMatch(/earliest age is normally 15 weeks/);
+    expect(rules.textContent).toMatch(/expired.*primary vaccination.*waiting period starts again/);
+});
+
+it('prices the examination and injection separately from the vaccine, documents and VAT', () => {
+    const article = guide(VaccinationCostsGermany, 'pet-vaccination-costs-germany');
+    const example = article.getByText(/a general examination with advice/i).textContent;
+    expect(example).toMatch(/item 16\) is €23\.62/);
+    expect(example).toMatch(/item 221\) is €11\.50/);
+    expect(example).toMatch(/€35\.12 before VAT.*€70\.24 at twice that rate/);
+    expect(article.getByText(/vaccine, materials and any identification/i).textContent).toMatch(/additional.*item 87\).*€6\.16/);
+});
+
+it('explains the chamber’s spay subtotal and the scope of Berlin’s cat rule', () => {
+    const article = guide(NeuteringCostsGermany, 'neutering-cost-germany');
+    const subtotal = article.getByText(/illustrates a routine spay/i).textContent;
+    expect(subtotal).toMatch(/€23\.62.*€11\.50.*€23\.44.*€56\.48.*€115\.04 before VAT/);
+    expect(subtotal).toMatch(/Medicines and consumables still need to be added/);
+    const localRule = article.getByText(/Section 13b of Germany/i).textContent;
+    expect(localRule).toMatch(/restrictions in designated areas/);
+    expect(localRule).toMatch(/In Berlin.*fertile cat aged five months or older.*kept from roaming beyond the handler’s control/);
+});
