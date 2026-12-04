@@ -1,7 +1,7 @@
 /* @guide
 {
     "url": "/guides/emergency-vets-frankfurt",
-    "title": "Emergency Vet Frankfurt Guide",
+    "title": "Emergency vets in Frankfurt and Hofheim",
     "emoji": "🏥",
     "category": "Emergency",
     "desc": "Emergency contacts, clinic details, call-ahead guidance, and what to expect from out-of-hours veterinary care in Frankfurt.",
@@ -15,25 +15,27 @@ import ArticleLayout from '../components/ArticleLayout';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import { generateArticleSchema } from '../utils/schema';
 
+const title = 'Emergency vets in Frankfurt and Hofheim';
+
 export default function PetEmergencyFrankfurt() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>24/7 Emergency Vets in Frankfurt | English-Speaking Emergency Care | EnglishSpeakingVets</title>
-                <meta name="description" content="Complete guide to 24/7 emergency veterinary clinics in Frankfurt am Main with English-speaking staff. Tierklinik Hofheim, Kalbach, and verified emergency contacts." />
+                <title>{title + ' | EnglishSpeakingVets'}</title>
+                <meta name="description" content="Find Tierklinik Kalbach and Tierklinik Hofheim, their emergency phone numbers and each clinic’s instructions for arriving out of hours." />
                 <meta name="keywords" content="emergency vet Frankfurt, 24/7 veterinary Frankfurt, Tierklinik Hofheim, Tierklinik Kalbach, English vet emergency Frankfurt" />
-                <meta property="og:title" content="24/7 Emergency Vets in Frankfurt | English-Speaking Emergency Care" />
-                <meta property="og:description" content="Complete guide to 24/7 emergency veterinary clinics in Frankfurt am Main with English-speaking staff. Tierklinik Hofheim, Kalbach, and verified emergency contacts." />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content="Find Tierklinik Kalbach and Tierklinik Hofheim, their emergency phone numbers and each clinic’s instructions for arriving out of hours." />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
                 <meta property="og:url" content="https://englishspeakinggermany.online/guides/emergency-vets-frankfurt" />
                 <link rel="canonical" href="https://englishspeakinggermany.online/guides/emergency-vets-frankfurt" />
                 <script type="application/ld+json">
                     {JSON.stringify(generateArticleSchema(
-                        "24/7 Emergency Vets in Frankfurt | English-Speaking Emergency Care",
-                        "Complete guide to 24/7 emergency veterinary clinics in Frankfurt am Main with English-speaking staff. Tierklinik Hofheim, Kalbach, and verified emergency contacts.",
+                        title,
+                        "Find Tierklinik Kalbach and Tierklinik Hofheim, their emergency phone numbers and each clinic’s instructions for arriving out of hours.",
                         "https://englishspeakinggermany.online/guides/emergency-vets-frankfurt",
-                        "2025-01-01"
+                        "2025-01-01", "2026-12-04"
                     ))}
                 </script>
             </Helmet>
@@ -44,14 +46,14 @@ export default function PetEmergencyFrankfurt() {
                         </nav>
 
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">
-                            🚨 Emergency Vets in Frankfurt: <br />24/7 Care When You Need It
+                            {title}
                         </h1>
 
                         <p className="text-xl text-primary/70 mb-8 italic">
-                            Frankfurt has excellent emergency veterinary infrastructure, including one of Germany's largest and most renowned clinics (Hofheim).
+                            For Kalbach, call before you travel. At Hofheim, the emergency team is on site at night and on weekends even when the phone is unstaffed.
                         </p>
 
-                        <h2 className="text-3xl font-bold text-primary mt-12 mb-8 text-center">Verified 24/7 Emergency Clinics in Frankfurt Area</h2>
+                        <h2 className="text-3xl font-bold text-primary mt-12 mb-8 text-center">Where to go in an emergency</h2>
 
                         <div className="space-y-8 not-prose">
                             {/* Tierklinik Hofheim */}
@@ -63,6 +65,7 @@ export default function PetEmergencyFrankfurt() {
                                             <span className="text-accent">📍</span>
                                             <span className="text-sm font-medium">Katharina-Kemmler-Straße 7, 65719 Hofheim am Taunus</span>
                                         </p>
+                                        <p>Outside regular hours, Hofheim accepts life-threatening emergencies and other acute cases with a written referral from a vet. On weekdays from 08:00 to 19:00, call ahead if possible. At night and on weekends, go directly to the clinic. The phone is unstaffed then.</p>
                                         <p className="flex items-start gap-3">
                                             <span className="text-accent">📞</span>
                                             <a href="tel:+496192290290" className="text-sm font-bold text-primary hover:text-accent transition-colors">06192 290 290</a>
@@ -73,12 +76,7 @@ export default function PetEmergencyFrankfurt() {
                                         </p>
                                     </div>
                                     <div className="guide-note">
-                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-2">Clinic Services</h4>
-                                        <ul className="text-xs space-y-1 font-medium text-primary/70">
-                                            <li>• One of Germany's largest clinics</li>
-                                            <li>• Full range of specialists</li>
-                                            <li>• CT/MRI & Critical Care</li>
-                                        </ul>
+                                        <p><a href="https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html">Hofheim emergency admissions</a></p>
                                     </div>
                                 </div>
                             </div>
@@ -90,8 +88,9 @@ export default function PetEmergencyFrankfurt() {
                                     <div className="space-y-3">
                                         <p className="flex items-start gap-3">
                                             <span className="text-accent">📍</span>
-                                            <span className="text-sm font-medium">Max-Holder-Straße 7, 60437 Frankfurt am Main</span>
+                                            <span className="text-sm font-medium">Max-Holder-Straße 37, 60437 Frankfurt am Main</span>
                                         </p>
+                                        <p>Call before you travel so the team knows you are coming. Kalbach treats life-threatening emergencies around the clock.</p>
                                         <p className="flex items-start gap-3">
                                             <span className="text-accent">📞</span>
                                             <a href="tel:+4969300651550" className="text-sm font-bold text-primary hover:text-accent transition-colors">069 300 651 550</a>
@@ -101,12 +100,7 @@ export default function PetEmergencyFrankfurt() {
                                         </p>
                                     </div>
                                     <div className="guide-note">
-                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-2">Clinic Services</h4>
-                                        <ul className="text-xs space-y-1 font-medium text-primary/70">
-                                            <li>• 24-Hour Emergency Service</li>
-                                            <li>• Modern Diagnostic Center</li>
-                                            <li>• Dental & Surgery</li>
-                                        </ul>
+                                        <p><a href="https://www.tierklinik-kalbach.de/kontakt">Kalbach address and directions</a> · <a href="https://www.tierklinik-kalbach.de/fuer-tierhalter">Emergency arrival instructions</a></p>
                                     </div>
                                 </div>
                             </div>
@@ -115,7 +109,7 @@ export default function PetEmergencyFrankfurt() {
                         <div className="guide-entry my-12 not-prose">
                             <h4 className="text-red-600 font-bold mb-3 uppercase tracking-widest text-xs">💰 Emergency Costs</h4>
                             <p className="text-sm opacity-70 mb-4 font-medium leading-relaxed">
-                                Emergency visits in Germany incur a mandatory <strong>€50 "Notdienstgebühr"</strong> plus higher billing rates (up to 4x).
+                                During statutory out-of-hours emergency service, the usual flat fee is <strong>€50 before VAT</strong>, plus treatment at two to four times the base rate. <a href="https://www.gesetze-im-internet.de/got_2022/__4.html">German veterinary fee rules, section 4</a>
                             </p>
                             <Link to="/blog/pet-insurance-germany" className="text-accent hover:underline text-xs font-bold uppercase tracking-widest">Learn about Insurance Coverage →</Link>
                         </div>
@@ -123,7 +117,7 @@ export default function PetEmergencyFrankfurt() {
                         <div className="guide-note my-16 text-center not-prose">
                             <h3 className="text-2xl font-bold text-primary mb-4">View All Frankfurt Vets</h3>
                             <p className="mb-8 text-primary/80 italic font-medium">
-                                For non-emergencies, vaccinations, or routine checkups, browse our complete list of verified English-speaking vets in Frankfurt.
+                                For non-emergencies, vaccinations, or routine checkups, browse the Frankfurt directory and ask the practice about English availability when you book.
                             </p>
                             <Link
                                 to="/vets/frankfurt"

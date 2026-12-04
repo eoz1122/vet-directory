@@ -54,15 +54,15 @@
         "practice_name": "Tierklinik Kalbach",
         "city": "Frankfurt",
         "district": "Kalbach-Riedberg",
-        "address": "Max-Holder-Straße 7, 60437 Frankfurt am Main",
+        "address": "Max-Holder-Straße 37, 60437 Frankfurt am Main",
         "coordinates": {
-            "lat": 50.1873,
-            "lng": 8.6366
+            "lat": 50.1919,
+            "lng": 8.6449
         },
         "contact": {
             "phone": "069 300651550",
             "website": "https://www.tierklinik-kalbach.de/",
-            "google_maps": "https://goo.gl/maps/example"
+            "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik+Kalbach+Max-Holder-Stra%C3%9Fe+37%2C+60437+Frankfurt+am+Main"
         },
         "verification": {
             "status": "Verified",
