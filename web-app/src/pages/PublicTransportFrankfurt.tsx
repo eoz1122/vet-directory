@@ -1,176 +1,73 @@
 /* @guide
 {
     "url": "/blog/public-transport-with-dogs-frankfurt",
-    "title": "Public Transport with Dogs: Frankfurt",
+    "title": "Taking your dog on public transport in Frankfurt",
     "emoji": "🚆",
     "category": "Transport",
-    "desc": "RMV Guide: Navigating the 'muzzle gray zone' and utilizing the free travel rules in Germany's financial hub.",
-    "topics": ["dog", "transport", "legal", "frankfurt"],
+    "desc": "Dogs travel free on regular RMV services in Frankfurt. Check when a muzzle is required, how to carry other pets and where the local fare ends.",
+    "topics": [
+        "dog",
+        "transport",
+        "legal",
+        "frankfurt"
+    ],
     "order": 32
 }
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
+const title = 'Taking your dog on public transport in Frankfurt';
+const description = 'Dogs travel free on regular RMV services in Frankfurt. Check when a muzzle is required, how to carry other pets and where the local fare ends.';
+const url = 'https://englishspeakinggermany.online/blog/public-transport-with-dogs-frankfurt';
+const sections = [
+    { id: 'ticket-rules', label: 'Tickets on RMV' },
+    { id: 'leash-muzzle', label: 'Leashes and muzzles' },
+    { id: 'deutschland-ticket', label: 'Crossing the RMV boundary' },
+    { id: 'navigation', label: 'Boarding with a dog' },
+    { id: 'small-pets', label: 'Cats and other pets' },
+];
+
 export default function PublicTransportFrankfurt() {
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <ArticleLayout>
             <Helmet>
-                <title>Public Transport with Dogs in Frankfurt (RMV): The 2026 Expat Survival Guide | EnglishSpeakingVets</title>
-                <meta name="description" content="Moving to Frankfurt with a dog? Read the 2026 guide to RMV transport rules. Learn why dogs ride for free and how to navigate the 'muzzle gray zone'." />
-                <meta name="keywords" content="Public transport with dogs in Frankfurt, RMV dog rules 2026, dogs on Frankfurt U-Bahn, Frankfurt muzzle requirement dogs, RMV Deutschland-Ticket dog free" />
-                <meta property="og:title" content="Public Transport with Dogs in Frankfurt (RMV): The 2026 Expat Survival Guide" />
-                <meta property="og:description" content="Frankfurt's RMV network allows free travel for dogs, but the muzzle rules are tricky. Here is your 2026 survival guide." />
+                <title>{title + ' | EnglishSpeakingVets'}</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <meta property="og:url" content="https://englishspeakinggermany.online/blog/public-transport-with-dogs-frankfurt" />
-                <link rel="canonical" href="https://englishspeakinggermany.online/blog/public-transport-with-dogs-frankfurt" />
+                <meta property="og:url" content={url} />
+                <link rel="canonical" href={url} />
                 <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(
-                        "Public Transport with Dogs in Frankfurt (RMV): The 2026 Expat Survival Guide",
-                        "Frankfurt's RMV network allows free travel for dogs, but the muzzle rules are tricky. Here is your 2026 survival guide.",
-                        "https://englishspeakinggermany.online/blog/public-transport-with-dogs-frankfurt",
-                        "2025-01-01"
-                    ))}
+                    {JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-04'))}
                 </script>
             </Helmet>
+            <ArticleHeader eyebrow="Frankfurt transport" title={title} review="Sources checked 4 December 2026"
+                lead="Your dog travels free on Frankfurt’s regular RMV trains, trams and buses. Buy a ticket for yourself and keep your dog on a leash. A dog that could endanger other passengers must wear a muzzle." />
+            <TableOfContents items={sections} />
+            <div className="prose">
+                <h2 id="ticket-rules">Which ticket do I need?</h2>
+                <p>Buy the RMV ticket that covers your trip. There is no separate dog fare, whether you are taking the tram to your vet or the S-Bahn across town. If you book an on-demand shuttle, check its animal policy before reserving. <a href="https://www.rmv.de/c/de/tickets/regeln/tarifinformationen/befoerderung-von-sachen-und-tieren">RMV’s rules for animals</a> · <a href="https://www.rmv.de/c/de/tickets/regeln/befoerderungsbedingungen-tarifbestimmungen/on-demand-verkehre-befoerderung-und-tarif">On-demand service conditions</a></p>
 
-            <ArticleLayout>
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Expat Survival Guide</span>
-                        <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
-                            🚇 Public Transport with Dogs in Frankfurt (RMV): The 2026 Expat Survival Guide
-                        </h1>
+                <h2 id="leash-muzzle">When does my dog need a muzzle?</h2>
+                <p>RMV requires someone who can control the dog to hold the leash. The muzzle rule applies when the dog could put another passenger at risk. Guide dogs accompanying blind passengers are always admitted. <a href="https://www.rmv.de/c/de/tickets/regeln/befoerderungsbedingungen-tarifbestimmungen/gemeinsame-befoerderungsbedingungen">RMV passenger conditions, section 11</a></p>
 
-                        <TableOfContents items={[
-                            { id: 'ticket-rules', label: '1. Ticket Rules: No "Dog Fares" Here' },
-                            { id: 'leash-muzzle', label: '2. Leash & Muzzle: The "Gray Zone"' },
-                            { id: 'deutschland-ticket', label: '3. The Deutschland-Ticket (€63)' },
-                            { id: 'navigation', label: '4. Navigation Tips for Commuters' },
-                            { id: 'small-pets', label: '5. Cats & Small Pets' }
-                        ]} />
+                <h2 id="deutschland-ticket">What if I have a Deutschlandticket?</h2>
+                <p>Your dog still rides free within the RMV area. If the trip continues into another transport network, check that network’s dog fare before you leave. The ticket in your wallet stays the same, but the rule for your dog can change. <a href="https://www.rmv.de/c/de/service/infos/faq-haeufig-gestellte-fragen/faq-deutschland-ticket">RMV’s Deutschlandticket FAQ</a></p>
 
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl">
-                                Frankfurt may be known as Germany’s towering financial capital, but for pet owners, it’s a surprisingly accessible city. Beyond the skyscrapers, the Rhine-Main region offers an extensive transit network that makes it easy to escape to the riverside paths of the Main or the green slopes of the Taunus mountains.
-                            </p>
+                <h2 id="navigation">Boarding with a dog or carrier</h2>
+                <p>Leave room at the doors and keep your dog on the floor beside you. If the carriage is too crowded to do that safely, staff can decide where your dog can travel or whether you can board.</p>
 
-                            <p>
-                                However, while Frankfurt is generous with its fares, it has a "gray area" that often leaves newcomers scratching their heads: the <strong>muzzle requirement</strong>. Unlike the rigid laws of Berlin or the total freedom of Hamburg, Frankfurt’s rules are based on "discretion."
-                            </p>
-
-                            <p>
-                                Here is everything you need to know to navigate the <strong>RMV (Rhine-Main Transport Association)</strong> with your dog in 2026.
-                            </p>
-
-                            <hr className="my-8 border-primary/10" />
-
-                            <h2 id="ticket-rules" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">1. The Ticket Rules: No "Dog Fares" Here</h2>
-                            <p>
-                                In Frankfurt and the surrounding RMV region, the rule is refreshingly simple: <strong>Dogs ride for free.</strong>
-                            </p>
-
-                            <div className="guide-emphasis text-secondary my-8 relative overflow-hidden not-prose">
-                                <h3 className="text-xl font-bold text-accent mb-2 mt-0">🐕 Do Dogs Need a Ticket? No.</h3>
-                                <p className="font-medium text-lg mb-4">Whether your dog is a tiny Terrier or a massive Mastiff, they do not need their own ticket on RMV public transport.</p>
-                                <ul className="space-y-2 list-none pl-0">
-                                    <li className="flex items-start gap-2">
-                                        <span className="text-accent">✔</span>
-                                        <span><strong>No Hidden Fees:</strong> Unlike some German cities that charge a "reduced fare" for large dogs, the RMV allows all dogs to travel as free companions.</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <span className="text-accent">✔</span>
-                                        <span><strong>Network Coverage:</strong> This free travel applies to the entire RMV network, including U-Bahn, Trams, S-Bahn, and Regional Trains (RB, RE) within the region.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <h2 id="leash-muzzle" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">2. Leash & Muzzle Rules: Navigating the "Gray Zone"</h2>
-                            <p>
-                                This is the part of Frankfurt’s law that causes the most confusion for expats. The official RMV policy is built on the concept of "preventative safety."
-                            </p>
-
-                            <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-lg mb-2 text-primary">🦮 Leash: REQUIRED</h3>
-                                    <p className="text-sm text-primary/80">
-                                        This is non-negotiable. All dogs must be kept on a lead and under control at all times.
-                                    </p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-lg mb-2 text-primary">😬 The Muzzle Rule</h3>
-                                    <p className="text-sm text-primary/80">
-                                        RMV’s official wording states that dogs "which could endanger passengers" must wear a muzzle.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <p>
-                                <strong>What does this mean?</strong> There is no specific weight limit or breed list mentioned in the transport rules. It is largely up to the <strong>discretion of the transport staff</strong> (drivers and ticket inspectors).
-                            </p>
-
-                            <div className="guide-entry my-6 not-prose">
-                                <h3 className="text-lg font-bold mb-2 text-primary">🧠 Reality Check</h3>
-                                <p className="mb-4 text-primary/80">
-                                    In daily life, most well-behaved dogs in Frankfurt travel without a muzzle. However, if a train is extremely crowded or your dog is acting nervous/agitated, an inspector has the right to ask you to put one on.
-                                </p>
-                                <h3 className="text-lg font-bold mb-2 text-primary">✅ Practical Expat Strategy</h3>
-                                <p className="mb-0 text-primary/80">
-                                    Always carry a muzzle in your bag. You likely won't need to use it, but having one proves you are a responsible owner if you are ever challenged by a driver or a concerned passenger.
-                                </p>
-                            </div>
-
-                            <h2 id="deutschland-ticket" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">3. The Deutschland-Ticket (€63) in Frankfurt</h2>
-                            <p>
-                                As of 2026, the Deutschland-Ticket costs €63/month.
-                            </p>
-                            <ul className="list-disc pl-5 space-y-2">
-                                <li><strong>Within Frankfurt/RMV:</strong> Since dogs travel for free on the RMV anyway, your D-Ticket is all you need.</li>
-                                <li><strong>Leaving the Region:</strong> If you use your D-Ticket to travel outside the RMV area (for example, toward Cologne or Munich), you must <strong>check the rules of the next transport association</strong>. Once you cross that "invisible border," your dog might suddenly require a ticket.</li>
-                            </ul>
-
-                            <h2 id="navigation" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">4. Navigation Tips for Frankfurt Commuters</h2>
-
-                            <div className="space-y-4 my-6 not-prose">
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-base mb-1 text-primary">⏰ The "Main" Rush Hour</h3>
-                                    <p className="text-sm mb-0 text-primary/80">Frankfurt is a business city, and the S-Bahn gets incredibly packed between <strong>07:30–09:00</strong> and <strong>16:30–18:30</strong>. Large dogs are much safer in the "multi-purpose" areas (usually marked with a bicycle or stroller icon) where there is more floor space.</p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-base mb-1 text-primary">🛗 Elevators vs. Escalators</h3>
-                                    <p className="text-sm mb-0 text-primary/80">Frankfurt’s deeper U-Bahn stations have long escalators. Never take your dog on these. Paw injuries from the metal "teeth" are common. Stick to the <em>Aufzüge</em> (elevators).</p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-base mb-1 text-primary">🚌 Bus Boarding</h3>
-                                    <p className="text-sm mb-0 text-primary/80">On Frankfurt buses, it is customary to board at the front so the driver can see your dog. If the bus is dangerously full, the driver is legally allowed to refuse a large dog to ensure passenger safety.</p>
-                                </div>
-                            </div>
-
-                            <h2 id="small-pets" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">5. Cats & Small Pets</h2>
-                            <p>If you're taking your cat to the vet, the rules are standard for Germany:</p>
-                            <ul className="list-disc pl-5 space-y-2">
-                                <li><strong>Carrier Required:</strong> They must be in a secure, closed box or bag.</li>
-                                <li><strong>Free Travel:</strong> Small pets in carriers always travel for free and do not need a ticket.</li>
-                            </ul>
-
-                            <div className="guide-emphasis text-secondary my-12 relative overflow-hidden not-prose">
-                                <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🏠 A Note from the Sofa</h2>
-                                <p className="text-lg leading-relaxed opacity-90">
-                                    Frankfurt's transit system is one of the most practical I’ve used. There’s something great about being able to hop on the S-Bahn at Hauptwache and be walking in the forest in 20 minutes without ever reaching for your wallet to buy a "dog ticket."
-                                </p>
-                                <p className="text-lg leading-relaxed opacity-90">
-                                    Just remember that Frankfurt commuters can be a bit more "business-focused" than the relaxed crowds in Hamburg. Keep your dog close, carry a muzzle just in case, and you’ll find the RMV is a fantastic way to explore Hessen with your best friend.
-                                </p>
-                            </div>
-
-                            <p className="text-sm italic opacity-70 mt-12 not-prose">
-                                🔗 Traveling further? Don't forget that the rules change the moment you step onto a long-distance ICE train.
-                                <Link to="/blog/moving-to-germany-with-pet" className="text-accent underline ml-1 hover:text-primary">Check out our Guide to Moving with Pets</Link> for more national travel tips!
-                            </p>
-                        </div>
-            </ArticleLayout>
-        </div>
+                <h2 id="small-pets">Taking a cat or another small pet to the vet</h2>
+                <p>Bring a suitable carrier and keep it off the passenger seats. Animals admitted under the RMV rules travel free. <a href="https://www.rmv.de/c/de/tickets/regeln/befoerderungsbedingungen-tarifbestimmungen/tarifbestimmungen">RMV fare conditions</a></p>
+                <p>For paperwork before an international move, see our <Link to="/blog/moving-to-germany-with-pet">guide to moving to Germany with a pet</Link>.</p>
+            </div>
+        </ArticleLayout>
     );
 }
