@@ -34,7 +34,7 @@ describe('CityVets search and trust contract', () => {
         ['leipzig', 'Leipzig', 4, 0, 5],
     ])(
         'shows a scannable evidence and booking guide for %s',
-        (slug, city, officialCount, communityCount, pendingCount) => {
+        (slug, city, officialCount, communityCount, researchedCount) => {
             renderCity(`/vets/${slug}`);
 
             const evidence = screen.getByRole('region', {
@@ -50,11 +50,11 @@ describe('CityVets search and trust contract', () => {
                 expect(within(evidence).queryByText('Community confirmed')).toBeNull();
             }
 
-            if (pendingCount) {
-                expect(within(evidence).getByText('Confirmation needed')).toBeTruthy();
-                expect(within(evidence).getByText(`${pendingCount} listings`)).toBeTruthy();
+            if (researchedCount) {
+                expect(within(evidence).getByText('English support checked by EnglishSpeakingVets')).toBeTruthy();
+                expect(within(evidence).getByText(`${researchedCount} listings`)).toBeTruthy();
             } else {
-                expect(within(evidence).queryByText('Confirmation needed')).toBeNull();
+                expect(within(evidence).queryByText('English support checked by EnglishSpeakingVets')).toBeNull();
             }
 
             expect(within(evidence).getByRole('link', {
@@ -176,7 +176,7 @@ describe('CityVets search and trust contract', () => {
                 .map((entry: { acceptedAnswer: { text: string } }) => entry.acceptedAnswer.text)
                 .join(' ');
 
-            expect(answers).toContain('1 have government-source confirmation');
+            expect(answers).toContain('1 is confirmed by a government veterinary source');
             expect(answers).toContain(
                 'Government Listed means a government veterinary source identifies the practice as English-speaking',
             );
@@ -197,8 +197,9 @@ describe('CityVets search and trust contract', () => {
             name: 'Find a practice',
         })).toBeTruthy();
         expect(screen.getByText('29 practices shown')).toBeTruthy();
-        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(25);
-        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(25);
+        const cards = document.querySelectorAll('article[data-directory-row]');
+        expect([...cards].filter(card => card.textContent?.includes('English support checked by EnglishSpeakingVets'))).toHaveLength(25);
+        expect(screen.queryByText('Confirmation needed')).toBeNull();
 
         await waitFor(() => {
             const faqSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -208,8 +209,8 @@ describe('CityVets search and trust contract', () => {
                 .map((entry: { acceptedAnswer: { text: string } }) => entry.acceptedAnswer.text)
                 .join(' ');
 
-            expect(answers).toContain('4 have official website confirmation');
-            expect(answers).toContain('0 are community-confirmed and 25 are community-listed');
+            expect(answers).toContain('4 are confirmed by their official websites');
+            expect(answers).toContain('EnglishSpeakingVets checked online evidence of English-speaking care for 25 practices.');
             expect(answers).not.toContain('community-Verified');
             expect(answers).not.toContain('Every listed vet has been confirmed');
         });

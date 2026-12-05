@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useId, useState } from 'react';
 import { MoreCitiesDropdown } from './MoreCitiesDropdown';
 import type { Vet } from '../../types/vet';
-import { evidenceLabels } from '../../utils/directoryEvidence';
+import { directoryEvidence, evidenceFilterLabels } from '../../utils/directoryEvidence';
 import MapsErrorBoundary from '../MapsErrorBoundary';
 
 const PlaceAutocomplete = lazy(() => import('../PlaceAutocomplete'));
@@ -77,6 +77,8 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
     const mainCities = priorityCities.filter(c => allCities.includes(c));
     const otherCities = allCities.filter(c => !priorityCities.includes(c) && c !== 'Unknown');
 
+    const hasPendingReview = evidence === 'unspecified' || vets.some(vet => directoryEvidence(vet) === 'unspecified');
+
     const handleCityChange = (city: string) => {
         setSelectedCity(city);
         onResetPagination();
@@ -116,7 +118,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                 {onEvidenceChange && <label>English evidence
                     <select value={evidence} onChange={event => onEvidenceChange(event.target.value)}>
                         <option value="">All evidence</option>
-                        {Object.entries(evidenceLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                        {Object.entries(evidenceFilterLabels).filter(([value]) => value !== 'unspecified' || hasPendingReview).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                     </select>
                 </label>}
             </div>
@@ -258,7 +260,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
                             : 'bg-white border-primary/5 text-primary/80 hover:border-primary/30 hover:text-primary hover:bg-green-50/50'
                             }`}
                     >
-                        <span>✅</span> Verified
+                        <span aria-hidden="true">✓</span> Practice, government or verified visitor report
                     </button>
                     <button
                         aria-pressed={showEmergencyOnly}

@@ -16,7 +16,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
 import vetsData from '../data/vets.json';
-import { isCommunityConfirmed } from '../utils/verifiedLabel';
+import { countDirectoryEvidence, describeDirectoryEvidence } from '../utils/directoryEvidence';
 import type { Vet } from '../types/vet';
 import { filterDisplayableVets } from '../utils/activeVets';
 import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
@@ -58,11 +58,11 @@ const bookingChecks = [
     },
 ];
 
-const articleSchema = generateArticleSchema(TITLE, DESCRIPTION, URL, DATE, DATE);
+const articleSchema = generateArticleSchema(TITLE, DESCRIPTION, URL, DATE, '2026-12-05');
 
 const displayableVets = filterDisplayableVets(vetsData as Vet[]);
 const hamburgVets = displayableVets.filter((vet) => vet.city === 'Hamburg');
-const hamburgCommunityVerified = hamburgVets.filter(isCommunityConfirmed).length;
+const evidenceCounts = countDirectoryEvidence(hamburgVets);
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
 
 export default function EnglishSpeakingVetHamburg() {
@@ -85,11 +85,11 @@ export default function EnglishSpeakingVetHamburg() {
                 <ArticleHeader
                     eyebrow="Hamburg Vet-Finding Guide"
                     title="English-Speaking Vets in Hamburg: How to Find and Book"
-                    review="Published 9 November 2026 · Reviewed periodically as directory evidence changes"
+                    review="Published 9 November 2026 · Evidence labels updated 5 December 2026"
                 />
 
                 <p className="guide-note mb-8 text-xl text-primary/80">
-                    Start with a current Hamburg listing, then confirm English support and new-patient acceptance before you travel. Community confirmation is evidence, not a guarantee, so the final booking call still matters.
+                    Use the Hamburg listings to find English-speaking care. When you book, ask which clinician is available and whether the practice can take a new patient.
                 </p>
 
                 <TableOfContents items={TABLE_OF_CONTENTS} />
@@ -98,7 +98,7 @@ export default function EnglishSpeakingVetHamburg() {
                     <section id="quick-answer" className="scroll-mt-24">
                         <h2>Quick answer</h2>
                         <p>
-                            Our directory currently lists {hamburgVets.length} displayable practices in Hamburg, including {hamburgCommunityVerified} community-verified listings. Across Germany, it maps {directoryCounts.mapped} practices in {directoryCounts.cities} cities. These are directory figures, not a complete census of every practice in Hamburg.
+                            Our directory currently lists {hamburgVets.length} practices in Hamburg. {describeDirectoryEvidence(evidenceCounts)} Across Germany, the directory covers {directoryCounts.mapped} practices in {directoryCounts.cities} cities.
                         </p>
                         <div className="not-prose grid gap-4 sm:grid-cols-3 my-8">
                             <div className="guide-entry">
@@ -106,8 +106,8 @@ export default function EnglishSpeakingVetHamburg() {
                                 <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary/55">Hamburg listings</p>
                             </div>
                             <div className="guide-entry">
-                                <p className="text-3xl font-black text-accent">{hamburgCommunityVerified}</p>
-                                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary/55">Community verified</p>
+                                <p className="text-3xl font-black text-accent">{evidenceCounts.directory_research}</p>
+                                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary/55">Directory research</p>
                             </div>
                             <div className="guide-entry">
                                 <p className="text-3xl font-black text-accent">{HAMBURG_EMERGENCY_NUMBER}</p>
@@ -119,7 +119,7 @@ export default function EnglishSpeakingVetHamburg() {
                     <section id="directory" className="scroll-mt-24">
                         <h2>Use the Hamburg directory as your shortlist</h2>
                         <p>
-                            Filter by district, emergency information and evidence labels, then open the practice website or call before you book. The directory keeps public listing data separate from English-language confirmation so you can see what is known and what still needs checking.
+                            Filter by district, emergency information and evidence labels, then open the practice website or call before you book. Each listing shows how the directory checked English support.
                         </p>
                         <div className="not-prose my-6 flex flex-wrap gap-3">
                             <Link to="/vets/hamburg" className="guide-action inline-flex min-h-11 items-center px-5 py-3 text-sm font-bold transition">
@@ -149,7 +149,7 @@ export default function EnglishSpeakingVetHamburg() {
                     <section id="evidence" className="scroll-mt-24">
                         <h2>Understand the evidence labels</h2>
                         <p>
-                            A community-verified label means the directory reviewed a visitor’s account of using English at that practice. It does not mean the practice has promised English support forever, and it does not replace the practice&apos;s own confirmation. We keep those distinctions visible so visitors can make a safer booking decision.
+                            <strong>English support checked by EnglishSpeakingVets</strong> means the directory editor personally reviewed online evidence for that practice. Other labels identify a statement from the practice, a government source or a reviewed visitor report. Ask who can see your pet in English when booking.
                         </p>
                         <p>
                             The Hamburg directory is a living list. If a practice has changed its website, stopped accepting new patients or no longer offers English support, please report it so we can review the listing rather than silently presenting stale information.

@@ -49,10 +49,10 @@ describe('Local directory design', () => {
     });
 
     it('filters Hamburg by the same evidence category shown on each row', () => {
-        const { container } = open('/vets/hamburg?evidence=unspecified');
+        const { container } = open('/vets/hamburg?evidence=directory_research');
         const rows = container.querySelectorAll('main [data-directory-row]');
         expect(rows).toHaveLength(25);
-        for (const row of rows) expect(row.textContent).toContain('English support unconfirmed');
+        for (const row of rows) expect(row.textContent).toContain('English support checked by EnglishSpeakingVets');
     });
 
     it.each([

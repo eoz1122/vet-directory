@@ -8,12 +8,7 @@ import { LocalDirectoryHeading } from '../components/vet/LocalDirectoryHeading';
 import { directoryEmergencyGuide } from '../content/directoryEmergencyGuide';
 import Footer from '../components/Footer';
 import { slugify, titleCaseSlug } from '../utils/url';
-import {
-    isGovernmentSourceConfirmed,
-    isOfficialWebsiteConfirmed,
-    isPracticeConfirmed,
-    isVetVerified,
-} from '../utils/verifiedLabel';
+import { countDirectoryEvidence, describeDirectoryEvidence } from '../utils/directoryEvidence';
 import { parseCityContent, type Block } from '../utils/cityMarkdown';
 import type { CityPageData } from '../utils/cityPageData';
 import type { Vet } from '../types/vet';
@@ -121,37 +116,13 @@ export default function CityVets({ data }: { data?: CityPageData }) {
     const nearbyCities = data?.nearbyCities ?? [];
     const summary = data?.summary;
     const capitalizedCity = cityVets[0]?.city || titleCaseSlug(cityKey);
-    const verifiedCount = cityVets.filter(isVetVerified).length;
-    const officialWebsiteCount = cityVets.filter(isOfficialWebsiteConfirmed).length;
-    const governmentSourceCount = cityVets.filter(isGovernmentSourceConfirmed).length;
-    const practiceConfirmedCount = cityVets.filter(isPracticeConfirmed).length;
-    const communityConfirmedCount = verifiedCount -
-        officialWebsiteCount -
-        governmentSourceCount -
-        practiceConfirmedCount;
-    const communityListedCount = cityVets.length - verifiedCount;
-    const evidenceSummary = [
-        officialWebsiteCount
-            ? `${officialWebsiteCount} ${officialWebsiteCount === 1 ? 'is' : 'are'} confirmed by ${officialWebsiteCount === 1 ? 'its official website' : 'their official websites'}`
-            : '',
-        governmentSourceCount
-            ? `${governmentSourceCount} ${governmentSourceCount === 1 ? 'is' : 'are'} confirmed by a government veterinary source`
-            : '',
-        practiceConfirmedCount
-            ? `${practiceConfirmedCount} ${practiceConfirmedCount === 1 ? 'is' : 'are'} confirmed directly by the practice`
-            : '',
-        communityConfirmedCount
-            ? `${communityConfirmedCount} ${communityConfirmedCount === 1 ? 'is' : 'are'} community-confirmed`
-            : '',
-    ].filter(Boolean).join('; ');
+    const counts = countDirectoryEvidence(cityVets);
+    const evidenceSummary = describeDirectoryEvidence(counts);
     const emergencyVets = cityVets.filter(
         vet => hasEmergencyCare(vet.verification?.emergency_services),
     );
     const listingTitle = `${cityVets.length} English-Speaking ${cityVets.length === 1 ? 'Vet' : 'Vets'} in ${capitalizedCity}`;
-    const listingDescription = verifiedCount === cityVets.length
-        ? `Browse ${cityVets.length} verified English-speaking veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} in ${capitalizedCity}. Compare official website, government, practice and community evidence, contact details, and emergency information.`
-        : `Browse ${cityVets.length} English-speaking veterinary practices in ${capitalizedCity}; ${officialWebsiteCount} have official website confirmation, ${governmentSourceCount} have government-source confirmation, ${practiceConfirmedCount} have direct practice confirmation and ${communityConfirmedCount} are community-confirmed. Compare districts and confirm English when booking.`;
-
+    const listingDescription = `Browse ${cityVets.length} English-speaking veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} in ${capitalizedCity}. See how English support was checked, compare districts and find contact details.`;
 
     if (!summary) {
         return (
@@ -230,9 +201,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 "name": `Do vets in ${capitalizedCity} speak English?`,
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": verifiedCount === cityVets.length
-                        ? `We list ${cityVets.length} English-speaking veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} in ${capitalizedCity}. ${evidenceSummary}. Confirm who will be available in English when booking because staff availability can change.`
-                        : `We list ${cityVets.length} veterinary practices in ${capitalizedCity} with English-language signals. ${officialWebsiteCount} have official website confirmation, ${governmentSourceCount} have government-source confirmation, ${practiceConfirmedCount} have direct practice confirmation, ${communityConfirmedCount} are community-confirmed and ${communityListedCount} are community-listed, so confirm English availability when booking.`
+                    "text": `We list ${cityVets.length} veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} in ${capitalizedCity}. ${evidenceSummary} Ask which English-speaking clinician is available when booking.`
                 }
             },
             {
@@ -240,7 +209,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 "name": `How do I find a vet in ${capitalizedCity} as an expat?`,
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": `Browse the ${capitalizedCity} directory by district and compare the evidence shown on each listing. Official Website means the practice advertises English service itself; Government Listed means a government veterinary source identifies the practice as English-speaking; Practice Confirmed means a practice representative confirmed English support directly; Community Confirmed means pet owners have reported successful English communication. Confirm staff availability when booking.`
+                    "text": `Browse the ${capitalizedCity} directory by district. EnglishSpeakingVets identifies the listings it personally researched online and shows the source when recorded. Official Website means the practice advertises English service itself; Government Listed means a government veterinary source identifies the practice as English-speaking; Practice Confirmed means a practice representative confirmed English support directly; Community Confirmed means pet owners have reported successful English communication. Confirm staff availability when booking.`
                 }
             },
             ...(emergencyVets.length ? [{
@@ -360,13 +329,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 {EVIDENCE_FIRST_CITIES.has(capitalizedCity) && (
                     <CityEvidenceOverview
                         city={capitalizedCity}
-                        counts={{
-                            officialWebsite: officialWebsiteCount,
-                            governmentSource: governmentSourceCount,
-                            practiceConfirmed: practiceConfirmedCount,
-                            communityConfirmed: communityConfirmedCount,
-                            communityListed: communityListedCount,
-                        }}
+                        counts={counts}
                     />
                 )}
 

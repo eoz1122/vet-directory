@@ -1,12 +1,7 @@
 import type { Vet } from '../types/vet';
 import { calculateDistance } from './distance';
 import { hasEmergencyCare } from './emergency';
-import {
-    isGovernmentSourceConfirmed,
-    isOfficialWebsiteConfirmed,
-    isPracticeConfirmed,
-    isVetVerified,
-} from './verifiedLabel';
+import { countDirectoryEvidence, describeDirectoryEvidence } from './directoryEvidence';
 
 /**
  * Data-driven intro content for city pages.
@@ -31,20 +26,7 @@ function centroid(vets: Vet[]): { lat: number; lng: number } {
 export function generateCitySummary(city: string, cityVets: Vet[], allVets: Vet[]): CitySummary {
     const count = cityVets.length;
     const names = cityVets.map((v) => v.practice_name);
-    const officialWebsiteConfirmed = cityVets.filter(isOfficialWebsiteConfirmed);
-    const governmentConfirmed = cityVets.filter(isGovernmentSourceConfirmed);
-    const practiceConfirmed = cityVets.filter(isPracticeConfirmed);
-    const communityConfirmed = cityVets.filter(
-        (vet) => isVetVerified(vet) &&
-            !isOfficialWebsiteConfirmed(vet) &&
-            !isGovernmentSourceConfirmed(vet) &&
-            !isPracticeConfirmed(vet),
-    );
-    const communitySourced = count -
-        officialWebsiteConfirmed.length -
-        governmentConfirmed.length -
-        practiceConfirmed.length -
-        communityConfirmed.length;
+    const evidenceSummary = describeDirectoryEvidence(countDirectoryEvidence(cityVets));
     const withSite = cityVets.filter((v) => v.contact?.website).length;
     const emergency = cityVets.filter((v) => hasEmergencyCare(v.verification.emergency_services));
     const districts = [...new Set(cityVets.map((v) => v.district).filter((d) => d && d !== 'Unknown' && d !== city))];
@@ -53,38 +35,9 @@ export function generateCitySummary(city: string, cityVets: Vet[], allVets: Vet[
     const paragraphs: string[] = [];
 
     // 1. What we actually list here
-    const evidenceSummary: string[] = [];
-    if (officialWebsiteConfirmed.length) {
-        evidenceSummary.push(
-            officialWebsiteConfirmed.length === 1
-                ? '1 is confirmed by its official website'
-                : `${officialWebsiteConfirmed.length} are confirmed by their official websites`,
-        );
-    }
-    if (governmentConfirmed.length) {
-        evidenceSummary.push(
-            `${governmentConfirmed.length} ${governmentConfirmed.length === 1 ? 'is' : 'are'} confirmed by a government veterinary source`,
-        );
-    }
-    if (practiceConfirmed.length) {
-        evidenceSummary.push(
-            `${practiceConfirmed.length} ${practiceConfirmed.length === 1 ? 'is' : 'are'} confirmed directly by the practice`,
-        );
-    }
-    if (communityConfirmed.length) {
-        evidenceSummary.push(
-            `${communityConfirmed.length} ${communityConfirmed.length === 1 ? 'is' : 'are'} community-confirmed by pet owners`,
-        );
-    }
-    if (communitySourced) {
-        evidenceSummary.push(
-            `${communitySourced} ${communitySourced === 1 ? 'is' : 'are'} community-listed and awaiting confirmation`,
-        );
-    }
-
     paragraphs.push(
         `We currently list ${count} English-speaking veterinary ${count === 1 ? 'practice' : 'practices'} in ${city}: ${prose(names.slice(0, 3))}${count > 3 ? `, among others` : ''}. ` +
-        `${evidenceSummary.join('; ')}. Confirm which English-speaking clinician will be available when booking.`,
+        `${evidenceSummary} Confirm which English-speaking clinician will be available when booking.`,
     );
 
     // 2. Geography / practical detail, only where the data has it

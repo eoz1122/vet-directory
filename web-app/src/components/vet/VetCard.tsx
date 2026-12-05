@@ -68,7 +68,10 @@ export const VetCard: React.FC<VetCardProps> = ({
     const Contributions = directoryRow ? 'details' : 'div';
     const evidenceType = directoryEvidence(vet);
     const report = reviewedCommunityReport(vet);
-    const evidenceSource = report?.source_url ?? (isVetVerified(vet) ? vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url)) : undefined);
+    const research = evidenceType === 'directory_research' ? vet.verification.directory_review : undefined;
+    const candidateSource = research ? research.source_url
+        : report?.source_url ?? (isVetVerified(vet) ? vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url)) : undefined);
+    const evidenceSource = candidateSource && /^https?:\/\//i.test(candidateSource) ? candidateSource : undefined;
     const Heading = headingLevel === 3 ? 'h3' : 'h2';
     const mobileAddress = hasMobileAddress(vet);
     const hasWebsite = Boolean(vet.contact?.website);
@@ -79,7 +82,7 @@ export const VetCard: React.FC<VetCardProps> = ({
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
             `${vet.practice_name} ${mobileAddress ? vet.city : vet.address || vet.city}`,
         )}`;
-    const evidenceSignal = report?.summary ?? (isVetVerified(vet) && vet.verification.english_signals?.length
+    const evidenceSignal = research?.source_note ?? report?.summary ?? (isVetVerified(vet) && vet.verification.english_signals?.length
         ? formatEvidenceSignal(vet.verification.english_signals)
         : null);
     const districtPath = `/vets/${slugify(vet.city)}/${slugify(vet.district)}`;
@@ -156,7 +159,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
                     {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
                 </p>
-                {localDirectory && (evidenceType === 'unspecified'
+                {(localDirectory || research) && (evidenceType === 'unspecified'
                     ? <p className="local-evidence-signal">English availability: confirm when booking</p>
                     : evidenceSignal && !/^verified english support$/i.test(evidenceSignal) && <p className="local-evidence-signal">{evidenceSignal}</p>)}
                 <p>{vet.verification.last_scanned ? <>Record scan · <time dateTime={vet.verification.last_scanned}>{vet.verification.last_scanned}</time></> : 'Date unknown'}</p>
@@ -166,7 +169,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     <VerificationBadge vet={vet} />
                 </div>
                 <p className="min-w-0 text-[12px] text-primary/80 leading-snug break-words">
-                    {evidenceSignal ?? (isVetVerified(vet) ? 'Confirm English availability when booking.' : 'English availability needs confirmation.')}
+                    {evidenceSignal ?? 'Ask which English-speaking clinician is available when booking.'}
                     {report && <> {' '}<a href={report.source_url} target="_blank" rel="noopener noreferrer"
                         className="underline" onClick={event => event.stopPropagation()}>Read the visitor report</a></>}
                 </p>

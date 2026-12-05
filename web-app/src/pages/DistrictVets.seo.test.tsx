@@ -52,7 +52,7 @@ describe('DistrictVets search and trust contract', () => {
             level: 1,
             name: '3 English-Speaking Vets in Prenzlauer Berg, Berlin',
         })).toBeTruthy();
-        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(3);
+        expect(screen.getAllByText('English support checked by EnglishSpeakingVets')).toHaveLength(3);
         expect(screen.queryByText(/3 are community-confirmed/i)).toBeNull();
         expect(screen.queryByText(/community-Verified/i)).toBeNull();
         expect(screen.queryByText(/without any language barriers/i)).toBeNull();
@@ -79,8 +79,8 @@ describe('DistrictVets search and trust contract', () => {
             name: 'Practice in Bramfeld',
         })).toBeTruthy();
         expect(screen.getAllByRole('article')).toHaveLength(1);
-        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(1);
-        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(1);
+        expect(screen.getAllByText('English support checked by EnglishSpeakingVets')).toHaveLength(1);
+        expect(screen.queryByText(/awaiting directory review/i)).toBeNull();
     });
 
     it('keeps a single-practice district out of the index until it has more local depth', async () => {

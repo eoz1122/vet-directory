@@ -146,7 +146,7 @@ describe('clustered directory map', () => {
         const pending = { ...vet('b'), community_status: 'Pending' as const, verification: { ...vet('b').verification, status: 'Pending', emergency_services: '24/7 emergency clinic' } };
         render(<AppMap vets={[vet('a'), pending]} selectedCity="Berlin" selectedVet={null} onSelectVet={vi.fn()} />);
         fireEvent.click(screen.getByRole('button', { name: '2 practices at this location' }));
-        expect(screen.getByText('English support unconfirmed')).toBeTruthy(); expect(screen.getByText('24h Emergency Service')).toBeTruthy();
+        expect(screen.getByText('Awaiting directory review')).toBeTruthy(); expect(screen.getByText('24h Emergency Service')).toBeTruthy();
         expect(screen.queryByText('English Verified')).toBeNull();
         expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Practices at this location' }));
         expect(screen.getByRole('dialog').getAttribute('aria-modal')).toBe('false');

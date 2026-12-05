@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { patchDirectoryParams, type DirectoryPatch } from '../../utils/directoryFilters';
-import { directoryEvidence, evidenceFilter } from '../../utils/directoryEvidence';
+import { directoryEvidence, evidenceFilter, evidenceFilterLabels } from '../../utils/directoryEvidence';
 import { useDirectoryScrollRestore } from '../../hooks/useDirectoryScrollRestore';
 
 import type { Vet } from '../../types/vet';
@@ -36,7 +36,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
     const setSearchTerm = (text: string) => update({ s: text.slice(0, 200) }, true);
     const evidence = evidenceFilter(params.get('evidence')) || 'all';
     const setEvidence = (value: string) => update({ evidence: value === 'all' ? null : value });
-    const hasUnconfirmed = vets.some(vet => directoryEvidence(vet) === 'unspecified');
+    const hasPendingReview = vets.some(vet => directoryEvidence(vet) === 'unspecified');
     const emergencyOnly = params.get('emergency') === '1';
 
     const districts = useMemo(
@@ -144,7 +144,8 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                             <option value="government_source">Government source</option>
                             <option value="practice_confirmed">Practice confirmed</option>
                             <option value="community">Community evidence</option>
-                            {(hasUnconfirmed || evidence === 'unspecified') && <option value="unspecified">Unconfirmed</option>}
+                            <option value="directory_research">{evidenceFilterLabels.directory_research}</option>
+                            {(hasPendingReview || evidence === 'unspecified') && <option value="unspecified">{evidenceFilterLabels.unspecified}</option>}
                         </select>
                     </label>
 

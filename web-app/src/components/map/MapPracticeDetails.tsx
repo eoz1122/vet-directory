@@ -14,6 +14,9 @@ export function MapPracticeDetails({ vet }: { vet: Vet }) {
                 {evidenceLabels[evidence]}
             </span>
         </div>
+        {evidence === 'directory_research' && vet.verification.directory_review?.source_note && (
+            <p className="text-xs text-readable-muted leading-relaxed mb-2">{vet.verification.directory_review.source_note}</p>
+        )}
         <p className="text-xs text-readable-muted leading-relaxed mb-2">Confirm English-speaking staff availability when booking.</p>
         {is24HourEmergency(vet.verification?.emergency_services) && <p className="text-xs font-bold text-red-700 mb-2">24h Emergency Service</p>}
         <EmergencyAccess registration={vet.after_hours_registration} />

@@ -34,7 +34,7 @@ describe('generateCitySummary', () => {
 
     it('distinguishes verified from community-sourced honestly', () => {
         const s = generateCitySummary('Hofheim', hofheim, hofheim);
-        expect(s.content.toLowerCase()).toContain('community');
+        expect(s.content).toContain('2 listings await directory review.');
         expect(s.content).not.toMatch(/top-rated/i); // no unearned superlatives
     });
 

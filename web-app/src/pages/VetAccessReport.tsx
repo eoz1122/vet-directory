@@ -4,7 +4,7 @@
     "title": "📊 Mapping English-Speaking Vets in Germany",
     "emoji": "📊",
     "category": "Report",
-    "desc": "A coverage snapshot of our directory: 240+ practices mapped across 38 cities, where coverage is strongest, and the cities we are still expanding into.",
+    "desc": "A coverage snapshot of our directory: where practices are listed, how the editor checked English support, and which cities have fewer options.",
     "topics": ["vet-care", "directory", "data", "dog", "cat"],
     "order": 48
 }
@@ -18,9 +18,11 @@ import { filterDisplayableVets } from '../utils/activeVets';
 import { slugify } from '../utils/url';
 import { generateArticleSchema } from '../utils/schema';
 import type { Vet } from '../types/vet';
+import { countDirectoryEvidence } from '../utils/directoryEvidence';
 import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
 
 const vets = filterDisplayableVets(vetsData as Vet[]);
+const evidenceCounts = countDirectoryEvidence(vets);
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
 
 const TITLE = "Mapping English-Speaking Vets Across Germany (2026)";
@@ -76,7 +78,7 @@ export default function VetAccessReport() {
                 <meta property="og:url" content={URL} />
                 <link rel="canonical" href={URL} />
                 <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-06-24"))}
+                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-06-24", "2026-12-05"))}
                 </script>
             </Helmet>
 
@@ -91,7 +93,7 @@ export default function VetAccessReport() {
                 </div>
 
                 <p className="text-lg text-primary/70 mb-10 leading-relaxed">
-                    The directory currently contains {directoryCounts.mapped} mapped practices, including {directoryCounts.communityVerified} community-verified listings. Mapped means a public listing is available; community verified means a reviewed visitor report identifies that practice and describes English communication during a visit.
+                    The directory currently contains {directoryCounts.mapped} mapped practices, including {directoryCounts.communityVerified} community-verified listings. On {evidenceCounts.directory_research} listings, the English-support label credits the directory editor’s own research. A community-verified listing has a reviewed visitor account of using English at that practice.
                 </p>
 
                 <TableOfContents items={[
@@ -105,7 +107,7 @@ export default function VetAccessReport() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-10 not-prose">
                     {[
                         { n: directoryCounts.mapped, l: 'Practices mapped' },
-                        { n: directoryCounts.communityVerified, l: 'Community verified' },
+                        { n: evidenceCounts.directory_research, l: 'Directory research' },
                         { n: s.cityCount, l: 'Cities so far' },
                         { n: s.districtCount, l: 'Districts mapped' },
                     ].map((x) => (

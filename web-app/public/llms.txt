@@ -3,7 +3,7 @@
 > Directory of veterinary practices across Germany with information about English support, plus English-language guides on pet ownership in Germany for expats and international residents.
 
 ## What this site is
-A free directory for finding veterinarians in Germany who speak English. Listings are community-sourced and checked for English-language signals (English websites, English-language Google reviews, expat confirmations via an on-site "Confirm English" button). It is not a census: coverage is densest in the biggest expat cities.
+A free directory for finding veterinarians in Germany who speak English. The editor personally researched English support using practice websites, pet-owner reviews, Reddit and forums. Each listing identifies its evidence. Visitor submissions go through review. It is not a census: coverage is densest in the biggest expat cities.
 
 ## Coverage (as of July 2026)
 - 248 practices across 38 cities; strongest coverage: Berlin, Frankfurt, Hamburg, Munich

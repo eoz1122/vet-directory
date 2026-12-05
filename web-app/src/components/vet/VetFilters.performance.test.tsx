@@ -31,13 +31,13 @@ const baseProps = {
 describe('VetFilters map loading', () => {
     it('uses high-contrast selected filter surfaces instead of pale fills with white text', () => {
         render(<VetFilters {...baseProps} showVerifiedOnly showEmergencyOnly showMobileOnly mapsEnabled={false} />);
-        expect(screen.getByRole('button', { name: '✅ Verified' }).className).toContain('bg-primary text-secondary');
+        expect(screen.getByRole('button', { name: 'Practice, government or verified visitor report' }).className).toContain('bg-primary text-secondary');
         expect(screen.getByRole('button', { name: '🚑 24h Emergency' }).className).toContain('bg-status-emergency text-white');
         expect(screen.getByRole('button', { name: '🚐 Mobile' }).className).toContain('bg-status-mobile text-primary');
     });
     it('keeps radius and location controls touch-sized without a horizontal strip', () => {
         render(<VetFilters {...baseProps} userLocation={{ lat: 52.5, lng: 13.4 }} mapsEnabled={false} />);
-        for (const name of ['Change Location', '1 km', '50 km', 'Any Distance', '✅ Verified', '🚑 24h Emergency', '🚐 Mobile']) {
+        for (const name of ['Change Location', '1 km', '50 km', 'Any Distance', 'Practice, government or verified visitor report', '🚑 24h Emergency', '🚐 Mobile']) {
             const button = screen.getByRole('button', { name });
             expect(button.className).toContain('min-h-11');
         }

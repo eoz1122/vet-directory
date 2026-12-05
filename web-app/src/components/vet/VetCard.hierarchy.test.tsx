@@ -26,7 +26,7 @@ describe('compact card decision hierarchy', () => {
     it('shows recorded provenance on the directory row and keeps contribution actions in a disclosure', () => {
         const legacy = { ...vet, verification: { ...vet.verification, evidence_type: undefined } };
         render(<MemoryRouter><VetCard vet={legacy} directoryLayout /></MemoryRouter>);
-        expect(screen.getByText('English support unconfirmed')).toBeTruthy();
+        expect(screen.getByText('Awaiting directory review')).toBeTruthy();
         expect(screen.getByText('Report or contribute').closest('details')).toBeTruthy();
         expect(screen.queryByText('Community Confirmed')).toBeNull();
     });
@@ -108,7 +108,7 @@ describe('compact card decision hierarchy', () => {
         show({ ...vet, community_status: 'Community Sourced', verification: { ...vet.verification, status: 'Community Sourced', english_signals: [] } });
         const evidence = screen.getByRole('group', { name: 'English-language evidence' });
         expect(within(evidence).getByRole('button', { name: 'Verification evidence: Confirmation Needed' })).toBeTruthy();
-        expect(within(evidence).getByText('English availability needs confirmation.')).toBeTruthy();
+        expect(within(evidence).getByText('Ask which English-speaking clinician is available when booking.')).toBeTruthy();
         expect(screen.queryByText('Last checked: 2026')).toBeNull();
     });
 

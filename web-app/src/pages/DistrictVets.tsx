@@ -259,7 +259,6 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
 
     const vetNames = districtVetsAll.slice(0, 3).map(v => v.practice_name).join(', ');
     const count = districtVetsAll.length;
-    const verifiedCount = districtVetsAll.filter(isVetVerified).length;
     const nearbyCities = data?.nearbyCities ?? [];
 
     const listingContent: DistrictContent = {
@@ -267,9 +266,7 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
             ? `${count} English-Speaking ${count === 1 ? 'Vet' : 'Vets'} in ${districtDisplay}, ${cityDisplay}`
             : `English-Speaking Vets in ${districtDisplay}, ${cityDisplay}`,
         description: count > 0
-            ? verifiedCount === count
-                ? `Find ${count} verified English-speaking ${count === 1 ? 'veterinarian' : 'veterinarians'} in ${districtDisplay}, ${cityDisplay}, including ${vetNames}. Browse services and contact practices.`
-                : `Find ${count} community-listed ${count === 1 ? 'practice' : 'practices'} in ${districtDisplay}, ${cityDisplay}; ${verifiedCount} ${verifiedCount === 1 ? 'is' : 'are'} currently marked Verified. Confirm English availability when booking.`
+            ? `Find ${count} English-speaking veterinary ${count === 1 ? 'practice' : 'practices'} in ${districtDisplay}, ${cityDisplay}, including ${vetNames}. See how English support was checked and contact the practice.`
             : `No English-speaking veterinary practice is currently listed in ${districtDisplay}, ${cityDisplay}. Browse nearby districts and confirm English availability when booking.`,
         content: generated.intro,
     };
@@ -356,8 +353,8 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
                         onChange={(e) => setShowVerifiedOnly(e.target.checked)}
                         className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
                     />
-                    <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
-                        Verified listings
+                    <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em]">
+                        Practice, government or verified visitor report
                     </span>
                 </label>
             </div>

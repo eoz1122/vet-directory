@@ -27,11 +27,11 @@ describe('map evidence and emergency presentation', () => {
     });
     it('identifies missing source types even on previously verified catalogue records', () => {
         show({ ...base, verification: { ...base.verification, evidence_type: undefined } });
-        expect(screen.getByText('English support unconfirmed')).toBeTruthy();
+        expect(screen.getByText('Awaiting directory review')).toBeTruthy();
     });
     it('does not promote an unconfirmed listing just because its signals are nonempty', () => {
         show({ ...base, community_status: 'Pending', verification: { ...base.verification, status: 'Pending' } });
-        expect(screen.getByText('English support unconfirmed', { exact: true })).toBeTruthy();
+        expect(screen.getByText('Awaiting directory review', { exact: true })).toBeTruthy();
         expect(screen.queryByText('English Verified')).toBeNull();
     });
     it('shows recorded 24h availability without English evidence and exposes a call action', () => {

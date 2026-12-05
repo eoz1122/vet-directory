@@ -47,7 +47,10 @@ export default function QualityPromise() {
                         A directory is only as good as its last update. We use periodic freshness checks to review contact details, location information, and evidence of English-language support.
                     </p>
                     <p className="text-primary/80">
-                        We keep evidence levels distinct: <strong>Practice Confirmed</strong> means a practice representative has confirmed English support directly, while <strong>Community Confirmed</strong> means a pet owner reported a real experience. Neither label guarantees that a particular clinician will be available at every appointment, so please confirm when booking.
+                        The directory editor personally checked English support by reading practice websites, individual reviews, Reddit threads and expat forums. Listings marked <strong>English support checked by EnglishSpeakingVets</strong> reflect that research. Where the source was recorded, the listing identifies it.
+                    </p>
+                    <p className="text-primary/80">
+                        <strong>Practice Confirmed</strong> means a practice representative has confirmed English support directly, while <strong>Community Confirmed</strong> means a pet owner reported a real experience. Neither label guarantees that a particular clinician will be available at every appointment, so please confirm when booking.
                     </p>
 
                     <div className="info-method-steps">

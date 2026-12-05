@@ -4,6 +4,12 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-05T22:54:00+01:00 - Credit the editor’s English-language research
+
+Ali confirmed personally researching English support for the published catalogue using practice websites, individual reviews, Reddit and forums. Record that attestation on the 180 active listings previously shown as unconfirmed. Keep the 77 more specific public source labels and the separate booking-location holds. The attestation date records when the editor confirmed the research. Historical scan dates stay with their original records.
+
+New imports require their own explicit `verification.directory_review` before receiving the editor’s label. A source note may identify the channel recorded for that practice. A language-evidence link must point to the source used for the language claim. Contact-only URLs stay with the contact information. The narrower existing `verified=1` filter still selects practice, government or reviewed visitor confirmation. Reverting this change restores the prior data and presentation together.
+
 ## 2026-12-05T02:47:48+01:00 - Hold unconfirmed practice locations pending verification
 
 Move 20 unconfirmed records to `data/held_practices.json` and reserve their IDs and normalized practice names on import. A matching name with a new address requires manual verification before restoration. Frankfurt-55 stays public without a phone or website. The directory, Google Map, city pages and sitemap use the public catalogue. When a practice confirms its location and owner booking details, move that single corrected record back to `web-app/src/data/vets.json`, restore its confirmation ID and rebuild the directory and sitemap. The previous paired release at `6c01f6a` is the rollback point for this batch.

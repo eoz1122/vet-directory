@@ -40,7 +40,8 @@ describe('EnglishSpeakingVetBerlin', () => {
             .toBe('https://service.berlin.de/dienstleistung/325553/en/');
         expect(screen.getByRole('link', { name: 'Submit an English-speaking vet' }).getAttribute('href'))
             .toBe('/contact?topic=submit_vet');
-        expect(screen.getByText(/community confirmation is evidence, not a guarantee/i)).toBeTruthy();
+        expect(screen.getByText('Directory research')).toBeTruthy();
+        expect(screen.getByText('English support checked by EnglishSpeakingVets')).toBeTruthy();
 
         const articleSchema = Array.from(
             document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]'),
@@ -49,6 +50,6 @@ describe('EnglishSpeakingVetBerlin', () => {
             .find((schema) => schema?.['@type'] === 'Article');
 
         expect(articleSchema.datePublished).toBe('2026-11-09');
-        expect(articleSchema.dateModified).toBe('2026-11-09');
+        expect(articleSchema.dateModified).toBe('2026-12-05');
     });
 });

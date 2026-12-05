@@ -4,9 +4,16 @@ import type { Vet } from '../types/vet';
 // Update only after another confirmed review, never from the current calendar.
 export const DIRECTORY_LAST_CHECKED_YEAR = '2026';
 
+export const directoryReviewLabel = 'English support checked by EnglishSpeakingVets';
+
+export function directoryReview(vet: Vet) {
+    const review = vet.verification?.directory_review;
+    return review && /^\d{4}-\d{2}-\d{2}$/.test(review.attested_on) ? review : undefined;
+}
+
 export interface VerificationPresentation {
-    badge: 'Official Website' | 'Practice Confirmed' | 'Government Listed' | 'Community Confirmed' | 'Community Listed';
-    title: 'Official Website Confirmed' | 'Practice Confirmation' | 'Government Source Confirmed' | 'Community Confirmed' | 'Confirmation Needed';
+    badge: 'Official Website' | 'Practice Confirmed' | 'Government Listed' | 'Community Confirmed' | 'Community Listed' | 'Directory Research';
+    title: 'Official Website Confirmed' | 'Practice Confirmation' | 'Government Source Confirmed' | 'Community Confirmed' | 'Confirmation Needed' | typeof directoryReviewLabel;
     description: string;
     verified: boolean;
 }
@@ -90,6 +97,16 @@ export function getVerificationPresentation(vet: Vet): VerificationPresentation 
             badge: 'Community Confirmed',
             title: 'Community Confirmed',
             description: 'Community members have confirmed English availability. Confirm again when booking because staff availability can change.',
+            verified: true,
+        };
+    }
+
+    const review = directoryReview(vet);
+    if (review) {
+        return {
+            badge: 'Directory Research',
+            title: directoryReviewLabel,
+            description: review.source_note ?? 'EnglishSpeakingVets checked online evidence of English-speaking care at this practice.',
             verified: true,
         };
     }

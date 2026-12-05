@@ -31,6 +31,6 @@ describe('VetAccessReport', () => {
             `${displayable.length} mapped practices, including ${verified.length} community-verified listings`,
             'i',
         ))).toBeTruthy();
-        expect(screen.getByText('Community verified')).toBeTruthy();
+        expect(screen.getByText('Directory research')).toBeTruthy();
     });
 });

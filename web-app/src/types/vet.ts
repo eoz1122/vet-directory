@@ -25,6 +25,11 @@ export interface Vet {
         last_scanned: string;
         english_signals: string[];
         source_urls?: string[];
+        directory_review?: {
+            attested_on: string;
+            source_note?: string;
+            source_url?: string;
+        };
         community_report?: {
             source_url: string;
             summary: string;

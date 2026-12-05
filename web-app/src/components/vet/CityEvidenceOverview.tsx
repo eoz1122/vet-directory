@@ -1,50 +1,49 @@
 import { Link } from 'react-router-dom';
-
-export interface CityEvidenceCounts {
-    officialWebsite: number;
-    governmentSource: number;
-    practiceConfirmed: number;
-    communityConfirmed: number;
-    communityListed: number;
-}
+import { directoryReviewLabel } from '../../utils/verifiedLabel';
+import type { countDirectoryEvidence } from '../../utils/directoryEvidence';
 
 interface CityEvidenceOverviewProps {
     city: string;
-    counts: CityEvidenceCounts;
+    counts: ReturnType<typeof countDirectoryEvidence>;
 }
 
 const evidenceDetails = [
     {
-        key: 'officialWebsite' as const,
+        key: 'official_website' as const,
         label: 'Official website',
         description: 'The practice publishes English-language service on its own website.',
     },
     {
-        key: 'governmentSource' as const,
+        key: 'government_source' as const,
         label: 'Government source',
         description: 'A government veterinary resource identifies the practice as English-speaking.',
     },
     {
-        key: 'practiceConfirmed' as const,
+        key: 'practice_confirmed' as const,
         label: 'Practice confirmed',
         description: 'A practice representative has confirmed English-language service directly.',
     },
     {
-        key: 'communityConfirmed' as const,
+        key: 'community' as const,
         label: 'Community confirmed',
         description: 'Pet owners have reported successful English communication.',
     },
     {
-        key: 'communityListed' as const,
-        label: 'Confirmation needed',
-        description: 'The listing is community-sourced and English availability still needs confirmation.',
+        key: 'directory_research' as const,
+        label: directoryReviewLabel,
+        description: 'The directory editor personally reviewed online evidence of English-speaking care.',
+    },
+    {
+        key: 'unspecified' as const,
+        label: 'Awaiting directory review',
+        description: 'The directory has yet to record a review of English support.',
     },
 ];
 
 const bookingSteps = [
     {
         title: 'Check the evidence source',
-        description: 'Open the evidence shown on the listing and note whether it comes from the practice, a government source or the community.',
+        description: 'Each listing shows how English support was checked. Follow the source link when one is available.',
     },
     {
         title: 'Confirm English for your appointment',

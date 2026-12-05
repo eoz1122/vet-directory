@@ -14,6 +14,10 @@ export function resolveDirectoryCity(value: string, cities: readonly string[]): 
     return cities.find(city => fold(city) === fold(canonical)) ?? null;
 }
 
+export function isDirectoryOnlyEvidence(value: string | null) {
+    return value === 'unspecified' || value === 'directory_research';
+}
+
 export function readDirectoryFilters(params: URLSearchParams, cities: readonly string[]) {
     const lat = params.get('lat');
     const lng = params.get('lng');
@@ -27,7 +31,7 @@ export function readDirectoryFilters(params: URLSearchParams, cities: readonly s
         evidence: evidenceFilter(params.get('evidence')),
         search: (params.get('s') ?? params.get('q') ?? '').slice(0, 200),
         where: (params.get('where') ?? '').slice(0, 200),
-        verified: params.get('evidence') !== 'unspecified' && params.get('verified') === '1',
+        verified: !isDirectoryOnlyEvidence(params.get('evidence')) && params.get('verified') === '1',
         mobile: params.get('mobile') === '1', emergency: params.get('emergency') === '1',
         location, radius: location && DIRECTORY_RADII.includes(radius) ? radius : null,
         page: Number.isSafeInteger(page) && page >= 1 && page <= 10000 ? page : 1,

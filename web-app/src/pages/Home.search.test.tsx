@@ -41,7 +41,7 @@ describe('homepage URL and search recovery', () => {
         const refine = screen.getByRole('button', { name: /Refine results/ });
         expect(refine.textContent).not.toContain('active');
         fireEvent.click(refine);
-        const verified = screen.getByRole('button', { name: /Verified/ });
+        const verified = screen.getByRole('button', { name: /verified visitor report/ });
         fireEvent.click(verified);
         expect(screen.getAllByRole('article')).toHaveLength(1);
         expect(tally.textContent).toContain('1 of 2 practices in Berlin');
@@ -62,6 +62,12 @@ describe('homepage URL and search recovery', () => {
         expect(screen.getByLabelText('Current query').textContent).toContain('evidence=unspecified');
         expect(screen.getByRole('combobox', { name: 'City', exact: true })).toBeTruthy();
     });
+    it('uses a compact research option that fits a mobile evidence selector', () => {
+        show('/');
+        const option = screen.getByRole('option', { name: 'Directory research' }) as HTMLOptionElement;
+        expect(option.value).toBe('directory_research');
+    });
+
     it('lets users change URL-initialized filters and restores them with Back', async () => {
         show('/?city=Berlin&s=Practice');
         expect(screen.getByText('Berlin Practice')).toBeTruthy();
@@ -90,7 +96,7 @@ describe('homepage URL and search recovery', () => {
         fireEvent.click(reset);
         await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(3));
         expect(screen.getByLabelText('Current query').textContent).toBe('?utm_source=test');
-        expect(screen.getByRole('button', { name: '✅ Verified' }).getAttribute('aria-pressed')).toBe('false');
+        expect(screen.getByRole('button', { name: 'Practice, government or verified visitor report' }).getAttribute('aria-pressed')).toBe('false');
         expect(screen.queryByText(/Within 1km/)).toBeNull();
     });
     it('clears an unapplied location draft as well as active filters', async () => {
