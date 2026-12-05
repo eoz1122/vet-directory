@@ -17,6 +17,7 @@ it('shows which core vaccines are due at each scheduled age, including the visit
     const row = table.getByRole('row', { name: /16 weeks/i });
     expect(row.textContent).toMatch(/distemper and parvovirus/i);
     expect(row.textContent).not.toMatch(/lepto/i);
+    expect(screen.getByText(/planning to cross a border/i).textContent).toMatch(/21 days after completion of the primary rabies vaccination/i);
 });
 
 it('labels the annualised Hesse estimate and distinguishes net vet fees from the bill', () => {
