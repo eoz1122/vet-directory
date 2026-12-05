@@ -19,6 +19,10 @@ describe('reviewed owner contact and location corrections', () => {
         expect(vet?.coordinates).toEqual({ lat, lng });
     });
 
+    it('lists the shared reception for appointments at the Berlin centre’s Kufsteiner Straße rooms', () => {
+        expect(byId.get('Berlin-24')?.contact.phone).toBe('+49 30 8542050');
+    });
+
     it('keeps the unresolved Sachsenhausen listing visible without directing owners to Berger', () => {
         expect(byId.has('Frankfurt-55')).toBe(true);
         expect(byId.get('Frankfurt-55')?.contact.website).toBeNull();
