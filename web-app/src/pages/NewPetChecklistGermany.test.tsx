@@ -13,6 +13,7 @@ function openGuide() {
 it('ties deadlines and possible fines to the correct municipal procedure', () => {
     openGuide();
     const berlin = screen.getByRole('link', { name: 'Berlin dog register' }).closest('p')!.textContent;
+    expect(berlin).toMatch(/permanent home/i);
     expect(berlin).toMatch(/as soon as/i);
     expect(berlin).toMatch(/also registers.*dog tax/i);
     expect(berlin).toMatch(/up to €10,000/i);
