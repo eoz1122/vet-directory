@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/blog/puppy-first-year-germany",
-    "title": "🐶 Puppy's First Year in Germany",
+    "title": "Your puppy’s first year in Germany",
     "emoji": "🐶",
     "category": "New Pet",
-    "desc": "Month-by-month timeline and a realistic 1,500-3,000 EUR budget: registrations, vaccinations, dog school, and the deadlines that matter.",
+    "desc": "Use your puppy’s vaccination record to plan the next visit, check local paperwork and work out your first-year costs.",
     "topics": ["new-pet", "dog", "registration", "health", "costs"],
     "order": 36
 }
@@ -13,214 +13,102 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
+import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = "Your Puppy's First Year in Germany: Timeline & Costs";
-const DESCRIPTION = "A month-by-month first-year plan for raising a puppy in Germany as an expat: registrations, vaccinations, insurance, dog school, and a realistic total budget from 8 weeks to 12 months.";
-const URL = "https://englishspeakinggermany.online/blog/puppy-first-year-germany";
-
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "How much does a puppy's first year cost in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Budget roughly 1,500 to 3,000 EUR for the first year excluding the purchase or adoption itself: vaccinations and vet care (300-500 EUR), neutering if chosen (150-600 EUR), dog tax (50-200 EUR depending on the city), liability insurance (40-150 EUR), equipment (200-400 EUR), food (300-800 EUR), and dog school (100-300 EUR)."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "What is legally required when you get a dog in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Register for dog tax (Hundesteuer) at your municipality, usually within 2 to 4 weeks. Liability insurance is mandatory in several states including Berlin, Hamburg, Lower Saxony, Thuringia, and Saxony-Anhalt. Some states also require microchipping and, for certain breeds, extra requirements."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Is dog school (Hundeschule) mandatory in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Generally no, but it is close to a social norm, and in Lower Saxony new dog owners must pass a Sachkundenachweis (competence test). Puppy classes (Welpenspielstunde) cost roughly 10 to 25 EUR per session and are the easiest way to socialize a puppy properly."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "When should a puppy first see a vet in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Within the first week of bringing it home, even if the breeder or shelter provided a health check. The visit establishes a patient record, verifies the chip and vaccination status, and sets the schedule for the remaining puppy jabs."
-            }
-        }
-    ]
-};
+const title = 'Your puppy’s first year in Germany';
+const description = 'Use your puppy’s vaccination record to plan the next visit, check local paperwork and work out your first-year costs.';
+const url = 'https://englishspeakinggermany.online/blog/puppy-first-year-germany';
+const faqs = [
+    { question: 'What if the vaccination record is incomplete?', answer: 'Give the practice the puppy’s age, the dates you can document and any vaccine labels. The vet can plan the remaining doses for that puppy. Ask them to write down the next due date before you leave.' },
+    { question: 'What should I ask a vet practice when budgeting?', answer: 'Ask how many visits are still due and what each estimate includes. Check the examination, vaccine, injection, documentation and VAT. If the puppy came with a recent vaccination record, have it to hand when you call.' },
+    { question: 'Does registering the chip take care of dog tax?', answer: 'TASSO uses the chip number to contact you if your puppy is found. Check your municipality’s dog tax procedure separately. In Berlin, registering with the official city dog register also counts as tax registration.' },
+];
 
 export default function PuppyFirstYearGermany() {
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <ArticleLayout>
             <Helmet>
-                <title>{`${TITLE} | EnglishSpeakingVets`}</title>
-                <meta name="description" content={DESCRIPTION} />
-                <meta name="keywords" content="puppy first year Germany, getting a puppy Germany expat, puppy costs Germany, Hundeschule, puppy vaccinations Germany, dog registration Germany" />
-                <meta property="og:title" content={TITLE} />
-                <meta property="og:description" content={DESCRIPTION} />
+                <title>{title + ' | EnglishSpeakingVets'}</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <meta property="og:url" content={URL} />
-                <link rel="canonical" href={URL} />
-                <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-07-11"))}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify(faqSchema)}
-                </script>
+                <meta property="og:url" content={url} />
+                <link rel="canonical" href={url} />
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-05'))}</script>
+                <script type="application/ld+json">{JSON.stringify({
+                    '@context': 'https://schema.org', '@type': 'FAQPage',
+                    mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+                })}</script>
             </Helmet>
+            <ArticleHeader eyebrow="New puppy" title={title} review="Sources checked 5 December 2026"
+                lead="Ask for the vaccination record and chip number when you collect your puppy. Call a vet with the dates of the doses already given. That tells you which visits to book and which costs still belong in your first-year budget." />
+            <TableOfContents items={[
+                { id: 'first-week', label: 'The first week' }, { id: 'timeline', label: 'Vaccinations by age' },
+                { id: 'budget', label: 'Your first-year budget' }, { id: 'hundeschule', label: 'Puppy classes' },
+                { id: 'faq', label: 'Records, estimates and dog tax' },
+            ]} />
+            <div className="prose">
+                <h2 id="first-week">What to do in the first week</h2>
+                <ul>
+                    <li><strong>Book the next vet visit.</strong> Bring the <em>Impfpass</em> (vaccination record) or pet passport. Ask the practice to check the chip number against the paperwork. <Link to="/blog/first-vet-visit-germany">What to bring to a first vet visit</Link></li>
+                    <li><strong>Check the local register and dog tax.</strong> Look up <em>Hundesteuer</em> on your municipality’s website. In Berlin, you must enter your dog in the city register as soon as you start keeping it. This also handles tax registration. <a href="https://www.hunderegister.berlin.de/faq/">Berlin dog register</a> · <Link to="/blog/hundesteuer-dog-tax-germany">Dog tax guide</Link></li>
+                    <li><strong>Put your contact details against the chip.</strong> If the puppy is already in a lost-pet register, arrange a change of keeper. TASSO offers free registration so a finder can reach you through the register. <a href="https://www.tasso.net/Tierregister/Tier-registrieren/Informationen-zur-kostenlosen-Registrierung">TASSO registration</a></li>
+                    <li><strong>Check liability cover before the handover.</strong> Ask which requirements apply where you live and when your own cover starts. <em>Hundehaftpflicht</em> covers liability for harm your dog causes to others. For help comparing it with cover for vet bills, see the <Link to="/blog/pet-insurance-germany">pet insurance guide</Link>.</li>
+                </ul>
+                <div className="guide-entry my-6 not-prose">
+                    <p className="text-sm font-bold">Dog liability insurance</p>
+                    <a href={AFFILIATE_LINKS.helden.puppyLiability} target="_blank" rel="noopener noreferrer sponsored"
+                        className="guide-action inline-flex min-h-11 items-center" onClick={() => trackAffiliateClick('Helden', 'PuppyFirstYear_Week1')}>
+                        Compare Dog Liability Cover at helden.de
+                    </a>
+                    <p className="text-sm">Affiliate link. We may earn a commission at no extra cost to you.</p>
+                </div>
 
-            <ArticleLayout>
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">New Pet Guide</span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-8 leading-tight">
-                            🐶 Your Puppy's First Year in Germany
-                        </h1>
+                <h2 id="timeline">Which vaccinations are due, and when?</h2>
+                <p>These are the ages in Germany’s Standing Committee on Veterinary Vaccination (StIKo Vet) guideline for a puppy starting on schedule. Count from the puppy’s date of birth. If the dates in the record differ, ask the vet for an individual plan.</p>
+                <div className="guide-table overflow-x-auto"><table>
+                    <caption>Standard core vaccination schedule for puppies in Germany</caption>
+                    <thead><tr><th scope="col">Puppy’s age</th><th scope="col">Protection due</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">8 weeks</th><td>Distemper, parvovirus and leptospirosis</td></tr>
+                        <tr><th scope="row">12 weeks</th><td>Distemper, parvovirus and leptospirosis</td></tr>
+                        <tr><th scope="row">16 weeks</th><td>Distemper and parvovirus</td></tr>
+                        <tr><th scope="row">15 months</th><td>Distemper, parvovirus and leptospirosis. This visit after the first birthday completes the primary course.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Set a reminder for when your puppy turns 15 months. <a href="https://www.tieraerzteverband.de/bpt/berufspolitik/leitlinien/dokumente/impfleitlinien/Impfleitlinie_Kleintiere_2025-01-06.pdf#page=8">StIKo Vet dog vaccination schedule (German PDF)</a> · <Link to="/blog/pet-vaccination-costs-germany">Vaccination records and boosters</Link></p>
+                <p>Planning to cross a border? Give the vet your route and travel date. For ordinary private EU travel, the microchip must be read or implanted before the rabies vaccination. The puppy must be at least 12 weeks old for its first rabies dose, and the usual wait is at least 21 days after the primary course is complete. <a href="https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm">EU pet travel rules and destination exceptions</a></p>
 
-                        <TableOfContents items={[
-                            { id: 'first-week', label: 'The First Week: Paperwork Sprint' },
-                            { id: 'timeline', label: 'The Month-by-Month Timeline' },
-                            { id: 'budget', label: 'The First-Year Budget' },
-                            { id: 'hundeschule', label: 'Dog School: The German Way' },
-                            { id: 'faq', label: 'FAQ' },
-                        ]} />
+                <h3>From six months to the first birthday</h3>
+                <p>As your puppy grows, check the fit of its harness and whether it can still turn around comfortably in its carrier. At the next vet visit, take the food label and ask when to change the portion or switch to adult food for your dog’s expected size. Before the first birthday, check what your insurance will cost at renewal and when any training or registration paperwork is due.</p>
 
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl mb-8">
-                                Raising a puppy in Germany comes with a uniquely German twist: alongside the chewed shoes and 6am walks, there is a tax office that wants to know about your dog. This is the full first-year map, from the week-one paperwork sprint to the 15-month booster.
-                            </p>
+                <h2 id="budget">How much should I set aside?</h2>
+                <p>Hesse’s animal-welfare checklist suggests about €100 to €300 a month for the running costs of a dog. Over 12 months that works out to €1,200 to €3,600. Use it as a starting point for regular spending. Add the purchase or <Link to="/blog/adopting-pet-tierheim-germany">shelter adoption fee</Link>, initial equipment and a reserve for unexpected treatment separately. <a href="https://tierschutz.hessen.de/sites/tierschutz.hessen.de/files/2025-02/hund_fibel-checkliste_kosten.pdf">Hesse’s dog cost checklist (German PDF)</a></p>
+                <div className="guide-table overflow-x-auto"><table>
+                    <caption>Figures to use when working out your own budget</caption>
+                    <thead><tr><th scope="col">Expense</th><th scope="col">What to put in your budget</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Equipment, once</th><td>Hesse allows €60 to €100 for a harness or collar and lead, and about €20 for bowls. Check what comes with the puppy before buying more.</td></tr>
+                        <tr><th scope="row">Food and treats</th><td>Hesse’s estimate spans €20 to €300 a month. Use the daily portion for your puppy’s food and the price per kilogram to narrow that down. <Link to="/blog/best-dog-food-germany">Reading food labels</Link></td></tr>
+                        <tr><th scope="row">Routine vet visits</th><td>Ask for an estimate for the doses still due. At the basic German veterinary fee rate, an examination with advice (€23.62) and one injection (€11.50) total €35.12 before VAT. The vaccine, materials and any certificate cost extra. Routine service fees generally range from one to three times the basic rate. <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html">Official fee schedule, items 16 and 221</a> · <a href="https://www.gesetze-im-internet.de/got_2022/__2.html">How the rate is set</a></td></tr>
+                        <tr><th scope="row">Dog tax and insurance</th><td>Use the municipal rate and your insurer’s quote. For example, Berlin’s standard rate is €120 a year for a first dog. That is the tax alone. <a href="https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.8848.php">Berlin dog tax rates and exemptions</a></td></tr>
+                        <tr><th scope="row">Puppy classes</th><td>Hesse allows €40 to €80 per month for training. Check the course price and count only the months you plan to attend.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Food, routine visits, tax, liability cover and training are already categories in Hesse’s monthly estimate. Replace them with your own figures as you get quotes. If you and your vet decide on neutering, request a separate estimate including anaesthesia, medicines and VAT. <Link to="/blog/neutering-cost-germany">How to read a neutering estimate</Link></p>
 
-                            <h2 id="first-week" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">The First Week: Paperwork Sprint</h2>
-                            <div className="space-y-4 my-8 not-prose">
-                                {[
-                                    ['Register for Hundesteuer', 'The dog tax, at your city or town hall, usually due within 2-4 weeks of getting the dog. 50-200 EUR per year depending on the city. You get a tag (Hundemarke) for the collar.'],
-                                    ['Get liability insurance', 'Hundehaftpflicht is legally required in Berlin, Hamburg, Lower Saxony, Thuringia, and Saxony-Anhalt, and a very good idea everywhere else. 40-150 EUR per year.'],
-                                    ['Register the microchip with TASSO', 'Free, takes 5 minutes online, and is what actually reunites you with a lost dog. The chip alone does nothing without registration.'],
-                                    ['Book the first vet visit', 'Within the first week. Chip check, vaccination status, weight baseline, and your questions answered.'],
-                                ].map(([title, desc]) => (
-                                    <div key={title as string} className="guide-entry flex items-start gap-4">
+                <h2 id="hundeschule">Choosing a puppy class</h2>
+                <p>Ask a <em>Hundeschule</em> how many puppies are in a group, what vaccination record it needs and whether the price covers one session or the whole course. If you need a <em>Sachkundenachweis</em> (proof of competence), check the deadlines before you get your puppy. In Lower Saxony, owners who must take the tests need the theory exam before they start keeping the dog and the practical exam within their first year of ownership. <a href="https://www.ml.niedersachsen.de/startseite/themen/tiergesundheit_tierschutz/tierschutz_allgemein/mit-dem-zentralen-register-und-dem-sachkundenachweis-sind-seit-dem-1-juli-2013-alle-regelungen-des-hundegesetzes-in-kraft-getreten-93854.html">Lower Saxony’s dog ownership rules and exemptions</a> · <Link to="/blog/german-dog-etiquette-rules">Walking your dog in Germany</Link></p>
 
-                                        <div>
-                                            <p className="font-bold text-primary leading-tight">{title}</p>
-                                            <p className="text-sm text-primary/60 mt-1">{desc}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <p>
-                                Deep dives: <Link to="/blog/hundesteuer-dog-tax-germany" className="text-accent-ink font-bold hover:underline">Hundesteuer guide</Link>, <Link to="/blog/pet-insurance-germany" className="text-accent-ink font-bold hover:underline">insurance guide</Link>, and <Link to="/blog/first-vet-visit-germany" className="text-accent-ink font-bold hover:underline">what the first vet visit looks like</Link>.
-                            </p>
-                            <div className="guide-entry my-8 not-prose">
-                                <h3 className="text-lg font-bold text-primary mb-2">🛡️ Need Hundehaftpflicht?</h3>
-                                <p className="text-sm text-primary/70 mb-4">It is item two on the week-one list, and puppies are precisely when accidents happen. Coverage from around 5 EUR/month; the site is in German, but sign-up is a short digital form.</p>
-                                <a
-                                    href={AFFILIATE_LINKS.helden.puppyLiability}
-                                    onClick={() => trackAffiliateClick('Helden', 'PuppyFirstYear_Week1')}
-                                    target="_blank"
-                                    rel="noopener noreferrer sponsored"
-                                    className="guide-action inline-block font-bold py-3 px-6 transition-all text-sm"
-                                >
-                                    Compare Dog Liability Cover at helden.de →
-                                </a>
-                                <p className="text-xs text-primary/40 mt-3 italic">*Affiliate link. We may earn a commission at no extra cost to you.</p>
-                            </div>
-
-
-                            <h2 id="timeline" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Month-by-Month Timeline</h2>
-                            <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Age</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">What happens</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/5">
-                                        <tr><td className="p-4 font-bold text-primary">8-9 weeks</td><td className="p-4 text-primary/70">Puppy arrives; first combo vaccination if not done; paperwork sprint (above)</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">12 weeks</td><td className="p-4 text-primary/70">Second vaccination round; rabies if you plan EU travel; puppy class starts</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">16 weeks</td><td className="p-4 text-primary/70">Third vaccination round; socialization window closing, prioritize experiences</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">6-9 months</td><td className="p-4 text-primary/70">Adolescence; discuss neutering timing with your vet (breed and size dependent)</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">12 months</td><td className="p-4 text-primary/70">Switch to adult food gradually; first annual check-up cycle begins</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">15 months</td><td className="p-4 text-primary/70">Final booster completes the primary immunization</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p>
-                                The vaccination details (what is in each combo jab and why) are in our <Link to="/blog/pet-vaccination-costs-germany" className="text-accent-ink font-bold hover:underline">vaccination schedule guide</Link>; neutering timing and prices in the <Link to="/blog/neutering-cost-germany" className="text-accent-ink font-bold hover:underline">Kastration guide</Link>.
-                            </p>
-
-                            <h2 id="budget" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The First-Year Budget</h2>
-                            <p>Realistic ranges, excluding the purchase price or <Link to="/blog/adopting-pet-tierheim-germany" className="text-accent-ink font-bold hover:underline">adoption fee</Link>:</p>
-
-                            <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Item</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">First-year cost</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/5">
-                                        <tr><td className="p-4 font-bold text-primary">Vet care (vaccination series + check-ups)</td><td className="p-4 text-accent font-bold">300-500 EUR</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">Neutering (if chosen this year)</td><td className="p-4 text-accent font-bold">150-600 EUR</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">Hundesteuer (city dependent)</td><td className="p-4 text-accent font-bold">50-200 EUR</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">Liability insurance</td><td className="p-4 text-accent font-bold">40-150 EUR</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">Food (size dependent)</td><td className="p-4 text-accent font-bold">300-800 EUR</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">Equipment (bed, leads, crate, toys)</td><td className="p-4 text-accent font-bold">200-400 EUR</td></tr>
-                                        <tr><td className="p-4 font-bold text-primary">Dog school</td><td className="p-4 text-accent font-bold">100-300 EUR</td></tr>
-                                        <tr className="bg-accent/5"><td className="p-4 font-black text-primary">Realistic total</td><td className="p-4 text-accent font-black">1,500-3,000 EUR</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p>
-                                Choosing food is its own rabbit hole; our <Link to="/blog/best-dog-food-germany" className="text-accent-ink font-bold hover:underline">dog food buyer's guide</Link> decodes German labels and where to buy.
-                            </p>
-
-                            <h2 id="hundeschule" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">Dog School: The German Way</h2>
-                            <p>
-                                Germany takes dog training seriously. A <strong>Welpenspielstunde</strong> (puppy social hour, from about 12 weeks) followed by basic obedience classes is the standard path, roughly 10-25 EUR per session.
-                            </p>
-                            <p>
-                                In <strong>Lower Saxony</strong>, first-time owners must pass a competence test (Sachkundenachweis); in Berlin, passing an exam can earn leash-freedom privileges. Beyond rules, a well-socialized dog simply has a better life in a country where dogs ride the U-Bahn and sit under restaurant tables; our <Link to="/blog/german-dog-etiquette-rules" className="text-accent-ink font-bold hover:underline">dog etiquette guide</Link> explains the unwritten rules.
-                            </p>
-
-                            <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Puppies in Germany</h2>
-                            <div className="space-y-4 my-8 not-prose">
-                                {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="guide-faq group">
-                                        <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                            {q.name}
-                                            <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
-                                        </summary>
-                                        <p className="text-primary/70 text-sm mt-3 leading-relaxed">{q.acceptedAnswer.text}</p>
-                                    </details>
-                                ))}
-                            </div>
-
-                            <div className="guide-note my-16 text-center not-prose">
-                                <h3 className="text-2xl font-bold text-primary mb-4">A first year full of questions deserves a vet who speaks your language</h3>
-                                <p className="mb-8 text-primary/80">
-                                    From "is this poop normal?" to neutering timing, you will call your vet a lot this year. Make sure you can understand the answers.
-                                </p>
-                                <Link
-                                    to="/"
-                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
-                                >
-                                    Browse English-Speaking Vets →
-                                </Link>
-                            </div>
-                        </div>
-            </ArticleLayout>
-        </div>
+                <h2 id="faq">Records, estimates and dog tax</h2>
+                {faqs.map(({ question, answer }) => <details className="guide-faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+                <p><Link to="/">Find a vet for your puppy’s first visit</Link>.</p>
+            </div>
+        </ArticleLayout>
     );
 }
