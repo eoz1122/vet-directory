@@ -33,6 +33,8 @@ describe('PublicTransportBerlin guide structure', () => {
         expect(screen.getByRole('row', { name: /Berlin AB single/i }).textContent).toContain('€2.50');
         expect(screen.getByRole('row', { name: /Berlin ABC single/i }).textContent).toContain('€3.50');
         expect(screen.getByRole('row', { name: /short trip/i }).textContent).toContain('€2.10');
+        expect(screen.getByText(/without breaking your journey/i).textContent).toMatch(/bus or tram.*without changing/i);
+        expect(screen.getByText(/if your dog travels outside the carrier/i).textContent).toMatch(/muzzle and leash/i);
         expect(screen.getByText(/each additional dog outside a carrier/i)).toBeTruthy();
         expect(screen.getByText(/within the VBB area/i).textContent).toMatch(/Berlin and Brandenburg/);
         expect(screen.getByRole('link', { name: /BVG single-ticket fares/ }).getAttribute('href')).toBe(
