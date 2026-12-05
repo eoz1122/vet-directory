@@ -12,7 +12,7 @@ vi.mock('../components/TableOfContents', () => ({ default: () => <nav /> }));
 vi.mock('../components/RelatedPosts', () => ({ default: () => null }));
 
 describe('PublicTransportBerlin guide structure', () => {
-    it('uses the shared guide header and periodic review marker', () => {
+    it('answers the fare question in the guide header', () => {
         render(
             <HelmetProvider>
                 <MemoryRouter>
@@ -21,8 +21,22 @@ describe('PublicTransportBerlin guide structure', () => {
             </HelmetProvider>,
         );
 
-        expect(screen.getByRole('heading', { level: 1, name: /Public Transport with Dogs in Berlin/i })).toBeTruthy();
-        expect(screen.getByText('Reviewed periodically. Last checked September 15, 2026', { exact: false })).toBeTruthy();
+        const header = screen.getByRole('heading', { level: 1 }).closest('header')!;
+        expect(header.textContent).toMatch(/closed carrier.*free/i);
+        expect(header.textContent).toMatch(/single ticket.*reduced.fare/i);
+        expect(header.textContent).toMatch(/24-hour ticket.*one dog/i);
+        expect(header.textContent).toContain('5 December 2026');
+    });
+
+    it('gives the dog fare for each journey and the geographic limit on the Deutschlandticket', () => {
+        render(<HelmetProvider><MemoryRouter><PublicTransportBerlin /></MemoryRouter></HelmetProvider>);
+        expect(screen.getByRole('row', { name: /Berlin AB single/i }).textContent).toContain('€2.50');
+        expect(screen.getByRole('row', { name: /Berlin ABC single/i }).textContent).toContain('€3.50');
+        expect(screen.getByRole('row', { name: /short trip/i }).textContent).toContain('€2.10');
+        expect(screen.getByText(/each additional dog outside a carrier/i)).toBeTruthy();
+        expect(screen.getByText(/within the VBB area/i).textContent).toMatch(/Berlin and Brandenburg/);
+        expect(screen.getByRole('link', { name: /BVG single-ticket fares/ }).getAttribute('href')).toBe(
+            'https://www.bvg.de/en/subscriptions-and-tickets/all-tickets/single-tickets/single-ticket');
     });
 
     it('adds a disclosed Hund unterwegs travel-supplies option', () => {
