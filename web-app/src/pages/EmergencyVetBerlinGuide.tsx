@@ -19,7 +19,7 @@ const ARTICLE_TITLE = '24-Hour Emergency Vet Berlin (2026): Verified Clinics and
 const ARTICLE_DESCRIPTION = 'Need an emergency vet in Berlin? Find verified 24-hour clinics, phone numbers, warning signs, GOT fees and English call phrases.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/guides/emergency-vets-berlin';
 const DATE_PUBLISHED = '2026-04-21';
-const DATE_MODIFIED = '2026-09-10';
+const DATE_MODIFIED = '2026-12-05';
 const BERLIN_EMERGENCY_LIST_URL = 'https://tieraerztekammer-berlin.de/notdienst/';
 const BERLIN_GOT_URL = 'https://tieraerztekammer-berlin.de/gebuehrenordnung-fuer-tieraerztinnen-und-tieraerzte-got/';
 const ARTICLE_SCHEMA = generateArticleSchema(
@@ -52,21 +52,21 @@ const EMERGENCY_CLINICS = [
     },
     {
         name: 'Valera Tierklinik Berlin',
-        district: 'Tiergarten',
+        district: 'Zehlendorf · Potsdamer Straße 23/24, 14163 Berlin',
         phone: '030 20 1805 750',
         phoneHref: 'tel:+4930201805750',
         sourceUrl: 'https://www.valeratierklinikberlin.com/notfall/',
         sourceLabel: 'Valera emergency information',
-        note: '24-hour emergency service for dogs and cats.',
+        note: 'For a life-threatening emergency, Valera says to come straight to the clinic. Emergency parking is by the main entrance.',
     },
     {
         name: 'Tierarztpraxis Bärenwiese',
         district: 'Wilmersdorf',
-        phone: '030 23 36 26 27',
-        phoneHref: 'tel:+493023362627',
-        sourceUrl: BERLIN_EMERGENCY_LIST_URL,
-        sourceLabel: 'Berlin Veterinary Chamber listing',
-        note: 'Listed by the Berlin Veterinary Chamber for 24-hour emergency service.',
+        phone: '0174 160 160 6',
+        phoneHref: 'tel:+491741601606',
+        sourceUrl: 'https://tierarzt-baerenwiese.de/kontakt/',
+        sourceLabel: 'Bärenwiese emergency instructions',
+        note: 'At night, on weekends and on public holidays, call this emergency number before travelling. The practice requires telephone registration.',
     },
     {
         name: 'Tierarztpraxis Rödiger',
@@ -114,10 +114,10 @@ export default function EmergencyVetBerlinGuide() {
                         <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
                             {ARTICLE_TITLE}
                         </h1>
-                        <p className="mb-6 text-sm text-primary/60">Clinics, phone numbers, and fees reviewed periodically against official sources on 10 September 2026.</p>
+                        <p className="mb-6 text-sm text-primary/60">Valera’s location and Bärenwiese’s emergency number checked on 5 December 2026. Other clinic details and fees last reviewed on 10 September 2026.</p>
 
                         <p className="text-xl leading-relaxed text-primary mb-8">
-                            <strong>Need an emergency vet in Berlin?</strong> Call the receiving practice before travelling when it is safe to do so, confirm it can treat your animal, and use the official chamber list below for current 24-hour service details.
+                            <strong>Need an emergency vet in Berlin?</strong> Check the clinic entries below for the right number and arrival instructions. Valera asks you to come straight in for a life-threatening emergency. Bärenwiese requires a call before an out-of-hours visit.
                         </p>
 
                         <TableOfContents items={[
@@ -174,7 +174,7 @@ export default function EmergencyVetBerlinGuide() {
                             <h2 id="24h-vets" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">🏥 2. Verified 24-Hour Emergency Vets in Berlin</h2>
 
                             <p>
-                                The following practices appear on the Berlin Veterinary Chamber's current 24-hour small-animal emergency list. Call before travelling because capacity and arrangements can change. See the{' '}
+                                The following practices appear on the Berlin Veterinary Chamber's current 24-hour small-animal emergency list. Follow each clinic’s arrival instructions below. Capacity and arrangements can change. See the{' '}
                                 <a href={BERLIN_EMERGENCY_LIST_URL} target="_blank" rel="noopener noreferrer">Official Berlin 24-hour emergency list</a>.
                             </p>
 

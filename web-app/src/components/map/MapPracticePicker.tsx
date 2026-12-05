@@ -19,12 +19,12 @@ export function MapPracticePicker({ vets, area, onSelect, onClose, onZoom }: {
         </div>
         {onZoom && <button type="button" onClick={onZoom} className="mt-2 min-h-11 rounded-lg border border-primary/20 text-sm font-bold">Zoom to area</button>}
         <ul className="mt-2 min-h-0 space-y-1 overflow-y-auto overscroll-contain">
-            {vets.map(vet => <li key={vet.id}><button type="button" onClick={() => onSelect(vet)} aria-label={`Select ${vet.practice_name}`}
+            {vets.map(vet => <li key={vet.id}><button type="button" onClick={() => onSelect(vet)} aria-label={`Select ${vet.practice_name}${vet.after_hours_registration ? ', call first after hours' : ''}`}
                 className="w-full min-h-11 break-words rounded-xl border border-primary/10 px-3 py-2 text-left hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 <span className="block text-sm font-bold">{vet.practice_name}</span>
                 <span className="mt-1 block text-xs text-readable-muted">{vet.district || vet.city} · {vet.address}</span>
                 <span className="mt-1 block text-xs font-semibold">{evidenceLabels[directoryEvidence(vet)]}</span>
-                {is24HourEmergency(vet.verification?.emergency_services) && <span className="mt-1 block text-xs font-bold text-red-700">24h Emergency Service</span>}
+                {is24HourEmergency(vet.verification?.emergency_services) && <span className="mt-1 block text-xs font-bold text-red-700">24h Emergency Service{vet.after_hours_registration && ' · Call first after hours'}</span>}
             </button></li>)}
         </ul>
     </section>;

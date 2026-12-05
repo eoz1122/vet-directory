@@ -1339,12 +1339,17 @@
     "city": "Berlin",
     "district": "Düppel/Zehlendorf",
     "address": "Oertzenweg 19b, 14163 Berlin (Düppel/Zehlendorf)",
+    "after_hours_registration": {
+      "intake_hours": "For life-threatening cases, you can arrive without calling on weekdays 08:00 to 18:00 and on weekends and public holidays 10:00 to 18:00.",
+      "phone": "+49 160 37 58 447",
+      "source_url": "https://www.vetmed.fu-berlin.de/einrichtungen/kliniken/we20/tierhalter/notdienst/index.html"
+    },
     "coordinates": {
       "lat": 52.4290895,
       "lng": 13.236957
     },
     "contact": {
-      "phone": "030 83862356",
+      "phone": "+49 30 838 62422",
       "website": "https://www.vetmed.fu-berlin.de/einrichtungen/kliniken/we20/index.html",
       "google_maps": null
     },

@@ -7,6 +7,7 @@ import { appendUTM, slugify } from '../../utils/url';
 import { englishEvidenceFragments, DIRECTORY_LAST_CHECKED_YEAR, isVetVerified, reviewedCommunityReport } from '../../utils/verifiedLabel';
 import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { ConfirmEnglish } from './ConfirmEnglish';
+import { EmergencyAccess } from './EmergencyAccess';
 import { PracticeFocus } from './PracticeFocus';
 import ReportIssueLink from './ReportIssueLink';
 import { VerificationBadge } from './VerificationBadge';
@@ -150,6 +151,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     <span aria-hidden="true">🚑</span> 24h Emergency Service
                 </p>
             )}
+            <EmergencyAccess registration={vet.after_hours_registration} />
             {directoryRow ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
                     {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
@@ -185,14 +187,14 @@ export const VetCard: React.FC<VetCardProps> = ({
                             event.stopPropagation();
                             trackVetPhoneClick(vet.id, vet.city, analyticsLocation);
                         }}
-                        aria-label={localDirectory ? `Call ${vet.practice_name} on ${vet.contact.phone}` : `Call ${vet.practice_name}`}
+                        aria-label={vet.after_hours_registration ? `Call ${vet.practice_name} for routine appointments on ${vet.contact.phone}` : localDirectory ? `Call ${vet.practice_name} on ${vet.contact.phone}` : `Call ${vet.practice_name}`}
                         className={`min-h-11 py-2 text-center text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2 ${
-                            isEmergency24h
+                            isEmergency24h && !vet.after_hours_registration
                                 ? 'w-full bg-red-600 text-white hover:bg-red-700 shadow-red-600/15'
                                 : 'flex-1 bg-primary text-secondary hover:bg-primary/95 shadow-primary/10'
                         }`}
                     >
-                        {localDirectory ? 'Call ' + vet.contact.phone : <><span aria-hidden="true">📞</span> Call Practice</>}
+                        {vet.after_hours_registration ? 'Routine appointments ' + vet.contact.phone : localDirectory ? 'Call ' + vet.contact.phone : <><span aria-hidden="true">📞</span> Call Practice</>}
                     </a>
                 )}
 

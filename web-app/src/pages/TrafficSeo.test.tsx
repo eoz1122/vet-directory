@@ -227,7 +227,7 @@ describe('traffic-focused search metadata', () => {
             name: 'Emergency Vet Berlin',
             item: 'https://englishspeakinggermany.online/guides/emergency-vets-berlin',
         });
-        expect(screen.getByText(/Call before travelling because capacity and arrangements can change/i)).toBeTruthy();
+        expect(screen.getByText(/Follow each clinic’s arrival instructions below/i)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Official Berlin 24-hour emergency list' }).getAttribute('href'))
             .toBe('https://tieraerztekammer-berlin.de/notdienst/');
         expect(screen.getByRole('link', { name: 'Official Berlin GOT information' }).getAttribute('href'))
@@ -239,10 +239,18 @@ describe('traffic-focused search metadata', () => {
         expect(screen.queryByText(/Can wait until morning/i)).toBeNull();
         expect(screen.queryByText(/FU Berlin Small Animal Clinic/i)).toBeNull();
 
+        const valera = screen.getByRole('heading', { name: 'Valera Tierklinik Berlin' }).closest('.guide-entry')!;
+        expect(valera.textContent).toContain('Potsdamer Straße 23/24, 14163 Berlin');
+        expect(valera.textContent).toContain('Zehlendorf');
+        const baerenwiese = screen.getByRole('heading', { name: 'Tierarztpraxis Bärenwiese' }).closest('.guide-entry')!;
+        expect(baerenwiese.textContent).toMatch(/night.*weekends.*public holidays/i);
+        expect(baerenwiese.querySelector('a[href="https://tierarzt-baerenwiese.de/kontakt/"]')).toBeTruthy();
+        expect(baerenwiese.querySelector('a[href="tel:+493023362627"]')).toBeNull();
+
         const expectedPhones = [
             ['030 51 43 760', 'tel:+49305143760'],
             ['030 20 1805 750', 'tel:+4930201805750'],
-            ['030 23 36 26 27', 'tel:+493023362627'],
+            ['0174 160 160 6', 'tel:+491741601606'],
             ['030 412 73 57', 'tel:+49304127357'],
             ['030 93 22 093', 'tel:+49309322093'],
         ];
@@ -256,7 +264,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-04-21');
-        expect(schema.dateModified).toBe('2026-09-10');
+        expect(schema.dateModified).toBe('2026-12-05');
     });
 
     it('publishes official Cologne emergency routes without promising English-speaking staff', async () => {
