@@ -36,6 +36,8 @@ PATHS=(
 
 # Retired URLs that MUST 301 directly to their replacement.
 REDIRECTS=(
+  "/vets/neustadt-near-hamburg|/vets/sierksdorf"
+  "/vets/neustadt-near-hamburg/neustadt|/vets/sierksdorf"
   "/blog/moving-to-germany-with-pet-2025|/blog/moving-to-germany-with-pet"
   "/blog/cat-registration-germany-2025|/blog/cat-registration-germany"
   "/blog/eu-pet-passport-germany-2025|/blog/eu-pet-passport-germany"

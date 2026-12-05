@@ -123,8 +123,8 @@ Don't wait until there's an emergency to figure out where to go. Look up your ne
 **For Stuttgart and surrounding areas, emergency services vary by location and time. Use these resources to find the nearest available clinic:**
 
 **AniCura Tierärztliche Klinik Reutlingen**  
-📍 August-Lämmle-Str. 51, 72760 Reutlingen  
-📞 07121 334 050  
+📍 August-Lämmle-Str. 51, 72766 Reutlingen\
+📞 07121 93210\
 🕒 Limited emergency hours (call first to confirm availability)
 
 ---

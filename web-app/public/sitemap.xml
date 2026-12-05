@@ -98,7 +98,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://englishspeakinggermany.online/vets/neustadt-near-hamburg</loc>
+    <loc>https://englishspeakinggermany.online/vets/sierksdorf</loc>
     <lastmod>2025-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -537,7 +537,13 @@
   </url>
   <url>
     <loc>https://englishspeakinggermany.online/vets/munich/schwabing</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-07-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://englishspeakinggermany.online/vets/leipzig/zentrum-nord</loc>
+    <lastmod>2025-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

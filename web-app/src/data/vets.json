@@ -10,8 +10,8 @@
       "lng": 13.438648
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 30 30361381",
+      "website": "https://www.tierarztpraxis-allee-arcaden.de/kontakt/",
       "google_maps": null
     },
     "verification": {
@@ -35,7 +35,7 @@
       "lng": 13.3353241
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 8593215",
       "website": "http://tierarztpraxis-chung-wahle.com",
       "google_maps": null
     },
@@ -683,7 +683,7 @@
       "lng": 13.4330363
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 6257209",
       "website": "https://www.tierarzt-watson.de/",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis/data=!4m7!3m6!1s0x47a8503835ce73f9:0x45ad73e1b6d175a1!8m2!3d52.4921195!4d13.3651271!16s%2Fg%2F11mgn05v41!19sChIJ-XPONThQqEcRoXXRtuFzrUU?authuser=0&hl=en&rclk=1"
     },
@@ -708,8 +708,8 @@
       "lng": 13.4951561
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 30 5531572",
+      "website": "https://www.praxis4pfoten.de/kontakt-und-anfahrt/",
       "google_maps": null
     },
     "verification": {
@@ -733,7 +733,7 @@
       "lng": 13.3320078
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 7116357",
       "website": "http://tier-arzt.berlin/",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis/data=!4m7!3m6!1s0x47a8503835ce73f9:0x45ad73e1b6d175a1!8m2!3d52.4921195!4d13.3651271!16s%2Fg%2F11mgn05v41!19sChIJ-XPONThQqEcRoXXRtuFzrUU?authuser=0&hl=en&rclk=1"
     },
@@ -758,7 +758,7 @@
       "lng": 13.3110131
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 8735780",
       "website": "https://www.berliner-tierarztpraxis.de/",
       "google_maps": null
     },
@@ -802,15 +802,15 @@
     "practice_name": "Tierarztpraxis Dr. Stahlhut (Tierarzt Westend)",
     "city": "Berlin",
     "district": "Westend",
-    "address": "Reichsstraße 2, 14052 Berlin (Westend)",
+    "address": "Heerstraße 18-20, 14052 Berlin",
     "coordinates": {
-      "lat": 52.5107099,
-      "lng": 13.2709188
+      "lat": 52.5092625,
+      "lng": 13.2657532
     },
     "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
+      "phone": "+49 30 3228247",
+      "website": "https://www.tierarztamwestend.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Heerstra%C3%9Fe+18-20%2C+14052+Berlin"
     },
     "verification": {
       "status": "Community Sourced",
@@ -902,16 +902,16 @@
     "id": "Berlin-23",
     "practice_name": "Tierarztpraxis Grünau (Dr. Manuela Wight)",
     "city": "Berlin",
-    "district": "Treptow-Köpenick",
-    "address": "Regattastraße 58, 12527 Berlin (Treptow-Köpenick)",
+    "district": "Grünau",
+    "address": "Regattastraße 87, 12527 Berlin",
     "coordinates": {
-      "lat": 52.4156983,
-      "lng": 13.5819704
+      "lat": 52.4200788,
+      "lng": 13.5784303
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 64432677",
       "website": "https://www.tierarztpraxisgruenau.de/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Regattastra%C3%9Fe+87%2C+12527+Berlin"
     },
     "verification": {
       "status": "Community Sourced",
@@ -959,8 +959,8 @@
       "lng": 13.3254512
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 30 8527705",
+      "website": "https://www.dr-dralle-berlin.de/kontakt.html",
       "google_maps": null
     },
     "verification": {
@@ -984,7 +984,7 @@
       "lng": 13.4043662
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 47531693",
       "website": "https://www.tierarzt-schlosspark.de/",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis+am+Schlosspark/data=!4m7!3m6!1s0x47a8525d6ec6514f:0x70433b0501e19906!8m2!3d52.58247!4d13.40397!16s%2Fg%2F11clvbh33v!19sChIJT1HGbl1SqEcRBpnhAQU7Q3A?authuser=0&hl=en&rclk=1"
     },
@@ -1009,7 +1009,7 @@
       "lng": 13.3905872
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 7956044",
       "website": "http://www.tierarztpraxis-dr-wegeler.de",
       "google_maps": null
     },
@@ -1034,8 +1034,8 @@
       "lng": 13.5858973
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 171 6765670",
+      "website": "https://www.tierverhaltenstherapie-berlin.de/",
       "google_maps": null
     },
     "verification": {
@@ -1046,7 +1046,8 @@
       ],
       "emergency_services": ""
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "practice_focus": "Behavioural medicine by appointment. The Bernau address is a training ground. Arrange individual visits with the practice."
   },
   {
     "id": "Berlin-29",
@@ -1084,8 +1085,8 @@
       "lng": 13.5557345
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 30 5143760",
+      "website": "https://www.anicura.de/standorte/berlin-biesdorf/kontakt/",
       "google_maps": null
     },
     "verification": {
@@ -1138,7 +1139,7 @@
       "lng": 13.285243
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 3215058",
       "website": "http://tierarztpraxis-am-lietzenseepark.de",
       "google_maps": null
     },
@@ -1163,7 +1164,7 @@
       "lng": 13.2714154
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 8912524",
       "website": "http://tierarzt-berlin-gotthardt.de",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis/data=!4m7!3m6!1s0x47a8503835ce73f9:0x45ad73e1b6d175a1!8m2!3d52.4921195!4d13.3651271!16s%2Fg%2F11mgn05v41!19sChIJ-XPONThQqEcRoXXRtuFzrUU?authuser=0&hl=en&rclk=1"
     },
@@ -1206,16 +1207,16 @@
     "id": "Berlin-39",
     "practice_name": "Tierarztpraxis Dr. C. S. Alexander",
     "city": "Berlin",
-    "district": "Steglitz",
-    "address": "Steglitzer Damm 48, 12169 Berlin",
+    "district": "Schlachtensee",
+    "address": "Potsdamer Chaussee 8, 14163 Berlin",
     "coordinates": {
-      "lat": 52.4501772,
-      "lng": 13.3437303
+      "lat": 52.4326346,
+      "lng": 13.2358982
     },
     "contact": {
-      "phone": "",
-      "website": "http://tierphysiotherapie-alexander.de",
-      "google_maps": null
+      "phone": "+49 30 34395025",
+      "website": "https://tierphysiotherapie-alexander.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Potsdamer+Chaussee+8%2C+14163+Berlin"
     },
     "verification": {
       "status": "Community Sourced",
@@ -1225,7 +1226,8 @@
       ],
       "emergency_services": ""
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "practice_focus": "Veterinary rehabilitation and physiotherapy for dogs and cats. Call for an appointment."
   },
   {
     "id": "Berlin-41",
@@ -1238,7 +1240,7 @@
       "lng": 13.4029716
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 61074959",
       "website": "http://www.tierarztpraxis-am-urbanhafen.de",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis+am+Urbanhafen/data=!4m7!3m6!1s0x47a84fd3b653770d:0xd3240f83e30b3ce3!8m2!3d52.4956405!4d13.4053191!16s%2Fg%2F1w04j3nk!19sChIJDXdTttNPqEcR4zwL44MPJNM?authuser=0&hl=en&rclk=1"
     },
@@ -1263,7 +1265,7 @@
       "lng": 13.2957476
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 174 9022556",
       "website": "http://www.praxis-tierzuliebe.de",
       "google_maps": null
     },
@@ -1342,8 +1344,8 @@
       "lng": 13.429743
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 30 47469232",
+      "website": "https://www.medivetgroup.com/de-de/tierarzt/berlin-pankow/",
       "google_maps": "https://www.google.com/maps/place/Medivet+Berlin-Pankow/data=!4m7!3m6!1s0x47a852869aaf3f49:0xad7dbeaab4648b23!8m2!3d52.5884304!4d13.429723!16s%2Fg%2F1vv2r8dy!19sChIJST-vmoZSqEcRI4tktKq-fa0?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -1392,7 +1394,7 @@
       "lng": 13.3181079
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 86209181",
       "website": "https://tierarztpraxis-berlin.net",
       "google_maps": null
     },
@@ -1442,7 +1444,7 @@
       "lng": 13.2946262
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 30 43662200",
       "website": "https://www.kleintierspezialisten.de/en",
       "google_maps": "https://www.google.com/maps/place/Kleintierspezialisten/data=!4m7!3m6!1s0x47a8546da2194129:0xabec156afe70dbc2!8m2!3d52.5804499!4d13.2947749!16s%2Fg%2F11g_c36zx!19sChIJKUEZom1UqEcRwttw_moV7Ks?authuser=0&hl=en&rclk=1"
     },
@@ -1637,18 +1639,18 @@
   },
   {
     "id": "Cologne-New-1",
-    "practice_name": "Tierarztpraxis am Aachener Weiher",
+    "practice_name": "Tierärzte vom Aachener Weiher",
     "city": "Cologne",
     "district": "Lindenthal",
-    "address": "Liliencronstraße 2 50931 Köln",
+    "address": "Stolberger Straße 374, 50933 Köln",
     "coordinates": {
-      "lat": 50.935,
-      "lng": 6.925
+      "lat": 50.9434029,
+      "lng": 6.8849149
     },
     "contact": {
       "phone": "0221 29826163",
       "website": "https://www.taw-koeln.de/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Stolberger+Stra%C3%9Fe+374%2C+50933+K%C3%B6ln"
     },
     "verification": {
       "status": "Community Sourced",
@@ -1906,7 +1908,7 @@
     },
     "contact": {
       "phone": "",
-      "website": "http://www.tierarztpraxis-toepfer.de",
+      "website": null,
       "google_maps": null
     },
     "verification": {
@@ -1930,7 +1932,7 @@
       "lng": 8.6320784
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 6172 1388044",
       "website": "https://kleintierpraxis-vetpetcare.de",
       "google_maps": null
     },
@@ -1955,8 +1957,8 @@
       "lng": 8.6862685
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 69 46090400",
+      "website": "https://www.tierarzt-firle.de/kontakt",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis+Maja+Firl%C3%A9/data=!4m7!3m6!1s0x47bd095d1c6b57b5:0x161891416ad46e11!8m2!3d50.1149422!4d8.649158!16s%2Fg%2F1tdq9pww!19sChIJtVdrHF0JvUcREW7UakGRGBY?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -1981,7 +1983,7 @@
     },
     "contact": {
       "phone": "",
-      "website": "https://www.tierarzt-sachsenhausen.de/",
+      "website": null,
       "google_maps": null
     },
     "verification": {
@@ -2145,7 +2147,7 @@
       "lng": 8.6906204
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 69 618451",
       "website": "https://tierarztpraxis-berger.com/",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis+Melanie+Berger/data=!4m7!3m6!1s0x47bd11dd8fa0d3b3:0xd336e23081647328!8m2!3d50.1020249!4d8.6906263!16s%2Fg%2F11d_ww1srk!19sChIJs9Ogj90RvUcRKHNkgTDiNtM?authuser=0&hl=en&rclk=1"
     },
@@ -2181,7 +2183,7 @@
       "lng": 8.875295
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 6104 75470",
       "website": "https://www.tierklinik-trillig.de",
       "google_maps": null
     },
@@ -2206,7 +2208,7 @@
       "lng": 8.6719379
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 69 59796241",
       "website": "http://www.kleintierpraxis-frankfurt.de",
       "google_maps": "https://www.google.com/maps/place/Kleintierpraxis+Frankfurt/data=!4m7!3m6!1s0x47bd0eb4cd1defcf:0xd44b022c64076b8a!8m2!3d50.1243387!4d8.671881!16s%2Fg%2F1tgw90g5!19sChIJz-8dzbQOvUcRimsHZCwCS9Q?authuser=0&hl=en&rclk=1"
     },
@@ -2231,7 +2233,7 @@
       "lng": 8.7626709
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 6109 701790",
       "website": "http://www.tierarzt-bergen-enkheim.de",
       "google_maps": null
     },
@@ -2247,18 +2249,18 @@
   },
   {
     "id": "Frankfurt-65",
-    "practice_name": "Tierarztpraxis Dr. med. vet. Moormann",
+    "practice_name": "Tierarztpraxis Anke Moormann",
     "city": "Königstein",
     "district": "Königstein",
-    "address": "Frankfurter Str. 11, 61462 Königstein im Taunus",
+    "address": "Sodener Straße 6, 61462 Königstein im Taunus",
     "coordinates": {
-      "lat": 50.1815992,
-      "lng": 8.471150399999999
+      "lat": 50.17757,
+      "lng": 8.4748093
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 6174 931283",
       "website": null,
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Sodener+Stra%C3%9Fe+6%2C+61462+K%C3%B6nigstein+im+Taunus"
     },
     "verification": {
       "status": "Community Sourced",
@@ -2285,7 +2287,7 @@
       "lng": 8.5668588
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 6171 633366",
       "website": "https://www.kleintierpraxis-oberursel.de/",
       "google_maps": null
     },
@@ -2310,7 +2312,7 @@
       "lng": 8.404821
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 6174 23443",
       "website": "https://www.kleintierpraxis-kelkheim.de/",
       "google_maps": null
     },
@@ -2335,7 +2337,7 @@
       "lng": 8.628140799999999
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 69 96759124",
       "website": "https://felmo.de/tierarzt/frankfurt",
       "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+Frankfurt/data=!4m7!3m6!1s0x47bd0f1033e794c9:0xa6c205570edc16e6!8m2!3d50.129075!4d8.628141!16s%2Fg%2F11r3v_j65g!19sChIJyZTnMxAPvUcR5hbcDlcFwqY?authuser=0&hl=en&rclk=1"
     },
@@ -2765,18 +2767,18 @@
   },
   {
     "id": "Hamburg-105",
-    "practice_name": "Tierärztliche Klinik Neustadt",
-    "city": "Neustadt (near Hamburg)",
-    "district": "Neustadt",
-    "address": "Goethering 6, 23730 Neustadt in Holstein",
+    "practice_name": "Tierklinik Neustädter Bucht",
+    "city": "Sierksdorf",
+    "district": "Sierksdorf",
+    "address": "Wagrienring 27-31, 23730 Sierksdorf",
     "coordinates": {
-      "lat": 54.103,
-      "lng": 10.822
+      "lat": 54.0931594,
+      "lng": 10.7813347
     },
     "contact": {
-      "phone": "04561 610160",
-      "website": "http://www.tierklinik-neustadt.de/",
-      "google_maps": null
+      "phone": "+49 4561 521080",
+      "website": "https://www.tierklinik-neustadt.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Wagrienring+27-31%2C+23730+Sierksdorf"
     },
     "verification": {
       "status": "Community Sourced",
@@ -2784,7 +2786,7 @@
       "english_signals": [
         "Verified English Support"
       ],
-      "emergency_services": "24/7"
+      "emergency_services": "Extended emergency hours"
     },
     "community_status": "Community Sourced"
   },
@@ -2882,7 +2884,7 @@
       "lng": 9.9987207
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 87406883",
       "website": "https://www.rex.app/en",
       "google_maps": null
     },
@@ -2907,7 +2909,7 @@
       "lng": 10.0169081
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 44191909",
       "website": "https://www.vetzentrum-hafencity.de/",
       "google_maps": null
     },
@@ -2961,7 +2963,7 @@
       "lng": 9.9106261
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 85415777",
       "website": "https://www.elbvet-hamburg.de/",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis+ElbVet+Hamburg/data=!4m7!3m6!1s0x47b1856fe7d43e95:0x6934c6336fc69d77!8m2!3d53.56439!4d9.91812!16s%2Fg%2F11h0zbm_6t!19sChIJlT7U52-FsUcRd53GbzPGNGk?authuser=0&hl=en&rclk=1"
     },
@@ -3013,8 +3015,8 @@
       "lng": 9.9327793
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 40 82298571",
+      "website": "https://www.medivetgroup.com/de-de/tierarzt/stellingen/",
       "google_maps": "https://www.google.com/maps/place/Medivet+Tierarztpraxis+Hamburg-Stellingen/data=!4m7!3m6!1s0x47b185faf8a8ee2d:0xecf43e4f270a4c6f!8m2!3d53.5871493!4d9.9325501!16s%2Fg%2F1tx462gw!19sChIJLe6o-PqFsUcRb0wKJ08-9Ow?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -3038,8 +3040,8 @@
       "lng": 10.0650516
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 40 6416667",
+      "website": "https://tierdoc.de/kontakt/",
       "google_maps": "https://www.google.com/maps/place/Dr.+med.+vet.+Fabian+von+Manteuffel/data=!4m7!3m6!1s0x47b1895d9e0164a3:0x31017aefc542e55d!8m2!3d53.5950214!4d10.0651161!16s%2Fg%2F1v_z3d0t!19sChIJo2QBnl2JsUcRXeVCxe96ATE?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -3064,8 +3066,8 @@
       "lng": 10.0413859
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 40 619200",
+      "website": "https://tierarzthh.de/",
       "google_maps": null
     },
     "verification": {
@@ -3089,7 +3091,7 @@
       "lng": 9.9691309
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 67997100",
       "website": "https://tierarzt-stpauli.hamburg",
       "google_maps": null
     },
@@ -3105,25 +3107,24 @@
   },
   {
     "id": "Hamburg-79",
-    "practice_name": "Dr. med. vet. Dagmar H. Vogel",
+    "practice_name": "Kleintierpraxis Eimsbüttel (Dr. Franziska Conrad)",
     "city": "Hamburg",
     "district": "Eimsbüttel",
-    "address": "Tresckowstr. 6, 20259 Hamburg",
+    "address": "Tresckowstraße 6, 20259 Hamburg",
     "coordinates": {
       "lat": 53.5739651,
       "lng": 9.963081
     },
     "contact": {
-      "phone": "",
-      "website": "http://www.tierarzt-hh.de",
-      "google_maps": null
+      "phone": "+49 40 496263",
+      "website": "https://www.kleintierpraxis-eimsbuettel.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tresckowstra%C3%9Fe+6%2C+20259+Hamburg"
     },
     "verification": {
       "status": "Community Sourced",
       "last_scanned": "2026-07-15",
       "english_signals": [
-        "Verified English Support; Jameda Verified",
-        "Community confirmation via site button (2026-07-15)"
+        "Confirm English availability with the current practice when booking."
       ],
       "emergency_services": ""
     },
@@ -3140,8 +3141,8 @@
       "lng": 10.1050302
     },
     "contact": {
-      "phone": "",
-      "website": null,
+      "phone": "+49 40 88888540",
+      "website": "https://www.anicura.de/standorte/tierarztliche-spezialisten-hamburg/kontakt/",
       "google_maps": null
     },
     "verification": {
@@ -3165,7 +3166,7 @@
       "lng": 9.9605474
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 56008886",
       "website": "https://www.tieraerztegmbh-hamburg.de/",
       "google_maps": null
     },
@@ -3215,7 +3216,7 @@
       "lng": 10.1206751
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 6016051",
       "website": "http://tierarztpraxis-sasel.de",
       "google_maps": null
     },
@@ -3231,18 +3232,18 @@
   },
   {
     "id": "Hamburg-84",
-    "practice_name": "Tierarztpraxis Sülldorf (Gwendolien Lehmann)",
+    "practice_name": "Tierärztliche Praxis am Blankeneser Bahnhof (Gwendolien Lehmann)",
     "city": "Hamburg",
-    "district": "Sülldorf",
+    "district": "Blankenese",
     "address": "Sülldorfer Kirchenweg 2, 22587 Hamburg",
     "coordinates": {
-      "lat": 53.5640672,
-      "lng": 9.8128885
+      "lat": 53.5640583,
+      "lng": 9.8125494
     },
     "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
+      "phone": "+49 40 86642428",
+      "website": "http://www.tierarzt-blankenese.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=S%C3%BClldorfer+Kirchenweg+2%2C+22587+Hamburg"
     },
     "verification": {
       "status": "Community Sourced",
@@ -3265,7 +3266,7 @@
       "lng": 10.1438955
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 64860711",
       "website": "https://simon.hamburg/",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis+Simon/data=!4m7!3m6!1s0x47b18babb133b0a9:0x8790e5e344ef6544!8m2!3d53.6115286!4d10.1537557!16s%2Fg%2F1vxcvgkb!19sChIJqbAzsauLsUcRRGXvROPlkIc?authuser=0&hl=en&rclk=1"
     },
@@ -3315,7 +3316,7 @@
       "lng": 10.1845589
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 40 72104040",
       "website": "http://tierarztbergedorf.de",
       "google_maps": null
     },
@@ -3340,8 +3341,8 @@
       "lng": 9.9056719
     },
     "contact": {
-      "phone": "",
-      "website": "https://www.von-marnitz.de",
+      "phone": "+49 40 5709005",
+      "website": "https://von-marnitz.de/",
       "google_maps": "https://www.google.com/maps/place/Tierarztpraxis+Dr.+von+Marnitz+GmbH,+Holsteiner+Chaussee/data=!4m7!3m6!1s0x47b18655204e5b39:0x8864116fa18a9a8b!8m2!3d53.6116731!4d9.9056929!16s%2Fg%2F11btwvjgn5!19sChIJOVtOIFWGsUcRi5qKoW8RZIg?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -3365,8 +3366,8 @@
       "lng": 9.9792363
     },
     "contact": {
-      "phone": "",
-      "website": "",
+      "phone": "+49 40 306988508",
+      "website": "https://felmo.de/tierarzt/hamburg",
       "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+Hamburg/data=!4m7!3m6!1s0x47b189458b2e857f:0x29e930c39b522a8e!8m2!3d53.6050408!4d9.9792362!16s%2Fg%2F11ny2glch0!19sChIJf4Uui0WJsUcRjipSm8Mw6Sk?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -3492,7 +3493,7 @@
     },
     "contact": {
       "phone": "0511 98634848",
-      "website": null,
+      "website": "https://www.anicura.de/standorte/anicura-hannover/kontakt/",
       "google_maps": null
     },
     "verification": {
@@ -3541,15 +3542,15 @@
     "practice_name": "Kleintierpraxis Dr. Rüdiger Schmidt",
     "city": "Langenhagen",
     "district": "Kaltenweide",
-    "address": "Kaltenweider Platz 7b 30855 Langenhagen",
+    "address": "Kaltenweider Platz 3, 30855 Langenhagen",
     "coordinates": {
-      "lat": 52.485,
-      "lng": 9.735
+      "lat": 52.4795313,
+      "lng": 9.7357512
     },
     "contact": {
       "phone": "0511 86672461",
       "website": "https://www.tierarztpraxis-schmidt.com/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kaltenweider+Platz+3%2C+30855+Langenhagen"
     },
     "verification": {
       "status": "Community Sourced",
@@ -3698,16 +3699,16 @@
     "id": "Internal-1",
     "practice_name": "Medizinische Kleintierklinik der LMU München",
     "city": "Munich",
-    "district": "Schwabing",
+    "district": "Maxvorstadt",
     "address": "Veterinärstraße 13, 80539 München",
     "coordinates": {
-      "lat": 48.15176,
-      "lng": 11.58249
+      "lat": 48.1516288,
+      "lng": 11.5864788
     },
     "contact": {
       "phone": "089 21802650",
       "website": "https://www.vetmed.lmu.de/kleintierklinik/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Medizinische+Kleintierklinik+der+LMU+M%C3%BCnchen+Veterin%C3%A4rstra%C3%9Fe+13%2C+80539+M%C3%BCnchen"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=48.1516288,11.5864788"
     },
     "verification": {
       "status": "Community Sourced",
@@ -3730,18 +3731,18 @@
   },
   {
     "id": "Munich-131",
-    "practice_name": "Tierarztpraxis Dr. Cornelia Maul und Dr. Sabine Herget",
+    "practice_name": "Team für Tiere | Tierarztpraxis am Gasteig",
     "city": "Munich",
     "district": "Au-Haidhausen",
-    "address": "Schwarzstraße 3, 81669 München",
+    "address": "Innere Wiener Straße 8, 81667 München",
     "coordinates": {
-      "lat": 48.1292349,
-      "lng": 11.5861193
+      "lat": 48.132667,
+      "lng": 11.5918137
     },
     "contact": {
       "phone": "089 99952010",
-      "website": "https://www.tierarzt-muenchen.de/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Cornelia%20Maul%20und%20Dr.%20Sabine%20Herget%20Schwarzstra%C3%9Fe%203%2C%2081669%20M%C3%BCnchen"
+      "website": "https://tierarzt-muenchen.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Innere+Wiener+Stra%C3%9Fe+8%2C+81667+M%C3%BCnchen"
     },
     "verification": {
       "status": "Verified",
@@ -3796,7 +3797,7 @@
       "lng": 11.658236
     },
     "contact": {
-      "phone": null,
+      "phone": "+49 89 21093270",
       "website": "https://felmo.de/tierarzt/muenchen?utm_medium=referral&utm_source=google_my_business&utm_term=muenchen",
       "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+M%C3%BCnchen/data=!4m7!3m6!1s0x479e0ba12bc5db59:0x59666aa80228880f!8m2!3d48.134753!4d11.658236!16s%2Fg%2F11qnbrsvqd!19sChIJWdvFK6ELnkcRD4goAqhqZlk?authuser=0&hl=en&rclk=1"
     },
@@ -3891,16 +3892,16 @@
     "id": "munich-center-small-animal",
     "practice_name": "Center for Small Animal Medicine Munich (Zentrum für Kleintiermedizin)",
     "city": "Munich",
-    "district": "Unknown",
-    "address": "Seumestraße 3, 81373 München",
+    "district": "Obersendling",
+    "address": "Seumestraße 3, 81379 München",
     "coordinates": {
-      "lat": 48.094,
-      "lng": 11.524
+      "lat": 48.0942521,
+      "lng": 11.5237908
     },
     "contact": {
       "phone": "089 54042430",
       "website": "https://www.zk-muc.de/",
-      "google_maps": "https://www.zk-muc.de/"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=48.0942521,11.5237908"
     },
     "verification": {
       "status": "Community Sourced",
@@ -4130,15 +4131,15 @@
     "practice_name": "Tierklinik Am Stadtpark (Main)",
     "city": "Nuremberg",
     "district": "Maxfeld",
-    "address": "Tellstraße 8, 90408 Nürnberg",
+    "address": "Tellstraße 8, 90409 Nürnberg",
     "coordinates": {
-      "lat": 49.4684827,
-      "lng": 11.0904793
+      "lat": 49.4684799,
+      "lng": 11.0904732
     },
     "contact": {
       "phone": "0911 533008",
-      "website": "http://www.nuernberger-tierklinik.de/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik+Am+Stadtpark+Tellstraße+8"
+      "website": "https://nuernberger-tierklinik.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=49.4684799,11.0904732"
     },
     "verification": {
       "status": "Community Sourced",
@@ -4146,7 +4147,7 @@
       "english_signals": [
         "Review confirmed: 'they were also english speaking!'"
       ],
-      "emergency_services": "24/7 Emergency"
+      "emergency_services": "Day clinic; after-hours cover via the regional veterinary duty rota"
     },
     "community_status": "Community Sourced"
   },
@@ -4190,7 +4191,7 @@
       "lng": 9.1751811
     },
     "contact": {
-      "phone": null,
+      "phone": "+49 711 21843183",
       "website": "https://felmo.de/tierarzt/stuttgart/?utm_medium=referral&utm_source=google_my_business&utm_term=stuttgart",
       "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+Stuttgart/data=!4m7!3m6!1s0x4799db0d1df75241:0xe4615968680cec2b!8m2!3d48.7520867!4d9.1751811!16s%2Fg%2F11r3s60j5q!19sChIJQVL3HQ3bmUcRK-wMaGhZYeQ?authuser=0&hl=en&rclk=1"
     },
@@ -4265,7 +4266,7 @@
       "lng": 8.927621
     },
     "contact": {
-      "phone": null,
+      "phone": "+49 7152 3069693",
       "website": "https://tierarzt-rutesheim.de/",
       "google_maps": "https://www.google.com/maps/place/Kleintierpraxis+am+Wasserturm,+JCS+Tierarzt+Rutesheim+GmbH/data=!4m7!3m6!1s0x479763840e2a26c9:0xf95fa42b0dd769d1!8m2!3d48.8103808!4d8.927621!16s%2Fg%2F11wx1j1ktj!19sChIJySYqDoRjl0cR0WnXDSukX_k?authuser=0&hl=en&rclk=1"
     },
@@ -4332,18 +4333,18 @@
   },
   {
     "id": "Stuttgart-144",
-    "practice_name": "AniCura Tierärztliche Klinik Reutlingen",
+    "practice_name": "AniCura Kleintierzentrum Reutlingen",
     "city": "Stuttgart",
     "district": "Reutlingen",
-    "address": "August-Lämmle-Straße 51, 72760 Reutlingen",
+    "address": "August-Lämmle-Straße 51, 72766 Reutlingen",
     "coordinates": {
-      "lat": 48.4908,
-      "lng": 9.1925
+      "lat": 48.4862937,
+      "lng": 9.2332983
     },
     "contact": {
-      "phone": "07121 334050",
-      "website": null,
-      "google_maps": null
+      "phone": "+49 7121 93210",
+      "website": "https://www.anicura.de/standorte/kleintierzentrum-reutlingen/kontakt/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=48.4862937,9.2332983"
     },
     "verification": {
       "status": "Community Sourced",
@@ -4413,16 +4414,16 @@
     "id": "Stuttgart-New-3",
     "practice_name": "Tierarztpraxis Dr. Bendel",
     "city": "Stuttgart",
-    "district": "Süd",
-    "address": "Böblinger Str. 147",
+    "district": "Stammheim",
+    "address": "Münchinger Straße 4, 70439 Stuttgart",
     "coordinates": {
-      "lat": 48.7612,
-      "lng": 9.1625
+      "lat": 48.8491798,
+      "lng": 9.1552407
     },
     "contact": {
-      "phone": "0711 7657276",
-      "website": null,
-      "google_maps": null
+      "phone": "+49 711 6725353",
+      "website": "https://www.tierarzt-bendel.de/termine-anmelden/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=M%C3%BCnchinger+Stra%C3%9Fe+4%2C+70439+Stuttgart"
     },
     "verification": {
       "status": "Community Sourced",
@@ -4445,7 +4446,7 @@
       "lng": 12.3323
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 341 4806666",
       "website": "http://tierarzt-ullrich.de/",
       "google_maps": null
     },
@@ -4463,16 +4464,16 @@
     "id": "Leipzig-Plenge",
     "practice_name": "Mobile Tierarztpraxis Dr. Amelie Plenge",
     "city": "Leipzig",
-    "district": "Leipzig",
-    "address": "Schillerweg 17, 04155 Leipzig (Mobile Service)",
+    "district": "Zentrum-Nord",
+    "address": "Lumumbastraße 2, 04105 Leipzig",
     "coordinates": {
-      "lat": 51.3582,
-      "lng": 12.3591
+      "lat": 51.3528545,
+      "lng": 12.3719768
     },
     "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
+      "phone": "+49 170 4070490",
+      "website": "https://www.tierarztpraxis-plenge.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Lumumbastra%C3%9Fe+2%2C+04105+Leipzig"
     },
     "verification": {
       "status": "Community Sourced",
@@ -4483,7 +4484,8 @@
       ],
       "emergency_services": ""
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "practice_focus": "Mobile veterinary chiropractic care for horses and dogs. The address is for correspondence. Call to arrange a visit."
   },
   {
     "id": "Munich-Reddit-Thumm-Goetzke",
@@ -4562,7 +4564,8 @@
       ],
       "emergency_services": "24/7 Emergency Service (call first)"
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "canonical_listing_id": "Internal-1"
   },
   {
     "id": "munich-tierarztpraxis-haidhausen",
@@ -4740,7 +4743,7 @@
     },
     "contact": {
       "phone": "+49 711 712434",
-      "website": null,
+      "website": "https://www.kleintierpraxis-moehringen.de/",
       "google_maps": "https://maps.app.goo.gl/E5t3c"
     },
     "verification": {
@@ -4876,7 +4879,7 @@
     },
     "contact": {
       "phone": "+49 911 366513",
-      "website": null,
+      "website": "https://www.tierkliniknuernberg.com/kontakt",
       "google_maps": "https://maps.app.goo.gl/6D6tK"
     },
     "verification": {
@@ -4918,18 +4921,18 @@
   },
   {
     "id": "stuttgart-tierklinik-ludwigsburg",
-    "practice_name": "Tierklinik Ludwigsburg",
+    "practice_name": "Kleintierklinik Ludwigsburg-Oßweil",
     "city": "Stuttgart",
     "district": "Ludwigsburg (Greater Stuttgart Area)",
-    "address": "Hermann-Hagenmeyer-Str. 1, 71636 Ludwigsburg",
+    "address": "Karl-Heinrich-Käferle-Straße 2, 71640 Ludwigsburg",
     "coordinates": {
-      "lat": 48.8971,
-      "lng": 9.1937
+      "lat": 48.8913207,
+      "lng": 9.2342494
     },
     "contact": {
-      "phone": "+49 7141 299990",
-      "website": "https://www.tierklinik-ludwigsburg.de",
-      "google_maps": null
+      "phone": "+49 7141 2999030",
+      "website": "https://www.kleintierklinik-lb.de/kontakt.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Karl-Heinrich-K%C3%A4ferle-Stra%C3%9Fe+2%2C+71640+Ludwigsburg"
     },
     "verification": {
       "status": "Community Sourced",
@@ -5008,7 +5011,7 @@
     },
     "contact": {
       "phone": "+49 711 319090",
-      "website": "https://www.tierarztpraxis-esslingen.de",
+      "website": null,
       "google_maps": null
     },
     "verification": {
@@ -5460,7 +5463,7 @@
       "lng": 11.126
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 911 59751116",
       "website": "http://www.dietz.vet/",
       "google_maps": "http://www.dietz.vet/"
     },
@@ -5485,7 +5488,7 @@
       "lng": 11.533
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 89 45474505",
       "website": "https://www.tierarzt-rotkreuzplatz.de/",
       "google_maps": "https://www.tierarzt-rotkreuzplatz.de/"
     },
@@ -5510,7 +5513,7 @@
       "lng": 11.608
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 89 496792",
       "website": "http://www.tierarzt-umanski.de/",
       "google_maps": "http://www.tierarzt-umanski.de/"
     },
@@ -5940,7 +5943,7 @@
     },
     "contact": {
       "phone": "0381 252770",
-      "website": null,
+      "website": "https://www.tierklinikrostock.de/kontakt/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik+Rostock+Thierfelderstra%C3%9Fe+19%2C+18059+Rostock"
     },
     "verification": {
@@ -5961,18 +5964,18 @@
   },
   {
     "id": "Internal-Potsdam-1",
-    "practice_name": "Tierklinik Potsdam",
+    "practice_name": "AniCura Potsdam",
     "city": "Potsdam",
-    "district": "Fahrland",
-    "address": "Am Kirchberg 2, 14476 Potsdam",
+    "district": "Potsdam West",
+    "address": "Am Wildpark 1, 14469 Potsdam",
     "coordinates": {
-      "lat": 52.4578,
-      "lng": 13.0118
+      "lat": 52.3934163,
+      "lng": 13.0108485
     },
     "contact": {
-      "phone": "033208 22100",
-      "website": "https://www.tierklinik-potsdam.de/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik+Potsdam+Am+Kirchberg+2%2C+14476+Potsdam"
+      "phone": "+49 331 5057560",
+      "website": "https://www.anicura.de/standorte/potsdam/kontakt/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=52.3934163,13.0108485"
     },
     "verification": {
       "status": "Community Sourced",
@@ -6046,18 +6049,18 @@
   },
   {
     "id": "Internal-Regensburg-1",
-    "practice_name": "AniCura Tierklinik Haslbach",
+    "practice_name": "AniCura Regensburg (Haslbach)",
     "city": "Regensburg",
     "district": "Haslbach",
-    "address": "Im Gewerbepark C 35, 93059 Regensburg",
+    "address": "Hofer Straße 11, 93057 Regensburg",
     "coordinates": {
-      "lat": 49.0436,
-      "lng": 12.1462
+      "lat": 49.0602388,
+      "lng": 12.1320139
     },
     "contact": {
       "phone": "0941 4629690",
-      "website": null,
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=AniCura+Tierklinik+Haslbach+Im+Gewerbepark+C+35%2C+93059+Regensburg"
+      "website": "https://www.anicura.de/standorte/regensburg/kontakt/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=49.0602388,12.1320139"
     },
     "verification": {
       "status": "Community Sourced",
@@ -6081,7 +6084,7 @@
     },
     "contact": {
       "phone": "02382 766700",
-      "website": null,
+      "website": "https://www.anicura.de/standorte/ahlen/kontakt/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliche+Klinik+f%C3%BCr+Kleintiere+Ahlen+Bunsenstra%C3%9Fe+20%2C+59229+Ahlen"
     },
     "verification": {
@@ -6106,7 +6109,7 @@
       "lng": 11.5366
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 89 7602515",
       "website": "http://www.tierarzt-szober.de/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis+Dr.+Szober+Munich"
     },
@@ -6125,15 +6128,15 @@
     "practice_name": "Tierarztpraxis am Gollierplatz",
     "city": "Munich",
     "district": "Schwanthalerhöhe",
-    "address": "Gollierstraße 34, 80339 München",
+    "address": "Gollierplatz 6, 80339 München",
     "coordinates": {
-      "lat": 48.1362,
-      "lng": 11.5399
+      "lat": 48.1365315,
+      "lng": 11.5364869
     },
     "contact": {
-      "phone": "",
+      "phone": "+49 89 501788",
       "website": "https://www.tierarztpraxis-am-gollierplatz.de/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis+am+Gollierplatz+Munich"
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Gollierplatz+6%2C+80339+M%C3%BCnchen"
     },
     "verification": {
       "status": "Community Sourced",
@@ -6208,15 +6211,15 @@
     "practice_name": "Tierarztpraxis Isabelle Heiss",
     "city": "Munich",
     "district": "Bogenhausen",
-    "address": "Bogenhausen area",
+    "address": "Friedrich-Eckart-Straße 56 und 58, 81929 München",
     "coordinates": {
-      "lat": 48.148,
-      "lng": 11.62
+      "lat": 48.1456976,
+      "lng": 11.6401421
     },
     "contact": {
-      "phone": "",
-      "website": "",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis+Isabelle+Heiss+Munich"
+      "phone": "+49 89 95006877",
+      "website": "https://www.tierarztpraxis-bogenhausen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Friedrich-Eckart-Stra%C3%9Fe+56+und+58%2C+81929+M%C3%BCnchen"
     },
     "verification": {
       "status": "Community Sourced",
@@ -6270,7 +6273,7 @@
     },
     "contact": {
       "phone": "+49 211 3033343",
-      "website": null,
+      "website": "https://katzenpraxis-duesseldorf.de/kontakt/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20med.%20vet.%20Katja%20Beyer%20Lorettostra%C3%9Fe%2033%2C%2040219%20D%C3%BCsseldorf"
     },
     "verification": {
@@ -6356,7 +6359,7 @@
     },
     "contact": {
       "phone": "+49 211 4543560",
-      "website": null,
+      "website": "https://www.tierarzt-morys.de/praxis/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Morys%20Kleintierpraxis%20Niederrheinstr.%20124%2C%2040474%20D%C3%BCsseldorf"
     },
     "verification": {
@@ -6381,7 +6384,7 @@
     },
     "contact": {
       "phone": "+49 211 22962822",
-      "website": "",
+      "website": "https://www.xn--tierarztpraxis-dsseltal-rpc.de/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20D%C3%BCsselpfoten%20Eduard-Schloemann-Stra%C3%9Fe%2051%2C%2040237%20D%C3%BCsseldorf"
     },
     "verification": {
@@ -6396,18 +6399,18 @@
   },
   {
     "id": "Duesseldorf-TierklinikZentrum",
-    "practice_name": "Tierklinik Düsseldorf Zentrum",
+    "practice_name": "Die Kleintierärzte Düsseldorf",
     "city": "Düsseldorf",
-    "district": "Stadtmitte",
-    "address": "Adlerstraße 63, 40211 Düsseldorf",
+    "district": "Bilk",
+    "address": "Volmerswerther Straße 80-86, 40221 Düsseldorf",
     "coordinates": {
-      "lat": 51.2301204,
-      "lng": 6.7942367
+      "lat": 51.2057191,
+      "lng": 6.7607158
     },
     "contact": {
       "phone": "+49 211 3227770",
-      "website": null,
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik%20D%C3%BCsseldorf%20Zentrum%20Adlerstra%C3%9Fe%2063%2C%2040211%20D%C3%BCsseldorf"
+      "website": "https://www.diekleintieraerzte.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Volmerswerther+Stra%C3%9Fe+80-86%2C+40221+D%C3%BCsseldorf"
     },
     "verification": {
       "status": "Community Sourced",
@@ -7013,7 +7016,7 @@
     },
     "contact": {
       "phone": "+49 2132 911915",
-      "website": null,
+      "website": "http://www.tierarztpraxis-gemmer.de/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Kerstin%20Gemmer%20Moerser%20Stra%C3%9Fe%20125%2C%2040667%20Meerbusch"
     },
     "verification": {

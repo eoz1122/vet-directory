@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { filterDisplayableVets } from '../utils/activeVets';
+import { is24HourEmergency } from '../utils/emergency';
+import type { Vet } from '../types/vet';
+import vets from './vets.json';
+
+const active = filterDisplayableVets(vets as Vet[]);
+const byId = new Map(active.map(vet => [vet.id, vet]));
+
+describe('reviewed owner contact and location corrections', () => {
+    it.each([
+        ['Internal-Potsdam-1', 'Am Wildpark 1', '03315057560', 52.3934163, 13.0108485],
+        ['Internal-Regensburg-1', 'Hofer Straße 11', '09414629690', 49.0602388, 12.1320139],
+        ['Stuttgart-144', 'August-Lämmle-Straße 51', '0712193210', 48.4862937, 9.2332983],
+    ] as const)('uses the owner appointment number and the provider’s map destination for %s', (id, street, phone, lat, lng) => {
+        const vet = byId.get(id);
+        expect(vet?.address).toContain(street);
+        expect(vet?.contact.phone?.replace(/\D/g, '').replace(/^49/, '0')).toBe(phone);
+        expect(vet?.coordinates).toEqual({ lat, lng });
+    });
+
+    it('keeps the unresolved Sachsenhausen listing visible without directing owners to Berger', () => {
+        expect(byId.has('Frankfurt-55')).toBe(true);
+        expect(byId.get('Frankfurt-55')?.contact.website).toBeNull();
+        expect(byId.get('Frankfurt-55')?.contact.phone).toBeFalsy();
+        expect(byId.get('Frankfurt-61')?.contact.phone).toBe('+49 69 618451');
+    });
+
+    it.each(['Hamburg-105', 'Nuremberg-New-6'])('does not advertise continuous emergency intake for %s', id => {
+        const practice = byId.get(id);
+        expect(practice).toBeDefined();
+        expect(is24HourEmergency(practice?.verification.emergency_services)).toBe(false);
+    });
+
+    it('shows the Munich university clinic once and keeps its public appointments number', () => {
+        expect(byId.has('munich-lmu-kleintierklinik')).toBe(false);
+        expect(byId.get('Internal-1')?.contact.phone?.replace(/\D/g, '').replace(/^49/, '0')).toBe('08921802650');
+    });
+
+    it('keeps the practices at Sülldorfer Kirchenweg 2 and Rodigallee 85 associated with their own contacts', () => {
+        expect(byId.get('Hamburg-84')?.practice_name).toContain('Blankeneser Bahnhof');
+        expect(byId.get('Hamburg-84')?.contact.phone?.replace(/\D/g, '').replace(/^49/, '0')).toBe('04086642428');
+        expect(byId.get('Hamburg-80')?.contact.website).toContain('tierarztliche-spezialisten-hamburg');
+        expect(byId.get('Hamburg-104')?.contact.website).toBeFalsy();
+    });
+});

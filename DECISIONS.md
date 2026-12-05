@@ -4,6 +4,12 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-05T02:03:00+01:00 - Correct owner booking contacts and retain unresolved identities for follow-up
+
+Publish a practice phone or website when the provider and location match. Keep the separately listed Frankfurt-55 visible with its incorrect website removed, as Ali requested. Melanie Berger has her own record at Darmstädter Landstraße 48. A documented contact does not establish English availability or current acceptance of new patients. Keep the internal follow-up list outside the public release.
+
+Consolidate the duplicate Munich university clinic under Internal-1 and retain the historical ID for reports. Move the Neustädter Bucht clinic to the Sierksdorf city directory and redirect the two retired Neustadt routes. Rollback uses the paired static and API release at 048cad1 together with the preceding site-specific Nginx configuration. [LMU owner appointments](https://www.vetmed.lmu.de/kleintierklinik/de/kontakt/) · [Neustädter Bucht owner contact](https://www.tierklinik-neustadt.de/kontakt)
+
 ## 2026-12-04T21:36:53+01:00 - Exclude two services outside the public vet directory
 
 Retire Hamburg-101 and Munich-Tiermed-Tierschutz from the catalogue and confirmation IDs. ProPferd Hamburg advertises riding lessons, horse training and equine osteopathy. The Munich shelter clinic explicitly directs private owners elsewhere. Keep both identities in the import exclusions, including the Hamburg provider’s short trading name. [ProPferd services](https://propferdhamburg.com/leistungen-preise/) · [Munich clinic access policy](https://tiermed-muenchen.de/)

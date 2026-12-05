@@ -353,7 +353,7 @@ const expectedFrankfurtCommunityUpgrades = [
     {
         id: 'Frankfurt-61',
         address: 'Darmstädter Landstraße 48, 60594 Frankfurt (Sachsenhausen)',
-        phone: '',
+        phone: '+49 69 618451',
         website: 'https://tierarztpraxis-berger.com/',
         sourceUrls: [
             'https://tierarztpraxis-berger.com/',
@@ -362,8 +362,8 @@ const expectedFrankfurtCommunityUpgrades = [
     },
     {
         id: 'Frankfurt-65',
-        address: 'Frankfurter Str. 11, 61462 Königstein im Taunus',
-        phone: '',
+        address: 'Sodener Straße 6, 61462 Königstein im Taunus',
+        phone: '+49 6174 931283',
         website: null,
         sourceUrls: [
             'https://www.reddit.com/r/frankfurt/comments/yk1vzs/',
@@ -843,7 +843,7 @@ describe('reverified existing practice records', () => {
     it('uses the practice-published Munich postcode', () => {
         const practice = vetsData.find((vet) => vet.id === 'Munich-131');
 
-        expect(practice?.address).toBe('Schwarzstraße 3, 81669 München');
+        expect(practice?.address).toBe('Innere Wiener Straße 8, 81667 München');
     });
 
     it('uses Tierklinik Hofheim current address and explicit English page', () => {
@@ -1075,51 +1075,56 @@ describe('public directory entry quality', () => {
     });
 
     it.each([
-        'Berlin-1',
-        'Berlin-15',
+        ['Berlin-1', 'https://www.tierarztpraxis-allee-arcaden.de/kontakt/'],
+        ['Berlin-15', 'https://www.praxis4pfoten.de/kontakt-und-anfahrt/'],
+        ['Berlin-19', 'https://www.tierarztamwestend.de/'],
+        ['Berlin-25', 'https://www.dr-dralle-berlin.de/kontakt.html'],
+        ['Berlin-28', 'https://www.tierverhaltenstherapie-berlin.de/'],
+        ['Berlin-32', 'https://www.anicura.de/standorte/berlin-biesdorf/kontakt/'],
+        ['Berlin-45', 'https://www.medivetgroup.com/de-de/tierarzt/berlin-pankow/'],
+        ['Duesseldorf-TierklinikZentrum', 'https://www.diekleintieraerzte.de/kontakt'],
+        ['Duesseldorf-Beyer', 'https://katzenpraxis-duesseldorf.de/kontakt/'],
+        ['Duesseldorf-Morys', 'https://www.tierarzt-morys.de/praxis/'],
+        ['Frankfurt-54', 'https://www.tierarzt-firle.de/kontakt'],
+        ['Hamburg-75', 'https://www.medivetgroup.com/de-de/tierarzt/stellingen/'],
+        ['Hamburg-76', 'https://tierdoc.de/kontakt/'],
+        ['Hamburg-77', 'https://tierarzthh.de/'],
+        ['Hamburg-80', 'https://www.anicura.de/standorte/tierarztliche-spezialisten-hamburg/kontakt/'],
+        ['Hamburg-84', 'http://www.tierarzt-blankenese.de/'],
+        ['Hannover-New-1', 'https://www.anicura.de/standorte/anicura-hannover/kontakt/'],
+        ['Internal-Ahlen-1', 'https://www.anicura.de/standorte/ahlen/kontakt/'],
+        ['Internal-Regensburg-1', 'https://www.anicura.de/standorte/regensburg/kontakt/'],
+        ['Internal-Rostock-1', 'https://www.tierklinikrostock.de/kontakt/'],
+        ['Leipzig-Plenge', 'https://www.tierarztpraxis-plenge.de/kontakt/'],
+        ['Stuttgart-144', 'https://www.anicura.de/standorte/kleintierzentrum-reutlingen/kontakt/'],
+        ['Stuttgart-New-3', 'https://www.tierarzt-bendel.de/termine-anmelden/'],
+        ['meerbusch-tierarztpraxis-gemmer', 'http://www.tierarztpraxis-gemmer.de/'],
+        ['nuremberg-nordring-klinik', 'https://www.tierkliniknuernberg.com/kontakt'],
+        ['stuttgart-spaeth-moehringen', 'https://www.kleintierpraxis-moehringen.de/'],
+    ])('uses the reviewed replacement website for %s', (id, website) => {
+        expect(vetsData.find(vet => vet.id === id)?.contact.website).toBe(website);
+    });
+
+    it.each([
         'Berlin-18',
         'Berlin-20',
-        'Berlin-19',
         'Berlin-22',
-        'Berlin-25',
-        'Berlin-28',
-        'Berlin-32',
-        'Berlin-45',
         'Berlin-7',
-        'Duesseldorf-TierklinikZentrum',
-        'Duesseldorf-Beyer',
-        'Duesseldorf-Morys',
         'Frankfurt-57',
         'Frankfurt-58',
         'Frankfurt-59',
         'Frankfurt-65',
-        'Frankfurt-54',
         'Hamburg-104',
         'Hamburg-106',
-        'Hamburg-75',
-        'Hamburg-76',
-        'Hamburg-77',
-        'Hamburg-80',
-        'Hamburg-84',
-        'Hannover-New-1',
         'Internal-Cologne-2',
-        'Internal-Ahlen-1',
         'Internal-Hamburg-2',
-        'Internal-Regensburg-1',
-        'Internal-Rostock-1',
-        'Leipzig-Plenge',
         'Munich-136',
         'Stuttgart-143',
-        'Stuttgart-144',
-        'Stuttgart-New-3',
         'dresden-hoehne-loebtau',
         'leipzig-tierarztpraxis-gohlis',
         'leipzig-tierarztpraxis-plagwitz',
         'leipzig-tierarztzentrum-sued',
-        'meerbusch-tierarztpraxis-gemmer',
         'munich-tierarztpraxis-haidhausen',
-        'nuremberg-nordring-klinik',
-        'stuttgart-spaeth-moehringen',
         'stuttgart-tierarztpraxis-mitte',
         'stuttgart-tierarztzentrum-west',
     ])('does not expose the confirmed broken website for %s', (id) => {
