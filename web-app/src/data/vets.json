@@ -849,31 +849,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Berlin-20",
-    "practice_name": "Tierarztpraxis Pastor (\"Tierärzte im Kiez\")",
-    "city": "Berlin",
-    "district": "Friedrichshagen",
-    "address": "Bölschestraße 8, 12587 Berlin (Friedrichshagen)",
-    "coordinates": {
-      "lat": 52.4478304,
-      "lng": 13.62464
-    },
-    "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
-      "english_signals": [
-        "Verified English Support"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Berlin-22",
     "practice_name": "Tierarztpraxis Dr. Till Robl",
     "city": "Berlin",
@@ -1897,31 +1872,6 @@
     "community_status": "Verified"
   },
   {
-    "id": "Frankfurt-52",
-    "practice_name": "Dr. Andrea Töpfer",
-    "city": "Frankfurt",
-    "district": "Ginnheim",
-    "address": "Füllerstraße 100, 60431 Frankfurt",
-    "coordinates": {
-      "lat": 50.1434282,
-      "lng": 8.6488114
-    },
-    "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
-      "english_signals": [
-        "Verified by Community"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Frankfurt-53",
     "practice_name": "Dr. Cavalcanti (VetPetCare)",
     "city": "Bad Homburg",
@@ -2032,81 +1982,6 @@
       }
     },
     "community_status": "Verified"
-  },
-  {
-    "id": "Frankfurt-57",
-    "practice_name": "Tierarztpraxis am Kurfürstenplatz (Bockenheim)",
-    "city": "Frankfurt",
-    "district": "Bockenheim",
-    "address": "Kurfürstenstraße 3, 60486 Frankfurt am Main",
-    "coordinates": {
-      "lat": 50.1224332,
-      "lng": 8.6451228
-    },
-    "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
-      "english_signals": [
-        "Verified English Support"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Frankfurt-58",
-    "practice_name": "Tierarztpraxis Bornheim (Dr. Katrin Witt)",
-    "city": "Frankfurt",
-    "district": "Sachsenhausen-Nord",
-    "address": "Heisterstraße 1, 60594 Frankfurt am Main",
-    "coordinates": {
-      "lat": 50.1036973,
-      "lng": 8.696417
-    },
-    "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
-      "english_signals": [
-        "Verified by Community"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Frankfurt-59",
-    "practice_name": "Tierarztpraxis Dr. Joachim & Katja Gross",
-    "city": "Frankfurt",
-    "district": "Sachsenhausen",
-    "address": "Mörfelder Landstraße 263, 60598 Frankfurt (Sachsenhausen)",
-    "coordinates": {
-      "lat": 50.0935559,
-      "lng": 8.6782109
-    },
-    "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
-      "english_signals": [
-        "Verified English Support"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
   },
   {
     "id": "Frankfurt-60",
@@ -2741,31 +2616,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Hamburg-104",
-    "practice_name": "AniCura Hamburg Tierärztliche Klinik",
-    "city": "Hamburg",
-    "district": "Bahrenfeld",
-    "address": "Stresemannstraße 62, 22769 Hamburg",
-    "coordinates": {
-      "lat": 53.560645,
-      "lng": 9.927233
-    },
-    "contact": {
-      "phone": "040 854040",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
-      "english_signals": [
-        "Verified English Support"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Hamburg-105",
     "practice_name": "Tierklinik Neustädter Bucht",
     "city": "Sierksdorf",
@@ -2787,31 +2637,6 @@
         "Verified English Support"
       ],
       "emergency_services": "Extended emergency hours"
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Hamburg-106",
-    "practice_name": "Kleintierklinik im Mühlenfeld",
-    "city": "Hamburg",
-    "district": "Eidelstedt",
-    "address": "Im Mühlenfeld 23, 22523 Hamburg",
-    "coordinates": {
-      "lat": 53.6067,
-      "lng": 9.9056
-    },
-    "contact": {
-      "phone": "040 5700568",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
-      "english_signals": [
-        "English confirmation pending"
-      ],
-      "emergency_services": ""
     },
     "community_status": "Community Sourced"
   },
@@ -3181,31 +3006,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Hamburg-82",
-    "practice_name": "Tierarztpraxis Dr. Stefanie Möller",
-    "city": "Hamburg",
-    "district": "Harvestehude",
-    "address": "Isestraße 49, 20144 Hamburg",
-    "coordinates": {
-      "lat": 53.5817841,
-      "lng": 9.9817247
-    },
-    "contact": {
-      "phone": "",
-      "website": "",
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Verified but No Website Found",
-      "last_scanned": "2025-12-26",
-      "english_signals": [
-        "Verified by Community"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Unverified"
-  },
-  {
     "id": "Hamburg-83",
     "practice_name": "Dr. med. vet. Imke Tammena",
     "city": "Hamburg",
@@ -3279,31 +3079,6 @@
       "emergency_services": ""
     },
     "community_status": "Community Sourced"
-  },
-  {
-    "id": "Hamburg-89",
-    "practice_name": "Dr. med. vet. Klaus-Henning von Kuenheim",
-    "city": "Hamburg",
-    "district": "Bramfeld",
-    "address": "Bramfelder Chaussee 10, 22177 Hamburg",
-    "coordinates": {
-      "lat": 53.5939221,
-      "lng": 10.0599291
-    },
-    "contact": {
-      "phone": "",
-      "website": "",
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Verified but No Website Found",
-      "last_scanned": "2025-12-26",
-      "english_signals": [
-        "Verified English Support"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Unverified"
   },
   {
     "id": "Hamburg-90",
@@ -3864,31 +3639,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Munich-136",
-    "practice_name": "AniCura Tierärztliches Zentrum München",
-    "city": "Munich",
-    "district": "Pasing",
-    "address": "Planegger Str. 150, 81241 München",
-    "coordinates": {
-      "lat": 48.1408,
-      "lng": 11.4589
-    },
-    "contact": {
-      "phone": "089 88909690",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
-      "english_signals": [
-        "Verified English Support"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "munich-center-small-animal",
     "practice_name": "Center for Small Animal Medicine Munich (Zentrum für Kleintiermedizin)",
     "city": "Munich",
@@ -4307,31 +4057,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Stuttgart-143",
-    "practice_name": "Tierklinik Nussdorf",
-    "city": "Überlingen",
-    "district": "Nussdorf (Überlingen)",
-    "address": "Dieselstraße 7, 88662 Überlingen",
-    "coordinates": {
-      "lat": 47.7818,
-      "lng": 9.1982
-    },
-    "contact": {
-      "phone": "07551 9494949",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
-      "english_signals": [
-        "English confirmation pending"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Stuttgart-144",
     "practice_name": "AniCura Kleintierzentrum Reutlingen",
     "city": "Stuttgart",
@@ -4568,32 +4293,6 @@
     "canonical_listing_id": "Internal-1"
   },
   {
-    "id": "munich-tierarztpraxis-haidhausen",
-    "practice_name": "Tierarztpraxis Haidhausen",
-    "city": "Munich",
-    "district": "Haidhausen",
-    "address": "Weißenburger Str. 29, 81667 München",
-    "coordinates": {
-      "lat": 48.1344,
-      "lng": 11.5997
-    },
-    "contact": {
-      "phone": "+49 89 4480873",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Community recommendation",
-        "English spoken on request"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "leipzig-university-kleintierklinik",
     "practice_name": "Klinik für Kleintiere  Universität Leipzig",
     "city": "Leipzig",
@@ -4620,85 +4319,6 @@
         "English widely spoken"
       ],
       "emergency_services": "Emergency Service (call first)"
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "leipzig-tierarztzentrum-sued",
-    "practice_name": "Tierarztzentrum Leipzig-Süd",
-    "city": "Leipzig",
-    "district": "Südvorstadt",
-    "address": "Kurt-Eisner-Str. 68, 04275 Leipzig",
-    "coordinates": {
-      "lat": 51.3169,
-      "lng": 12.3736
-    },
-    "contact": {
-      "phone": "+49 341 3915850",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Frequently recommended in Leipzig expat groups",
-        "English spoken on request",
-        "Large multi-vet practice"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "leipzig-tierarztpraxis-plagwitz",
-    "practice_name": "Tierarztpraxis Plagwitz",
-    "city": "Leipzig",
-    "district": "Plagwitz",
-    "address": "Zschochersche Str. 82, 04229 Leipzig",
-    "coordinates": {
-      "lat": 51.3311,
-      "lng": 12.3342
-    },
-    "contact": {
-      "phone": "+49 341 4929955",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Community recommendation",
-        "English communication reported by clients"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "leipzig-tierarztpraxis-gohlis",
-    "practice_name": "Tierarztpraxis Gohlis",
-    "city": "Leipzig",
-    "district": "Gohlis",
-    "address": "Georg-Schumann-Str. 183, 04155 Leipzig",
-    "coordinates": {
-      "lat": 51.3654,
-      "lng": 12.3679
-    },
-    "contact": {
-      "phone": "+49 341 5613530",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Long-established local practice",
-        "English spoken on request"
-      ],
-      "emergency_services": ""
     },
     "community_status": "Community Sourced"
   },
@@ -4943,85 +4563,6 @@
         "Commonly recommended for emergencies"
       ],
       "emergency_services": "Emergency Service (call first)"
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "stuttgart-tierarztzentrum-west",
-    "practice_name": "Tierarztzentrum Stuttgart-West",
-    "city": "Stuttgart",
-    "district": "Stuttgart-West",
-    "address": "Bebelstr. 65, 70193 Stuttgart",
-    "coordinates": {
-      "lat": 48.7754,
-      "lng": 9.1643
-    },
-    "contact": {
-      "phone": "+49 711 6404060",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "English spoken on request",
-        "Popular inner-city practice",
-        "Used by expat pet owners"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "stuttgart-tierarztpraxis-mitte",
-    "practice_name": "Tierarztpraxis Stuttgart-Mitte",
-    "city": "Stuttgart",
-    "district": "Stuttgart-Mitte",
-    "address": "Olgastr. 83, 70182 Stuttgart",
-    "coordinates": {
-      "lat": 48.7739,
-      "lng": 9.1826
-    },
-    "contact": {
-      "phone": "+49 711 245774",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Long-established city practice",
-        "English communication reported by clients"
-      ],
-      "emergency_services": ""
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "stuttgart-tierarztpraxis-esslingen",
-    "practice_name": "Tierarztpraxis Esslingen",
-    "city": "Stuttgart",
-    "district": "Esslingen am Neckar (Greater Stuttgart Area)",
-    "address": "Sirnauer Str. 61, 73730 Esslingen am Neckar",
-    "coordinates": {
-      "lat": 48.7378,
-      "lng": 9.3302
-    },
-    "contact": {
-      "phone": "+49 711 319090",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Frequently recommended for routine and referral care",
-        "English spoken on request"
-      ],
-      "emergency_services": ""
     },
     "community_status": "Community Sourced"
   },
@@ -5593,31 +5134,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Internal-Hamburg-2",
-    "practice_name": "Tierarztpraxis Dr. Sörensen",
-    "city": "Hamburg",
-    "district": "Eimsbüttel",
-    "address": "Weidenallee 61, 20357 Hamburg",
-    "coordinates": {
-      "lat": 53.5684,
-      "lng": 9.9621
-    },
-    "contact": {
-      "phone": "040 43214445",
-      "website": null,
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis+Dr.+S%C3%B6rensen+Weidenallee+61%2C+20357+Hamburg"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-01-01",
-      "english_signals": [
-        "Central location",
-        "Popular with expats"
-      ]
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Internal-Frankfurt-1",
     "canonical_listing_id": "Frankfurt-60",
     "practice_name": "Tierklinik Kalbach",
@@ -5670,31 +5186,6 @@
       "evidence_type": "community",
       "source_urls": [
         "https://koelner-tierklinik.de/kontakt/"
-      ]
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Internal-Cologne-2",
-    "practice_name": "Tierarztpraxis Dr. B. und A. Wichert",
-    "city": "Cologne",
-    "district": "Innenstadt",
-    "address": "Brüsseler Str. 28, 50674 Köln",
-    "coordinates": {
-      "lat": 50.9366,
-      "lng": 6.9366
-    },
-    "contact": {
-      "phone": "0221 254460",
-      "website": null,
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis+Dr.+B.+und+A.+Wichert+Br%C3%BCsseler+Str.+28%2C+50674+K%C3%B6ln"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-01-01",
-      "english_signals": [
-        "Central location",
-        "English spoken"
       ]
     },
     "community_status": "Community Sourced"

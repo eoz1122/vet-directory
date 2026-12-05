@@ -76,15 +76,15 @@ describe('DistrictVets search and trust contract', () => {
 
         expect(screen.getByRole('heading', {
             level: 2,
-            name: 'Practices in Bramfeld',
+            name: 'Practice in Bramfeld',
         })).toBeTruthy();
-        expect(screen.getAllByRole('article')).toHaveLength(2);
-        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(2);
-        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(2);
+        expect(screen.getAllByRole('article')).toHaveLength(1);
+        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(1);
+        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(1);
     });
 
     it('keeps a single-practice district out of the index until it has more local depth', async () => {
-        renderDistrict('/vets/leipzig/plagwitz');
+        renderDistrict('/vets/leipzig/gohlis');
 
         await waitFor(() => {
             expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content'))
@@ -99,7 +99,7 @@ describe('DistrictVets search and trust contract', () => {
     });
 
     it('does not publish a practice collection for an empty district', async () => {
-        renderDistrict('/vets/leipzig/not-listed');
+        renderDistrict('/vets/leipzig/plagwitz');
 
         await waitFor(() => {
             expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content'))

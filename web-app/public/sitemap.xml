@@ -146,12 +146,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://englishspeakinggermany.online/vets/überlingen</loc>
-    <lastmod>2025-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://englishspeakinggermany.online/vets/mainz</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -488,18 +482,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://englishspeakinggermany.online/vets/frankfurt/bockenheim</loc>
-    <lastmod>2026-07-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://englishspeakinggermany.online/vets/frankfurt/sachsenhausen-nord</loc>
-    <lastmod>2025-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://englishspeakinggermany.online/vets/frankfurt/sachsenhausen</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -518,24 +500,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://englishspeakinggermany.online/vets/hamburg/bramfeld</loc>
-    <lastmod>2025-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://englishspeakinggermany.online/vets/hamburg/eimsbüttel</loc>
-    <lastmod>2026-07-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://englishspeakinggermany.online/vets/leipzig/gohlis</loc>
-    <lastmod>2025-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://englishspeakinggermany.online/vets/munich/schwabing</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -550,18 +514,6 @@
   <url>
     <loc>https://englishspeakinggermany.online/vets/munich/sendling-westpark</loc>
     <lastmod>2026-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://englishspeakinggermany.online/vets/munich/haidhausen</loc>
-    <lastmod>2026-07-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://englishspeakinggermany.online/vets/stuttgart/stuttgart-west</loc>
-    <lastmod>2025-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

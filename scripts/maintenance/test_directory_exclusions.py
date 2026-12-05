@@ -124,3 +124,28 @@ def test_import_fails_before_writing_if_the_input_catalogue_is_stale(tmp_path):
     assert result.returncode != 0
     assert "Frankfurt-129" in result.stderr
     assert catalog.read_text() == original
+
+
+def test_temporary_holds_stay_out_of_public_data_and_imports():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        from directory_exclusions import is_excluded_record, next_available_number
+    finally:
+        sys.path.pop(0)
+    held = json.loads((ROOT / "data/held_practices.json").read_text())
+    public = json.loads((ROOT / CATALOG).read_text())
+    valid_ids = set(json.loads((ROOT / MANIFEST).read_text()))
+    public_ids = {row["id"] for row in public}
+    held_ids = {row["id"] for row in held}
+    assert len(held_ids) == len(held)
+    assert held_ids.isdisjoint(public_ids | valid_ids)
+    assert "Frankfurt-55" in public_ids & valid_ids
+    assert not any(is_excluded_record(row) for row in public)
+    for row in held:
+        assert is_excluded_record({"id": row["id"]})
+        assert is_excluded_record(dict(row, id="New-import-id", contact={}))
+        assert is_excluded_record({"practice_name": row["practice_name"]})
+        assert not is_excluded_record(dict(row, id="Other-site", address="Different street 872", contact={}))
+        city, _, number = row["id"].rpartition("-")
+        if number.isdecimal():
+            assert next_available_number(city, int(number)) > int(number)

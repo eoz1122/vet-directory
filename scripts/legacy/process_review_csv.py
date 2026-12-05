@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from directory_exclusions import eligible_maps_rows, is_excluded_record, validate_catalogue
+from directory_exclusions import eligible_maps_rows, is_excluded_record, next_available_number, validate_catalogue
 
 def parse_new_csv():
     filepath = 'english speaking search.csv'
@@ -78,6 +78,7 @@ def parse_new_csv():
                 break
         
         if match:
+            next_id_num = next_available_number("Berlin", next_id_num)
             v['id'] = f"Berlin-{next_id_num}"
             next_id_num += 1
             v['verification'] = {

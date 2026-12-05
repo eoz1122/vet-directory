@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from directory_exclusions import eligible_maps_rows, validate_catalogue
+from directory_exclusions import eligible_maps_rows, next_available_number, validate_catalogue
 
 def normalize_string(s):
     if not s: return ""
@@ -115,6 +115,7 @@ def process_csv(filename, vets, next_id_num, today):
                     print(f"📝 Updated Vet: {name} ({city})")
             else:
                 # New Vet
+                next_id_num = next_available_number(city, next_id_num)
                 new_vet = {
                     "id": f"{city}-{next_id_num}",
                     "practice_name": name,

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import vetsData from './vets.json';
+import heldPractices from '../../../data/held_practices.json';
 import { filterDisplayableVets } from '../utils/activeVets';
+
+const reviewedRecords = [...vetsData, ...heldPractices];
 
 const expectedLeipzigPractices = [
     {
@@ -945,7 +948,7 @@ describe('Frankfurt directory data quality', () => {
         ['Frankfurt-58', 'Sachsenhausen-Nord'],
         ['Frankfurt-60', 'Kalbach-Riedberg'],
     ])('uses a geographic district for %s', (id, district) => {
-        expect(vetsData.find((vet) => vet.id === id)?.district).toBe(district);
+        expect(reviewedRecords.find((vet) => vet.id === id)?.district).toBe(district);
     });
 
     it('uses Tierklinik Kalbach current clinic-owned contact details', () => {
@@ -1070,7 +1073,7 @@ describe('public directory entry quality', () => {
 
     it('uses correctly encoded German characters in the Nussdorf address', () => {
         expect(
-            vetsData.find((vet) => vet.id === 'Stuttgart-143')?.address,
+            reviewedRecords.find((vet) => vet.id === 'Stuttgart-143')?.address,
         ).toBe('Dieselstraße 7, 88662 Überlingen');
     });
 
@@ -1127,8 +1130,8 @@ describe('public directory entry quality', () => {
         'munich-tierarztpraxis-haidhausen',
         'stuttgart-tierarztpraxis-mitte',
         'stuttgart-tierarztzentrum-west',
-    ])('does not expose the confirmed broken website for %s', (id) => {
-        const practice = vetsData.find((vet) => vet.id === id);
+    ])('preserves the reviewed removal of the broken website for %s', (id) => {
+        const practice = reviewedRecords.find((vet) => vet.id === id);
 
         expect(practice).toBeDefined();
         expect(practice?.contact.website).toBeNull();

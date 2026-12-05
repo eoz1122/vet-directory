@@ -3,6 +3,8 @@ import { filterDisplayableVets } from '../utils/activeVets';
 import { is24HourEmergency } from '../utils/emergency';
 import type { Vet } from '../types/vet';
 import vets from './vets.json';
+import heldPractices from '../../../data/held_practices.json';
+import { groupMapPractices } from '../utils/mapGroups';
 
 const active = filterDisplayableVets(vets as Vet[]);
 const byId = new Map(active.map(vet => [vet.id, vet]));
@@ -30,9 +32,18 @@ describe('reviewed owner contact and location corrections', () => {
         expect(byId.get('Frankfurt-61')?.contact.phone).toBe('+49 69 618451');
     });
 
+    it('omits held practices from the active directory and marker groups', () => {
+        const markers = new Set(groupMapPractices(active).flatMap(group => group.vets.map(vet => vet.id)));
+        for (const practice of heldPractices) {
+            expect(byId.has(practice.id)).toBe(false);
+            expect(markers.has(practice.id)).toBe(false);
+        }
+        expect(markers.has('Frankfurt-55')).toBe(true);
+    });
+
     it.each(['Hamburg-104', 'Hamburg-106', 'Munich-136', 'Stuttgart-143'])(
-        'keeps %s visible without claiming emergency intake at an unconfirmed site', id => {
-            const practice = byId.get(id);
+        'preserves the emergency claim correction for %s', id => {
+            const practice = byId.get(id) ?? heldPractices.find(row => row.id === id) as Vet | undefined;
             expect(practice).toBeDefined();
             expect(practice?.verification.emergency_services).toBeFalsy();
             expect(practice?.verification.english_signals.join(' ')).not.toMatch(/emergency service/i);
@@ -54,6 +65,6 @@ describe('reviewed owner contact and location corrections', () => {
         expect(byId.get('Hamburg-84')?.practice_name).toContain('Blankeneser Bahnhof');
         expect(byId.get('Hamburg-84')?.contact.phone?.replace(/\D/g, '').replace(/^49/, '0')).toBe('04086642428');
         expect(byId.get('Hamburg-80')?.contact.website).toContain('tierarztliche-spezialisten-hamburg');
-        expect(byId.get('Hamburg-104')?.contact.website).toBeFalsy();
+        expect(byId.get('Hamburg-104')?.contact.website ?? heldPractices.find(row => row.id === 'Hamburg-104')?.contact.website).toBeFalsy();
     });
 });

@@ -51,13 +51,13 @@ describe('Local directory design', () => {
     it('filters Hamburg by the same evidence category shown on each row', () => {
         const { container } = open('/vets/hamburg?evidence=unspecified');
         const rows = container.querySelectorAll('main [data-directory-row]');
-        expect(rows).toHaveLength(30);
+        expect(rows).toHaveLength(25);
         for (const row of rows) expect(row.textContent).toContain('English support unconfirmed');
     });
 
     it.each([
-        ['/vets/hamburg/bramfeld', 'Hamburg', 'Bramfeld', 2],
-        ['/vets/leipzig/plagwitz', 'Leipzig', 'Plagwitz', 1],
+        ['/vets/hamburg/bramfeld', 'Hamburg', 'Bramfeld', 1],
+        ['/vets/leipzig/gohlis', 'Leipzig', 'Gohlis', 1],
         ['/vets/berlin/kreuzberg', 'Berlin', 'Kreuzberg', 2],
     ] as const)('keeps the district, city and practice count local on %s', (path, city, district, count) => {
         const { container } = open(path);

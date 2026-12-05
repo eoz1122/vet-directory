@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from directory_exclusions import eligible_maps_rows, validate_catalogue
+from directory_exclusions import eligible_maps_rows, next_available_number, validate_catalogue
 
 def process_hamburg():
     csv_file = 'hamburg english speaking.csv'
@@ -76,6 +76,7 @@ def process_hamburg():
                     print(f"📝 Updated Hamburg Vet: {name}")
             else:
                 # New Vet
+                next_id_num = next_available_number("Hamburg", next_id_num)
                 new_vet = {
                     "id": f"Hamburg-{next_id_num}",
                     "practice_name": name,

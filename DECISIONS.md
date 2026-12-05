@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-05T02:47:48+01:00 - Hold unconfirmed practice locations pending verification
+
+Move 20 unconfirmed records to `data/held_practices.json` and reserve their identities on import. Frankfurt-55 stays public without a phone or website. The directory, Google Map, city pages and sitemap use the public catalogue. When a practice confirms its location and owner booking details, move that single corrected record back to `web-app/src/data/vets.json`, restore its confirmation ID and rebuild the directory and sitemap. The previous paired release at `6c01f6a` is the rollback point for this batch.
+
 ## 2026-12-05T02:03:00+01:00 - Correct owner booking contacts and retain unresolved identities for follow-up
 
 Publish a practice phone or website when the provider and location match. Keep the separately listed Frankfurt-55 visible with its incorrect website removed, as Ali requested. Melanie Berger has her own record at Darmstädter Landstraße 48. A documented contact does not establish English availability or current acceptance of new patients. Keep the internal follow-up list outside the public release.

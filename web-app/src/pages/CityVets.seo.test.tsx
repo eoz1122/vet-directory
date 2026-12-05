@@ -25,13 +25,13 @@ function renderCity(path: string) {
 describe('CityVets search and trust contract', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); });
     it.each([
-        ['berlin', 'Berlin', 7, 0, 55],
-        ['hamburg', 'Hamburg', 4, 0, 30],
-        ['munich', 'Munich', 5, 0, 19],
-        ['cologne', 'Cologne', 1, 0, 5],
-        ['frankfurt', 'Frankfurt', 5, 2, 20],
-        ['stuttgart', 'Stuttgart', 2, 0, 13],
-        ['leipzig', 'Leipzig', 4, 0, 8],
+        ['berlin', 'Berlin', 7, 0, 54],
+        ['hamburg', 'Hamburg', 4, 0, 25],
+        ['munich', 'Munich', 5, 0, 17],
+        ['cologne', 'Cologne', 1, 0, 4],
+        ['frankfurt', 'Frankfurt', 5, 2, 16],
+        ['stuttgart', 'Stuttgart', 2, 0, 10],
+        ['leipzig', 'Leipzig', 4, 0, 5],
     ])(
         'shows a scannable evidence and booking guide for %s',
         (slug, city, officialCount, communityCount, pendingCount) => {
@@ -127,21 +127,21 @@ describe('CityVets search and trust contract', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                '62 English-Speaking Vets in Berlin | EnglishSpeakingVets',
+                '61 English-Speaking Vets in Berlin | EnglishSpeakingVets',
             );
         });
 
         expect(screen.getByRole('heading', {
             level: 1,
-            name: '62 English-Speaking Vets in Berlin',
+            name: '61 English-Speaking Vets in Berlin',
         })).toBeTruthy();
-        expect(screen.getByText(/We currently list 62 English-speaking veterinary practices in Berlin/i))
+        expect(screen.getByText(/We currently list 61 English-speaking veterinary practices in Berlin/i))
             .toBeTruthy();
         expect(screen.getByText(/7 are confirmed by their official websites/i)).toBeTruthy();
         expect(screen.queryByText(/Each listing has been carefully vetted/i)).toBeNull();
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
-        ).toContain('62 English-speaking veterinary practices in Berlin');
+        ).toContain('61 English-speaking veterinary practices in Berlin');
 
         await waitFor(() => {
             const collectionSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -149,7 +149,7 @@ describe('CityVets search and trust contract', () => {
                 .find((schema) => schema['@type'] === 'CollectionPage');
 
             expect(collectionSchema?.inLanguage).toBe('en');
-            expect(collectionSchema?.mainEntity.numberOfItems).toBe(62);
+            expect(collectionSchema?.mainEntity.numberOfItems).toBe(61);
             expect(collectionSchema?.mainEntity.itemListOrder)
                 .toBe('https://schema.org/ItemListUnordered');
         });
@@ -196,9 +196,9 @@ describe('CityVets search and trust contract', () => {
             level: 2,
             name: 'Find a practice',
         })).toBeTruthy();
-        expect(screen.getByText('34 practices shown')).toBeTruthy();
-        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(30);
-        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(30);
+        expect(screen.getByText('29 practices shown')).toBeTruthy();
+        expect(screen.getAllByText('English support unconfirmed')).toHaveLength(25);
+        expect(screen.getAllByText('English availability: confirm when booking')).toHaveLength(25);
 
         await waitFor(() => {
             const faqSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -209,7 +209,7 @@ describe('CityVets search and trust contract', () => {
                 .join(' ');
 
             expect(answers).toContain('4 have official website confirmation');
-            expect(answers).toContain('0 are community-confirmed and 30 are community-listed');
+            expect(answers).toContain('0 are community-confirmed and 25 are community-listed');
             expect(answers).not.toContain('community-Verified');
             expect(answers).not.toContain('Every listed vet has been confirmed');
         });
