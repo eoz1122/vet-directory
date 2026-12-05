@@ -30,6 +30,15 @@ describe('reviewed owner contact and location corrections', () => {
         expect(byId.get('Frankfurt-61')?.contact.phone).toBe('+49 69 618451');
     });
 
+    it.each(['Hamburg-104', 'Hamburg-106', 'Munich-136', 'Stuttgart-143'])(
+        'keeps %s visible without claiming emergency intake at an unconfirmed site', id => {
+            const practice = byId.get(id);
+            expect(practice).toBeDefined();
+            expect(practice?.verification.emergency_services).toBeFalsy();
+            expect(practice?.verification.english_signals.join(' ')).not.toMatch(/emergency service/i);
+        },
+    );
+
     it.each(['Hamburg-105', 'Nuremberg-New-6'])('does not advertise continuous emergency intake for %s', id => {
         const practice = byId.get(id);
         expect(practice).toBeDefined();

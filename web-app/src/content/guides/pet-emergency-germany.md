@@ -73,15 +73,7 @@ Don't wait until there's an emergency to figure out where to go. Look up your ne
 
 #### **Hamburg**
 
-**AniCura Hamburg Tierärztliche Klinik**  
-📍 Rodigallee 85, 22043 Hamburg  
-📞 040 8888 854 0  
-🕒 Emergency service available (call first to confirm hours)
-
-**Kleintierklinik im Mühlenfeld**  
-📍 Im Mühlenfeld 23, 22523 Hamburg  
-📞 040 570 05 68  
-🕒 Emergency service hours (call first)
+Use the [Hamburg emergency duty guide](/blog/emergency-vet-hamburg-english) to reach the practice on duty.
 
 ---
 
@@ -92,29 +84,15 @@ Don't wait until there's an emergency to figure out where to go. Look up your ne
 📞 089 63 89 30 20  
 🕒 24/7 emergency service
 
-**AniCura Tierärztliches Zentrum München**  
-📍 Planegger Str. 150, 81241 München  
-📞 089 88 90 96 90  
-🕒 24/7 emergency care
+**Kleintierklinik der LMU München**
 
-**Medizinische Kleintierklinik (LMU)**  
-📍 Veterinärstr. 13, 80539 München  
-📞 089 21 80 25 11  
-🕒 24/7 emergency service
+LMU directs owners with dog or cat emergencies to Veterinärstraße 13, 80539 München. Its routine booking line operates on weekdays. Check the clinic’s current capacity and arrival instructions before travelling. [LMU emergency instructions](https://www.vetmed.lmu.de/kleintierklinik/de/fuer-tierhalterinnen-und-tierhalter/notfaelle/)
 
 ---
 
 #### **Frankfurt**
 
-**Tierklinik Frankfurt Bockenheim**  
-📍 Juliusstr. 12, 60487 Frankfurt  
-📞 069 970 74 955  
-🕒 24/7 emergency care
-
-**Tierklinik Neu-Isenburg**  
-📍 Carl-Friedrich-Gauß-Str. 5, 63263 Neu-Isenburg  
-📞 06102 883 8221  
-🕒 24/7 emergency service
+The [Frankfurt directory](/vets/frankfurt) lists emergency providers with their current telephone numbers and arrival instructions.
 
 ---
 

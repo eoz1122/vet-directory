@@ -2761,7 +2761,7 @@
       "english_signals": [
         "Verified English Support"
       ],
-      "emergency_services": "24/7"
+      "emergency_services": ""
     },
     "community_status": "Community Sourced"
   },
@@ -2809,9 +2809,9 @@
       "status": "Community Sourced",
       "last_scanned": "2025-12-26",
       "english_signals": [
-        "Emergency Service; English confirmation pending"
+        "English confirmation pending"
       ],
-      "emergency_services": "Weekends/Holidays"
+      "emergency_services": ""
     },
     "community_status": "Community Sourced"
   },
@@ -3884,7 +3884,7 @@
       "english_signals": [
         "Verified English Support"
       ],
-      "emergency_services": "24/7"
+      "emergency_services": ""
     },
     "community_status": "Community Sourced"
   },
@@ -4325,9 +4325,9 @@
       "status": "Community Sourced",
       "last_scanned": "2025-12-26",
       "english_signals": [
-        "Emergency Service; English confirmation pending"
+        "English confirmation pending"
       ],
-      "emergency_services": "24/7"
+      "emergency_services": ""
     },
     "community_status": "Community Sourced"
   },
