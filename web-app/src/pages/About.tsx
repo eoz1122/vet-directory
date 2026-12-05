@@ -20,17 +20,22 @@ export default function About() {
             })}</script>
         </Helmet>
         <InformationPage title="About EnglishSpeakingVets" lead={<>
-                EnglishSpeakingVets helps English-speaking pet owners find veterinary practices in Germany.
-                    You can search by city, district or postal code, check the evidence behind a listing, and contact the practice directly.
+                When you call a vet, you want to know whether you can explain what’s happening with your pet in English.
+                We help you find a practice in Germany and see why it’s listed. Search by city, district or postal code, then book directly with the practice.
             </>} actions={<Link className="info-primary" to="/">Find a vet</Link>}>
-            <InformationSection id="sources" title={'Where the listings come from'}>
+            <InformationSection id="sources" title="How we check English-language support">
                 <p className="leading-relaxed text-primary/80">
-                    Listings draw on practice websites, published resources, reviews and reports from pet owners or practice representatives.
-                    The evidence label on each listing explains what kind of support we have for its English-language service.
+                    Our team looks for evidence of English-speaking care and records where it came from. A pet owner’s report tells us about a particular visit.
+                    A practice can also confirm its service directly or publish the languages its staff speak.
                 </p>
                 <p className="leading-relaxed text-primary/80">
-                    A practice confirmation is different from a visitor reporting that English was available at an appointment.
-                    We keep those labels separate. Staff and services can change, so please check with the practice when you book.
+                    Take <Link to="/vets/leipzig?s=Tierarztpraxis%20Leutzsch#city-practices" className="font-semibold text-accent-ink underline underline-offset-4">Tierarztpraxis Leutzsch</Link> in Leipzig.
+                    We checked its <a href="https://tierarztpraxis-leutzsch.de/pages/team.php" className="font-semibold text-accent-ink underline underline-offset-4">team page</a>,
+                    where vet Daniela Haupt lists English among the languages she speaks. That’s why the Leipzig listing says <strong>Practice website</strong>.
+                    You can open “View source” on the listing to read the same page.
+                </p>
+                <p className="leading-relaxed text-primary/80">
+                    The practice can tell you who’s available on the day you need. When you call, try asking, “Could I book a visit with an English-speaking vet?”
                 </p>
                 <Link to="/quality-promise" className="inline-flex min-h-11 items-center font-semibold text-accent-ink underline underline-offset-4">How we check listings</Link>
             </InformationSection>

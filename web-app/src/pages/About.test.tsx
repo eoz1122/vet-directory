@@ -2,6 +2,10 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { afterEach, describe, expect, it } from 'vitest';
+import records from '../data/vets.json';
+import type { Vet } from '../types/vet';
+import { filterDisplayableVets } from '../utils/activeVets';
+import { directoryEvidence, evidenceLabels } from '../utils/directoryEvidence';
 import About from './About';
 
 afterEach(cleanup);
@@ -19,6 +23,17 @@ describe('factual About page', () => {
         expect(screen.getByText(/may receive a commission/i)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'How we check listings' }).getAttribute('href')).toBe('/quality-promise');
         expect(screen.getByRole('link', { name: 'Send a correction' }).getAttribute('href')).toBe('/contact?topic=report_issue');
+    });
+    it('connects the booking example to its public listing, evidence label and primary source', () => {
+        show();
+        const vet = filterDisplayableVets(records as Vet[]).find(record => record.id === 'leipzig-tierarztpraxis-leutzsch')!;
+        const listing = screen.getByRole('link', { name: vet.practice_name });
+        const destination = new URL(listing.getAttribute('href')!, 'https://englishspeakinggermany.online');
+        expect(destination.pathname).toBe('/vets/leipzig');
+        expect(destination.searchParams.get('s')).toBe(vet.practice_name);
+        expect(screen.getByText(evidenceLabels[directoryEvidence(vet)], { selector: 'strong' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'team page' }).getAttribute('href')).toBe(vet.verification.source_urls?.[0]);
+        expect(screen.getByText(/could I book a visit with an English-speaking vet/i)).toBeTruthy();
     });
     it('does not download unnecessary story or team photography', () => {
         const { container } = show();
