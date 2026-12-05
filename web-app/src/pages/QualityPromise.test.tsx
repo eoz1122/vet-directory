@@ -18,6 +18,7 @@ describe('QualityPromise freshness language', () => {
         );
 
         expect(screen.getByText(/review listings periodically/i)).toBeTruthy();
+        expect(screen.getByText(/when the editor confirmed the research/i).textContent).toMatch(/record scan/i);
         expect(screen.queryByText(/monthly freshness check/i)).toBeNull();
         expect(screen.queryByText(/every 30 days/i)).toBeNull();
     });

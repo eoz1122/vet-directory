@@ -75,7 +75,8 @@ export default function QualityPromise() {
                 </InformationSection>
 
                 <InformationSection id="transparency" title="Before you book">
-                    <p>The record scan date tells you when we last checked the listing. Staff and rotas can change between checks. If you need to discuss treatment in English, ask reception which vet can see your pet and whether that vet is available at the time offered.</p>
+                    <p>“Record scan” is the date the directory record was scanned. On a listing with the editor’s research label, “Research recorded on” tells you when the editor confirmed the research.</p>
+                    <p>Staff and rotas can change between checks. If you need to discuss treatment in English, ask reception which vet can see your pet and whether that vet is available at the time offered.</p>
                     <p>For symptoms, fees or urgent care, contact the practice directly. Our team maintains the directory and its guides.</p>
                 </InformationSection>
 
