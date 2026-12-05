@@ -1,215 +1,97 @@
 /* @guide
 {
     "url": "/blog/adopting-pet-tierheim-germany",
-    "title": "🏠 Adopting from a Tierheim",
+    "title": "Adopting a dog or cat from a German Tierheim",
     "emoji": "🏠",
     "category": "New Pet",
-    "desc": "The Schutzgebühr, the interview and home check, documents expats need, and what happens after you adopt from a German shelter.",
+    "desc": "How to arrange a shelter visit, check the adoption fee and prepare for handover, with examples from Munich and Hannover.",
     "topics": ["new-pet", "adoption", "costs", "dog", "cat"],
     "order": 35
 }
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = "Adopting a Pet from a German Tierheim: The Expat Guide";
-const DESCRIPTION = "How Tierheim adoption works in Germany for expats: the Schutzgebühr fee, the interview and home-check process, what documents you need (Anmeldung, landlord permission), and what happens after adoption.";
-const URL = "https://englishspeakinggermany.online/blog/adopting-pet-tierheim-germany";
-
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "How much does it cost to adopt from a Tierheim in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The Schutzgebühr (protection fee) typically runs 150 to 400 EUR for dogs (puppies can be more) and 70 to 200 EUR for cats. It usually includes microchipping, vaccinations, a health check, and neutering, which together would cost more at a vet."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Can I adopt from a German Tierheim as a foreigner?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. There is no citizenship requirement. You need to be 18 or older, show ID and proof of registration in Germany (Anmeldung or Meldebescheinigung), and if you rent, written landlord permission for the pet. Shelters care about a stable, suitable home, not your passport."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "What is a Vorkontrolle?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A pre-adoption home visit. A shelter volunteer checks that your home matches what you described: enough space, secure windows or balcony for cats, and that everyone in the household is on board. It is normal, friendly, and usually takes 20 to 30 minutes."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Why did the Tierheim reject my application?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The most common reasons are full-time absence with no pet care plan, a rental with no written pet permission, or a mismatch between the specific animal's needs and your living situation (for example a high-energy dog in a small flat with no yard). A rejection for one animal does not blacklist you; ask what would need to change."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "What language barrier should I expect at a Tierheim?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Adoption paperwork (the Schutzvertrag) is in German, and volunteers may or may not speak English. Bring a German-speaking friend or a translation app for the contract, and take your time. In bigger cities, many shelters are used to international adopters."
-            }
-        }
-    ]
-};
+const title = 'Adopting a dog or cat from a German Tierheim';
+const description = 'How to arrange a shelter visit, check the adoption fee and prepare for handover, with examples from Munich and Hannover.';
+const url = 'https://englishspeakinggermany.online/blog/adopting-pet-tierheim-germany';
+const munich = 'https://tierschutzverein-muenchen.de/tiervermittlung/gnadenhof/informationen/haeufige-fragen';
+const munichFees = 'https://tierschutzverein-muenchen.de/tiervermittlung/gnadenhof/informationen/gebuehren';
+const hannover = 'https://tierheim-hannover.de/grundlagen-zur-tiervermittlung/';
+const faqs = [
+    { question: 'Can I use a passport if I have no German ID card?', answer: 'Both shelters list a Personalausweis (identity card). Tell the team which ID you have and ask whether they accept your passport and need proof of address. Get their answer before you make the trip.' },
+    { question: 'Can someone help me with the German contract?', answer: 'Ask whether a member of staff can explain the contract in English or whether you can bring someone to interpret. You can also ask to read a copy before the handover so you have time to go through any care or follow-up conditions.' },
+    { question: 'What if the animal I asked about is a poor match?', answer: 'Ask which part of the animal’s routine would be difficult in your home. A dog that can manage your stairs or a cat that already lives comfortably with other cats may suit you better. The staff can help you narrow the search.' },
+];
 
 export default function TierheimAdoptionGermany() {
     return (
-        <div className="min-h-screen bg-secondary font-sans text-primary">
+        <ArticleLayout>
             <Helmet>
-                <title>{`${TITLE} | EnglishSpeakingVets`}</title>
-                <meta name="description" content={DESCRIPTION} />
-                <meta name="keywords" content="Tierheim adoption Germany, adopt a dog Germany, adopt a cat Germany expat, Schutzgebühr, animal shelter Germany English, dog adoption requirements Germany" />
-                <meta property="og:title" content={TITLE} />
-                <meta property="og:description" content={DESCRIPTION} />
+                <title>{title + ' | EnglishSpeakingVets'}</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <meta property="og:url" content={URL} />
-                <link rel="canonical" href={URL} />
-                <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-07-11"))}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify(faqSchema)}
-                </script>
+                <meta property="og:url" content={url} />
+                <link rel="canonical" href={url} />
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-05'))}</script>
+                <script type="application/ld+json">{JSON.stringify({
+                    '@context': 'https://schema.org', '@type': 'FAQPage',
+                    mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+                })}</script>
             </Helmet>
+            <ArticleHeader eyebrow="Shelter adoption" title={title} review="Sources checked 5 December 2026"
+                lead="Found a dog or cat you’d like to meet? Start with the animal’s profile. In Munich, call to book an adoption appointment. In Hannover, send the questionnaire first. Ask what to bring and what the fee is for that animal before you travel." />
+            <TableOfContents items={[
+                { id: 'why-tierheim', label: 'Arrange a visit' },
+                { id: 'schutzgebuehr', label: 'Check the adoption fee' },
+                { id: 'process', label: 'Meeting the animal' },
+                { id: 'documents', label: 'ID and paperwork' },
+                { id: 'after', label: 'Taking your pet home' },
+                { id: 'faq', label: 'Questions before you sign' },
+            ]} />
+            <div className="prose">
+                <h2 id="why-tierheim">How do I arrange a visit?</h2>
+                <p><strong>Tierheim München.</strong> Call the number on the dog’s or cat’s profile. The animal-care teams take calls from 1 to 4 pm except on public holidays. The shelter also has public visiting hours, but adoption meetings are booked by phone. <a href={munich}>Munich adoption appointments</a></p>
+                <p><strong>Tierheim Hannover.</strong> Use the <em>Selbstauskunft</em> (questionnaire about your household) linked under the animal’s description. The team arranges a meeting if the match looks promising. On public visitor days you can ask staff questions. Adoptions require a separate appointment. <a href={hannover}>Hannover adoption appointments</a></p>
 
-            <ArticleLayout>
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">New Pet Guide</span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-8 leading-tight">
-                            🏠 Adopting from a German Tierheim: <br />The Expat Guide
-                        </h1>
+                <h2 id="schutzgebuehr">What will I pay?</h2>
+                <p>The <em>Schutzgebühr</em> is the adoption fee. Munich explains that it helps pay for care the shelter has already provided. Ask for the fee for the individual animal and which vaccinations or treatments are still due.</p>
+                <div className="guide-table overflow-x-auto"><table>
+                    <caption>Examples of adoption fees at two German shelters</caption>
+                    <thead><tr><th scope="col">Shelter</th><th scope="col">Dogs</th><th scope="col">Cats</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><a href={munichFees}>Munich fee list</a></th><td>€450 for a puppy up to four months old. A two-year-old dog is in the €350 band.</td><td>€200 for a kitten up to six months. A two-year-old cat is in the €150 band.</td></tr>
+                        <tr><th scope="row"><a href={hannover}>Hannover fee list</a></th><td>€250 is the standard fee for a dog over one year old. The shelter lists €350 for a female dog in this age group spayed there.</td><td>€120 for an unneutered kitten under six months. €180 for a neutered cat under one year.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>For an older animal or one with special care needs, ask the shelter for its individual quote. Ask for the vaccination dates, chip number and details of any surgery. Those records will help your vet estimate what comes next. <Link to="/blog/vet-costs-germany">Vet visit costs</Link> · <Link to="/blog/neutering-cost-germany">Neutering estimates</Link></p>
 
-                        <TableOfContents items={[
-                            { id: 'why-tierheim', label: 'Why the Tierheim Route' },
-                            { id: 'schutzgebuehr', label: 'The Schutzgebühr (What You Pay)' },
-                            { id: 'process', label: 'The Process, Step by Step' },
-                            { id: 'documents', label: 'Documents Expats Need' },
-                            { id: 'after', label: 'After You Adopt' },
-                            { id: 'faq', label: 'FAQ' },
-                        ]} />
+                <h2 id="process">What happens when we meet?</h2>
+                <p>Describe an ordinary weekday in your household. How long would a dog be alone? Would a cat share space with another pet? Ask what the staff have observed that would help you decide. Hannover says dogs sometimes need several visits to get acquainted. <a href={hannover}>Hannover’s steps for meeting a dog</a></p>
+                <p>If staff mention a <em>Vorkontrolle</em>, they mean a visit to your home before adoption. A <em>Nachkontrolle</em> is a follow-up afterward. Munich says its pre-adoption visits are arranged in advance and its follow-up visits are unannounced within the first three months. Ask what the contract for your animal says. <a href={munich}>Munich’s home visit policy</a></p>
 
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl mb-8">
-                                German animal shelters take rehoming seriously: expect an application, an interview, and possibly a home visit before you take anyone home. It can feel bureaucratic, but it exists so animals do not bounce back. Here is exactly what to expect as an international adopter.
-                            </p>
+                <h2 id="documents">What paperwork should I bring?</h2>
+                <ul>
+                    <li><strong>In Munich,</strong> bring your identity card. If you rent, the shelter asks for written permission from your landlord to keep a dog or cat. For a cat in a flat with a balcony, it also asks for permission to fit a safety net. The team asks for a written household questionnaire before signing the contract. <a href={munich}>Munich’s document checklist</a></li>
+                    <li><strong>In Hannover,</strong> bring a valid identity card to sign the <em>Übereignungsvertrag</em> (transfer of ownership agreement) and pay the fee. If you’re collecting a cat, bring a sturdy, escape-proof carrier measuring at least 33 × 33 × 57 cm. <a href={hannover}>Hannover’s handover requirements</a></li>
+                </ul>
+                <p>If you rent elsewhere, ask the shelter what it needs in writing and check your lease. <Link to="/blog/pet-friendly-apartments-germany">Keeping a pet in a rented home</Link></p>
 
-                            <h2 id="why-tierheim" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">Why the Tierheim Route</h2>
-                            <p>
-                                Germany has one of Europe's densest shelter networks, largely run by the Deutscher Tierschutzbund and local associations. Tierheim animals come <strong>vet-checked, vaccinated, microchipped, and usually neutered</strong>, with honest notes about temperament. Compare that with online classifieds, where none of it is guaranteed, and the shelter's process starts to look like a feature rather than friction.
-                            </p>
+                <h2 id="after">What should I take home?</h2>
+                <p>Before you leave, go through the contract and vaccination record with the team. Write down any medication, the next dose and whom to call with a question. Ask who updates the chip registration. Hannover says it registers adopted dogs and cats with TASSO in the new keeper’s name. <a href={hannover}>Hannover’s chip registration procedure</a> · <Link to="/blog/cat-registration-germany">Cat registration guide</Link></p>
+                <p>Once you’re home, use the <Link to="/blog/new-pet-checklist-germany">first 30 days checklist</Link> to check local paperwork and plan the first vet visit. For a dog, look up your town’s registration deadline as soon as you take the dog in. <Link to="/blog/hundesteuer-dog-tax-germany">Dog tax paperwork</Link> · <Link to="/blog/pet-insurance-germany">Insurance options</Link> · <Link to="/blog/first-vet-visit-germany">What to bring to the vet</Link></p>
 
-                            <h2 id="schutzgebuehr" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Schutzgebühr (What You Pay)</h2>
-                            <p>
-                                The adoption fee is called the <strong>Schutzgebühr</strong>, literally "protection fee". It partially covers the shelter's costs and deliberately signals that an animal is a commitment, not a free impulse.
-                            </p>
-
-                            <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Animal</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Typical fee</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Usually includes</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/5">
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Adult dog</td>
-                                            <td className="p-4 text-accent font-bold">150-400 EUR</td>
-                                            <td className="p-4 text-primary/70 text-sm" rowSpan={3}>Microchip, vaccinations, health check, deworming, and neutering (or a contractual neutering obligation for young animals)</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Puppy</td>
-                                            <td className="p-4 text-accent font-bold">300-500 EUR</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Cat / kitten</td>
-                                            <td className="p-4 text-accent font-bold">70-200 EUR</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p className="text-sm text-primary/60 italic">
-                                Fees vary by shelter and city; big-city shelters trend higher. Bought separately, the included vet work alone would exceed the fee (see our <Link to="/blog/vet-costs-germany" className="text-accent hover:underline">vet cost guide</Link> and <Link to="/blog/neutering-cost-germany" className="text-accent hover:underline">neutering price guide</Link>).
-                            </p>
-
-                            <h2 id="process" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Process, Step by Step</h2>
-                            <div className="space-y-4 my-8 not-prose">
-                                {[
-                                    ['1', 'Browse and visit', 'Check the shelter website, then visit during opening hours. Tell staff honestly about your home, schedule, and experience; they match animals to households.'],
-                                    ['2', 'Meet the animal (more than once)', 'For dogs, several walks together are standard before any decision. For cats, repeat visits show the shelter you are serious.'],
-                                    ['3', 'The questionnaire and interview', 'Expect questions about working hours, home size, other pets, children, and what happens to the pet when you travel. This is normal for everyone, not expat-specific.'],
-                                    ['4', 'The Vorkontrolle (home check)', 'Many shelters visit your home before handover: secure windows for cats, a quick reality check of what you described. Friendly, not forensic.'],
-                                    ['5', 'The Schutzvertrag and handover', 'You sign an adoption contract (German), pay the Schutzgebühr, and receive the vaccination booklet (Impfpass) and chip documents. Some contracts include a follow-up visit clause.'],
-                                ].map(([n, title, desc]) => (
-                                    <div key={n as string} className="guide-entry flex items-start gap-4">
-                                        <div className="w-8 h-8 bg-accent/15 text-accent font-black rounded-full flex items-center justify-center shrink-0">{n}</div>
-                                        <div>
-                                            <p className="font-bold text-primary leading-tight">{title}</p>
-                                            <p className="text-sm text-primary/60 mt-1">{desc}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <h2 id="documents" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">Documents Expats Need</h2>
-                            <ul className="space-y-3">
-                                <li><strong>Photo ID</strong> (passport or residence card) and proof you live in Germany: your <strong>Anmeldung / Meldebescheinigung</strong>.</li>
-                                <li><strong>Written landlord permission</strong> if you rent and want a dog (and for many cats too). German landlords cannot blanket-ban all pets, but dogs generally need explicit consent; see our <Link to="/blog/pet-friendly-apartments-germany" className="text-accent-ink font-bold hover:underline">pet-friendly apartment guide</Link>.</li>
-                                <li><strong>For dogs:</strong> be ready to arrange <strong>liability insurance (Hundehaftpflicht)</strong> and <strong>dog tax (Hundesteuer)</strong> registration right after adoption; some shelters ask for proof. Details in our <Link to="/blog/hundesteuer-dog-tax-germany" className="text-accent-ink font-bold hover:underline">dog tax guide</Link> and <Link to="/blog/pet-insurance-germany" className="text-accent-ink font-bold hover:underline">insurance guide</Link>.</li>
-                                <li><strong>A rough pet-care plan</strong> for your working hours and travel. You will be asked.</li>
-                            </ul>
-
-                            <h2 id="after" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">After You Adopt</h2>
-                            <p>Four things to do in the first two weeks:</p>
-                            <ul className="space-y-3">
-                                <li><strong>Register the chip</strong> with TASSO (free): our <Link to="/blog/cat-registration-germany" className="text-accent-ink font-bold hover:underline">registration guide</Link> explains how.</li>
-                                <li><strong>Dogs: register for Hundesteuer</strong> at your city within the deadline (often 2-4 weeks).</li>
-                                <li><strong>Book a get-to-know visit</strong> with a local vet, even though the shelter vet-checked the animal. Having a practice that knows your pet BEFORE an emergency is half the value; here is <Link to="/blog/first-vet-visit-germany" className="text-accent-ink font-bold hover:underline">what a first German vet visit looks like</Link>.</li>
-                                <li><strong>Give it time.</strong> German shelters talk about the 3-3-3 rule: 3 days to decompress, 3 weeks to settle, 3 months to feel at home.</li>
-                            </ul>
-
-                            <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Tierheim Adoption</h2>
-                            <div className="space-y-4 my-8 not-prose">
-                                {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="guide-faq group">
-                                        <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                            {q.name}
-                                            <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
-                                        </summary>
-                                        <p className="text-primary/70 text-sm mt-3 leading-relaxed">{q.acceptedAnswer.text}</p>
-                                    </details>
-                                ))}
-                            </div>
-
-                            <div className="guide-note my-16 text-center not-prose">
-                                <h3 className="text-2xl font-bold text-primary mb-4">Adopted? Line up your English-speaking vet now</h3>
-                                <p className="mb-8 text-primary/80">
-                                    The best time to find a vet you can talk to is before the first hairball, limp, or 2am worry.
-                                </p>
-                                <Link
-                                    to="/"
-                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
-                                >
-                                    Browse English-Speaking Vets →
-                                </Link>
-                            </div>
-                        </div>
-            </ArticleLayout>
-        </div>
+                <h2 id="faq">Questions before you sign</h2>
+                {faqs.map(({ question, answer }) => <details className="guide-faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+                <p><Link to="/">Find an English-speaking vet near you</Link>.</p>
+            </div>
+        </ArticleLayout>
     );
 }
