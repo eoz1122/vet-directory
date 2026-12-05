@@ -74,7 +74,7 @@ def process_csv(filename, vets, next_id_num, today):
         google_maps = row.get('google_maps', '').strip()
         reviews = row.get('reviews', '').strip()
         if is_excluded(listing_id=row.get('id') or row.get('ID'), name=name,
-                       address=address, website=website, google_maps=google_maps):
+                       website=website, google_maps=google_maps):
             continue
         
         # Check for English signals in reviews

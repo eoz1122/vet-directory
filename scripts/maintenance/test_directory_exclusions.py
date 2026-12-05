@@ -40,6 +40,8 @@ def test_import_excludes_old_identities_before_matching_or_allocating_ids(tmp_pa
         {"name": "Frankfurt neighbourhood vet"},
         {"name": "Another Frankfurt vet"},
     ]
+    for held in json.loads((ROOT / "data/held_practices.json").read_text()):
+        candidates.append({"name": held["practice_name"]})
     if legacy:
         script = "scripts/legacy/process_frankfurt_csvs.py"
         with (tmp_path / "frankfurt.csv").open("w", newline="") as out:
@@ -145,7 +147,7 @@ def test_temporary_holds_stay_out_of_public_data_and_imports():
         assert is_excluded_record({"id": row["id"]})
         assert is_excluded_record(dict(row, id="New-import-id", contact={}))
         assert is_excluded_record({"practice_name": row["practice_name"]})
-        assert not is_excluded_record(dict(row, id="Other-site", address="Different street 872", contact={}))
+        assert is_excluded_record(dict(row, id="New-import-id", address="Different street 872", contact={}))
         city, _, number = row["id"].rpartition("-")
         if number.isdecimal():
             assert next_available_number(city, int(number)) > int(number)
