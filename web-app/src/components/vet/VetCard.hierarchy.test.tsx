@@ -104,6 +104,16 @@ describe('compact card decision hierarchy', () => {
         expect(screen.getByRole('link', { name: `Call ${vet.practice_name}` }).className).toContain('bg-primary');
     });
 
+    it('shows the recorded research date on a compact editor-reviewed card', () => {
+        show({ ...vet, verification: {
+            ...vet.verification, evidence_type: undefined, directory_review: { attested_on: '2026-12-05' },
+        } });
+        const date = screen.getByText('2026-12-05');
+        expect(date.getAttribute('datetime')).toBe('2026-12-05');
+        expect(date.parentElement?.textContent).toContain('Research recorded');
+        expect(screen.queryByText('English availability: confirm when booking')).toBeNull();
+    });
+
     it('retains explicit unconfirmed evidence when there is no source signal', () => {
         show({ ...vet, community_status: 'Community Sourced', verification: { ...vet.verification, status: 'Community Sourced', english_signals: [] } });
         const evidence = screen.getByRole('group', { name: 'English-language evidence' });

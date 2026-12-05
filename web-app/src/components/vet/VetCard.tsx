@@ -261,8 +261,8 @@ export const VetCard: React.FC<VetCardProps> = ({
 
             <div className="mt-2 flex justify-between items-center gap-3 pt-1 border-t border-primary/10">
                 {!directoryRow && <span className="text-[11px] text-gray-600">
-                    {isVetVerified(vet)
-                        ? `Last checked: ${DIRECTORY_LAST_CHECKED_YEAR}`
+                    {research ? <>Research recorded on <time dateTime={research.attested_on}>{research.attested_on}</time></>
+                        : isVetVerified(vet) ? `Last checked: ${DIRECTORY_LAST_CHECKED_YEAR}`
                         : 'English availability: confirm when booking'}
                 </span>}
                 {onReportIssue ? (
