@@ -26,6 +26,15 @@ describe('Blog guide discovery', () => {
         document.title = '';
     });
 
+    it('serves the neighbourhood dog walk in responsive sizes', () => {
+        const { container } = renderBlog();
+        const hero = container.querySelector('.guides-hero-photo img');
+        expect(hero?.getAttribute('src')).toBe('/images/guides-dog-walk-480.webp');
+        for (const width of [480, 768, 1024]) {
+            expect(hero?.getAttribute('srcset')).toContain(`/images/guides-dog-walk-${width}.webp ${width}w`);
+        }
+    });
+
     it('uses the shared Guides navigation and puts the topic index before the catalogue', () => {
         renderBlog();
         const mast = screen.getByRole('navigation', { name: 'Main navigation' });

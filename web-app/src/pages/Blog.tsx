@@ -118,10 +118,10 @@ export default function Blog() {
                         <p>Practical guides for emergencies, moving, paperwork, health, and daily life with a dog or cat in Germany.</p>
                     </div>
                     <div className="guides-hero-photo">
-                        <img src="/images/cat-hero-480.webp"
-                            srcSet="/images/cat-hero-480.webp 480w, /images/cat-hero-768.webp 768w, /images/cat-hero-1024.webp 1024w"
+                        <img src="/images/guides-dog-walk-480.webp"
+                            srcSet="/images/guides-dog-walk-480.webp 480w, /images/guides-dog-walk-768.webp 768w, /images/guides-dog-walk-1024.webp 1024w"
                             sizes="(min-width: 1200px) 456px, (min-width: 700px) 38vw, calc(100vw - 32px)"
-                            width="480" height="480" fetchPriority="high" alt="" />
+                            width="480" height="285" fetchPriority="high" alt="" />
                     </div>
                 </header>
 

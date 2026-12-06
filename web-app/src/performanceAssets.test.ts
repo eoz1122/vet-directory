@@ -59,8 +59,9 @@ describe('performance assets', () => {
 
     it('keeps responsive hero assets substantially below the original PNG size', () => {
         for (const width of [480, 768, 1024]) {
-            const original = readFileSync(resolve(`public/images/cat-hero-${width}.webp`));
-            expect(original.length).toBeLessThan(150_000);
+            const guidesPhoto = readFileSync(resolve(`public/images/guides-dog-walk-${width}.webp`));
+            expect(guidesPhoto.subarray(8, 12).toString()).toBe('WEBP');
+            expect(guidesPhoto.length).toBeLessThan(width <= 768 ? 45_000 : 75_000);
             const data = readFileSync(resolve(`public/images/quality-cat-${width}.webp`));
             expect(data.subarray(0, 4).toString()).toBe('RIFF');
             expect(data.length).toBeLessThan(width <= 768 ? 45_000 : 75_000);
