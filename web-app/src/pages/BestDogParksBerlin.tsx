@@ -1,166 +1,87 @@
 /* @guide
 {
     "url": "/blog/best-dog-parks-berlin",
-    "title": "Best Dog Parks in Berlin: Off-Leash Guide",
+    "title": "Where can my dog run off the lead in Berlin?",
     "emoji": "🌳",
     "category": "City Living",
-    "desc": "The definitive guide to off-leash dog areas in Berlin. Hundeauslaufgebiete by neighbourhood, leash rules, and more.",
+    "desc": "Find a fenced dog run, follow the Grunewald boundary and choose a lake where your dog can swim.",
     "topics": ["dog", "living", "berlin", "legal"],
     "order": 52
 }
 */
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const BestDogParksBerlin: React.FC = () => {
-    const publishDate = '2026-06-09';
-    
-    const schema = generateArticleSchema(
-        'Best Dog Parks in Berlin: Off-Leash Areas by Neighbourhood',
-        'The definitive guide to off-leash dog areas in Berlin. Hundeauslaufgebiete by neighbourhood, leash rules, and where to take reactive or large dogs.',
-        'https://englishspeakinggermany.online/blog/best-dog-parks-berlin',
-        publishDate
-    );
+const title = 'Where can my dog run off the lead in Berlin?';
+const description = 'Berlin dog parks by location, with official maps for fenced runs, forest boundaries, the Grunewaldsee dog beach and the shoreline paths at Schlachtensee and Krumme Lanke.';
+const url = 'https://englishspeakinggermany.online/blog/best-dog-parks-berlin';
+const sections = [
+    { id: 'parks', label: 'Find a dog run by neighbourhood' },
+    { id: 'forests', label: 'Follow the forest boundary' },
+    { id: 'lakes', label: 'Choose a lake for a swim or a walk' },
+];
 
+export default function BestDogParksBerlin() {
     return (
-        <div className="min-h-screen flex flex-col font-sans bg-secondary/20">
+        <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>Best Dog Parks in Berlin: Off-Leash Areas Guide | English Speaking Vets</title>
-                <meta name="description" content="The definitive guide to off-leash dog areas in Berlin. Hundeauslaufgebiete by neighbourhood, leash rules, and where to take reactive or large dogs." />
-                <link rel="canonical" href="https://englishspeakinggermany.online/blog/best-dog-parks-berlin" />
-                <meta property="og:title" content="Best Dog Parks in Berlin: Off-Leash Areas Guide | English Speaking Vets" />
-                <meta property="og:description" content="The definitive guide to off-leash dog areas in Berlin. Hundeauslaufgebiete by neighbourhood, leash rules, and where to take reactive or large dogs." />
-                <meta property="og:url" content="https://englishspeakinggermany.online/blog/best-dog-parks-berlin" />
+                <title>{title} | EnglishSpeakingVets</title>
+                <meta name="description" content={description} />
+                <link rel="canonical" href={url} />
+                <meta property="og:type" content="article" />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <meta property="og:url" content={url} />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <script type="application/ld+json">{JSON.stringify(schema)}</script>
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-06-09', '2026-12-06'))}</script>
             </Helmet>
-
             <ArticleLayout>
-                        <div className="mb-4 text-sm font-bold text-accent uppercase tracking-wider">
-                            CITY LIVING
-                        </div>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">
-                            Best Dog Parks in Berlin: Off-Leash Guide
-                        </h1>
-
-                        <div className="flex items-center text-primary/60 text-sm mb-12 space-x-4">
-                            <span className="flex items-center">
-                                📅 Published: June 2026
-                            </span>
-                        </div>
-
-                        <div className="guide-note mb-12 hidden md:block">
-                            <TableOfContents items={[
-                                { id: 'rules', label: '1. The Ground Rules: Leash Laws in Berlin' },
-                                { id: 'mitte-prenzlauer', label: '2. Mitte & Prenzlauer Berg' },
-                                { id: 'kreuzberg-neukolln', label: '3. Kreuzberg & Neukölln' },
-                                { id: 'west-berlin', label: '4. Charlottenburg & Wilmersdorf' },
-                                { id: 'forests', label: '5. Deep Runs: Grunewald & Köpenick' },
-                                { id: 'tips', label: '6. Pro Tips for Off-Leash Success' },
-                                { id: 'vet', label: '7. Vet Care After a Park Trip' }
-                            ]} />
-                        </div>
-
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl">
-                                Berlin is by any measure one of the best cities in the world to have a dog. The ratio of dog-friendly cafes to humans, the vast urban forests, and the accepted dog culture all add up to a place where life with a dog works.
-                            </p>
-                            <p>
-                                But figuring out Berlin's off-leash rules takes a bit of insider knowledge. Unlike cities where any park is fair game, Berlin has strictly designated <em>Hundeauslaufgebiete</em>.
-                            </p>
-                            <p>Get it wrong and you get a €35 fine. Here is the full guide to the best spots by neighbourhood.</p>
-
-                            <hr className="my-8 border-primary/10" />
-
-                            <h2 id="rules" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">⚖️ 1. The Ground Rules: Leash Laws in Berlin</h2>
-                            <ul className="list-disc pl-5 space-y-2 mt-4">
-                                <li><strong>Default rule:</strong> Dogs must be on a leash (<em>Leinenpflicht</em>) in all Berlin public parks and green spaces unless in a designated off-leash zone.</li>
-                                <li><strong>Designated off-leash areas (Hundeauslaufgebiete):</strong> Zones where dogs run free. Berlin has over 170 of them across 12 districts.</li>
-                                <li><strong>The fine:</strong> €35 if caught off-leash in non-designated zones. Ordnungsamt wardens actively patrol popular parks.</li>
-                            </ul>
-                            
-                            <div className="guide-note my-6 not-prose">
-                                <h3 className="font-bold text-accent mb-1">What about Tempelhofer Feld?</h3>
-                                <p className="text-sm text-primary/80">The famous former airfield is a special case. Dogs are allowed on the runways and fields, but must be on a leash except in the small designated off-leash zones near the edges. Great for a long walk, but do not let your dog roam completely free on the main field.</p>
-                            </div>
-
-                            <h2 id="mitte-prenzlauer" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">📍 2. Mitte & Prenzlauer Berg</h2>
-                            <div className="space-y-6">
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Volkspark Friedrichshain</h3>
-                                    <p>One of Berlin's best all-round dog parks. Multiple off-leash areas, good paths, and a sociable morning crowd near the Märchenbrunnen side.</p>
-                                    <p className="text-sm text-primary/60 italic">Nearest U-Bahn: Strausberger Platz or Frankfurter Tor (U5)</p>
-                                </div>
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Mauerpark</h3>
-                                    <p>Technically not an official zone, but the upper section near the flea market side has a de facto off-leash culture tolerated in practice. Bring a lead and use judgment, as Sundays get overwhelmingly busy and reactive.</p>
-                                </div>
-                            </div>
-
-                            <h2 id="kreuzberg-neukolln" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">📍 3. Kreuzberg & Neukölln</h2>
-                            <div className="space-y-6">
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Hasenheide (Volkspark)</h3>
-                                    <p>Large park with a well-established big off-leash area. Beautiful old trees. Great for large dogs with energy to burn.</p>
-                                </div>
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Viktoriapark</h3>
-                                    <p>Smaller park on a hill. Designated zone at the base. Good for a post-coffee social sniff rather than a massive run.</p>
-                                </div>
-                            </div>
-
-                            <h2 id="west-berlin" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">📍 4. Charlottenburg & Wilmersdorf</h2>
-                            <div className="space-y-6">
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Volkspark Wilmersdorf</h3>
-                                    <p>Friendly crowd near the ponds. Excellent space for a proper run and swimming-capable dogs in summer.</p>
-                                </div>
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Lietzenseepark</h3>
-                                    <p>Upmarket park with a designated off-leash corner near the playground on the opposite side. Very relaxed vibe.</p>
-                                </div>
-                            </div>
-
-                            <h2 id="forests" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">🌲 5. Deep Runs: Grunewald & Köpenick</h2>
-                            <div className="space-y-6">
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Grunewald Forest (South West)</h3>
-                                    <p>3,000 hectares of woodland, lakes, and trails. Dogs can go off-leash in designated huge forest swathes. The lakes (Schlachtensee, Krumme Lanke, Grunewaldsee) allow swimming. Essential on hot summer days.</p>
-                                    <p className="text-sm text-primary/60 italic">Watch for lakeside leash signs.</p>
-                                </div>
-                                <div>
-                                    <h3 className="font-bold text-primary text-xl">Müggelberge (South East)</h3>
-                                    <p>For those living in outer east Berlin. Vast woodland walking with marked trails and less crowds than Grunewald.</p>
-                                </div>
-                            </div>
-
-                            <h2 id="tips" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">💡 6. Pro Tips for Off-Leash Success</h2>
-                            <ul className="list-disc pl-5 space-y-2 mt-4">
-                                <li><strong>Carry water:</strong> Fountains vary wildly by park.</li>
-                                <li><strong>Pick up waste:</strong> Fines for not doing so are €35 and actively enforced. <em>Hundekot-Beutel</em> dispensers are everywhere. Use them.</li>
-                                <li><strong>Reactive dogs:</strong> Look for "eingezäunt" (fenced) areas on the official map to run free without unwanted approaches.</li>
-                                <li><strong>Ticks:</strong> If you went to Grunewald or forested parks, <Link to="/blog/tick-season-germany-pets" className="text-accent underline">do a tick check</Link> immediately after.</li>
-                            </ul>
-
-                            <h2 id="vet" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">🧑‍⚕️ 7. Vet Care After a Park Trip</h2>
-                            <p>Injuries from off-leash play (cut paws, collisions, swallowing weird things) are the most common reasons for unscheduled vet visits. Make sure you already have a verified English-speaking vet so you can be seen quickly rather than arriving as a stranger.</p>
-
-                            <div className="mt-8">
-                                <Link to="/vets/berlin" className="guide-action inline-flex items-center gap-2 px-6 py-3 font-bold transition-colors">
-                                    Find a verified English-speaking vet in your Kiez →
-                                </Link>
-                            </div>
-
-                        </div>
-
-                        <hr className="my-12 border-primary/10" />
+                <h1>{title}</h1>
+                <p className="text-sm text-primary/70">Checked against city, district and park maps on 6 December 2026.</p>
+                <p id="rules" className="guide-note">Keep the lead on in Berlin’s public parks until you reach a marked dog run. If you want a fence, Mauerpark has an enclosure at the Eberswalder Straße end. For a swim, head to the dog beach on Grunewaldsee’s northwest shore. <a href="https://www.berlin.de/ba-pankow/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/parkanlagen/artikel.1116799.php">Mauerpark rules and map</a> · <a href="#lakes">Lake access and shore maps</a></p>
+                <TableOfContents items={sections} />
+                <div className="prose prose-lg text-primary/80 max-w-none">
+                    <h2 id="parks">Find a dog run by neighbourhood</h2>
+                    <p>Look for <em lang="de">Hundeauslaufgebiet</em> or <em lang="de">Hundeauslauf</em> on the map and at the entrance. <em lang="de">Leinenpflicht</em> means the lead stays on. If your dog needs an enclosure, check the gate and fence before unclipping. Other dogs can enter a shared run. <a href="https://www.berlin.de/umwelt/themen/landschaft-stadtgruen-forsten/artikel.140528.php">Berlin’s rules for parks and forests</a></p>
+                    <section>
+                        <h3 id="mitte-prenzlauer">Mauerpark</h3>
+                        <p>Use the fenced run by the zigzag path near Eberswalder Straße. Keep the lead on when you leave it for the flea market or the hillside. Dogs must stay out of playgrounds and signed sunbathing lawns. <a href="https://www.mauerpark.berlin/entwicklung-beteiligung/entwicklung/bauticker/detail/ueberarbeitung-des-suedlichen-eingangsbereichs-des-hundeauslaufgebiets/">Park operator’s entrance directions</a></p>
+                    </section>
+                    <section>
+                        <h3>Volkspark Friedrichshain</h3>
+                        <p>The fenced run is on the Virchowstraße side. Dogs may not enter the enclosed Märchenbrunnen fountain area or the park’s watercourse, even on a lead. <a href="https://www.berlin.de/ba-friedrichshain-kreuzberg/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/gruenanlagen/artikel.146176.php">District map of dog runs and dog-free areas</a></p>
+                    </section>
+                    <section>
+                        <h3 id="kreuzberg-neukolln">Tempelhofer Feld and Hasenheide</h3>
+                        <p>At Tempelhofer Feld, choose one of the three fenced dog runs marked on the field map. Clip the lead back on before stepping onto a runway or the open grass. <a href="https://www.tempelhoferfeld.de/fileadmin/tempelhoferFeld/content/08_Dokumente/tempelhoferfeld_dokumente_parkplan_2023.pdf">Field map (PDF)</a> · <a href="https://www.tempelhoferfeld.de/service-infos/faq/">Field operator’s dog rules</a></p>
+                        <p>At Hasenheide, the district plan identifies a small dog run east of the Jahndenkmal monument. Follow the signs to the run and check for construction barriers on the approach. If a secure fence is essential for your dog, Tempelhofer Feld is a nearby option with confirmed enclosures. <a href="https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/klimaresiliente-hasenheide/red_11_pep_text.pdf">District park plan, area VIII (PDF)</a> · <a href="https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/klimaresiliente-hasenheide/">Neukölln’s Hasenheide plans and works notices</a></p>
+                    </section>
+                    <section>
+                        <h3>Near Viktoriapark</h3>
+                        <p>For an off-lead stop, walk to Yorckstraße. The fenced run occupies the central strip between Möckernstraße and Großbeerenstraße. Keep the lead on through Viktoriapark and across the road to the gate. <a href="https://www.berlin.de/ba-friedrichshain-kreuzberg/aktuelles/pressemitteilungen/2024/pressemitteilung.1469316.php">District directions to the Yorckstraße run</a></p>
+                    </section>
+                    <section>
+                        <h3 id="west-berlin">Volkspark Wilmersdorf and Lietzenseepark</h3>
+                        <p>For Volkspark Wilmersdorf, look for the marked dog run at Bundesallee 162. The designation covers that plot. It gives no swimming access to the ponds. The district’s dog-run dataset does not identify a run by the playground at Lietzenseepark. For off-lead time in this part of town, use the Bundesallee run. <a href="https://wfsexplorer.odis-berlin.de/?wfs=https://gdi.berlin.de/services/wfs/hundefreilauf">District dog-run map and records</a></p>
+                    </section>
+                    <h2 id="forests">Follow the forest boundary</h2>
+                    <p>In Grunewald, the green area on the forestry map shows where your dog can run off the lead. Near Schlachtensee and Krumme Lanke, the boundary starts at the upper path north of the lakes. Look for green wooden posts. This is a woodland walk with a marked boundary. Choose a fenced park run if your dog needs a gate.</p>
+                    <p>Keep your dog within calling range and put the lead back on if you cannot reliably call them away from wildlife or other walkers. For the Müggelberge trails in Köpenick, plan a walk on the lead. Berlin’s forestry maps do not mark those hills as an off-lead area. <a href="https://www.berlin.de/forsten/_assets/walderlebnis/hundeauslauf-im-wald/hundeauslaufgebiet_grunewald.pdf">Grunewald boundary map (PDF)</a> · <a href="https://www.berlin.de/forsten/walderlebnis/hundeauslauf-im-wald/">Berlin Forestry’s dog-area maps and recall rules</a></p>
+                    <h2 id="lakes">Choose a lake for a swim or a walk</h2>
+                    <section>
+                        <h3>Grunewaldsee</h3>
+                        <p>For a dog swim, use the designated <em lang="de">Hundebadestelle</em> on the northwest shore. Follow the dog-beach signs to the water. The southern end of the lake is a nature reserve. <a href="https://www.berlin.de/ba-charlottenburg-wilmersdorf/ueber-den-bezirk/freiflaechen/gewaesser/artikel.111056.php">District directions for the dog beach</a> · <a href="https://www.berlin.de/sen/uvk/natur-und-gruen/naturschutz/schutzgebiete/naturschutzgebiete/grunewaldsee-suedlicher-teil/">Southern shore reserve</a></p>
+                    </section>
+                    <section>
+                        <h3>Schlachtensee and Krumme Lanke</h3>
+                        <p>You can walk the shoreline paths at either lake with a lead no longer than two metres. The same limit applies on the wooded slopes north of the lakes below the upper path. Dogs must stay out of public bathing sites and signed sunbathing lawns. Fenced shoreline habitats are closed to visitors. For an off-lead swim, use the Grunewaldsee dog beach above. <a href="https://www.berlin.de/forsten/_assets/walderlebnis/hundeauslauf-im-wald/flyer_hundeauslaufgebiet.pdf">Forestry shoreline map for both lakes (PDF)</a></p>
+                    </section>
+                    <p id="tips">Bring drinking water and waste bags. After a woodland walk, <Link to="/blog/tick-season-germany-pets">check your dog for ticks</Link>. <Link id="vet" to="/vets/berlin">Find an English-speaking vet in Berlin</Link>.</p>
+                </div>
             </ArticleLayout>
         </div>
     );
-};
-
-export default BestDogParksBerlin;
+}
