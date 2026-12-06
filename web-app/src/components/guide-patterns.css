@@ -92,6 +92,31 @@
 }
 .guide-emphasis :is(h2, h3, h4) { color: white; }
 .guide-table { border-block: 1px solid var(--guide-rule); }
+.guide-table:has(> table:not([class])) { margin-block: 1.25rem; }
+.guide-table > table:not([class]) {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+}
+.guide-table > table:not([class]) caption {
+    padding: .65rem .75rem;
+    color: var(--guide-muted);
+    font-size: .875rem;
+    text-align: start;
+}
+.guide-table > table:not([class]) :is(th, td) {
+    padding: .7rem clamp(.55rem, 2vw, 1rem);
+    text-align: start;
+    vertical-align: top;
+}
+.guide-table > table:not([class]) thead { background: var(--guide-paper); }
+.guide-table > table:not([class]) tr { border-block-start: 1px solid var(--guide-rule); }
+.guide-table > table:not([class]) thead th:first-child:nth-last-child(2) { width: 36%; }
+.guide-table > table:not([class]) tbody th { font-weight: 600; }
+.guide-table .plan-terms { list-style: none; margin: 0; padding: 0; }
+.guide-table .plan-terms li + li { margin-block-start: .45rem; }
+
 .guide-action, .guide-secondary-action, .guide-urgent-action {
     min-block-size: 44px;
     padding: .65rem 1rem;

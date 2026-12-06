@@ -22,6 +22,7 @@ const TITLE = 'GPS trackers for pets in Germany';
 const DESCRIPTION = 'What a collar tracker adds to a microchip, how Tractive and Kippy charge for mobile service, and how an AirTag finds lost items.';
 const URL = 'https://englishspeakinggermany.online/blog/pet-gps-tracker-germany';
 const tractiveDog = 'https://tractive.com/de/pd/gps-tracker-dog?shopCountry=DE';
+const tractivePlans = 'https://tractive.com/de/c/plans?shopCountry=DE';
 const tractiveCat = 'https://tractive.com/de/pd/gps-tracker-cat?shopCountry=DE';
 const kippyDog = 'https://kippy.eu/de-de/products/kippy-dog';
 const kippyCat = 'https://kippy.eu/de-de/products/kippy-cat';
@@ -76,26 +77,40 @@ export default function PetGpsTrackerGermany() {
 
                     <h2 id="how-they-work">Will the tracker work on my walk?</h2>
                     <p>Tractive and Kippy use satellites to find the collar and a mobile network to send its position to your phone. In a patch of forest without a usable mobile signal, the last pin could be the place your dog left ten minutes ago. Check the timestamp. Try the tracker on a familiar walk with your dog on the lead before relying on it there.</p>
-                    <p>With Tractive Basic, you choose one country at activation. If your walks cross a border, check the destination and the Premium plan. Kippy lists European coverage for DOG and CAT, subject to a compatible local network. Having reception on your own phone does not guarantee the collar has it. <a href="https://help.tractive.com/hc/de/articles/360000947585-Kann-ich-Tractive-nutzen-wenn-ich-ins-Ausland-reise">Tractive’s country and signal rules</a> · <a href={kippyCat}>Kippy’s coverage notes</a></p>
+                    <p>With Tractive Basic, you choose one country at activation. If your walks cross a border, check the destination and the Premium plan. Kippy lists European coverage for DOG and CAT, subject to a compatible local network. Having reception on your own phone does not guarantee the collar has it. <a href={tractiveDog}>Tractive’s country coverage checker</a> · <a href={kippyCat}>Kippy’s coverage notes</a></p>
                     <p>An AirTag sends a Bluetooth signal. A nearby Apple device on the Find My network can relay an approximate location. On an empty trail, you could go a long time without an update. Apple designed it to find belongings, such as a bag or keys. <a href={apple}>How Apple’s Find My network works</a></p>
 
                     <h2 id="comparison">What do I pay for the device and the plan?</h2>
                     <p>These are the manufacturers’ regular German device prices, before temporary offers. The plan costs extra. For example, a €69 Tractive tracker plus a year of Basic service starting at €84 comes to €153 at those prices.</p>
                     <div className="guide-table overflow-x-auto">
                         <table>
-                            <caption>German device prices and service plans checked 6 December 2026</caption>
-                            <thead><tr><th scope="col">Model and regular price</th><th scope="col">Service and billing</th></tr></thead>
+                            <caption>German list prices, checked 6 December 2026</caption>
+                            <thead><tr><th scope="col">Model and device price</th><th scope="col">Subscription</th></tr></thead>
                             <tbody>
                                 <tr>
-                                    <th scope="row"><a href={tractiveDog}>Tractive DOG 6</a> or <a href={tractiveCat}>CAT 6 Mini</a><br />€69 each</th>
-                                    <td>Basic starts at €13 paid monthly, €84 for one year, or €120 for two years (€5 per month). Premium for travel starts at €96 for one year. Confirm the price shown for your location.</td>
+                                    <th scope="row"><a href={tractiveDog}>Tractive DOG 6</a><br /><a href={tractiveCat}>CAT 6 Mini</a><br /><span className="font-normal">€69 each</span></th>
+                                    <td>
+                                        <ul className="plan-terms">
+                                            <li>Basic monthly from €13</li>
+                                            <li>From €84 for one year</li>
+                                            <li>From €120 for two years (€5 per month)</li>
+                                            <li>For cross-border walks, check <a href={tractivePlans}>Premium plan prices</a>.</li>
+                                        </ul>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <th scope="row"><a href={kippyDog}>Kippy DOG</a> or <a href={kippyCat}>Kippy CAT</a><br />€69.99 each</th>
-                                    <td>€10.99 monthly for at least four months (€43.96 total). Prepaid options cost €69.99 for one year, €99.99 for two years or €199.99 for five years (€3.33 per month).</td>
+                                    <th scope="row"><a href={kippyDog}>Kippy DOG</a><br /><a href={kippyCat}>Kippy CAT</a><br /><span className="font-normal">€69.99 each</span></th>
+                                    <td>
+                                        <ul className="plan-terms">
+                                            <li>€10.99 monthly for at least four months (€43.96 minimum)</li>
+                                            <li>€69.99 upfront for one year</li>
+                                            <li>€99.99 upfront for two years</li>
+                                            <li>€199.99 upfront for five years (€3.33 per month)</li>
+                                        </ul>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <th scope="row"><a href={apple}>Apple AirTag</a><br />€35 for one</th>
+                                    <th scope="row"><a href={apple}>Apple AirTag</a><br /><span className="font-normal">€35 for one</span></th>
                                     <td>No mobile plan. You need a compatible Apple device and Find My. Updates depend on nearby devices.</td>
                                 </tr>
                             </tbody>

@@ -137,6 +137,13 @@ try {
             for (const region of ['main', 'footer']) {
                 for (const message of await page.$eval(region, inspectDesign)) errors.add(message);
             }
+            const crowdedCells = await page.$$eval('.guide-table > table:not([class]) :is(th, td)', cells =>
+                cells.filter(cell => {
+                    const style = getComputedStyle(cell);
+                    return parseFloat(style.paddingInlineStart) < 8 || parseFloat(style.paddingInlineEnd) < 8 || style.verticalAlign !== 'top';
+                }).length
+            );
+            if (crowdedCells) errors.add('table cells need a horizontal gutter and top alignment');
             const indices = await page.evaluate(interactiveExamples);
             const controls = await page.$$(selector);
             for (const i of indices) {

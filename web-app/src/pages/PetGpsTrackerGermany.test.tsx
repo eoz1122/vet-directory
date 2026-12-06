@@ -30,6 +30,7 @@ it('pairs the headline subscription rates with prepaid terms and direct manufact
     expect(kippy.textContent).toMatch(/€199\.99.*five years.*€3\.33/);
     expect(kippy.textContent).toMatch(/€10\.99.*four months/);
     const tractive = within(table).getByRole('row', { name: /Tractive DOG 6/ });
+    expect(within(tractive).getByRole('link', { name: /Premium plan prices/ }).getAttribute('href')).toContain('tractive.com/de/c/plans');
     expect(tractive.textContent).toMatch(/€120.*two years.*€5/);
     for (const domain of ['tractive.com', 'kippy.eu', 'www.apple.com']) {
         expect(within(table).getAllByRole('link').some(link => new URL(link.getAttribute('href')!).hostname === domain)).toBe(true);
