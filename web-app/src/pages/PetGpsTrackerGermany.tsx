@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/blog/pet-gps-tracker-germany",
-    "title": "📡 GPS Trackers for Pets in Germany",
+    "title": "GPS Trackers for Pets in Germany",
     "emoji": "📡",
     "category": "Safety",
-    "desc": "Tractive vs Kippy vs AirTag: real subscription costs, what works for outdoor cats, and the breakaway-collar safety rules nobody mentions.",
+    "desc": "What a collar tracker adds to a registered chip, what the plans cost in Germany and when the map can lose your pet.",
     "topics": ["safety", "products", "dog", "cat"],
     "order": 34
 }
@@ -18,204 +18,111 @@ import AffiliateCallout from '../components/AffiliateCallout';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = "GPS Trackers for Cats & Dogs in Germany: An Honest Comparison";
-const DESCRIPTION = "Tractive vs Kippy vs AirTag for pets in Germany: real subscription costs, battery life, what works for outdoor cats, and the safety rules (breakaway collars, weight limits) nobody mentions.";
-const URL = "https://englishspeakinggermany.online/blog/pet-gps-tracker-germany";
+const TITLE = 'GPS trackers for pets in Germany';
+const DESCRIPTION = 'What a collar tracker adds to a microchip, how Tractive and Kippy charge for mobile service, and how an AirTag finds lost items.';
+const URL = 'https://englishspeakinggermany.online/blog/pet-gps-tracker-germany';
+const tractiveDog = 'https://tractive.com/de/pd/gps-tracker-dog?shopCountry=DE';
+const tractiveCat = 'https://tractive.com/de/pd/gps-tracker-cat?shopCountry=DE';
+const kippyDog = 'https://kippy.eu/de-de/products/kippy-dog';
+const kippyCat = 'https://kippy.eu/de-de/products/kippy-cat';
+const apple = 'https://www.apple.com/de/newsroom/2026/01/apple-introduces-new-airtag-with-expanded-range-and-improved-findability/';
 
+const questions = [
+    { question: 'Does my microchip still work if the tracker goes flat?', answer: 'Yes. The vet or shelter supplies the scanner that reads the chip. Keep your phone number up to date with the registry so it can reach you when someone finds your pet.' },
+    { question: 'Will I see my dog on the map if there is no mobile signal?', answer: 'A cellular tracker needs a network connection to send you a new position. Check the time of the last update before you set off for the pin on the map.' },
+    { question: 'Can I try a subscription for just one month?', answer: 'Tractive lists a monthly Basic plan. Kippy’s monthly option has a four-month minimum. For either brand, check the amount due and the renewal terms for your chosen plan before activating it.' },
+];
 const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "Do pet GPS trackers need a subscription in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Real GPS trackers do: they contain a SIM card and use the mobile network, so Tractive and Kippy both charge roughly 3.50 to 10 EUR per month depending on plan length. An Apple AirTag has no subscription because it is not GPS - it relies on passing iPhones, which works in a city center and fails in a field."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Is an AirTag good enough for a cat?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "As a cheap backup in a dense city, it helps. As a primary tracker, no: there is no live tracking, updates depend entirely on strangers' iPhones passing nearby, and Apple itself says AirTags are not designed for pets. If your cat roams gardens, parks, or anywhere semi-rural, a real GPS tracker is the tool for the job."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Are GPS trackers safe for cats to wear?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Only with a breakaway (Sicherheitsverschluss) collar that opens under force, so the cat cannot get snagged on a branch. Keep total collar weight low - trackers around 25 to 40 grams are the practical range for cats. And a tracker never replaces the microchip plus TASSO registration; it complements them."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Is it legal to GPS-track my pet in Germany?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Tracking your own animal is unproblematic under German law. The privacy rules that apply to tracking people do not apply to your cat. Just avoid trackers with an always-on microphone if you take data protection seriously, since recording third parties can raise legal issues."
-            }
-        }
-    ]
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: questions.map(({ question, answer }) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
 };
 
 export default function PetGpsTrackerGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>{`${TITLE} | EnglishSpeakingVets`}</title>
+                <title>{TITLE} | EnglishSpeakingVets</title>
                 <meta name="description" content={DESCRIPTION} />
-                <meta name="keywords" content="GPS tracker cat Germany, GPS tracker dog Germany, Tractive vs Kippy, AirTag cat, pet tracker subscription Germany, outdoor cat tracker" />
                 <meta property="og:title" content={TITLE} />
                 <meta property="og:description" content={DESCRIPTION} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
                 <meta property="og:url" content={URL} />
                 <link rel="canonical" href={URL} />
-                <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-07-16", "2026-09-15"))}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify(faqSchema)}
-                </script>
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, '2026-07-16', '2026-12-06'))}</script>
+                <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
             </Helmet>
-
             <ArticleLayout>
-                        <ArticleHeader
-                            eyebrow="Safety Guide"
-                            title="📡 GPS Trackers for Pets in Germany"
-                            review="Reviewed periodically. Last checked September 15, 2026"
-                        />
-                        <p className="mb-8 text-sm text-primary/55">
-                            Affiliate links updated 10 September 2026.
-                        </p>
+                <ArticleHeader
+                    eyebrow="Safety guide"
+                    title={TITLE}
+                    lead="If your pet is microchipped, a vet or shelter can scan the chip after someone finds them. A collar tracker gives you somewhere to look while they’re still missing. Open the app and check where, and when, the collar last appeared on the map."
+                    review="German prices, plans and coverage checked 6 December 2026"
+                />
+                <p className="guide-note">Is your pet missing now? <Link to="/blog/lost-dog-cat-germany">Report a missing dog or cat in Germany</Link>. The checklist includes both registries’ phone numbers.</p>
+                <TableOfContents items={[
+                    { id: 'why', label: 'What the chip does' },
+                    { id: 'how-they-work', label: 'Will the tracker work on my walk?' },
+                    { id: 'comparison', label: 'Device prices and subscription terms' },
+                    { id: 'cats', label: 'Choosing a collar for a cat' },
+                    { id: 'faq', label: 'Common questions' },
+                ]} />
+                <div className="prose prose-lg text-primary/80 max-w-none">
+                    <h2 id="why">What happens when someone scans the chip?</h2>
+                    <p>The scanner reads an identification number. If you have registered that number with TASSO or FINDEFIX, the registry can use your contact details to reach you. A chip has no GPS or battery. It still identifies your pet if they slip out of the collar. <Link to="/blog/cat-microchipping-germany">How to check a cat’s chip and registration</Link> · <a href="https://www.tasso.net/findernetwork/fragen-und-antworten-ortungstechnik">TASSO’s tracking questions</a></p>
 
-                        <p>Is your pet missing now? <Link to="/blog/lost-dog-cat-germany">Report a missing dog or cat in Germany</Link> and get the phone numbers for both registries.</p>
+                    <h2 id="how-they-work">Will the tracker work on my walk?</h2>
+                    <p>Tractive and Kippy use satellites to find the collar and a mobile network to send its position to your phone. In a patch of forest without a usable mobile signal, the last pin could be the place your dog left ten minutes ago. Check the timestamp. Try the tracker on a familiar walk with your dog on the lead before relying on it there.</p>
+                    <p>With Tractive Basic, you choose one country at activation. If your walks cross a border, check the destination and the Premium plan. Kippy lists European coverage for DOG and CAT, subject to a compatible local network. Having reception on your own phone does not guarantee the collar has it. <a href="https://help.tractive.com/hc/de/articles/360000947585-Kann-ich-Tractive-nutzen-wenn-ich-ins-Ausland-reise">Tractive’s country and signal rules</a> · <a href={kippyCat}>Kippy’s coverage notes</a></p>
+                    <p>An AirTag sends a Bluetooth signal. A nearby Apple device on the Find My network can relay an approximate location. On an empty trail, you could go a long time without an update. Apple designed it to find belongings, such as a bag or keys. <a href={apple}>How Apple’s Find My network works</a></p>
 
-                        <TableOfContents items={[
-                            { id: 'why', label: 'Why Expat Pets Get Lost More' },
-                            { id: 'how-they-work', label: 'GPS vs AirTag: Know the Difference' },
-                            { id: 'comparison', label: 'The Comparison Table' },
-                            { id: 'cats', label: 'The Outdoor Cat Question' },
-                            { id: 'safety', label: 'Safety Rules Nobody Mentions' },
-                            { id: 'faq', label: 'FAQ' },
-                        ]} />
-
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl mb-8">
-                                A pet that just moved to Germany does not know the neighborhood, the smells, or the way home yet. The first months after a relocation are statistically when cats and dogs go missing, which makes a tracker most valuable exactly when everything else about your move is also chaos.
-                            </p>
-
-                            <h2 id="why" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">Why Expat Pets Get Lost More</h2>
-                            <p>
-                                Relocated pets lack the mental map local animals build over years. A startled cat in a new Kiez bolts without knowing how to return; a dog slips a leash in an unfamiliar park.
-                            </p>
-                            <p>
-                                Before any gadget, two non-negotiables: the <strong>microchip must be registered with TASSO</strong> (free, and what actually gets a found pet home; our <Link to="/blog/cat-registration-germany" className="text-accent-ink font-bold hover:underline">registration guide</Link> explains it) and new arrivals should see our <Link to="/blog/new-pet-checklist-germany" className="text-accent-ink font-bold hover:underline">first-30-days checklist</Link>. A tracker is the third layer, the only one that works <em>before</em> someone else finds your pet.
-                            </p>
-
-                            <h2 id="how-they-work" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">GPS vs AirTag: Know the Difference</h2>
-                            <p>
-                                Real GPS trackers (Tractive, Kippy) contain a SIM card, report live position over the mobile network, and therefore cost a monthly subscription. An <strong>AirTag is not a GPS tracker</strong>: it has no live tracking and only reports position when a stranger's iPhone happens to pass within Bluetooth range. In central Berlin that can work surprisingly well; in a Brandenburg field it is silence. Apple itself states AirTags are not designed for pets.
-                            </p>
-
-                            <h2 id="comparison" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Comparison Table</h2>
-                            <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Tracker</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Device / monthly</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Battery</th>
-                                            <th className="p-4 font-bold text-sm uppercase tracking-widest">Best for</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/5">
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Tractive Dog 6</td>
-                                            <td className="p-4 text-primary/70">~70 EUR / from ~5 EUR</td>
-                                            <td className="p-4 text-primary/70">up to 14 days</td>
-                                            <td className="p-4 text-primary/70 text-sm">Dogs; the German-market leader with the most mature app</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Tractive Cat Mini</td>
-                                            <td className="p-4 text-primary/70">~60 EUR / from ~5 EUR</td>
-                                            <td className="p-4 text-primary/70">up to 7 days</td>
-                                            <td className="p-4 text-primary/70 text-sm">Cats; at ~25g the lightest full-GPS option</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Kippy EVO</td>
-                                            <td className="p-4 text-primary/70">~50 EUR / from ~3.30 EUR</td>
-                                            <td className="p-4 text-primary/70">~10 days</td>
-                                            <td className="p-4 text-primary/70 text-sm">Cats and dogs over 4kg; waterproof, adds activity tracking, cheapest subscription</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">Apple AirTag</td>
-                                            <td className="p-4 text-primary/70">~35 EUR / none</td>
-                                            <td className="p-4 text-primary/70">~1 year (coin cell)</td>
-                                            <td className="p-4 text-primary/70 text-sm">Cheap city backup only; no live tracking, not pet-designed</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p className="text-sm text-primary/60 italic">
-                                Prices are typical 2026 street prices and entry subscription tiers (longer commitments are cheaper; Kippy requires a 4-month minimum). Check current offers before buying.
-                            </p>
-
-                            <AffiliateCallout
-                                ariaLabel="Sponsored Kippy GPS tracker option"
-                                title="Kippy GPS tracker option"
-                                description="Kippy sells GPS and activity trackers for cats and dogs. Check the current device weight, pet compatibility, mobile coverage, subscription terms, returns policy, and total price before choosing."
-                                href={AFFILIATE_LINKS.kippy.gpsGuide}
-                                linkLabel="Check the current Kippy offer"
-                                provider="Kippy"
-                                trackingLocation="PetGps_KippyOffer"
-                            />
-
-                            <h2 id="cats" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">The Outdoor Cat Question</h2>
-                            <p>
-                                Germany is an outdoor-cat country, and many municipalities pair that freedom with obligations: registration, microchipping, and <Link to="/blog/neutering-cost-germany" className="text-accent-ink font-bold hover:underline">mandatory neutering rules</Link> for free-roaming cats. A tracker adds the missing piece: knowing your cat's actual territory. Most owners are surprised (a typical city cat roams far less than feared, but crosses more roads than hoped).
-                            </p>
-                            <p>
-                                For cats, weight decides everything: the <a href="https://tractive.com" target="_blank" rel="noopener noreferrer" className="text-accent-ink font-bold hover:underline">Tractive Cat Mini</a> (~25g) and Kippy EVO (~38g, for cats over 4kg) are the two practical choices.
-                            </p>
-
-                            <h2 id="safety" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">Safety Rules Nobody Mentions</h2>
-                            <ul className="space-y-3">
-                                <li><strong>Breakaway collar or nothing (cats).</strong> The collar must have a Sicherheitsverschluss that opens under force so a snagged cat can free itself. Kippy's cat collar releases automatically under load; with any tracker, never use a rigid collar on a cat.</li>
-                                <li><strong>Respect the weight.</strong> A tracker plus collar should stay well under 5% of the animal's body weight. For a 4kg cat, that budget is tight; it is why the sub-40g devices matter.</li>
-                                <li><strong>A tracker is not a fence.</strong> Escape alerts tell you a pet HAS left the safe zone, minutes after the fact. It finds pets; it does not stop them leaving.</li>
-                                <li><strong>Chip first, gadget second.</strong> Batteries die and collars come off. The microchip + TASSO registration is the permanent layer; the tracker is the fast layer. You want both.</li>
-                            </ul>
-
-                            <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">FAQ: Pet GPS Trackers in Germany</h2>
-                            <div className="space-y-4 my-8 not-prose">
-                                {faqSchema.mainEntity.map((q) => (
-                                    <details key={q.name} className="guide-faq group">
-                                        <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                            {q.name}
-                                            <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
-                                        </summary>
-                                        <p className="text-primary/70 text-sm mt-3 leading-relaxed">{q.acceptedAnswer.text}</p>
-                                    </details>
-                                ))}
-                            </div>
-
-                            <div className="guide-note my-16 text-center not-prose">
-                                <h3 className="text-2xl font-bold text-primary mb-4">Lost-pet prevention starts at the vet</h3>
-                                <p className="mb-8 text-primary/80">
-                                    Chip implantation and registration take one short visit. Find a practice where you can discuss it in English.
-                                </p>
-                                <Link
-                                    to="/"
-                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
-                                >
-                                    Browse English-Speaking Vets →
-                                </Link>
-                            </div>
-                        </div>
+                    <h2 id="comparison">What do I pay for the device and the plan?</h2>
+                    <p>These are the manufacturers’ regular German device prices, before temporary offers. The plan costs extra. For example, a €69 Tractive tracker plus a year of Basic service starting at €84 comes to €153 at those prices.</p>
+                    <div className="guide-table overflow-x-auto">
+                        <table>
+                            <caption>German device prices and service plans checked 6 December 2026</caption>
+                            <thead><tr><th scope="col">Model and regular price</th><th scope="col">Service and billing</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><a href={tractiveDog}>Tractive DOG 6</a> or <a href={tractiveCat}>CAT 6 Mini</a><br />€69 each</th>
+                                    <td>Basic starts at €13 paid monthly, €84 for one year, or €120 for two years (€5 per month). Premium for travel starts at €96 for one year. Confirm the price shown for your location.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><a href={kippyDog}>Kippy DOG</a> or <a href={kippyCat}>Kippy CAT</a><br />€69.99 each</th>
+                                    <td>€10.99 monthly for at least four months (€43.96 total). Prepaid options cost €69.99 for one year, €99.99 for two years or €199.99 for five years (€3.33 per month).</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><a href={apple}>Apple AirTag</a><br />€35 for one</th>
+                                    <td>No mobile plan. You need a compatible Apple device and Find My. Updates depend on nearby devices.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p className="text-sm">Affiliate links updated 10 September 2026.</p>
+                    <AffiliateCallout
+                        ariaLabel="Sponsored Kippy GPS tracker option"
+                        title="Kippy GPS tracker option"
+                        description="Kippy sells GPS and activity trackers for cats and dogs. Check the current device weight, pet compatibility, mobile coverage, subscription terms, returns policy, and total price before choosing."
+                        href={AFFILIATE_LINKS.kippy.gpsGuide}
+                        linkLabel="Check the current Kippy offer"
+                        provider="Kippy"
+                        trackingLocation="PetGps_KippyOffer"
+                    />
+                    <h2 id="cats">Will the collar fit my cat?</h2>
+                    <p>Weigh your cat before you order. Tractive lists its CAT 6 Mini for cats from 3 to 8 kg. Kippy recommends its CAT for adult cats over 4 kg. Check the collar size and how to set its safety release for your cat. <a href={tractiveCat}>Tractive collar fit</a> · <a href={kippyCat}>Kippy collar fit and release</a></p>
+                    <p id="safety">A breakaway collar is designed to come off if it snags. If your cat sheds it, the pin shows where the collar is. Keep the chip registration current even if your cat wears the tracker every day. <Link to="/blog/cat-registration-germany">Check your cat’s registration</Link>.</p>
+                    <p>If you have a chip number in your paperwork but are unsure it belongs to your pet, <Link to="/">find a vet who can scan it</Link>. If you have just brought your pet home, the <Link to="/blog/new-pet-checklist-germany">first 30 days checklist</Link> covers the other records to update.</p>
+                    <h2 id="faq">Common questions</h2>
+                    {questions.map(({ question, answer }) => (
+                        <details key={question} className="guide-faq">
+                            <summary>{question}</summary>
+                            <p>{answer}</p>
+                        </details>
+                    ))}
+                </div>
             </ArticleLayout>
         </div>
     );
