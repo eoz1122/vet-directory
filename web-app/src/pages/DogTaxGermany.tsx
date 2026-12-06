@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/blog/hundesteuer-dog-tax-germany",
-    "title": "Hundesteuer (Dog Tax) 101",
+    "title": "Dog tax in Germany: where and when to register",
     "emoji": "💶",
     "category": "Bureaucracy",
-    "desc": "Everything you need to know about German Dog Tax. Costs by city, how to register, and who is exempt.",
+    "desc": "Find the registration form, deadline and annual dog tax for Berlin, Hamburg, Munich, Frankfurt or Cologne.",
     "topics": ["dog", "legal", "registration", "costs"],
     "order": 26
 }
@@ -13,314 +13,75 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "How much is dog tax in Germany?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Each city sets its own rate. Typical 2026 first-dog rates: Berlin 120 EUR, Hamburg 90 EUR, Munich 100 EUR, Frankfurt 90 EUR, Cologne 156 EUR per year. Second dogs cost more, and listed breeds are taxed far higher (up to 800-900 EUR in some cities)." }
-        },
-        {
-            "@type": "Question",
-            "name": "How do I register for Hundesteuer?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Three steps: ensure your dog has an ISO 15-digit microchip, register in your state's dog register (one-time fee around 15-20 EUR), then the tax office sends a Steuerbescheid and most owners set up a SEPA direct debit. The deadline is usually 2-4 weeks after getting the dog or moving." }
-        },
-        {
-            "@type": "Question",
-            "name": "What happens if I do not pay dog tax in Germany?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Backdated bills and fines. Park inspectors do check dogs for the tax tag (Hundemarke), so late registration is usually discovered. Registering proactively is treated far more leniently than being caught." }
-        },
-        {
-            "@type": "Question",
-            "name": "Are any dogs exempt from Hundesteuer?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes: guide dogs and certified assistance dogs are exempt nationwide, and many cities including Berlin and Munich waive the first year for dogs adopted from a local Tierheim. Cats and other pets are never taxed." }
-        }
-    ]
-};
+const title = 'Where and when do I register my dog for Hundesteuer?';
+const description = 'Find your city’s dog tax form, deadline and annual rate. Check when a Hunderegister entry covers the tax and when you need a separate permit.';
+const url = 'https://englishspeakinggermany.online/blog/hundesteuer-dog-tax-germany';
+const berlinTax = 'https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.8848.php';
 
 export default function DogTaxGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>The Expat Guide to Hundesteuer (Dog Tax) in Germany – 2026 | EnglishSpeakingVets</title>
-                <meta name="description" content="Complete guide to Hundesteuer (dog tax) in Germany for expats. Learn registration requirements, costs, exemptions, and how to avoid fines in Berlin, Hamburg, Munich, and Frankfurt." />
-                <meta name="keywords" content="Hundesteuer Germany, dog tax Berlin, dog tax Hamburg, dog registration Germany, Hunderegister, dog tax exemption, dangerous dog breeds Germany, Hundesteuermarke" />
-                <meta property="og:title" content="Hundesteuer (Dog Tax) in Germany: The Complete 2026 Guide" />
-                <meta property="og:description" content="Yes, Germany taxes dogs. Here's everything expats need to know about Hundesteuer, registration, costs, and exemptions." />
+                <title>{title} | EnglishSpeakingVets</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <meta property="og:url" content="https://englishspeakinggermany.online/blog/hundesteuer-dog-tax-germany" />
-                <link rel="canonical" href="https://englishspeakinggermany.online/blog/hundesteuer-dog-tax-germany" />
-                <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(
-                        "Hundesteuer (Dog Tax) in Germany: The Complete 2026 Guide",
-                        "Yes, Germany taxes dogs. Here's everything expats need to know about Hundesteuer, registration, costs, and exemptions.",
-                        "https://englishspeakinggermany.online/blog/hundesteuer-dog-tax-germany",
-                        "2025-01-01"
-                    ))}
-                </script>
-                            <script type="application/ld+json">
-                    {JSON.stringify(faqSchema)}
-                </script>
+                <meta property="og:url" content={url} />
+                <link rel="canonical" href={url} />
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-06'))}</script>
             </Helmet>
-
             <ArticleLayout sourcesId="sources">
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Expat Guide</span>
-                        <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
-                            🐕 The Expat Guide to Hundesteuer (Dog Tax) – 2026
-                        </h1>
-
-                        <TableOfContents items={[
-                            { id: 'what-is-it', label: '1. What Is Hundesteuer?' },
-                            { id: 'costs', label: '2. Costs & Rates (2026)' },
-                            { id: 'tags', label: '3. No More Metal Tags?' },
-                            { id: 'how-to', label: '4. How to Register' },
-                            { id: 'insurance', label: '5. Liability Insurance (Haftpflicht)' }
-                        ]} />
-
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl">
-                                Welcome to Germany, where your dog needs to be registered, insured, chipped — and taxed.
-                            </p>
-                            <p>
-                                If the idea of paying an annual fee just for owning a dog makes you do a double take, you're not alone. Most expats find this requirement uniquely German and slightly baffling.
-                            </p>
-                            <p>
-                                But here's the reality: <strong>Hundesteuer (dog tax) is not optional</strong>. Ignoring it can lead to backdated bills, fines, and very unfriendly letters from the city. Let's break down the expat-friendly guide to Hundesteuer in 2026 so you can stay firmly on the right side of the rules.
-                            </p>
-
-                            <h2 id="what-is-it" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">1. What Is Hundesteuer (and Why?)</h2>
-                            <p>
-                                Dating back to the 19th century, <em>Hundesteuer</em> was originally designed to discourage excessive dog ownership. Today, it's a major source of municipal revenue, generating well over <strong>€400 million per year</strong> nationwide.
-                            </p>
-                            <p>
-                                Although the money goes into the city's general budget, it's commonly associated with dog infrastructure like parks, waste bins, and public cleaning services.
-                            </p>
-
-                            <div className="guide-note my-6 not-prose">
-                                <p className="text-sm text-primary/80 mb-0">
-                                    <strong>The good news:</strong> Cats, rabbits, birds, and other pets are tax-free. Only dogs are taxed.
-                                </p>
-                            </div>
-
-                            <h2 id="costs" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">2. How Much Does It Cost? (Typical 2026 Rates)</h2>
-                            <p>
-                                Hundesteuer is set by your city (<em>Stadt</em>) or municipality (<em>Gemeinde</em>), so rates vary widely. As a rule:
-                            </p>
-                            <ul className="list-disc pl-5 space-y-2">
-                                <li>The <strong>second dog costs more</strong> than the first</li>
-                                <li>Dogs classified as <strong>"dangerous breeds"</strong> are taxed much higher</li>
-                            </ul>
-
-                            <h3 className="text-lg font-bold mb-4 mt-8">Typical Annual Rates (approximate)</h3>
-                            <div className="overflow-x-auto my-6 not-prose">
-                                <table className="min-w-full guide-table">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="px-4 py-3 text-left text-sm font-bold">City</th>
-                                            <th className="px-4 py-3 text-left text-sm font-bold">1st Dog</th>
-                                            <th className="px-4 py-3 text-left text-sm font-bold">2nd Dog</th>
-                                            <th className="px-4 py-3 text-left text-sm font-bold">"Dangerous" Breed</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="text-sm">
-                                        <tr className="border-t border-primary/10">
-                                            <td className="px-4 py-3 font-semibold">
-                                                <Link to="/vets/berlin" className="text-accent hover:underline">Berlin</Link>
-                                            </td>
-                                            <td className="px-4 py-3">€120</td>
-                                            <td className="px-4 py-3">€180</td>
-                                            <td className="px-4 py-3">€600</td>
-                                        </tr>
-                                        <tr className="border-t border-primary/10 bg-primary/5">
-                                            <td className="px-4 py-3 font-semibold">
-                                                <Link to="/vets/hamburg" className="text-accent hover:underline">Hamburg</Link>
-                                            </td>
-                                            <td className="px-4 py-3">€90</td>
-                                            <td className="px-4 py-3">€135</td>
-                                            <td className="px-4 py-3">€600</td>
-                                        </tr>
-                                        <tr className="border-t border-primary/10">
-                                            <td className="px-4 py-3 font-semibold">
-                                                <Link to="/vets/munich" className="text-accent hover:underline">Munich</Link>
-                                            </td>
-                                            <td className="px-4 py-3">€100</td>
-                                            <td className="px-4 py-3">€160</td>
-                                            <td className="px-4 py-3">€800</td>
-                                        </tr>
-                                        <tr className="border-t border-primary/10 bg-primary/5">
-                                            <td className="px-4 py-3 font-semibold">
-                                                <Link to="/vets/frankfurt" className="text-accent hover:underline">Frankfurt</Link>
-                                            </td>
-                                            <td className="px-4 py-3">€90</td>
-                                            <td className="px-4 py-3">€102</td>
-                                            <td className="px-4 py-3">€900</td>
-                                        </tr>
-                                        <tr className="border-t border-primary/10">
-                                            <td className="px-4 py-3 font-semibold">
-                                                <Link to="/vets/cologne" className="text-accent hover:underline">Cologne</Link>
-                                            </td>
-                                            <td className="px-4 py-3">€156</td>
-                                            <td className="px-4 py-3">€192</td>
-                                            <td className="px-4 py-3">€624</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <div className="guide-note text-sm text-primary/80">
-                                <strong>⚠️ Note:</strong> Rates can change annually and may differ slightly by district. Always check your official city website.
-                            </div>
-
-                            <h3 className="text-lg font-bold mb-2 mt-8">Exemptions</h3>
-                            <ul className="list-disc pl-5 space-y-2">
-                                <li>Many cities (including Berlin and Munich) offer a <strong>1-year tax exemption</strong> if you adopt from a local animal shelter (<em>Tierheim</em>).</li>
-                                <li><strong>Guide dogs</strong> and certified assistance dogs are fully exempt nationwide.</li>
-                            </ul>
-
-                            <h2 id="tags" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">3. The "Big Change": No More Metal Tags?</h2>
-                            <p>
-                                For decades, dogs were required to wear a small metal tax tag (<em>Hundesteuermarke</em>) on their collar.
-                            </p>
-                            <ul className="list-disc pl-5 space-y-2">
-                                <li><strong>Berlin:</strong> As of 2024, physical tags are no longer required. Compliance is checked via microchip and registration.</li>
-                                <li><strong>Other cities:</strong> Some still issue or require tags, while others are transitioning away from them.</li>
-                            </ul>
-                            <div className="guide-note text-sm mt-4 text-primary/80">
-                                <strong>👉 Check your local rules</strong> — in some cities, the tag may still be required or recommended in public.
-                            </div>
-
-                            <h2 id="how-to" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">4. How to Register (The 3-Step Process)</h2>
-                            <p>
-                                You usually have <strong>2–4 weeks</strong> after moving or acquiring a dog to register.
-                            </p>
-
-                            <div className="space-y-6 my-8 not-prose">
-                                <div className="guide-entry">
-                                    <h3 className="text-lg font-bold mb-2 mt-0">Step 1: Microchip First</h3>
-                                    <p className="text-sm mb-3 text-primary/80">
-                                        Your dog must have an ISO-compliant 15-digit microchip before registration.
-                                    </p>
-                                    <Link to="/" className="inline-flex items-center gap-2 text-accent hover:text-primary font-semibold text-sm">
-                                        🔗 Browse our Directory of English-Speaking Vets
-                                    </Link>
-                                </div>
-
-                                <div className="guide-entry">
-                                    <h3 className="text-lg font-bold mb-2 mt-0">Step 2: Register in the Hunderegister</h3>
-                                    <p className="text-sm mb-3 text-primary/80">
-                                        In many states (including Berlin and Hamburg), you must first register your dog in a central <em>Hunderegister</em>.
-                                    </p>
-                                    <ul className="list-disc pl-5 text-sm space-y-1 text-primary/80">
-                                        <li><strong>One-time fee:</strong> usually around €15–€20</li>
-                                        <li>This often automatically notifies the tax office</li>
-                                    </ul>
-                                </div>
-
-                                <div className="guide-entry">
-                                    <h3 className="text-lg font-bold mb-2 mt-0">Step 3: The Tax Bill</h3>
-                                    <p className="text-sm mb-0 text-primary/80">
-                                        You'll receive a <em>Steuerbescheid</em> (tax notice) by post with payment instructions.
-                                        Most dog owners set up a SEPA direct debit so the tax is paid automatically each year.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <h2 id="insurance" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">5. Don't Forget the Insurance (Haftpflicht)</h2>
-                            <p>
-                                While not a tax, <strong>dog liability insurance</strong> (<em>Hundehaftpflichtversicherung</em>) is legally mandatory in Berlin, Hamburg, and several other federal states.
-                            </p>
-                            <p>
-                                Check the current state rules and policy terms in our{' '}
-                                <Link
-                                    to="/blog/dog-liability-insurance-germany"
-                                    className="text-accent hover:text-primary font-semibold"
-                                >
-                                    Dog liability insurance guide
-                                </Link>.
-                            </p>
-                            <p>
-                                Even where it's optional, skipping it is risky. Under German law, dog owners can be <strong>liable</strong> for damage their dog causes, including accidental damage.
-                            </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <ul className="list-none pl-0 space-y-2 mb-0">
-                                    <li><strong>Typical cost:</strong> €40–€60 per year</li>
-                                    <li><strong>Recommended coverage:</strong> at least €5 million</li>
-                                </ul>
-                            </div>
-
-                            <div className="guide-entry my-8">
-                                <h3 className="font-bold text-lg mb-2 text-primary flex items-center gap-2">
-                                    Recommended for Expats: Feather Insurance
-                                </h3>
-                                <p className="text-sm opacity-80 mb-4">
-                                    Bureaucracy-free, 100% digital, and fully in English. Feather is designed specifically for expats in Germany.
-                                </p>
-                                <a
-                                    href="https://feather-insurance.com/pet-health-insurance?utm_source=EnglishSpeakingVets"
-                                    onClick={() => trackAffiliateClick('Feather', 'DogTax_Page')}
-                                    target="_blank"
-                                    rel="noopener noreferrer sponsored"
-                                    className="guide-action inline-block font-bold py-3 px-6 transition-all text-sm"
-                                >
-                                    Get an English Quote →
-                                </a>
-                                <p className="text-xs text-primary/40 mt-3 italic">
-                                    *We may earn a commission if you sign up, at no extra cost to you. This helps support our free directory.
-                                </p>
-                            </div>
-
-                            <div className="guide-emphasis text-secondary my-16 relative overflow-hidden not-prose">
-                                <div className="relative z-10">
-                                    <h2 className="text-3xl font-bold text-accent mb-4 mt-0">🏠 A Note From the Sofa</h2>
-                                    <p className="text-lg leading-relaxed opacity-90">
-                                        Yes — it's a lot of paperwork. But once registration is done and the tax is paid, Germany becomes a dog lover's dream. Dogs are welcome in cafés, on public transport, and even in some workplaces.
-                                    </p>
-                                    <p className="text-lg leading-relaxed opacity-90 mt-4">
-                                        Think of Hundesteuer as the entry fee to one of the most dog-friendly cultures in the world.
-                                    </p>
-                                    <div className="mt-8 pt-6 border-t border-white/20">
-                                        <p className="font-bold mb-2">Planning to travel with your dog?</p>
-                                        <Link to="/blog/eu-pet-passport-germany" className="inline-flex items-center gap-2 text-accent hover:text-white transition-colors font-bold text-lg">
-                                            Get an EU Pet Passport for hassle-free travel
-                                            <span>→</span>
-                                        </Link>
-                                        <p className="text-sm opacity-60 mt-3">
-                                            Found a mistake? Or has your city changed its rates? <Link to="/contact" className="text-accent hover:text-white underline">Let us know</Link> so we can keep this guide accurate for the next wave of expats.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <hr className="my-12 border-primary/10" />
-
-                            <section className="text-sm text-primary/60 mt-12 mb-12 not-prose">
-                                <h3 id="sources" className="font-bold text-primary mb-4 text-base">📚 Official Sources</h3>
-                                <ul className="list-disc pl-5 space-y-2">
-                                    <li><a href="https://www.berlin.de/sen/finanzen/steuern/hundesteuer/" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-accent underline decoration-dotted">Berlin Dog Tax Information</a></li>
-                                    <li><a href="https://www.hamburg.de/hundesteuer/" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-accent underline decoration-dotted">Hamburg Dog Tax Information</a></li>
-                                    <li><a href="https://www.muenchen.de/rathaus/Stadtverwaltung/Stadtkasse/Hundesteuer.html" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-accent underline decoration-dotted">Munich Dog Tax Information</a></li>
-                                </ul>
-                            </section>
-                        </div>
-
-                        <h2 className="text-2xl font-bold text-primary mt-16 mb-6">Frequently Asked Questions</h2>
-                        <div className="space-y-4 my-8 not-prose">
-                            {faqSchema.mainEntity.map((q) => (
-                                <details key={q.name} className="guide-faq group">
-                                    <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                        {q.name}
-                                        <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
-                                    </summary>
-                                    <p className="text-primary/70 text-sm mt-3 leading-relaxed">{q.acceptedAnswer.text}</p>
-                                </details>
-                            ))}
-                        </div>
+                <ArticleHeader eyebrow="Dog tax in Germany" title={title}
+                    lead="If you’ve moved with your dog or just brought one home, start with the city where you keep the dog. In Berlin, enter your dog in the city register immediately. Hamburg also uses a dog register and gives most owners two weeks. In Munich and Frankfurt, go to the city tax office within two weeks. Cologne gives you four weeks. For a puppy, check the age rule under your city below."
+                    review="City registration rules and annual rates checked 6 December 2026" />
+                <div id="costs">
+                    <TableOfContents items={[
+                        { id: 'berlin', label: 'Berlin' }, { id: 'hamburg', label: 'Hamburg' },
+                        { id: 'munich', label: 'Munich' }, { id: 'frankfurt', label: 'Frankfurt' },
+                        { id: 'cologne', label: 'Cologne' }, { id: 'how-to', label: 'Other towns and missed deadlines' },
+                    ]} />
+                </div>
+                <div className="prose prose-lg text-primary/80 max-w-none">
+                    <section aria-labelledby="berlin">
+                        <h2 id="berlin">Berlin</h2>
+                        <p><a href="https://service.berlin.de/dienstleistung/330785/">Register your dog in Berlin’s Hunderegister</a> immediately when you start keeping the dog in Berlin permanently. Have the microchip number ready. The register sends the details to the tax office. If you filed with the tax office first, you still need the register entry.</p>
+                        <p><strong>€120 a year for the first dog, €180 for each additional dog.</strong> The tax deadline is one month after getting the dog or moving to Berlin. For a puppy under three months old at that point, the tax filing is due within its first four months of life. The earlier register deadline still applies. If you adopted from a shelter, you can ask the tax office for a five-year exemption. <a href={berlinTax}>Berlin tax office deadlines, rates and exemptions</a></p>
+                    </section>
+                    <section aria-labelledby="hamburg">
+                        <h2 id="hamburg">Hamburg</h2>
+                        <p><a href="https://www.hamburg.de/service/info/11259728/n0/">Register your dog in Hamburg’s Hunderegister</a> within two weeks of taking it in or bringing it to Hamburg. For a puppy, register by the time it turns three months old. Have the microchip number and proof of dog liability insurance ready.</p>
+                        <p><strong>€90 a year per dog</strong>, or €600 for a dog classified as dangerous. Registering here also covers the tax filing. A tax return filed directly with the tax office leaves the register entry outstanding. Apply to the tax office separately for any reduction. <a href="https://www.hamburg.de/service/info/111153102/n0/">Hamburg tax rates and filing rules</a></p>
+                    </section>
+                    <section aria-labelledby="munich">
+                        <h2 id="munich">Munich</h2>
+                        <p><a href="https://stadt.muenchen.de/service/en-GB/info/ska-42-grund-zweitwohnungs-hundesteuer/10413168/">Register your dog with Munich’s city treasury</a> within two weeks of taking it in or moving to Munich with it. If your own dog has a litter and you keep a puppy, the two weeks start when it turns four months old. <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/985.pdf#page=4">Munich bylaw, section 10 (PDF)</a></p>
+                        <p><strong>€100 a year per dog.</strong> For an ordinary household dog, use the tax form and choose an existing chip or a city tax tag for identification. If you choose the tag, your dog must wear it visibly outside your home or property. Munich charges €800 for a dog classed as a <em lang="de">Kampfhund</em> or presumed to be one without a <em lang="de">Negativzeugnis</em> (clearance certificate). Check the city’s permit requirements before taking in such a dog.</p>
+                    </section>
+                    <section aria-labelledby="frankfurt">
+                        <h2 id="frankfurt">Frankfurt</h2>
+                        <p><a href="https://verwaltung-online.frankfurt.de/civ.public/start.html?cc_key=AnmeldungHund&amp;mode=cc&amp;oe=00.00.F.02.21.03.03.01">Register your dog with Frankfurt’s Kassen- und Steueramt</a> using the city’s <em lang="de">Anmeldung eines Hundes</em> form. The deadline is two weeks after taking the dog into your household. If you keep a puppy from your own dog’s litter, file within two weeks after it turns three months old.</p>
+                        <p><strong>€102 a year per dog.</strong> The tax office issues the tag. For a dangerous dog, you must also apply to the <em lang="de">Ordnungsamt</em> (public order office) for permission before acquiring it. The rate for a dog classified as permanently dangerous is €900, reduced to €225 with proof of a qualifying examination. <a href="https://frankfurt.de/service-und-rathaus/verwaltung/aemter-und-institutionen/kassen--und-steueramt/kommunale-steuern-gebuehren-und-beitraege/hundesteuer">Frankfurt registration and permit instructions</a> · <a href="https://frankfurt.de/-/media/frankfurtde/service-und-rathaus/verwaltung/aemter-und-institutionen/rechtsamt/pdf/satzungen/satzung-hundesteuer-ab-dem-01_04_2026.pdf">Frankfurt tax bylaw, sections 5 and 6 (PDF)</a></p>
+                    </section>
+                    <section aria-labelledby="cologne">
+                        <h2 id="cologne">Cologne</h2>
+                        <p><a href="https://www.stadt-koeln.de/service/produkt/anmeldung-eines-hundes">Register your dog with Cologne’s Steueramt</a> within four weeks of taking it in or moving to Cologne with it. If you keep a puppy from your own dog’s litter, file within four weeks after it turns six months old. <strong>€174 a year per dog.</strong> <a href="https://www.stadt-koeln.de/mediaasset/content/satzungen/hundesteuersatzung_20251217.pdf">Cologne tax bylaw, sections 3 and 8 (PDF)</a></p>
+                        <p>If your dog will reach <strong>40 cm at the shoulder or 20 kg</strong> fully grown, you must also notify the public order office. Either threshold counts. You can make both filings through the city’s online form. Dangerous dogs and certain named breeds require a permit. <a href="https://www.stadt-koeln.de/service/produkte/00606/index.html">Cologne’s large-dog rule</a> · <a href="https://www.stadt-koeln.de/leben-in-koeln/klima-umwelt-tiere/tiere/wie-kann-ich-meinen-hund-oder-abmelden">Combined registration and permits</a></p>
+                    </section>
+                    <h2 id="how-to">What if I live elsewhere or missed the deadline?</h2>
+                    <p>Search your town’s website for <em lang="de">Hundesteuer anmelden</em>. Have your address, the dog’s details and the date you took it in or moved ready. If that date has already passed, give the office the actual date and ask how to catch up. Keep the <em lang="de">Steuerbescheid</em> (tax notice) when it arrives. It tells you what to pay and when.</p>
+                    <p>If a form or rate changes, <Link to="/contact">send us the correction</Link>. For the other paperwork after a move, see the <Link to="/blog/new-pet-checklist-germany">first 30 days checklist</Link> or the <Link to="/blog/eu-pet-passport-germany">EU pet passport guide</Link>.</p>
+                    <h2 id="sources">Where can I check my city’s rules?</h2>
+                    <p>For rates and exemptions, go to the municipal pages for <a href={berlinTax}>Berlin</a>, <a href="https://www.hamburg.de/service/info/111153102/n0/">Hamburg</a>, <a href="https://stadt.muenchen.de/service/info/ska-42-grund-zweitwohnungs-hundesteuer/1074315/">Munich</a>, <a href="https://frankfurt.de/service-und-rathaus/verwaltung/aemter-und-institutionen/kassen--und-steueramt/kommunale-steuern-gebuehren-und-beitraege/hundesteuer">Frankfurt</a> or <a href="https://www.stadt-koeln.de/artikel/06846/index.html">Cologne</a>.</p>
+                    <h2 id="insurance">Which insurance does the form mean?</h2>
+                    <p>If the form asks for <em lang="de">Hundehaftpflicht</em>, it means liability cover for harm your dog causes to someone else. A policy for your dog’s vet bills serves a different purpose. <Link to="/blog/dog-liability-insurance-germany">Dog liability insurance guide</Link></p>
+                    <p className="text-sm">For vet bills, <a href="https://feather-insurance.com/pet-health-insurance?utm_source=EnglishSpeakingVets" rel="noopener noreferrer sponsored" target="_blank" onClick={() => trackAffiliateClick('Feather', 'DogTax_Page')}>Feather pet health insurance</a> is an affiliate link. We may earn a commission if you sign up, at no extra cost to you.</p>
+                </div>
             </ArticleLayout>
         </div>
     );
