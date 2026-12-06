@@ -41,14 +41,14 @@ export default function BestDogParksBerlin() {
             <ArticleLayout>
                 <h1>{title}</h1>
                 <p className="text-sm text-primary/70">Checked against city, district and park maps on 6 December 2026.</p>
-                <p id="rules" className="guide-note">Keep the lead on in Berlin’s public parks until you reach a marked dog run. If you want a fence, Mauerpark has an enclosure at the Eberswalder Straße end. For a swim, head to the dog beach on Grunewaldsee’s northwest shore. <a href="https://www.berlin.de/ba-pankow/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/parkanlagen/artikel.1116799.php">Mauerpark rules and map</a> · <a href="#lakes">Lake access and shore maps</a></p>
+                <p id="rules" className="guide-note">Keep the lead on in Berlin’s public parks until you reach a marked dog run. If you want a fence, look for the Bernauer Straße dog run on the Mauerpark map. For a swim, head to the dog beach on Grunewaldsee’s northwest shore. <a href="https://www.berlin.de/ba-pankow/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/parkanlagen/artikel.1116799.php">Mauerpark rules and map</a> · <a href="#lakes">Lake access and shore maps</a></p>
                 <TableOfContents items={sections} />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="parks">Find a dog run by neighbourhood</h2>
                     <p>Look for <em lang="de">Hundeauslaufgebiet</em> or <em lang="de">Hundeauslauf</em> on the map and at the entrance. <em lang="de">Leinenpflicht</em> means the lead stays on. If your dog needs an enclosure, check the gate and fence before unclipping. Other dogs can enter a shared run. <a href="https://www.berlin.de/umwelt/themen/landschaft-stadtgruen-forsten/artikel.140528.php">Berlin’s rules for parks and forests</a></p>
                     <section>
                         <h3 id="mitte-prenzlauer">Mauerpark</h3>
-                        <p>Use the fenced run by the zigzag path near Eberswalder Straße. Keep the lead on when you leave it for the flea market or the hillside. Dogs must stay out of playgrounds and signed sunbathing lawns. <a href="https://www.mauerpark.berlin/entwicklung-beteiligung/entwicklung/bauticker/detail/ueberarbeitung-des-suedlichen-eingangsbereichs-des-hundeauslaufgebiets/">Park operator’s entrance directions</a></p>
+                        <p>Pankow’s park rules place the fenced run at Bernauer Straße. The southern entrance is on Eberswalder Straße. If that gate is closed for works, follow the zigzag path to the other entrances. Keep the lead on when you leave it for the flea market or the hillside. Dogs must stay out of playgrounds and signed sunbathing lawns. <a href="https://www.mauerpark.berlin/entwicklung-beteiligung/entwicklung/bauticker/detail/ueberarbeitung-des-suedlichen-eingangsbereichs-des-hundeauslaufgebiets/">Park operator’s entrance directions</a></p>
                     </section>
                     <section>
                         <h3>Volkspark Friedrichshain</h3>

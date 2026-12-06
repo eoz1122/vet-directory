@@ -16,6 +16,9 @@ it('directs owners to a fenced run before the contents and keeps the fountain ex
     const run = article.getByRole('link', { name: /Mauerpark rules and map/i });
     expect(run.compareDocumentPosition(article.getByRole('navigation', { name: /Table of Contents/i })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(run.getAttribute('href')).toContain('berlin.de/ba-pankow/');
+    const mauerpark = article.getByRole('heading', { name: 'Mauerpark' }).parentElement!;
+    expect(mauerpark.textContent).toMatch(/fenced run.*Bernauer Straße/i);
+    expect(mauerpark.textContent).toMatch(/southern entrance.*Eberswalder Straße/i);
     const park = article.getByRole('heading', { name: 'Volkspark Friedrichshain' }).parentElement!;
     expect(park.textContent).toMatch(/fenced.*Virchowstraße/i);
     expect(park.textContent).toMatch(/dogs may not enter.*Märchenbrunnen/i);
