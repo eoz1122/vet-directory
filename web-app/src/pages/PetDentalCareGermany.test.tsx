@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -38,7 +38,7 @@ describe('PetDentalCareGermany', () => {
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
         ).toBe(
-            'What dental care costs for dogs and cats in Germany: verified GOT fees for scaling, extractions and anaesthesia, worked bill examples, and insurance traps.',
+            'Ask what your dog or cat needs, what the dental estimate includes and when the vet will call. Compare two worked examples with Germany’s official GOT fees.',
         );
         expect(
             document.head.querySelector('link[rel="canonical"]')?.getAttribute('href'),
@@ -48,8 +48,19 @@ describe('PetDentalCareGermany', () => {
         ).toBe('article');
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Dog and Cat Dental Care in Germany: Costs and GOT Fees (2026)',
+            name: 'My vet recommended a Zahnsanierung. What should I ask before I book?',
         })).toBeTruthy();
+    });
+
+    it('puts the booking questions before the fee tables', () => {
+        renderGuide();
+        const checklist = screen.getByRole('list', { name: 'Questions to ask your vet' });
+        const questions = within(checklist).getAllByRole('listitem');
+        expect(questions).toHaveLength(3);
+        expect(questions[0].textContent).toMatch(/what did you find/i);
+        expect(questions[1].textContent).toMatch(/anaesthesia, monitoring and dental X-rays/i);
+        expect(questions[2].textContent).toMatch(/call.*cost/i);
+        expect(checklist.compareDocumentPosition(screen.getAllByRole('table')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it('quotes the verified GOT Stomatologie fees', async () => {
@@ -82,7 +93,7 @@ describe('PetDentalCareGermany', () => {
         expect(articleText).toMatch(/€350\.24/);
         expect(articleText).toMatch(/€1,027\.02/);
         expect(articleText).toMatch(/no separate dental radiograph item/i);
-        expect(articleText).toMatch(/not a quote/i);
+        expect(articleText).toMatch(/each total covers only the lines shown/i);
     });
 
     it('states the anaesthesia position and the cat-specific risk', async () => {
@@ -125,8 +136,9 @@ describe('PetDentalCareGermany', () => {
             'https://englishspeakinggermany.online/blog/pet-dental-care-germany',
         );
         expect(article.datePublished).toBe('2026-08-02');
+        expect(article.dateModified).toBe('2026-12-07');
         expect(article.headline).toBe(
-            'Dog and Cat Dental Care in Germany: Costs and GOT Fees (2026)',
+            'My vet recommended a Zahnsanierung. What should I ask before I book?',
         );
 
         const faq = getSchema('FAQPage');

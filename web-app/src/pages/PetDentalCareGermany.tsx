@@ -4,7 +4,7 @@
     "title": "🦷 Dog & Cat Dental Care Costs",
     "emoji": "🦷",
     "category": "Health",
-    "desc": "Verified GOT fees for scaling, extractions and anaesthesia, two worked invoice examples, FORL in cats, and the insurance clauses to check.",
+    "desc": "Questions to ask before booking dental treatment, two German fee examples and a glossary for reading your estimate.",
     "topics": ["health", "vet-care", "costs", "insurance", "dog", "cat"],
     "order": 41
 }
@@ -12,12 +12,13 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Dog & Cat Dental Care in Germany: Costs | EnglishSpeakingVets';
-const HEADING = 'Dog and Cat Dental Care in Germany: Costs and GOT Fees (2026)';
-const DESCRIPTION = 'What dental care costs for dogs and cats in Germany: verified GOT fees for scaling, extractions and anaesthesia, worked bill examples, and insurance traps.';
+const HEADING = 'My vet recommended a Zahnsanierung. What should I ask before I book?';
+const DESCRIPTION = 'Ask what your dog or cat needs, what the dental estimate includes and when the vet will call. Compare two worked examples with Germany’s official GOT fees.';
 const URL = 'https://englishspeakinggermany.online/blog/pet-dental-care-germany';
 
 const ARTICLE_SCHEMA = generateArticleSchema(
@@ -25,7 +26,7 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2026-08-02',
-    '2026-08-02',
+    '2026-12-07',
 );
 
 const FAQ_ITEMS = [
@@ -43,11 +44,11 @@ const FAQ_ITEMS = [
     },
     {
         question: 'What is FORL in cats and why is it expensive?',
-        answer: 'FORL stands for feline odontoclastic resorptive lesions, a painful tooth resorption process in which the animal own cells break down tooth substance. It is common in adult cats, often invisible without dental radiographs, and the treatment is extraction rather than filling. Several complicated extractions plus a full set of radiographs are what push a cat dental invoice into four figures.',
+        answer: 'FORL stands for feline odontoclastic resorptive lesions, a painful tooth resorption process in which the cat’s own cells break down tooth substance. It is common in adult cats, often invisible without dental radiographs, and the treatment is extraction rather than filling. Several complicated extractions plus a full set of radiographs are what push a cat dental invoice into four figures.',
     },
     {
-        question: 'Are German veterinary dental fees changing in 2026?',
-        answer: 'The GOT took effect on 22 November 2022 and was amended in March 2023. The federal ministry began the scheduled evaluation of that reform in mid-2025 and expects results by the end of 2026. Until an amended regulation is published, the fees in the current schedule apply.',
+        question: 'Where can I check an item number on my estimate?',
+        answer: 'Look up the number in the official GOT fee schedule. Its fee is the 1x amount before VAT. Your estimate should help you identify the services, quantities and multiplier used. Ask the practice about any item you cannot match.',
     },
 ];
 
@@ -65,10 +66,10 @@ const FAQ_SCHEMA = {
 };
 
 const TABLE_OF_CONTENTS = [
-    { id: 'why-it-matters', label: 'Why German vets push dental care' },
+    { id: 'why-it-matters', label: 'What the vet can see at the first exam' },
     { id: 'got-fees', label: 'The official GOT dental fees' },
     { id: 'worked-examples', label: 'Two worked invoice examples' },
-    { id: 'anaesthesia', label: 'Why anaesthesia is not optional' },
+    { id: 'anaesthesia', label: 'Why the vet uses anaesthesia' },
     { id: 'cats-forl', label: 'FORL: the cat-specific problem' },
     { id: 'insurance', label: 'What insurance actually covers' },
     { id: 'prevention', label: 'Prevention that lowers the bill' },
@@ -168,46 +169,29 @@ export default function PetDentalCareGermany() {
             </Helmet>
 
             <ArticleLayout sourcesId="sources">
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">
-                            Health and money guide
-                        </span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-5 leading-tight">
-                            {HEADING}
-                        </h1>
-                        <p className="text-sm text-primary/55 mb-8">
-                            Published 2 August 2026 · Fees checked against the official GOT schedule on 2 August 2026
-                        </p>
-
+                        <ArticleHeader
+                            eyebrow="Dental care for dogs and cats in Germany"
+                            title={HEADING}
+                            lead={<>A <em lang="de">Zahnsanierung</em> means dental treatment. The word alone won’t tell you whether your pet needs a cleaning, an extraction or both. Ask your vet to show you what they can see now and explain what they can only check under anaesthesia.</>}
+                            review="German veterinary fees and worked examples checked 7 December 2026"
+                        />
+                        <div className="prose prose-lg text-primary/80 max-w-none">
+                            <ol aria-label="Questions to ask your vet">
+                                <li><strong>What did you find?</strong> Ask which tooth or area of gum concerns the vet, what treatment they recommend and how soon your pet needs it.</li>
+                                <li><strong>Does the written estimate include anaesthesia, monitoring and dental X-rays?</strong> Ask for a <em lang="de">Kostenvoranschlag</em> showing the expected total with VAT. Check whether pain relief and any take-home medicine are included.</li>
+                                <li><strong>If a tooth needs removing, when will you call me and what could it cost?</strong> Before you leave your pet, agree what work you authorise, when the team should call for a decision, and what they should do if they can’t reach you.</li>
+                            </ol>
+                            <p>One question you can use at the practice is <span lang="de">„Rufen Sie mich bitte an, bevor Sie einen Zahn ziehen?“</span> (Could you call me before you remove a tooth?) Leave a number you can answer during the procedure.</p>
+                        </div>
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note text-xl mb-8">
-                                A German vet who recommends a &quot;Zahnsanierung&quot; is not upselling. Dental disease is one of the most commonly diagnosed problems in adult dogs and cats, and the German fee schedule prices the work in a way most expats find surprising the first time.
-                            </p>
-
-                            <aside className="guide-entry my-8 not-prose">
-                                <p className="font-bold text-primary mb-2">The short version</p>
-                                <p className="text-sm leading-relaxed text-primary/75">
-                                    A cleaning is never one line on the invoice. Examination, anaesthesia, the cleaning itself, radiographs and any extractions are separate GOT services, each multiplied by the selected rate, plus medicine, materials and 19% VAT.
-                                </p>
-                            </aside>
-
                             <h2 id="why-it-matters" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">
-                                Why German vets push dental care
+                                What can the vet see before the procedure?
                             </h2>
                             <p>
-                                Tartar is the visible part of the problem, not the problem. Bacteria colonise the space under the gum, the supporting tissue is destroyed, and the process is painful long before an animal shows it. Dogs and cats almost never stop eating because of dental pain, which is exactly why owners underestimate it.
+                                During an awake exam your vet may see tartar, inflamed gums or a broken tooth. Dental X-rays can show changes around the roots and in the jawbone that are hidden when you lift your pet’s lip. That’s why the plan and the estimate can change after the vet has examined the mouth under anaesthesia. <a href="https://wsava.org/global-guidelines/dental-guidelines/">WSAVA dental guidelines</a>
                             </p>
-                            <p>
-                                The <a href="https://wsava.org/global-guidelines/dental-guidelines/" target="_blank" rel="noopener noreferrer">WSAVA Global Dental Guidelines</a> set out the international standard your German vet is most likely working to: a full oral examination under anaesthesia, dental radiographs to see the two thirds of each tooth that is buried, treatment of what is found, and home care afterwards. That standard is why the estimate is longer than you expect.
-                            </p>
-
-                            <div className="guide-emphasis text-secondary my-8 not-prose">
-                                <h3 className="text-xl font-bold text-accent mb-3">What a &quot;simple cleaning&quot; cannot tell you</h3>
-                                <p className="text-sm leading-relaxed text-secondary/85">
-                                    Scaling the visible crown leaves the disease under the gumline untouched. The mouth looks better and the pain stays. This is the core reason a German clinic will not quote you a flat descaling price over the phone.
-                                </p>
-                            </div>
 
                             <h2 id="got-fees" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 The official GOT dental fees
@@ -240,7 +224,7 @@ export default function PetDentalCareGermany() {
                             </div>
 
                             <p>
-                                Those items never appear alone. The examination, the anaesthesia and any imaging are billed from other chapters of the same schedule:
+                                Look elsewhere on the estimate for the examination, anaesthesia and X-rays. They have their own item numbers in the same schedule.
                             </p>
 
                             <div className="guide-table overflow-x-auto my-8 not-prose">
@@ -285,10 +269,10 @@ export default function PetDentalCareGermany() {
                                 Two worked invoice examples
                             </h2>
                             <p>
-                                The arithmetic below uses the published fees, a 2x rate, and 19% VAT. It is an illustration of how the schedule adds up. It is <strong>not a quote</strong> and it does not include the pre-anaesthetic blood work, monitoring, infusion, pain relief or take-home medicine that a clinic will usually bill on top.
+                                To compare your estimate, match the item numbers first, then check the quantities and fee multiplier. Both examples double the listed fees and add 19% VAT. They leave out blood tests, monitoring, fluids, pain relief and take-home medicine. Each total covers only the lines shown.
                             </p>
 
-                            <h3 className="text-2xl font-bold text-primary mt-10 mb-4">Example A: a straightforward dog cleaning</h3>
+                            <h3 className="text-2xl font-bold text-primary mt-10 mb-4">A dog’s estimate with three items</h3>
                             <div className="guide-table overflow-x-auto my-6 not-prose">
                                 <table className="min-w-[560px] w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
@@ -328,10 +312,10 @@ export default function PetDentalCareGermany() {
                                 </table>
                             </div>
                             <p>
-                                At the 1x rate the same three services come to €175.12 including VAT, and at 3x to €525.36. That spread is the regulation working as designed, not a clinic inventing prices.
+                                The €350.24 covers the exam, gas anaesthesia and cleaning. There are no X-rays or extractions in this subtotal. If your estimate includes either, compare those fees separately.
                             </p>
 
-                            <h3 className="text-2xl font-bold text-primary mt-10 mb-4">Example B: a cat with resorptive lesions</h3>
+                            <h3 className="text-2xl font-bold text-primary mt-10 mb-4">A cat’s estimate with X-rays and three extractions</h3>
                             <div className="guide-table overflow-x-auto my-6 not-prose">
                                 <table className="min-w-[560px] w-full text-left border-collapse">
                                     <thead className="bg-primary text-secondary">
@@ -386,14 +370,14 @@ export default function PetDentalCareGermany() {
                                 </table>
                             </div>
                             <p>
-                                This is the invoice that shocks people, and nothing in it is unusual. Ask for a written <em>Kostenvoranschlag</em> before the appointment and agree in advance when the clinic should phone you if it finds more diseased teeth than expected once the animal is under anaesthesia.
+                                Here the eight X-rays and three complicated extractions account for the difference between the two subtotals. Ask how many images and extractions your own estimate allows for and what would change that plan.
                             </p>
 
                             <h2 id="anaesthesia" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Why anaesthesia is not optional
+                                Why the vet uses anaesthesia
                             </h2>
                             <p>
-                                Expats sometimes arrive expecting the &quot;anaesthesia-free&quot; scaling services marketed in other countries. German veterinary practice and the international specialist bodies reject that approach. The disease lives <strong>below the gumline</strong>, where a conscious animal cannot be probed, radiographed or treated, and a breathing tube is what stops water and bacterial debris from reaching the lungs.
+                                A full dental exam includes probing <strong>below the gumline</strong> and taking dental X-rays. General anaesthesia lets the team do this safely and use a breathing tube to protect your pet’s airway during cleaning.
                             </p>
                             <p>
                                 The <a href="https://afd.avdc.org/reasons-not-to-choose-anethesia-free-pet-dentals/" target="_blank" rel="noopener noreferrer">American Veterinary Dental College</a> strongly opposes anaesthesia-free dental cleaning for companion animals: it produces a cosmetically cleaner crown while leaving the actual disease in place, and sharp instruments in an awake animal carry a real injury risk.
@@ -413,11 +397,11 @@ export default function PetDentalCareGermany() {
                                 <section className="guide-entry">
                                     <p className="text-2xl font-black text-accent-ink mb-2">Ask</p>
                                     <p className="font-bold text-primary mb-2">About monitoring</p>
-                                    <p className="text-sm text-primary/65">Pre-anaesthetic blood work, a dedicated monitoring nurse, warming and fluids all reduce risk.</p>
+                                    <p className="text-sm text-primary/65">Who will monitor my pet during the procedure and recovery? Which checks do you recommend for this pet?</p>
                                 </section>
                             </div>
                             <p>
-                                Those figures come from the UK Confidential Enquiry into Perioperative Small Animal Fatalities, a large prospective study published in 2008. It remains the most widely cited dataset on the question, and the pattern it shows is consistent: the animal&apos;s health status matters far more than the anaesthetic itself. Sick animals in that study carried a risk above 1.3%.
+                                These figures come from a UK study published in 2008. It followed animals for 48 hours after anaesthesia or sedation across a range of procedures. For your own pet’s dental appointment, ask how their health affects the anaesthetic plan. <a href="https://pubmed.ncbi.nlm.nih.gov/18466167/">Read the original study</a>
                             </p>
                             <p>
                                 If your pet is older or has a known heart or kidney problem, that is an argument for a thorough work-up before the procedure, not an argument for leaving an infected mouth untreated. The same anaesthesia questions apply to other planned surgery, which we cover in the{' '}
@@ -562,7 +546,7 @@ export default function PetDentalCareGermany() {
                                 Official sources
                             </h2>
                             <p>
-                                Fees on this page were read from the official schedule on 2 August 2026. The GOT took effect on 22 November 2022 and was amended in March 2023. The federal ministry began evaluating that reform in mid-2025 and expects results by the end of 2026, so check the schedule again before relying on a figure for a large planned procedure.
+                                We checked the item numbers and base fees against the federal GOT schedule on 7 December 2026. Use the schedule to look up a service and section 2 to check how the multiplier works.
                             </p>
                             <ul>
                                 <li>
