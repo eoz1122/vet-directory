@@ -24,18 +24,13 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     CANONICAL_URL,
     '2026-04-14',
-    '2026-07-24',
+    '2026-12-06',
 );
 
 const TABLE_OF_CONTENTS = [
-    { id: 'choose', label: '1. Choose and contact a practice' },
-    { id: 'bring', label: '2. What to bring' },
-    { id: 'appointment', label: '3. During the appointment' },
-    { id: 'vaccination', label: '4. Vaccination and pet passports' },
-    { id: 'costs', label: '5. GOT fees and invoices' },
-    { id: 'payment', label: '6. Payment and insurance' },
-    { id: 'after', label: '7. Before you leave' },
-    { id: 'phrases', label: 'Useful German phrases' },
+    { id: 'choose', label: 'Book a visit in English' },
+    { id: 'bring', label: 'Pack for the appointment' },
+    { id: 'costs', label: 'Ask about costs and payment' },
 ];
 
 const CITY_LINKS = [
@@ -48,11 +43,10 @@ const CITY_LINKS = [
 ];
 
 const APPOINTMENT_CHECKLIST = [
-    'A short symptom timeline: when it started, what changed, and whether eating, drinking, toileting or activity changed',
-    'Vaccination and medical records, including laboratory results, imaging reports and operation notes',
-    'The names, strengths and doses of current medicines, supplements and recent parasite treatments',
-    'Your pet in a secure carrier or on a secure lead, with any handling or bite risk explained before the examination',
-    'Insurance details if relevant, while remembering that the policy determines the claim process',
+    'Vaccination and medical records you already have, including any test results or discharge letters.',
+    'Your pet’s medicines or clear photos of their labels. Note the dose and when you last gave it.',
+    'A short symptom timeline on your phone. When did it start? What changed? A photo or video can help if the symptom comes and goes.',
+    'A secure carrier for your cat or a lead for your dog. If your pet finds handling difficult, tell reception when you book.',
 ];
 
 const GERMAN_PHRASES = [
@@ -89,46 +83,39 @@ export default function FirstVetVisitGermany() {
                             First Vet Visit in Germany: What to Bring and Ask
                         </h1>
                         <p className="text-sm text-primary/60 mb-8">
-                            Reviewed against official German and EU guidance on 24 July 2026.
+                            Reviewed against official German and EU guidance on 6 December 2026.
                         </p>
-
-                        <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
-                                A useful first appointment starts before you enter the consulting room. Confirm the
-                                practice, language, urgency, records, likely payment method and questions in advance.
+                                <strong lang="de">Guten Tag, ich möchte einen Termin für meinen Hund vereinbaren. Ist ein Termin auf Englisch möglich?</strong>
                             </p>
                             <p>
-                                This guide is a preparation checklist, not medical advice. If your pet may need urgent
-                                care, use the{' '}
-                                <Link to="/guides/pet-emergency-germany" className={externalLinkClass}>
-                                    Pet emergency guide
-                                </Link>{' '}
-                                rather than waiting for a routine appointment.
+                                “Hello, I’d like to book an appointment for my dog. Could we have the appointment in English?”
+                                For a cat, say <span lang="de">meine Katze</span> in place of <span lang="de">meinen Hund</span>.
                             </p>
-
+                            <p>
+                                If you think your pet needs urgent care, call the emergency service now.
+                                The <Link to="/guides/pet-emergency-germany" className={externalLinkClass}>Pet emergency guide</Link> helps you find whom to call.
+                            </p>
+                        </div>
+                        <TableOfContents items={TABLE_OF_CONTENTS} />
+                        <div className="prose prose-lg text-primary/80 max-w-none">
                             <h2 id="choose" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                1. Choose and contact a practice
+                                Book a visit in English
                             </h2>
                             <p>
-                                Directory records do not all have the same evidence level. Check the listing status
-                                and read our{' '}
-                                <Link to="/quality-promise" className={externalLinkClass}>
-                                    Directory quality promise
-                                </Link>
-                                . Then confirm English availability, the service you need and the appointment time
-                                directly with the practice. English-speaking staff and opening hours can change.
+                                Tell reception why you’re calling. “My cat needs a check-up” and “My cat stopped eating yesterday”
+                                give them different information when they decide how soon to see you. Ask who can see your pet in English
+                                on the day. A practice may have one English-speaking vet who works particular shifts.
                             </p>
                             <p>
-                                When booking, briefly describe the problem and ask whether the practice considers it
-                                suitable for a routine slot. Ask which clinician can consult in English and confirm
-                                English again at booking. If the situation changes before the appointment, contact the
-                                practice again.
+                                The listing status tells you where our language information came from. Our{' '}
+                                <Link to="/quality-promise" className={externalLinkClass}>Directory quality promise</Link> explains each label.
                             </p>
 
                             <div className="guide-entry my-6 not-prose">
-                                <p className="font-bold text-primary mb-4">Browse by city, then verify the listing:</p>
+                                <p className="font-bold text-primary mb-4">Find a practice near you</p>
                                 <div className="flex flex-wrap gap-3">
                                     {CITY_LINKS.map(([city, path]) => (
                                         <Link
@@ -143,11 +130,10 @@ export default function FirstVetVisitGermany() {
                             </div>
 
                             <h2 id="bring" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                2. What to bring
+                                Pack for the appointment
                             </h2>
                             <p>
-                                Bring information that helps the vet reconstruct the history. A phone note is useful
-                                if stress or translation could make details hard to remember.
+                                Start with what you already have at home. If your records are still with a previous practice, ask which ones to send ahead.
                             </p>
                             <ul className="space-y-3">
                                 {APPOINTMENT_CHECKLIST.map((item) => (
@@ -155,46 +141,29 @@ export default function FirstVetVisitGermany() {
                                 ))}
                             </ul>
                             <p>
-                                Photos or videos can help show an intermittent symptom, but do not delay urgent care to
-                                record one. Ask before bringing a urine, stool, vomit or food sample because the
-                                practice may require a specific container, quantity or collection time.
+                                Ask before bringing a sample. Reception can tell you whether the vet needs one, how fresh it should be
+                                and what container to use. If your pet needs urgent care, call straight away.
                             </p>
 
-                            <h2 id="appointment" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                3. During the appointment
-                            </h2>
+                            <h3 id="appointment" className="scroll-mt-24">In the consulting room</h3>
                             <p>
                                 Start with the main concern and the symptom timeline. Mention known conditions,
                                 allergies, recent travel and all medicines. If you do not understand a term, ask the vet
                                 to rephrase it or write it down.
                             </p>
                             <p>
-                                Before a non-urgent test or treatment, ask what the vet is looking for, how the result
-                                could change the plan, and what the benefits, risks and alternatives are. You can also
-                                ask about expected costs. An expected-cost discussion is not a fixed quote because a
-                                living animal's findings and treatment needs can change.
-                            </p>
-                            <p>
-                                The German Federal Chamber of Veterinarians advises owners to discuss the examinations,
-                                treatment plan and likely cost with the vet. Its{' '}
-                                <a
-                                    href="https://www.bundestieraerztekammer.de/tieraerzte/beruf/got/"
-                                    className={externalLinkClass}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
+                                If the vet suggests a test, ask what the result would change and what the benefits, risks and alternatives
+                                are. Ask about expected costs before you agree. An estimate is not a fixed quote. The vet may find something
+                                during the examination that changes the plan. The German veterinary chamber explains how fees work in its{' '}
+                                <a href="https://www.bundestieraerztekammer.de/tieraerzte/beruf/got/" className={externalLinkClass}>
                                     Official GOT guide for pet owners
-                                </a>{' '}
-                                also explains why a tradesperson-style fixed estimate is not generally possible.
+                                </a>.
                             </p>
 
-                            <h2 id="vaccination" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                4. Vaccination and pet passports
-                            </h2>
+                            <h3 id="vaccination" className="scroll-mt-24">Vaccination records and travel paperwork</h3>
                             <p>
-                                Do not use a generic annual schedule as a substitute for an individual vaccination
-                                plan. The vet should consider the species, age, health, exposure, product information
-                                and travel plans. The current{' '}
+                                If you have a vaccination booklet or pet passport, bring it. Ask the vet to mark what is due next
+                                for your pet and when. Your pet’s age, health, past vaccinations and travel plans all matter. See the{' '}
                                 <a
                                     href="https://www.openagrar.de/servlets/MCRFileNodeServlet/openagrar_derivate_00063989/Impfleitlinie_Kleintiere_2025-01-06.pdf"
                                     className={externalLinkClass}
@@ -203,13 +172,12 @@ export default function FirstVetVisitGermany() {
                                 >
                                     StIKo Vet vaccination guidance
                                 </a>{' '}
-                                is the national expert reference for small animals.
+                                for the German recommendations for small animals.
                             </p>
                             <p>
-                                An EU pet passport is a travel document for dogs, cats and ferrets. The European
-                                Commission says an authorised veterinarian can issue one for an EU resident. For travel,
-                                the animal must be identified by microchip before the rabies vaccination used for that
-                                journey. Other entry conditions and waiting periods may also apply.
+                                An EU pet passport is a travel document for dogs, cats and ferrets. An authorised veterinarian can issue one for an EU resident. If you have a trip planned, tell the vet
+                                the destination and dates. For a pet being microchipped, the microchip must be in place before the rabies vaccination
+                                used for travel. The destination and vaccination history affect when you can leave.
                             </p>
                             <p>
                                 Read the{' '}
@@ -229,13 +197,13 @@ export default function FirstVetVisitGermany() {
                             </p>
 
                             <h2 id="costs" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                5. GOT fees and invoices
+                                Ask about costs and payment
                             </h2>
                             <p>
-                                Veterinary billing in Germany follows the national GOT. Ordinary services can generally
-                                be billed at one to three times the GOT base rate depending on the circumstances. A
-                                visit often contains several services, and medicines, materials, laboratory work and
-                                VAT can add to the total. This is why a single fixed "typical visit price" is misleading.
+                                Ask what the examination is likely to cost and whether a blood test or medicine would add to the bill.
+                                Germany’s veterinary fee schedule is called the <span lang="de">Gebührenordnung für Tierärztinnen und Tierärzte</span> (GOT).
+                                For ordinary services, the practice generally charges one to three times the GOT base rate for each service.
+                                Medicines, materials and VAT can also affect the total.
                             </p>
                             <p>
                                 See the{' '}
@@ -257,8 +225,7 @@ export default function FirstVetVisitGermany() {
                                 <p className="text-primary/75 leading-relaxed">
                                     The invoice must include the date, species, diagnosis or reason for consultation,
                                     service number, amount and VAT. Additional medicines, materials and other permitted
-                                    charges must be shown separately where required. Ask for an itemised invoice;
-                                    further detail is available on request.
+                                    charges must be shown separately where required. Keep the itemised invoice. You can get a further breakdown on request.
                                 </p>
                                 <a
                                     href="https://www.gesetze-im-internet.de/got_2022/__7.html"
@@ -270,13 +237,9 @@ export default function FirstVetVisitGermany() {
                                 </a>
                             </div>
 
-                            <h2 id="payment" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                6. Payment and insurance
-                            </h2>
+                            <h3 id="payment" className="scroll-mt-24">How to pay</h3>
                             <p>
-                                Payment arrangements vary by practice. Confirm accepted payment methods before the
-                                appointment, especially if a large diagnostic or procedure may be discussed. Do not
-                                assume cash, card, instalments or insurer billing will be available.
+                                Payment arrangements vary by practice. Ask about payment methods before the appointment. For example, if you plan to use a card, ask whether the practice takes yours.
                             </p>
                             <p>
                                 If you have insurance, check the policy's claim process, reimbursement limits, waiting
@@ -285,9 +248,7 @@ export default function FirstVetVisitGermany() {
                                 policy will handle a claim.
                             </p>
 
-                            <h2 id="after" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                7. Before you leave
-                            </h2>
+                            <h3 id="after" className="scroll-mt-24">Before you leave</h3>
                             <ul>
                                 <li>Repeat medication dose, timing, duration and storage instructions back to the team.</li>
                                 <li>Ask which changes mean you should call sooner or seek urgent care.</li>
@@ -296,9 +257,7 @@ export default function FirstVetVisitGermany() {
                                 <li>Check that any travel-document entry is complete before leaving.</li>
                             </ul>
 
-                            <h2 id="phrases" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                Useful German phrases
-                            </h2>
+                            <h3 id="phrases" className="scroll-mt-24">Useful German phrases</h3>
                             <div className="guide-table overflow-x-auto my-6 not-prose">
                                 <table className="w-full min-w-[640px] bg-white text-left">
                                     <thead className="bg-primary text-secondary">
@@ -310,7 +269,7 @@ export default function FirstVetVisitGermany() {
                                     <tbody>
                                         {GERMAN_PHRASES.map(([german, english]) => (
                                             <tr key={german} className="border-t border-primary/10">
-                                                <td className="p-4 font-bold text-primary">{german}</td>
+                                                <td lang="de" className="p-4 font-bold text-primary">{german}</td>
                                                 <td className="p-4 text-primary/70">{english}</td>
                                             </tr>
                                         ))}
@@ -320,12 +279,10 @@ export default function FirstVetVisitGermany() {
 
                             <div className="guide-emphasis text-secondary my-12 not-prose">
                                 <h2 className="text-2xl font-bold text-accent mb-4 mt-0">
-                                    Prepare the routine relationship, but plan emergencies separately
+                                    Save the practice number
                                 </h2>
                                 <p className="opacity-90 leading-relaxed">
-                                    Finding a suitable practice before a problem occurs gives you time to verify
-                                    language, services and access. It does not guarantee urgent availability. Save the
-                                    local emergency route separately and call before travel when it is safe to do so.
+                                    Add the practice to your contacts and ask which service to call when it is closed. Save that number too.
                                 </p>
                                 <Link
                                     to="/"

@@ -1469,7 +1469,12 @@ describe('traffic-focused search metadata', () => {
         })).toBeTruthy();
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/confirm.*English.*booking/i);
+        const bookingLine = screen.getByText(/Guten Tag, ich möchte einen Termin für meinen Hund/);
+        expect(bookingLine.getAttribute('lang')).toBe('de');
+        const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
+        expect(bookingLine.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Pet emergency guide' }).compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.id).filter(Boolean)).toEqual(['choose', 'bring', 'costs']);
         expect(articleText).toMatch(/listing status.*quality promise/i);
         expect(articleText).toMatch(/vaccination.*medical records.*medicines/i);
         expect(articleText).toMatch(/symptom.*timeline/i);
@@ -1517,7 +1522,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-04-14');
-        expect(schema.dateModified).toBe('2026-07-24');
+        expect(schema.dateModified).toBe('2026-12-06');
     });
 
     it('keeps the first-visit discovery card aligned with the verified appointment guide', () => {
