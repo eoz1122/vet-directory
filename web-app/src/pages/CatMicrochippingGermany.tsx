@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/blog/cat-microchipping-germany",
-    "title": "Cat Microchipping in Germany 2026",
+    "title": "Cat microchipping in Germany: the vet visit",
     "emoji": "🐱",
     "category": "Bureaucracy",
-    "desc": "Germany is tightening cat microchipping and registration rules. Here is what expat cat owners need to know, and what you must do before it affects you.",
+    "desc": "Ask the vet to scan an existing chip, get the number in writing and check who will register it.",
     "topics": ["cat", "registration", "safety", "moving", "legal"],
     "order": 53
 }
@@ -16,11 +16,11 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const ARTICLE_TITLE = 'Cat Microchipping in Germany: Rules & Registration (2026)';
-const ARTICLE_DESCRIPTION = 'Does your cat need a microchip in Germany? Check Berlin and Hamburg rules for outdoor cats, registration options, and EU pet passport requirements.';
+const ARTICLE_TITLE = 'Cat Microchipping in Germany: What to Ask the Vet';
+const ARTICLE_DESCRIPTION = 'What to ask a German vet about scanning or fitting a microchip, how to check the registry record and which documents to bring for EU travel.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/blog/cat-microchipping-germany';
 const DATE_PUBLISHED = '2026-05-19';
-const DATE_MODIFIED = '2026-07-22';
+const DATE_MODIFIED = '2026-12-06';
 const articleSchema = generateArticleSchema(
     ARTICLE_TITLE,
     ARTICLE_DESCRIPTION,
@@ -44,165 +44,32 @@ const CatMicrochippingGermany: React.FC = () => {
             </Helmet>
 
             <ArticleLayout>
-                        <div className="mb-4 text-sm font-bold text-accent uppercase tracking-wider">
-                            BUREAUCRACY GUIDE
-                        </div>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">
-                            Cat Microchipping in Germany: Rules and Registration (2026)
-                        </h1>
-
-                        <div className="flex items-center text-primary/60 text-sm mb-12 space-x-4">
-                            <span className="flex items-center">
-                                📅 Last verified: July 2026
-                            </span>
-                        </div>
-
-                        <div className="guide-note mb-12 hidden md:block">
-                            <TableOfContents items={[
-                                { id: 'why-now', label: '1. Why Cat Microchipping Is Now a Serious Topic' },
-                                { id: 'current-law', label: '2. The Current State of the Law (2026)' },
-                                { id: 'what-it-involves', label: '3. What Microchipping Actually Involves' },
-                                { id: 'registration-databases', label: '4. Registration: The Two Databases You Need to Know' },
-                                { id: 'eu-passport', label: '5. The EU Pet Passport for Cats' },
-                                { id: 'checklist', label: '6. Practical Action Checklist' }
-                            ]} />
-                        </div>
-
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl">
-                                If you have a cat in Germany, this one is for you. For years, cat registration here was a patchwork of voluntary schemes. Dogs got a compulsory chip, a tax, and a paper trail. Cats, meanwhile, largely slipped through the net.
-                            </p>
-                            <p>
-                                <strong>Local rules are changing.</strong> Germany's federal animal-welfare law lets authorities create defined cat-protection areas with identification requirements for cats that roam outdoors.
-                            </p>
-                            <p>Here is exactly where things stand in 2026, and what you need to do if your cat is not chipped yet.</p>
-
-                            <hr className="my-8 border-primary/10" />
-
-                            <h2 id="why-now" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">📈 1. Why Cat Microchipping Is Now a Serious Topic</h2>
-                            <p>Two major things happened in quick succession:</p>
-                            <div className="space-y-4 my-6 not-prose">
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-primary mb-1">1. The stray cat problem became undeniable</h3>
-                                    <p className="text-sm text-primary/80">Germany has an estimated 2 million stray cats, many of them former pets abandoned when owners moved away. Shelters in major cities are chronically overfull. Without microchips, returning lost cats to their owners is nearly impossible.</p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-primary mb-1">2. EU-level pressure to standardise</h3>
-                                    <p className="text-sm text-primary/80">The EU Pet Travel Regulation already requires microchipping for pets crossing borders. Several EU states recently moved to compulsory domestic cat microchipping. Germany's animal welfare bodies have successfully lobbied for similar rules domestically.</p>
-                                </div>
-                            </div>
-
-                            <h2 id="current-law" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">⚖️ 2. The Current State of the Law (2026)</h2>
-                            <p><strong>Germany has no nationwide cat microchipping rule.</strong> Section 13b of the federal Animal Welfare Act allows authorities to create rules for defined cat-protection areas, so requirements depend on the applicable local ordinance and generally target cats with uncontrolled outdoor access.</p>
-                            
-                            <ul className="list-disc pl-5 space-y-2 mt-4">
-                                <li><strong>Berlin:</strong> Across the city, cats allowed uncontrolled outdoor access must be neutered. Outdoor cats that are not capable of reproduction must also be microchipped and registered.</li>
-                                <li><strong>Hamburg:</strong> Since 1 January 2026, outdoor cats throughout Hamburg must be neutered, microchipped, and registered with TASSO or FINDEFIX.</li>
-                                <li><strong>Elsewhere:</strong> Rules can be specific to a municipality or district. Check your local Veterinaeramt or Ordnungsamt before allowing your cat uncontrolled outdoor access.</li>
-                            </ul>
-
-                            <div className="guide-entry my-6 not-prose">
-                                <p className="font-bold text-primary mb-3">Official rule sources</p>
-                                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                                    <a
-                                        href="https://www.gesetze-im-internet.de/tierschg/__13b.html"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex min-h-11 items-center text-accent-ink font-bold underline underline-offset-4"
-                                    >
-                                        Federal cat-protection law
-                                    </a>
-                                    <a
-                                        href="https://www.berlin.de/sen/verbraucherschutz/aufgaben/tierschutz/katzenschutzverordnung/artikel.1206331.php"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex min-h-11 items-center text-accent-ink font-bold underline underline-offset-4"
-                                    >
-                                        Official Berlin cat rules
-                                    </a>
-                                    <a
-                                        href="https://www.hamburg.de/go/katzenschutzverordnung"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex min-h-11 items-center text-accent-ink font-bold underline underline-offset-4"
-                                    >
-                                        Official Hamburg cat rules
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div className="guide-comparison my-6 not-prose">
-                                <h3 className="font-bold text-primary mb-2">What about indoor-only cats?</h3>
-                                <p className="text-sm text-primary">Most local cat-protection ordinances target uncontrolled outdoor access, so indoor-only cats are generally outside their scope. A chip is still a reliable way to reconnect you with your cat if it escapes.</p>
-                            </div>
-
-                            <h2 id="what-it-involves" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">💉 3. What Microchipping Actually Involves</h2>
-                            <div className="grid md:grid-cols-2 gap-6 my-6 not-prose">
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-primary mb-2">The Procedure</h3>
-                                    <p className="text-sm text-primary/80">A sterile chip the size of a grain of rice is inserted under the skin at the back of the neck via a needle. It takes seconds. No anaesthetic is needed. Most cats barely react.</p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-primary mb-2">The Standard</h3>
-                                    <p className="text-sm text-primary/80">All chips used in Germany must conform to ISO 11784/11785 (a 15-digit code). This means your cat can be scanned anywhere in Europe with a standard reader.</p>
-                                </div>
-                            </div>
-                            <p><strong>The cost:</strong> Expect €25 to €50 at a vet. The fee may include registration, so confirm when you book.</p>
-
-                            <h2 id="registration-databases" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">💻 4. Registration: The Two Databases You Need to Know</h2>
-                            <p>A chip is completely useless if it is not registered to your current address. In Germany, there are two main national databases:</p>
-                            
-                            <div className="space-y-4 my-6 not-prose">
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-primary text-lg">TASSO (Tierschutzorganisation)</h3>
-                                    <p className="text-sm text-primary/80 mt-1">The largest free pet database in Germany. When a lost animal is found and scanned, TASSO is typically the first database checked by vets and police. Registration is 100% free.</p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-primary text-lg">FINDEFIX</h3>
-                                    <p className="text-sm text-primary/80 mt-1">The official database of the German Kennel Club (VDH). Also widely used by many vets and shelters. Makes it a great secondary backup registration.</p>
-                                </div>
-                            </div>
-
-                            <p><strong>Important for expats:</strong> Update your registration immediately every time you move. A TASSO record pointing to an old address or a disconnected phone number is useless.</p>
-
-                            <h2 id="eu-passport" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">📘 5. The EU Pet Passport for Cats</h2>
-                            <p>If you travel internationally with your cat, you need an EU Pet Passport (<em>EU-Heimtierausweis</em>). This document records the microchip number and contains vaccination records. It is issued by any registered vet in Germany and travels with your cat for life.</p>
-                            <p>If your cat does not have a passport yet, your vet can issue one at the exact same appointment where the chip is implanted.</p>
-
-                            <h2 id="checklist" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">✅ 6. Practical Action Checklist</h2>
-                            <div className="guide-note my-6 not-prose">
-                                <ul className="space-y-3">
-                                    <li className="flex items-start">
-                                        <span className="text-accent mr-3">✓</span>
-                                        <span><strong>Book a vet appointment:</strong> Any vet can implant a microchip.</span>
-                                    </li>
-                                    <li className="flex items-start">
-                                        <span className="text-accent mr-3">✓</span>
-                                        <span><strong>Ask for ISO-compliant chip:</strong> Standard in Germany but worth explicitly confirming.</span>
-                                    </li>
-                                    <li className="flex items-start">
-                                        <span className="text-accent mr-3">✓</span>
-                                        <span><strong>Get an EU Pet Passport issued</strong> at the same appointment if needed.</span>
-                                    </li>
-                                    <li className="flex items-start">
-                                        <span className="text-accent mr-3">✓</span>
-                                        <span><strong>Register with TASSO</strong> as soon as you get home. It takes two minutes online.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 not-prose">
-                                <Link to="/vets/berlin" className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
-                                    English-speaking vets in Berlin
-                                </Link>
-                                <Link to="/vets/hamburg" className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-2.5 font-bold text-sm transition-colors">
-                                    English-speaking vets in Hamburg
-                                </Link>
-                            </div>
-
-                        </div>
-
-                        <hr className="my-12 border-primary/10" />
+                <h1>Cat Microchipping in Germany: What to Ask the Vet</h1>
+                <p className="text-sm text-primary/70">Reviewed 6 December 2026</p>
+                <p className="guide-note" id="why-now">If you don’t know whether your cat already has a chip, ask the vet to scan your cat first. Bring any adoption papers, vaccination booklet or passport so you can compare the number on the scanner with the number on paper.</p>
+                <TableOfContents items={[
+                    { id: 'what-it-involves', label: 'At the vet' },
+                    { id: 'registration-databases', label: 'Connect the chip to your phone number' },
+                    { id: 'eu-passport', label: 'If you’re travelling' },
+                ]} />
+                <div className="prose prose-lg text-primary/80 max-w-none">
+                    <h2 id="what-it-involves">What should I ask at the appointment?</h2>
+                    <p><span lang="de">„Können Sie bitte den Chip auslesen?“</span> means “Could you read the chip, please?” The scanner displays an identification number. A chip cannot show where your cat is.</p>
+                    <ul id="checklist">
+                        <li><strong>If the vet finds a chip,</strong> ask them to read out the number while you check your paperwork. Get any mismatch sorted out before using the number on a form.</li>
+                        <li><strong>If your cat needs a chip,</strong> ask what the appointment will cost, including the chip, implantation and any examination. The vet inserts the transponder under the skin. Ask them to scan it afterwards and give you the number in writing.</li>
+                        <li><strong>Before you leave,</strong> ask who will register the number and where the confirmation will go. A sticker in a booklet records the number. You still need to check that the registry has your phone number.</li>
+                    </ul>
+                    <h2 id="registration-databases">Connect the chip to your phone number</h2>
+                    <p>If you adopted your cat, ask the shelter which registry holds the record and how to transfer it to you. TASSO has a <a href="https://www.tasso.net/Tierregister/Transponderabfrage">chip-number lookup</a> for its own register. FINDEFIX is the <a href="https://www.findefix.com/haustier-online-registrieren/">German Animal Welfare Federation’s pet register</a>. A search in one register tells you only what that register holds.</p>
+                    <p id="current-law">If your cat roams outside, your town decides which identification it accepts and where you must register. Düsseldorf, for example, has its own city register. <Link to="/blog/cat-registration-germany#city-rules">Check the registration rule where you live</Link>.</p>
+                    <p>The <a href="https://www.gesetze-im-internet.de/tierschg/__13b.html">Federal cat-protection law</a> allows local rules. For Berlin and Hamburg, check the city’s instructions before giving a cat unsupervised outdoor access. <a href="https://www.berlin.de/sen/verbraucherschutz/aufgaben/tierschutz/katzenschutzverordnung/artikel.1206331.php">Official Berlin cat rules</a> · <a href="https://www.hamburg.de/go/katzenschutzverordnung">Official Hamburg cat rules</a></p>
+                    <p>You may also have seen reports of EU-wide microchipping. For private owners who keep cats without placing them on the market, the new EU identification and registration requirement applies from 31 August 2041. Local outdoor-cat rules already apply in designated areas. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601818#page=33">EU Regulation 2026/1818, Article 20(7)</a></p>
+                    <h2 id="eu-passport">If you’re travelling with your cat</h2>
+                    <p>Tell the vet your route and travel date when you book. For an ordinary trip between EU countries, an authorised vet can issue the EU pet passport. Ask them to check the identification and rabies entries together. For a microchipped cat, the vet must implant or read the chip before giving the rabies vaccination used for travel. The usual wait is at least 21 days after completion of the primary vaccination.</p>
+                    <p>If you’re entering the EU from elsewhere, check the documents for that journey before arranging the appointment. <a href="https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm">EU pet travel rules by route</a> · <Link to="/blog/eu-pet-passport-germany">Pet passports in Germany</Link></p>
+                    <p>Find a practice: <Link to="/vets/berlin">English-speaking vets in Berlin</Link> · <Link to="/vets/hamburg">English-speaking vets in Hamburg</Link>.</p>
+                </div>
             </ArticleLayout>
         </div>
     );

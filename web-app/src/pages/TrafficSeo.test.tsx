@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import BreedRestrictionsGermany from './BreedRestrictionsGermany';
 import Blog from './Blog';
 import CatFoodGermany from './CatFoodGermany';
+import CatRegistrationGermany from './CatRegistrationGermany';
 import CatMicrochippingGermany from './CatMicrochippingGermany';
 import EmergencyVetBerlinGuide from './EmergencyVetBerlinGuide';
 import EmergencyVetCologneGuide from './EmergencyVetCologneGuide';
@@ -767,23 +768,44 @@ describe('traffic-focused search metadata', () => {
         )).toBeTruthy();
     });
 
+    it('answers the Bürgeramt question first and directs outdoor-cat owners to the applicable register', async () => {
+        renderPage(<CatRegistrationGermany />);
+        expect(screen.getByText(/You do not list your cat/).compareDocumentPosition(
+            screen.getByRole('navigation', {name: 'Table of Contents'})
+        ) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        const cityForm = screen.getByRole('link', {name: 'Düsseldorf outdoor-cat registration form'});
+        expect(cityForm.getAttribute('href')).toBe('https://www.duesseldorf.de/formulare/anmeldung-einer-freigaenger-katze');
+        expect(screen.getByText(/Frankfurt am Main/, {selector: 'strong'}).parentElement?.textContent)
+            .toMatch(/five months.*tattoo or microchip/i);
+        expect(screen.getByRole('link', { name: 'What to ask at the microchip appointment' }).getAttribute('href'))
+            .toBe('/blog/cat-microchipping-germany#what-it-involves');
+        expect(screen.getByRole('link', {name: 'Register with FINDEFIX'}).getAttribute('href'))
+            .toBe('https://www.findefix.com/haustier-online-registrieren/');
+        expect(screen.getByRole('link', {name: 'Register with TASSO'}).getAttribute('href'))
+            .toBe('https://www.tasso.net/Tierregister/Tier-registrieren');
+        await waitFor(() => expect(getArticleSchema()?.dateModified).toBe('2026-12-06'));
+    });
+
     it('targets cat microchipping intent with current city rules and official sources', async () => {
         renderPage(<CatMicrochippingGermany />);
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Cat Microchipping in Germany: Rules & Registration (2026)',
+                'Cat Microchipping in Germany: What to Ask the Vet',
             );
         });
 
         expect(getMetaContent('description')).toBe(
-            'Does your cat need a microchip in Germany? Check Berlin and Hamburg rules for outdoor cats, registration options, and EU pet passport requirements.',
+            'What to ask a German vet about scanning or fitting a microchip, how to check the registry record and which documents to bring for EU travel.',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Cat Microchipping in Germany: Rules and Registration (2026)',
+            name: 'Cat Microchipping in Germany: What to Ask the Vet',
         })).toBeTruthy();
-        expect(screen.getByText(/Germany has no nationwide cat microchipping rule/i)).toBeTruthy();
+        expect(screen.getByRole('link', {name: 'Check the registration rule where you live'}).getAttribute('href'))
+            .toBe('/blog/cat-registration-germany#city-rules');
+        expect(screen.getByText(/scan your cat/i)).toBeTruthy();
+        expect(document.body.textContent).not.toContain('German Kennel Club');
         expect(screen.getByRole('link', { name: 'Federal cat-protection law' }).getAttribute('href'))
             .toBe('https://www.gesetze-im-internet.de/tierschg/__13b.html');
         expect(screen.getByRole('link', { name: 'Official Berlin cat rules' }).getAttribute('href'))
@@ -797,7 +819,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-05-19');
-        expect(schema.dateModified).toBe('2026-07-22');
+        expect(schema.dateModified).toBe('2026-12-06');
     });
 
     it('separates German dog etiquette from federal, state and local dog rules', async () => {
