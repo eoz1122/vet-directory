@@ -36,7 +36,7 @@ export default function PetSittingGermany() {
                 <link rel="canonical" href={url} />
                 <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-07'))}</script>
             </Helmet>
-            <ArticleLayout sourcesId="legal">
+            <ArticleLayout>
                 <ArticleHeader eyebrow="Pet sitting in Germany" title={title}
                     lead="Meet the sitter where your pet will spend the day. If they’ll come to you, show them the door your cat tries to slip through or how your dog’s harness fastens. If your pet will stay with them, ask to see where they’ll eat and sleep and who else will be there."
                     review="German liability rules and Pawshake booking terms checked 7 December 2026" />
