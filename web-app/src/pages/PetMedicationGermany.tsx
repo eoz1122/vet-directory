@@ -1,7 +1,7 @@
 /* @guide
 {
     "url": "/blog/pet-medication-germany-guide",
-    "title": "💊 Pet Medication Guide",
+    "title": "Getting pet medication in Germany",
     "emoji": "💊",
     "category": "Health",
     "desc": "How to get a veterinary prescription and when a pharmacy or your treating vet can ship medicine for your pet in Germany.",
@@ -13,135 +13,62 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
+import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
+
+const title = 'Getting pet medication in Germany';
+const description = 'Ask whether you can collect your pet’s medicine at the practice, what the pharmacy needs and how to arrange a refill or check delivery options.';
+const url = 'https://englishspeakinggermany.online/blog/pet-medication-germany-guide';
 
 export default function PetMedicationGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>How to Get Pet Medication in Germany: The Complete Guide | EnglishSpeakingVets</title>
-                <meta name="description" content="A complete guide to getting pet medication in Germany. Learn about prescriptions (Rezept), pharmacies (Apotheke), online pet pharmacies like Medpets, and how the German vet medication system works." />
-                <meta name="keywords" content="pet medication Germany, dog medication Germany, cat medication Germany, veterinaray prescription Germany, Medpets Germany, Tierapotheke, apothekenpflichtig, rezeptpflichtig" />
-                <meta property="og:title" content="How to Get Pet Medication in Germany: The Complete Guide" />
-                <meta property="og:description" content="A complete guide to getting pet medication in Germany. Learn about prescriptions (Rezept), pharmacies (Apotheke), online pet pharmacies like Medpets, and how the German vet medication system works." />
+                <title>{title} | EnglishSpeakingVets</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <meta property="og:url" content="https://englishspeakinggermany.online/blog/pet-medication-germany-guide" />
-                <link rel="canonical" href="https://englishspeakinggermany.online/blog/pet-medication-germany-guide" />
-                <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(
-                        "How to Get Pet Medication in Germany: The Complete Guide",
-                        "A complete guide to getting pet medication in Germany. Learn about prescriptions (Rezept), pharmacies (Apotheke), online pet pharmacies like Medpets, and how the German vet medication system works.",
-                        "https://englishspeakinggermany.online/blog/pet-medication-germany-guide",
-                        "2025-01-01",
-                        "2026-11-29"
-                    ))}
-                </script>
+                <meta property="og:url" content={url} />
+                <link rel="canonical" href={url} />
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-08'))}</script>
             </Helmet>
-
             <ArticleLayout>
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Health & Medication Guide</span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-8 leading-tight">
-                            💊 How to Get Pet Medication in Germany: <br />Your Complete Guide
-                        </h1>
+                <ArticleHeader eyebrow="At the vet" title={title}
+                    lead={<>
+                        <strong id="introduction" lang="de" className="block">Kann ich das Medikament heute mitnehmen, oder brauche ich ein Rezept für die Apotheke?</strong>
+                        <span className="mt-2 block">Can I take the medicine home today, or do I need a prescription for the pharmacy?</span>
+                    </>}
+                    review="Dispensing and shipping rules checked 8 December 2026" />
+                <TableOfContents items={[
+                    { id: 'vet-dispensed', label: 'Before you leave the vet' },
+                    { id: 'prescriptions', label: 'Call the pharmacy' },
+                    { id: 'system', label: 'Read the medicine label' },
+                    { id: 'categories', label: 'Check the shipping rules' },
+                    { id: 'chronic', label: 'Arrange a refill' },
+                    { id: 'emergency', label: 'Get help after hours' },
+                ]} />
+                <div className="prose prose-lg text-primary/80 max-w-none">
+                    <h2 id="vet-dispensed">What should I ask before I leave the vet?</h2>
+                    <p>Your treating vet can dispense medicine for your pet from the practice dispensary. Ask whether they have the prescribed quantity in stock and what it costs. If you take it home today, go over the written instructions together so you know how much to give, when and for how long. <a href="https://www.gesetze-im-internet.de/tamg/__44.html">German rules on dispensing at the practice (§ 44 TAMG)</a></p>
 
-                        <TableOfContents items={[
-                            { id: 'introduction', label: 'The Rules of the Game' },
-                            { id: 'system', label: 'How the System Works' },
-                            { id: 'vet-dispensed', label: 'Buying from Your Vet' },
-                            { id: 'prescriptions', label: 'Getting a Prescription' },
-                            { id: 'online-ordering', label: 'Ordering Online' },
-                            { id: 'categories', label: 'Shipping rules by supplier' },
-                            { id: 'apotheke', label: 'After-hours pharmacies' },
-                            { id: 'chronic', label: 'Saving on Chronic Meds' },
-                            { id: 'emergency', label: 'Emergency Medication' }
-                        ]} />
+                    <h2 id="prescriptions">What should I tell the pharmacy?</h2>
+                    <p>If you leave with a prescription (<span lang="de">Rezept</span>), call the pharmacy before you travel. Read them the medicine name, strength, form and pack size on the prescription. Ask whether they have it, when you can collect it and what to bring.</p>
+                    <p className="guide-entry"><strong lang="de" className="block">Ich habe ein Rezept vom Tierarzt. Haben Sie das Medikament vorrätig, oder können Sie es bestellen?</strong><span className="mt-2 block">I have a prescription from the vet. Do you have the medicine in stock, or can you order it?</span></p>
+                    <p>If you’re comparing prices, ask the practice about any prescription fee. Add it to the pharmacy’s price for the same quantity and include any delivery charge.</p>
 
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <h2 id="introduction" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24 text-center italic border-b border-primary/5 pb-6">
-                                Buying pet medicine from your vet or a pharmacy
-                            </h2>
-
-                            <p className="mb-6">
-                                Your cat needs flea treatment. Your dog is on chronic medication for arthritis. Or your vet just prescribed antibiotics after surgery. Now you're standing outside the clinic wondering: where do I actually <em>get</em> this medication?
-                            </p>
-
-                            <p className="mb-8">
-                                In Germany, the pet medication system works differently than in many other countries. Some meds you get directly from your vet, some you can order online, and some require prescriptions that you'll need to navigate carefully. It's not complicated once you understand the rules—but those rules aren't always obvious to expats.
-                            </p>
-
-                            <h2 id="system" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">The German System: How Pet Medication Works</h2>
-                            <p>
-                                In Germany, veterinarians have something called <strong>Dispensierrecht</strong> (dispensing right). This means your vet is legally allowed to stock, prescribe, and sell medications directly to you.
-                            </p>
-
-                            <div className="grid md:grid-cols-3 gap-6 my-12 not-prose">
-                                <div className="guide-entry">
-                                    <h4 className="font-bold text-red-600 mb-2 uppercase text-xs tracking-widest">Prescription-Only</h4>
-                                    <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Verschreibungspflichtig</p>
-                                    <p className="text-sm text-primary/70">You need a veterinary prescription. Ask about collection or check the <a href="#categories" className="underline">shipping rules for your medicine</a>.</p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h4 className="font-bold text-accent mb-2 uppercase text-xs tracking-widest">Pharmacy-Only (Non-Prescription)</h4>
-                                    <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Apothekenpflichtig</p>
-                                    <p className="text-sm text-primary/70">Some medicines require a pharmacy even without a prescription. Your treating vet can also dispense them.</p>
-                                </div>
-                                <div className="guide-entry">
-                                    <h4 className="font-bold text-primary mb-2 uppercase text-xs tracking-widest">Over-the-Counter</h4>
-                                    <p className="text-[10px] uppercase font-black text-primary/40 mb-3 tracking-tighter">Freiverkäuflich</p>
-                                    <p className="text-sm text-primary/70">Shampoos, basic supplements, grooming. <strong>Available everywhere</strong> (pet stores, DM, Amazon).</p>
-                                </div>
-                            </div>
-
-                            <h2 id="vet-dispensed" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center text-primary">Getting Medication Directly from Your Vet</h2>
-                            <p>
-                                This is the most common way to get pet medication in Germany. Your vet examines your pet, prescribes treatment, and sells you the medication on the spot.
-                            </p>
-
-                            <div className="guide-entry my-8 not-prose">
-                                <div className="grid md:grid-cols-2 gap-8 font-medium">
-                                    <div>
-                                        <h4 className="text-green-600 font-bold mb-4 uppercase text-xs tracking-widest">✅ The Pros</h4>
-                                        <ul className="space-y-2 text-sm text-primary/70">
-                                            <li>Immediate medication in hand</li>
-                                            <li>Guaranteed authenticity</li>
-                                            <li>Professional dosage guidance</li>
-                                            <li>No paperwork needed</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <h4 className="text-red-500 font-bold mb-4 uppercase text-xs tracking-widest">❌ The Cons</h4>
-                                        <ul className="space-y-2 text-sm text-primary/70">
-                                            <li>Ask for the practice price before you decide where to buy.</li>
-                                            <li>Limited to what's in stock</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <h2 id="prescriptions" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Getting a Prescription (Rezept)</h2>
-                            <p>
-                                Ask your vet how to get the prescribed medicine. If you plan to use a pharmacy, ask whether it has the product and whether collection or delivery is available.
-                            </p>
-
-                            <div className="guide-emphasis text-secondary my-10 not-prose">
-                                <h3 className="text-xl font-bold text-accent mb-6 flex items-center gap-2">
-                                    How to ask (The "Rezept" Phrase)
-                                </h3>
-                                <div className="space-y-6 italic">
-                                    <div>
-                                        <p className="text-xs uppercase tracking-widest text-primary/70 font-bold mb-1">In German:</p>
-                                        <p className="text-lg font-bold">"Kann ich für mein Tier ein Rezept bekommen? Kann das Medikament verschickt werden, oder soll ich es abholen?"</p>
-                                        <p className="text-xs text-primary/70">Can I get a prescription for my pet? Can the medicine be shipped, or should I collect it?</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <p className="guide-note mb-8 font-bold text-primary">
-                                Ask your vet whether there is a fee for issuing a written prescription. Add any prescription fee to the pharmacy total when comparing it with the price of buying directly from the practice.
-                            </p>
+                    <h2 id="system">What do the German terms on the label mean?</h2>
+                    <div>
+                        <h3>Prescription-Only</h3>
+                        <p><strong lang="de">Verschreibungspflichtig</strong> means you need a veterinary prescription. Ask about collection or check the <a href="#categories">shipping rules for your medicine</a>.</p>
+                    </div>
+                    <h3>Pharmacy-only, without a prescription</h3>
+                    <p><strong lang="de">Apothekenpflichtig</strong> means the product is restricted to pharmacy sale. Some medicines in this category can be bought without a prescription. Your treating vet can also dispense them.</p>
+                    <h3>Available outside pharmacies</h3>
+                    <p><strong lang="de">Freiverkäuflich</strong> means the product can also be sold outside pharmacies.</p>
 
                             <h2 id="online-ordering" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Ordering Pet Medication Online</h2>
                             <p>
@@ -194,64 +121,19 @@ export default function PetMedicationGermany() {
                                 </tbody>
                             </table>
 
-                            <h2 id="chronic" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Chronic Medications: How to Save</h2>
-                            <p>
-                                If your pet is on long-term medication (arthritis, thyroid, heart disease), the costs add up fast.
-                            </p>
-                            <div className="guide-entry overflow-hidden my-8 not-prose">
-                                <div className="p-8 space-y-6">
-                                    <div className="flex gap-4">
-                                        <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">1</div>
-                                        <div>
-                                            <p className="font-bold text-primary italic leading-tight text-lg underline mb-1">Ask for Generic</p>
-                                            <p className="text-sm text-primary/70">Ask your vet whether a generic is suitable for your pet and what it would cost for the prescribed quantity.</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex gap-4 border-t border-primary/5 pt-6">
-                                        <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">2</div>
-                                        <div>
-                                            <p className="font-bold text-primary text-lg italic mb-1">Planning a refill</p>
-                                            <p className="text-sm text-primary/70">Ask your vet which pack size fits the treatment plan. If the practice sends the medicine, it may supply only enough for short-term continuation.</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex gap-4 border-t border-primary/5 pt-6">
-                                        <div className="guide-badge w-10 h-10 flex items-center justify-center text-accent text-xl shrink-0 font-black">3</div>
-                                        <div>
-                                            <p className="font-bold text-primary text-lg italic mb-1">Check Your Insurance</p>
-                                            <p className="text-sm text-primary/70">Check your policy for medication cover, limits and any amount you pay yourself. Keep the invoice if you plan to make a claim.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <h2 id="emergency" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24 text-center">Emergency Medication: After-Hours</h2>
-                            <p>
-                                If your pet needs medication outside of normal vet hours, you have two real options:
-                            </p>
-                            <div className="grid md:grid-cols-2 gap-6 my-10 not-prose">
-                                <div className="guide-emphasis text-secondary">
-                                    <h4 className="font-bold text-accent mb-2 flex items-center gap-2">🏪 Emergency Clinics</h4>
-                                    <p className="text-xs text-primary/70 leading-relaxed italic">During qualifying emergency visits, veterinary services are charged at two to four times the standard rate. The emergency fee is €50 before VAT (€59.50 including VAT). Medicines are billed separately.</p>
-                                </div>
-                                <div className="guide-note">
-                                    <h4 id="apotheke" className="font-bold text-primary mb-2 flex items-center gap-2">💊 Human Notdienst</h4>
-                                    <p className="text-xs text-primary/70 leading-relaxed italic">Call the duty pharmacy to ask whether it can fill your veterinary prescription and has the medicine in stock for collection.</p>
-                                </div>
-                            </div>
+                    <h2 id="chronic">How do I arrange a refill?</h2>
+                    <p>Call the practice while you still have some medicine left. Give your pet’s name, read out the name and strength on the pack, and say how many doses you have left. Ask whether the vet needs to see your pet again and when the next supply will be ready.</p>
+                    <p>If cost is a concern, ask the vet whether a generic is suitable and what it costs for the prescribed quantity. If the practice sends the medicine, it may supply only enough for short-term continuation. Keep the invoice if you plan to claim on your pet insurance.</p>
 
-                            <div className="guide-note my-16 text-center not-prose">
-                                <h3 className="text-2xl font-bold text-primary mb-4">Need a new prescription?</h3>
-                                <p className="mb-8 text-primary/80 italic font-medium">
-                                    For a new prescription or a refill, ask your vet which collection or delivery options apply to your pet.
-                                </p>
-                                <Link
-                                    to="/"
-                                    className="guide-action inline-block font-black py-4 px-10 transition-all"
-                                >
-                                    Find a Vet for Prescriptions →
-                                </Link>
-                            </div>
-                        </div>
+                    <h2 id="emergency">What if I need the medicine after hours?</h2>
+                    <h3 id="apotheke">If you already have a prescription</h3>
+                    <p>Call the pharmacy on duty (<span lang="de">Notdienstapotheke</span>) to check whether it can fill your veterinary prescription and has the medicine in stock for collection.</p>
+                    <h3>Emergency clinics</h3>
+                    <p>During qualifying emergency visits, veterinary services are charged at two to four times the standard rate. The emergency fee is €50 before VAT (€59.50 including VAT). Medicines are billed separately. <a href="https://www.gesetze-im-internet.de/got_2022/__4.html">German emergency fee rules (§ 4 GOT)</a></p>
+                    <p>If your pet needs urgent veterinary care or you’re worried about waiting for a dose, call a vet for advice. <Link to="/guides/pet-emergency-germany">Find emergency veterinary care</Link>.</p>
+                    <p>For a routine prescription or refill, contact your treating practice. If you need a local practice, <Link to="/">find a vet in the directory</Link>.</p>
+                </div>
             </ArticleLayout>
         </div>
     );
