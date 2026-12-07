@@ -12,7 +12,7 @@ vi.mock('../components/TableOfContents', () => ({ default: () => <nav /> }));
 vi.mock('../components/RelatedPosts', () => ({ default: () => null }));
 
 describe('PetSittingGermany guide structure', () => {
-    it('uses the shared guide header and periodic review marker', () => {
+    it('leads with the first meeting and gives owners a handover they can copy', () => {
         render(
             <HelmetProvider>
                 <MemoryRouter>
@@ -21,7 +21,14 @@ describe('PetSittingGermany guide structure', () => {
             </HelmetProvider>,
         );
 
-        expect(screen.getByRole('heading', { level: 1, name: /Pet Sitting in Germany/i })).toBeTruthy();
-        expect(screen.getByText('Reviewed periodically. Last checked September 15, 2026', { exact: false })).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 1, name: /what should I ask a pet sitter before booking/i })).toBeTruthy();
+        const meet = screen.getByRole('heading', { name: /walk me through a normal day/i });
+        const handover = screen.getByRole('list', { name: 'Sitter handover checklist' });
+        expect(meet.compareDocumentPosition(handover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(handover.textContent).toMatch(/medication/i);
+        expect(handover.textContent).toMatch(/backup contact/i);
+        expect(handover.textContent).toMatch(/authorise/i);
+        expect(screen.getByRole('link', { name: /Pawshake guarantee terms/i }).getAttribute('href')).toBe('https://www.pawshake.de/peace-of-mind-guarantee');
+        expect(screen.getByText(/checked 7 December 2026/i)).toBeTruthy();
     });
 });

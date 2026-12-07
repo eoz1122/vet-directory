@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/blog/pet-sitting-germany",
-    "title": "Pet Sitting in Germany (2026)",
+    "title": "Choosing a pet sitter in Germany",
     "emoji": "🏡",
     "category": "Living",
-    "desc": "Finding a safe home for your little friends. Comparing platforms like Pawshake vs. Pensions vs. Community Swaps.",
+    "desc": "Questions for your first meeting, what to check before you book and a handover checklist for your dog or cat.",
     "topics": ["living", "travel", "dog", "cat"],
     "order": 18
 }
@@ -17,151 +17,72 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
+const title = 'What should I ask a pet sitter before booking?';
+const pageTitle = 'Pet sitting in Germany: meeting the sitter and handing over care';
+const description = 'Choose a sitter for your dog or cat in Germany. Ask about the daily routine, compare booking terms and leave clear instructions for meals, medicine and urgent care.';
+const url = 'https://englishspeakinggermany.online/blog/pet-sitting-germany';
+
 export default function PetSittingGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>Pet Sitting in Germany (2026): Finding a Safe Home for Your Little Friends</title>
-                <meta name="description" content="A complete guide to finding pet sitters in Germany. Comparing Pawshake, Cat in a Flat, pensions, and community options for expats." />
-                <meta property="og:title" content="Pet Sitting in Germany (2026): Finding a Safe Home for Your Little Friends" />
-                <meta property="og:description" content="A complete guide to finding pet sitters in Germany. Comparing Pawshake, Cat in a Flat, pensions, and community options for expats." />
+                <title>{pageTitle} | EnglishSpeakingVets</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={pageTitle} />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <meta property="og:url" content="https://englishspeakinggermany.online/blog/pet-sitting-germany" />
-                <link rel="canonical" href="https://englishspeakinggermany.online/blog/pet-sitting-germany" />
-                <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(
-                        "Pet Sitting in Germany (2026): Finding a Safe Home for Your Little Friends",
-                        "A complete guide to finding pet sitters in Germany. Comparing Pawshake, Cat in a Flat, pensions, and community options for expats.",
-                        "https://englishspeakinggermany.online/blog/pet-sitting-germany",
-                        "2025-01-01",
-                        "2026-09-15"
-                    ))}
-                </script>
+                <meta property="og:url" content={url} />
+                <link rel="canonical" href={url} />
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-07'))}</script>
             </Helmet>
+            <ArticleLayout sourcesId="legal">
+                <ArticleHeader eyebrow="Pet sitting in Germany" title={title}
+                    lead="Meet the sitter where your pet will spend the day. If they’ll come to you, show them the door your cat tries to slip through or how your dog’s harness fastens. If your pet will stay with them, ask to see where they’ll eat and sleep and who else will be there."
+                    review="German liability rules and Pawshake booking terms checked 7 December 2026" />
+                <TableOfContents items={[
+                    { id: 'meeting', label: 'Questions for the first meeting' },
+                    { id: 'checklist', label: 'Copy the handover checklist' },
+                    { id: 'options', label: 'Compare care arrangements' },
+                    { id: 'costs', label: 'Ask for the full price' },
+                    { id: 'legal', label: 'Check liability and booking terms' },
+                ]} />
+                <div className="prose prose-lg text-primary/80 max-w-none">
+                    <h2 id="meeting">“Can you walk me through a normal day?”</h2>
+                    <p>Start with your pet’s usual morning, then let the sitter describe theirs. If your dog needs a lunchtime walk, what happens on a day the sitter works away from home? If your cat hides from visitors, how will the sitter check that they’ve seen her and that she’s eaten?</p>
+                    <ul>
+                        <li><strong>Who else will be there?</strong> Ask about resident pets, visiting dogs and anyone who shares the care. At a boarding facility, ask who is on site overnight and how they separate animals that need space.</li>
+                        <li><strong>How long will my pet be alone?</strong> Get the visit times and length, the longest gap between them and the name of the person who could take over if the sitter falls ill.</li>
+                        <li><strong>What would you do if my pet stopped eating or got out?</strong> Listen for who they’d call and how they’d reach a vet. Show them the carrier or lead. If your pet goes missing, leave a recent photo and the <Link to="/blog/lost-dog-cat-germany">lost-pet checklist</Link>.</li>
+                    </ul>
+                    <p>If you’re unsure how the arrangement will work, book a short visit or join the sitter on a walk before committing to the whole trip.</p>
 
-            <ArticleLayout>
-                        <ArticleHeader
-                            eyebrow="Expat Guide"
-                            title="🏡 Pet Sitting in Germany (2026): Finding a Safe Home for Your Little Friends"
-                            review="Reviewed periodically. Last checked September 15, 2026"
-                        />
+                    <h2 id="checklist">What should I leave with the sitter?</h2>
+                    <p>Copy these six lines into a note, fill them in and give the sitter a copy before you leave. Ask them to try the key and show you how they’ll get the carrier or harness on.</p>
+                    <ul aria-label="Sitter handover checklist">
+                        <li><strong>Food and water.</strong> Pet’s name, meal times, portions, where to find the food, allergies and treats to avoid.</li>
+                        <li><strong>Medication.</strong> Name, dose and timing from the prescription label, how you usually give it, the last dose given and the number to call if a dose is missed.</li>
+                        <li><strong>Daily routine.</strong> Walks or litter tray, time alone, favourite hiding places, doors to keep shut and where the lead or carrier is kept.</li>
+                        <li><strong>People to reach.</strong> Your number, when you’re reachable, a local backup contact with a key and when to expect the sitter’s update.</li>
+                        <li><strong>Vet and transport.</strong> Regular practice and out-of-hours service, phone numbers, addresses and how to get there. Check the <Link to="/guides/pet-emergency-germany">emergency vet guide</Link> together and ask the practice about arrival instructions.</li>
+                        <li><strong>Urgent care and payment.</strong> Who can authorise treatment if you’re unreachable, what you’ve agreed about costs, and how the clinic will be paid. Confirm the arrangement with the practice before you travel. Tell the sitter to call a vet promptly in an emergency, even if they can’t reach you.</li>
+                    </ul>
 
-                        <TableOfContents items={[
-                            { id: 'options', label: '1. The Three Ways to Settle Your Pet' },
-                            { id: 'costs', label: '2. What Does Pet Sitting Cost?' },
-                            { id: 'legal', label: '3. Legal & Insurance (Don\'t Skip)' },
-                            { id: 'checklist', label: '4. The Ultimate Checklist' }
-                        ]} />
+                    <h2 id="options">Home visits, overnight care or boarding?</h2>
+                    <p><strong>Visits at your home</strong> can suit a cat who settles best in familiar rooms. Agree whether you want one or more visits a day and what each must cover. You can compare cat sitters by postcode on <a href="https://catinaflat.de/" onClick={() => trackAffiliateClick('CatInAFlat', 'PetSitting_Page')} target="_blank" rel="noopener noreferrer">Cat in a Flat Germany</a>.</p>
+                    <p><strong>Overnight sitting</strong> can mean a sitter sleeps at your home or your pet stays at theirs. Confirm the address and daytime routine. The same questions apply whether you find someone through Pawshake, Rover or a neighbour.</p>
+                    <p><strong>A boarding kennel or cattery</strong> is a <em lang="de">Hundepension</em> or <em lang="de">Katzenpension</em>. Ask to visit before booking. Find out which health records they require, who gives medication and how you’ll hear from them during the stay.</p>
 
-                        <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note italic text-xl">
-                                You've finally booked that long-awaited trip home. Or maybe a spontaneous weekend in the Alps. The suitcase is out, the to-do list is shrinking... and then you feel it. Those big eyes. Watching you from the sofa. Judging you. Just a little.
-                            </p>
+                    <h2 id="costs">What will I pay for the whole stay?</h2>
+                    <p>Ask for the total using your dates and your actual pick-up time. A walk (<em lang="de">Gassigehen</em>), a home visit and a night of boarding buy different amounts of care. For example, an offer of €18 per visit for two visits a day over three days comes to €108 before any extras. Ask whether the quote includes travel, a second pet, holiday rates and booking fees.</p>
+                    <p>On Pawshake the sitter sets the rate, and the platform describes a service fee at booking. Check the final price and cancellation terms before paying. <a href="https://support.pawshake.com/hc/de/articles/115002038363-Was-kostet-die-Nutzung-von-Pawshake">Pawshake’s pricing explanation</a></p>
 
-                            <p className="mt-8">
-                                For expats in Germany, finding trustworthy pet care is often more stressful than the actual move. You don't just want someone to feed your dog; you want someone who won't accidentally teach them bad habits or, worse, misunderstand a vet emergency because of a language barrier.
-                            </p>
-
-                            <h2 id="options" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">1. The Three Ways to Settle Your Pet</h2>
-
-                            <div className="grid md:grid-cols-3 gap-6 my-8 not-prose">
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-lg mb-2 text-primary">The Apps</h3>
-                                    <p className="text-sm text-primary/70 mb-4">Pawshake, Rover, Cat in a Flat.</p>
-                                    <ul className="text-xs space-y-2 text-primary/60">
-                                        <li className="flex gap-2">✅ Insured usually</li>
-                                        <li className="flex gap-2">✅ Reviews visible</li>
-                                        <li className="flex gap-2">❌ Quality varies widely</li>
-                                    </ul>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-lg mb-2 text-primary">Professional Pensions</h3>
-                                    <p className="text-sm text-primary/70 mb-4">"Hundepensionen" or "Katzenhotels".</p>
-                                    <ul className="text-xs space-y-2 text-primary/60">
-                                        <li className="flex gap-2">✅ Pros handle it</li>
-                                        <li className="flex gap-2">✅ Reliable 24/7</li>
-                                        <li className="flex gap-2">❌ Expensive & Kennel-like</li>
-                                    </ul>
-                                </div>
-                                <div className="guide-entry">
-                                    <h3 className="font-bold text-lg mb-2 text-primary">Community Swap</h3>
-                                    <p className="text-sm text-primary/70 mb-4">TrustedHousesitters or FB Groups.</p>
-                                    <ul className="text-xs space-y-2 text-primary/60">
-                                        <li className="flex gap-2">✅ Free / Low Cost</li>
-                                        <li className="flex gap-2">✅ Home environment</li>
-                                        <li className="flex gap-2">❌ Hard to find availability</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <h3 className="text-2xl font-bold text-primary mt-8 mb-4">Which one is right for you?</h3>
-                            <p>
-                                If you have an <strong>anxious dog</strong>, a loud "Hundepension" with 20 other barking dogs is probably hell on earth for them. Look for a 1-on-1 sitter on Rover or Pawshake.
-                            </p>
-                            <p>
-                                If you have a <strong>cat</strong>, never move them to a pension unless absolutely necessary. Cats are territorial. Use <a href="https://catinaflat.com" onClick={() => trackAffiliateClick('CatInAFlat', 'PetSitting_Page')} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-bold">Cat in a Flat</a> or a neighbor check-in service.
-                            </p>
-
-                            <h2 id="costs" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">2. What Does Pet Sitting Cost in 2026?</h2>
-                            <p>Prices have risen significantly in major cities like Berlin and Munich. Here are the realistic averages you should budget for:</p>
-
-                            <ul className="space-y-4 my-6 list-none pl-0">
-                                <li className="guide-entry flex items-center justify-between gap-3">
-                                    <span className="font-bold text-primary">Dog Day Care (Gassigehen)</span>
-                                    <span className="font-mono text-accent font-bold">€15 - €25 / walk</span>
-                                </li>
-                                <li className="guide-entry flex items-center justify-between gap-3">
-                                    <span className="font-bold text-primary">Overnight Dog Sitting (Sitter's Home)</span>
-                                    <span className="font-mono text-accent font-bold">€35 - €60 / night</span>
-                                </li>
-                                <li className="guide-entry flex items-center justify-between gap-3">
-                                    <span className="font-bold text-primary">Cat Visit (1x daily, 30 min)</span>
-                                    <span className="font-mono text-accent font-bold">€15 - €20 / visit</span>
-                                </li>
-                                <li className="guide-entry flex items-center justify-between gap-3">
-                                    <span className="font-bold text-primary">Professional Hundepension</span>
-                                    <span className="font-mono text-accent font-bold">€40 - €80 / night</span>
-                                </li>
-                            </ul>
-
-                            <h2 id="legal" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">3. Legal & Insurance (Don't Skip)</h2>
-                            <p>
-                                German liability law (§ 833 BGB) states that YOU, the owner, are liable for damages caused by your animal, even if you are not there.
-                            </p>
-                            <div className="guide-note my-6 not-prose">
-                                <h4 className="font-bold text-primary mb-2">Scenario:</h4>
-                                <p className="text-primary/80 text-sm">
-                                    Your dog pulls the leash out of the sitter's hand and causes a cyclist to fall. The cyclist breaks an arm. <strong>Your</strong> "Hundehaftpflichtversicherung" (Dog Liability Insurance) must cover this.
-                                </p>
-                            </div>
-                            <p>
-                                <strong>Crucial Step:</strong> Call your insurance provider and ask: <em>"Is 'Fremdhütung' (care by a third party) covered particularly if it is a paid service?"</em> Some basic policies exclude paid sitting!
-                            </p>
-
-                            <h2 id="checklist" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">4. The Ultimate Sitter Checklist</h2>
-                            <p>Before you hand over the keys, print this out for your peace of mind:</p>
-                            <ul className="list-disc pl-5 space-y-2 marker:text-accent">
-                                <li><strong>Emergency Vet Contact:</strong> Provide name, address, and Google Maps link.</li>
-                                <li><strong>Payment Authorization:</strong> Tell your vet you are away and authorize the sitter to make medical decisions up to €500 (or your limit).</li>
-                                <li><strong>Dietary Rules:</strong> "No table scraps" isn't enough. Be specific: "He is allergic to Chicken."</li>
-                                <li><strong>Behavioral Triggers:</strong> "He hates postmen" or "Do not touch his tail."</li>
-                                <li><strong>Passport:</strong> Leave the EU Pet Passport visible on the table.</li>
-                            </ul>
-
-                            <div className="guide-emphasis mt-12 text-secondary text-center not-prose">
-                                <h3 className="text-2xl font-bold text-accent mb-4">Need a Vet while you're away?</h3>
-                                <p className="mb-6 opacity-90">
-                                    Make sure your sitter knows where to go. Find a verified English-speaking vet near you.
-                                </p>
-                                <Link
-                                    to="/"
-                                    className="guide-action inline-block font-bold py-3 px-8 transition-all"
-                                >
-                                    Search Vet Directory
-                                </Link>
-                            </div>
-                        </div>
+                    <h2 id="legal">If something goes wrong, who pays?</h2>
+                    <p>There are two different bills to think about. One is for your pet’s treatment. The other is for harm your pet causes someone else, for example if your dog pulls free and injures a cyclist. German law can hold the animal’s keeper liable. Someone who has agreed by contract to supervise the animal can also be liable, depending on the care they took and whether they could have prevented the harm. <a href="https://www.gesetze-im-internet.de/bgb/__833.html">Keeper liability under § 833 BGB</a> · <a href="https://www.gesetze-im-internet.de/bgb/__834.html">Sitter liability under § 834 BGB</a></p>
+                    <p>For a dog, you can email your insurer the question <span lang="de">„Gilt meine Hundehaftpflicht auch bei entgeltlicher Fremdbetreuung?“</span> (Does my dog liability policy cover paid care by someone else?) Say whether the sitter is paid or doing you a favour, and ask whose liability is covered. <Link to="/blog/dog-liability-insurance-germany">Dog liability insurance guide</Link></p>
+                    <p>If you book through Pawshake, its German guarantee sets conditions for reimbursement of eligible veterinary costs after an injury. For a first booking with a sitter, arrange the meet-and-greet in advance. The booking must be confirmed and paid through Pawshake before the day of the incident, and you must notify Pawshake within 48 hours of the incident. Read the exclusions before deciding what additional cover you need. <a href="https://www.pawshake.de/peace-of-mind-guarantee">Pawshake guarantee terms</a></p>
+                    <p>If your sitter will need help finding a local practice, choose one together and save its number in the handover note. <Link to="/">Find a vet in the directory</Link></p>
+                </div>
             </ArticleLayout>
         </div>
     );
