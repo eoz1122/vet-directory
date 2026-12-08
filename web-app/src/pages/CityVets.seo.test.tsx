@@ -29,7 +29,7 @@ describe('CityVets search and trust contract', () => {
         ['hamburg', 'Hamburg', 4, 0, 25],
         ['munich', 'Munich', 5, 0, 17],
         ['cologne', 'Cologne', 1, 0, 4],
-        ['frankfurt', 'Frankfurt', 5, 2, 16],
+        ['frankfurt', 'Frankfurt', 5, 2, 15],
         ['stuttgart', 'Stuttgart', 2, 0, 10],
         ['leipzig', 'Leipzig', 4, 0, 5],
     ])(

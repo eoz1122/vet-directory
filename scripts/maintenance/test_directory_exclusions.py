@@ -141,7 +141,7 @@ def test_temporary_holds_stay_out_of_public_data_and_imports():
     held_ids = {row["id"] for row in held}
     assert len(held_ids) == len(held)
     assert held_ids.isdisjoint(public_ids | valid_ids)
-    assert "Frankfurt-55" in public_ids & valid_ids
+    assert "Frankfurt-55" in held_ids
     assert not any(is_excluded_record(row) for row in public)
     for row in held:
         assert is_excluded_record({"id": row["id"]})

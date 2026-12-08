@@ -2124,34 +2124,6 @@
     "community_status": "Community Sourced"
   },
   {
-    "id": "Frankfurt-55",
-    "practice_name": "Tierarztpraxis Sachsenhausen (Dr. Jan Kullen / Dr. Elena Panova)",
-    "city": "Frankfurt",
-    "district": "Sachsenhausen-Nord",
-    "address": "Textorstraße 93, 60596 Frankfurt am Main",
-    "coordinates": {
-      "lat": 50.0995779,
-      "lng": 8.6813158
-    },
-    "contact": {
-      "phone": "",
-      "website": null,
-      "google_maps": null
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
-      "english_signals": [
-        "Verified English Support"
-      ],
-      "emergency_services": "",
-      "directory_review": {
-        "attested_on": "2026-12-05"
-      }
-    },
-    "community_status": "Community Sourced"
-  },
-  {
     "id": "Frankfurt-56",
     "canonical_listing_id": "Frankfurt-51",
     "practice_name": "Kleintierklinik Frankfurt Bockenheim",

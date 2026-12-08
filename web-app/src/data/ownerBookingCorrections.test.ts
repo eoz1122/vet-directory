@@ -25,10 +25,8 @@ describe('reviewed owner contact and location corrections', () => {
         expect(byId.get('Berlin-24')?.contact.phone).toBe('+49 30 8542050');
     });
 
-    it('keeps the unresolved Sachsenhausen listing visible without directing owners to Berger', () => {
-        expect(byId.has('Frankfurt-55')).toBe(true);
-        expect(byId.get('Frankfurt-55')?.contact.website).toBeNull();
-        expect(byId.get('Frankfurt-55')?.contact.phone).toBeFalsy();
+    it('holds the unresolved Sachsenhausen practice while preserving the Berger listing', () => {
+        expect(heldPractices.find(vet => vet.id === 'Frankfurt-55')?.address).toContain('Textorstraße 93');
         expect(byId.get('Frankfurt-61')?.contact.phone).toBe('+49 69 618451');
     });
 
@@ -38,7 +36,6 @@ describe('reviewed owner contact and location corrections', () => {
             expect(byId.has(practice.id)).toBe(false);
             expect(markers.has(practice.id)).toBe(false);
         }
-        expect(markers.has('Frankfurt-55')).toBe(true);
     });
 
     it.each(['Hamburg-104', 'Hamburg-106', 'Munich-136', 'Stuttgart-143'])(

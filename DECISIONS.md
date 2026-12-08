@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-08T23:39:27+01:00 - Withhold Frankfurt-55 pending practice confirmation
+
+Ali approved a temporary hold on the Textorstraße 93 listing. The review could not confirm the operator, owner booking route or English appointments at this address. Preserve its complete record and the existing 20 holds. Restore the listing and its confirmation ID together only after verifying the practice, address, public booking contact and English availability.
+
 ## 2026-12-05T22:54:00+01:00 - Credit the editor’s English-language research
 
 Ali confirmed personally researching English support for the published catalogue using practice websites, individual reviews, Reddit and forums. Record that attestation on the 180 active listings previously shown as unconfirmed. Keep the 77 more specific public source labels and the separate booking-location holds. The attestation date records when the editor confirmed the research. Historical scan dates stay with their original records.
