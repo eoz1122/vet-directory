@@ -243,7 +243,11 @@ describe('traffic-focused search metadata', () => {
         const valera = screen.getByRole('heading', { name: 'Valera Tierklinik Berlin' }).closest('.guide-entry')!;
         expect(valera.textContent).toContain('Potsdamer Straße 23/24, 14163 Berlin');
         expect(valera.textContent).toContain('Zehlendorf');
+        expect(valera.textContent).toMatch(/dog or cat.*come straight.*weekend.*main entrance/i);
+        expect(valera.querySelector('a[href*="destination=52.433666,13.247005"]')).toBeTruthy();
         const baerenwiese = screen.getByRole('heading', { name: 'Tierarztpraxis Bärenwiese' }).closest('.guide-entry')!;
+        expect(baerenwiese.textContent).toContain('Uhlandstraße 151');
+        expect(baerenwiese.querySelector('a[href*="destination=52.4974137,13.3248514"]')).toBeTruthy();
         expect(baerenwiese.textContent).toMatch(/night.*weekends.*public holidays/i);
         expect(baerenwiese.querySelector('a[href="https://tierarzt-baerenwiese.de/kontakt/"]')).toBeTruthy();
         expect(baerenwiese.querySelector('a[href="tel:+493023362627"]')).toBeNull();
@@ -265,7 +269,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-04-21');
-        expect(schema.dateModified).toBe('2026-12-05');
+        expect(schema.dateModified).toBe('2026-12-09');
     });
 
     it('publishes official Cologne emergency routes without promising English-speaking staff', async () => {

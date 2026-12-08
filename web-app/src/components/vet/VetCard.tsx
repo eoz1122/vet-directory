@@ -154,7 +154,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     <span aria-hidden="true">🚑</span> 24h Emergency Service
                 </p>
             )}
-            <EmergencyAccess registration={vet.after_hours_registration} />
+            <EmergencyAccess registration={vet.after_hours_registration} arrival={vet.emergency_arrival} />
             {directoryRow ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
                     {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}

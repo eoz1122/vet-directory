@@ -1603,13 +1603,13 @@
     "district": "Zehlendorf",
     "address": "Potsdamer Straße 23/24, 14163 Berlin",
     "coordinates": {
-      "lat": 52.4332462,
-      "lng": 13.2592737
+      "lat": 52.433666,
+      "lng": 13.247005
     },
     "contact": {
       "phone": "030 201805750",
       "website": "https://www.valeratierklinikberlin.com/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=52.433666,13.247005"
     },
     "verification": {
       "status": "Community Sourced",
@@ -1622,7 +1622,11 @@
         "attested_on": "2026-12-05"
       }
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "emergency_arrival": {
+      "instructions": "If your dog or cat has a life-threatening emergency, come straight to Valera, even if a weekend call goes unanswered. Emergency parking is directly in front of the main entrance.",
+      "source_url": "https://www.valeratierklinikberlin.com/notfall/"
+    }
   },
   {
     "id": "Berlin-9",
@@ -1631,13 +1635,13 @@
     "district": "Wilmersdorf",
     "address": "Uhlandstraße 151, 10719 Berlin",
     "coordinates": {
-      "lat": 52.5067778,
-      "lng": 13.2677368
+      "lat": 52.4974137,
+      "lng": 13.3248514
     },
     "contact": {
       "phone": "0174 1601606",
       "website": "https://tierarzt-baerenwiese.de",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=52.4974137,13.3248514"
     },
     "verification": {
       "status": "Community Sourced",
@@ -1650,7 +1654,11 @@
         "attested_on": "2026-12-05"
       }
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "emergency_arrival": {
+      "instructions": "At night, on weekends and on public holidays, call 0174 160 160 6 before travelling. The practice must register your visit by phone.",
+      "source_url": "https://tierarzt-baerenwiese.de/kontakt/"
+    }
   },
   {
     "id": "Berlin-95",

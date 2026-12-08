@@ -19,7 +19,7 @@ const ARTICLE_TITLE = '24-Hour Emergency Vet Berlin (2026): Verified Clinics and
 const ARTICLE_DESCRIPTION = 'Need an emergency vet in Berlin? Find verified 24-hour clinics, phone numbers, warning signs, GOT fees and English call phrases.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/guides/emergency-vets-berlin';
 const DATE_PUBLISHED = '2026-04-21';
-const DATE_MODIFIED = '2026-12-05';
+const DATE_MODIFIED = '2026-12-09';
 const BERLIN_EMERGENCY_LIST_URL = 'https://tieraerztekammer-berlin.de/notdienst/';
 const BERLIN_GOT_URL = 'https://tieraerztekammer-berlin.de/gebuehrenordnung-fuer-tieraerztinnen-und-tieraerzte-got/';
 const ARTICLE_SCHEMA = generateArticleSchema(
@@ -57,16 +57,20 @@ const EMERGENCY_CLINICS = [
         phoneHref: 'tel:+4930201805750',
         sourceUrl: 'https://www.valeratierklinikberlin.com/notfall/',
         sourceLabel: 'Valera emergency information',
-        note: 'For a life-threatening emergency, Valera says to come straight to the clinic. Emergency parking is by the main entrance.',
+        note: 'If your dog or cat has a life-threatening emergency, come straight to Valera, even if a weekend call goes unanswered. Emergency parking is directly in front of the main entrance.',
+        directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=52.433666,13.247005',
+        directionsLabel: 'Directions to Valera emergency parking',
     },
     {
         name: 'Tierarztpraxis Bärenwiese',
-        district: 'Wilmersdorf',
+        district: 'Wilmersdorf · Uhlandstraße 151, 10719 Berlin',
         phone: '0174 160 160 6',
         phoneHref: 'tel:+491741601606',
         sourceUrl: 'https://tierarzt-baerenwiese.de/kontakt/',
         sourceLabel: 'Bärenwiese emergency instructions',
-        note: 'At night, on weekends and on public holidays, call this emergency number before travelling. The practice requires telephone registration.',
+        note: 'At night, on weekends and on public holidays, call 0174 160 160 6 before travelling. The practice must register your visit by phone.',
+        directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=52.4974137,13.3248514',
+        directionsLabel: 'Directions to Bärenwiese',
     },
     {
         name: 'Tierarztpraxis Rödiger',
@@ -114,10 +118,10 @@ export default function EmergencyVetBerlinGuide() {
                         <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
                             {ARTICLE_TITLE}
                         </h1>
-                        <p className="mb-6 text-sm text-primary/60">Valera’s location and Bärenwiese’s emergency number checked on 5 December 2026. Other clinic details and fees last reviewed on 10 September 2026.</p>
+                        <p className="mb-6 text-sm text-primary/60">Valera and Bärenwiese arrival instructions, map destinations and emergency numbers checked on 9 December 2026. Other clinic details and fees last reviewed on 10 September 2026.</p>
 
                         <p className="text-xl leading-relaxed text-primary mb-8">
-                            <strong>Need an emergency vet in Berlin?</strong> Check the clinic entries below for the right number and arrival instructions. Valera asks you to come straight in for a life-threatening emergency. Bärenwiese requires a call before an out-of-hours visit.
+                            <strong>Need an emergency vet in Berlin?</strong> Check the clinic entries below for the right number and arrival instructions. If your dog or cat has a life-threatening emergency, Valera asks you to come straight in. Bärenwiese requires a call before an out-of-hours visit.
                         </p>
 
                         <TableOfContents items={[
@@ -191,6 +195,12 @@ export default function EmergencyVetBerlinGuide() {
                                             <a href={clinic.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs font-bold text-primary/70 underline hover:text-accent">
                                                 {clinic.sourceLabel}
                                             </a>
+                                            {clinic.directionsUrl && (
+                                                <a href={clinic.directionsUrl} target="_blank" rel="noopener noreferrer"
+                                                    className="flex min-h-11 items-center text-xs font-bold text-primary/70 underline hover:text-accent">
+                                                    {clinic.directionsLabel}
+                                                </a>
+                                            )}
                                         </div>
                                         <span className="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full shrink-0">24/7</span>
                                     </div>
@@ -246,7 +256,7 @@ export default function EmergencyVetBerlinGuide() {
                             <h2 id="getting-there" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">🚗 4. Getting There</h2>
                             <div className="grid md:grid-cols-3 gap-4 my-6 not-prose">
                                 {[
-                                    { mode: 'By car', desc: 'Choose the nearest clinic that confirms it can receive your pet. Secure the animal safely and have another person drive when possible.' },
+                                    { mode: 'By car', desc: 'Follow the arrival instructions for your chosen clinic. Bärenwiese requires a call before an out-of-hours visit. At Valera, go straight to the main entrance for a dog or cat in a life-threatening emergency. Secure the animal safely and have another person drive when possible.' },
                                     { mode: 'By taxi or rideshare', desc: 'Tell the driver that you are travelling with an animal before pickup. Use a carrier or another safe restraint and keep the clinic address ready.' },
                                     { mode: 'By public transport', desc: 'Check the operator\'s current animal and ticket rules before travelling. For a critical emergency, ask the clinic about the quickest safe option from your location.' },
                                 ].map(item => (

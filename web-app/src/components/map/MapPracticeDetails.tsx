@@ -19,7 +19,7 @@ export function MapPracticeDetails({ vet }: { vet: Vet }) {
         )}
         <p className="text-xs text-readable-muted leading-relaxed mb-2">Confirm English-speaking staff availability when booking.</p>
         {is24HourEmergency(vet.verification?.emergency_services) && <p className="text-xs font-bold text-red-700 mb-2">24h Emergency Service</p>}
-        <EmergencyAccess registration={vet.after_hours_registration} />
+        <EmergencyAccess registration={vet.after_hours_registration} arrival={vet.emergency_arrival} />
         <p className="text-xs text-readable-muted mb-3 leading-relaxed">{vet.address}</p>
         {vet.contact.phone && <a href={`tel:${vet.contact.phone}`} aria-label={vet.after_hours_registration ? `Call ${vet.practice_name} for routine appointments` : `Call ${vet.practice_name}`}
             className="min-h-11 w-full inline-flex items-center justify-center rounded-lg bg-primary text-secondary px-3 py-2 text-xs font-bold mb-2">

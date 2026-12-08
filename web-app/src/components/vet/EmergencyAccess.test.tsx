@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import vets from '../../data/vets.json';
 import type { Vet } from '../../types/vet';
 import { MapPracticeDetails } from '../map/MapPracticeDetails';
@@ -26,4 +26,27 @@ it.each([
 it('flags the after-hours call requirement before opening the FU map pin', () => {
     render(<MapPracticePicker vets={[fu]} area={false} onClose={() => {}} onSelect={() => {}} />);
     expect(screen.getByRole('button', { name: /Select Klinik/ }).textContent).toMatch(/call first after hours/i);
+});
+
+describe.each([
+    { id: 'Berlin-9', lat: 52.4974137, lng: 13.3248514, note: /call.*before travelling/i, source: 'https://tierarzt-baerenwiese.de/kontakt/' },
+    { id: 'Berlin-81', lat: 52.433666, lng: 13.247005, note: /dog or cat.*come straight.*weekend.*main entrance/i, source: 'https://www.valeratierklinikberlin.com/notfall/' },
+])('verified emergency arrival for $id', ({ id, lat, lng, note, source }) => {
+    const vet = vets.find(row => row.id === id) as Vet;
+    const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
+    it('positions the marker at the owner arrival destination', () => {
+        expect(vet.coordinates).toEqual({ lat, lng });
+    });
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('gives the correct instructions and destination on the %s', (_, view) => {
+        const { container } = render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(container.textContent).toMatch(note);
+        expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe(source);
+        const maps = screen.getAllByRole('link').filter(a => a.getAttribute('href')?.includes('google.com/maps/'));
+        expect(maps.length).toBeGreaterThan(0);
+        for (const link of maps) expect(link.getAttribute('href')).toBe(directions);
+    });
 });

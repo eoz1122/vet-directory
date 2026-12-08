@@ -6,6 +6,10 @@ export interface Vet {
     district: string;
     address: string;
     practice_focus?: string;
+    emergency_arrival?: {
+        instructions: string;
+        source_url: string;
+    };
     after_hours_registration?: {
         intake_hours: string;
         phone: string;
