@@ -77,6 +77,7 @@ export const VetCard: React.FC<VetCardProps> = ({
     const hasWebsite = Boolean(vet.contact?.website);
     const hasPhone = Boolean(vet.contact?.phone);
     const hasDirectContact = hasWebsite || hasPhone;
+    const routinePhone = Boolean(vet.after_hours_registration || vet.after_hours_referral);
     const isEmergency24h = is24HourEmergency(vet.verification?.emergency_services);
     const mapUrl = vet.contact?.google_maps ||
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -154,7 +155,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     <span aria-hidden="true">🚑</span> 24h Emergency Service
                 </p>
             )}
-            <EmergencyAccess registration={vet.after_hours_registration} arrival={vet.emergency_arrival} />
+            <EmergencyAccess registration={vet.after_hours_registration} arrival={vet.emergency_arrival} referral={vet.after_hours_referral} />
             {directoryRow ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
                     {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
@@ -190,14 +191,14 @@ export const VetCard: React.FC<VetCardProps> = ({
                             event.stopPropagation();
                             trackVetPhoneClick(vet.id, vet.city, analyticsLocation);
                         }}
-                        aria-label={vet.after_hours_registration ? `Call ${vet.practice_name} for routine appointments on ${vet.contact.phone}` : localDirectory ? `Call ${vet.practice_name} on ${vet.contact.phone}` : `Call ${vet.practice_name}`}
+                        aria-label={routinePhone ? `Call ${vet.practice_name} for routine appointments on ${vet.contact.phone}` : localDirectory ? `Call ${vet.practice_name} on ${vet.contact.phone}` : `Call ${vet.practice_name}`}
                         className={`min-h-11 py-2 text-center text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2 ${
-                            isEmergency24h && !vet.after_hours_registration
+                            isEmergency24h && !routinePhone
                                 ? 'w-full bg-red-600 text-white hover:bg-red-700 shadow-red-600/15'
                                 : 'flex-1 bg-primary text-secondary hover:bg-primary/95 shadow-primary/10'
                         }`}
                     >
-                        {vet.after_hours_registration ? 'Routine appointments ' + vet.contact.phone : localDirectory ? 'Call ' + vet.contact.phone : <><span aria-hidden="true">📞</span> Call Practice</>}
+                        {routinePhone ? 'Routine appointments ' + vet.contact.phone : localDirectory ? 'Call ' + vet.contact.phone : <><span aria-hidden="true">📞</span> Call Practice</>}
                     </a>
                 )}
 

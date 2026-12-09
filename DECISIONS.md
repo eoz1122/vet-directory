@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-09T17:19:40+01:00 - List AniCura Hamburg Niendorf for daytime appointments
+
+AniCura publishes weekday hours of 08:00 to 18:30 at Garstedter Weg 274. Its [contact page](https://www.anicura.de/standorte/hamburg-niendorf/kontakt/) and the [Hamburg chamber duty roster](https://tieraerztekammer-hamburg.de/aktueller-notdienstplan) do not establish continuous overnight intake. Remove the unsupported 24-hour claim and retain the daytime phone and pin. Cards and pop-ups distinguish appointments from the chamber line, which identifies the practice to call before travelling.
+
 ## 2026-12-09T15:43:59+01:00 - Berlin campus and Biesdorf emergency access
 
 Use the FU-linked small-animal clinic map point for Oertzenweg 19b. Show the registration phone with the daytime exceptions before giving campus driving and parking directions. Describe FU separately from the chamber’s five 24-hour entries. At Biesdorf, use AniCura’s published map point, brown-door bell and advance arrangements for reptiles and other exotic pets.

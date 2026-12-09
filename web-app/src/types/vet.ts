@@ -10,6 +10,12 @@ export interface Vet {
         instructions: string;
         source_url: string;
     };
+    after_hours_referral?: {
+        instructions: string;
+        service: string;
+        phone: string;
+        roster_url: string;
+    };
     after_hours_registration?: {
         intake_hours: string;
         phone: string;

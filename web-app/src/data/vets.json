@@ -3097,13 +3097,19 @@
     "city": "Hamburg",
     "district": "Niendorf",
     "address": "Garstedter Weg 274, 22455 Hamburg",
+    "after_hours_referral": {
+      "instructions": "Routine appointments run Monday to Friday, 08:00 to 18:30. For help at night, on weekends or on public holidays, check which practice is on duty and call that practice before travelling.",
+      "service": "Hamburg veterinary duty service",
+      "phone": "+49 40 434379",
+      "roster_url": "https://tieraerztekammer-hamburg.de/aktueller-notdienstplan"
+    },
     "coordinates": {
       "lat": 53.6386928,
       "lng": 9.9699638
     },
     "contact": {
       "phone": "040 55204088",
-      "website": "https://www.anicura.de/hamburg-niendorf",
+      "website": "https://www.anicura.de/standorte/hamburg-niendorf/kontakt/",
       "google_maps": "https://www.google.com/maps/place/AniCura+Hamburg+Niendorf+GmbH/data=!4m7!3m6!1s0x47b187d708080557:0x94d116b949621e6!8m2!3d53.6387008!4d9.9699341!16s%2Fg%2F1tj44zdj!19sChIJVwUICNeHsUcR5iGWlGsRTQk?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -3113,7 +3119,6 @@
         "Verified English Support; Jameda Verified",
         "Confirmed via Google Review: \"English and were very helpful\""
       ],
-      "emergency_services": "24/7",
       "directory_review": {
         "attested_on": "2026-12-05",
         "source_note": "Pet owners reported English-speaking care in Google reviews."

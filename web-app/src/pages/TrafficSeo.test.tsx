@@ -183,6 +183,7 @@ describe('traffic-focused search metadata', () => {
             level: 1,
             name: 'Emergency Vet Hamburg (2026): Duty Number, Hours and English Help',
         })).toBeTruthy();
+        expect(screen.getByText(/call the assigned practice before travelling/i)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Call Hamburg veterinary duty service' }).getAttribute('href'))
             .toBe('tel:+4940434379');
         expect(screen.getByRole('link', { name: 'Official Hamburg duty schedule' }).getAttribute('href'))
@@ -203,7 +204,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-06-02');
-        expect(schema.dateModified).toBe('2026-09-10');
+        expect(schema.dateModified).toBe('2026-12-09');
     });
 
     it('publishes verified Berlin emergency contacts without unsafe wait advice', async () => {

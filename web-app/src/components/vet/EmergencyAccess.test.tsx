@@ -52,3 +52,21 @@ describe.each([
         for (const link of maps) expect(link.getAttribute('href')).toBe(directions);
     });
 });
+
+describe('AniCura Niendorf daytime access', () => {
+    const practice = vets.find(vet => vet.id === 'Hamburg-74') as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={practice} localDirectory />],
+        ['directory card', <VetCard vet={practice} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={practice} />],
+    ])('separates routine appointments from the Hamburg duty service on the %s', (_, view) => {
+        render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(screen.getByRole('heading', { name: practice.practice_name })).toBeTruthy();
+        expect(screen.queryByText('24h Emergency Service')).toBeNull();
+        expect(screen.getByText(/Monday to Friday.*08:00.*18:30/)).toBeTruthy();
+        expect(screen.getByRole('link', { name: /routine appointments/i }).getAttribute('href')?.replace(/\s/g, '')).toBe('tel:04055204088');
+        expect(screen.getByRole('link', { name: /Hamburg veterinary duty service/i }).getAttribute('href')).toBe('tel:+4940434379');
+        expect(screen.getByRole('link', { name: /duty roster/i }).getAttribute('href')).toBe('https://tieraerztekammer-hamburg.de/aktueller-notdienstplan');
+    });
+});

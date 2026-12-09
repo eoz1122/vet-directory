@@ -19,7 +19,7 @@ const TITLE = 'Emergency Vet Hamburg (2026): Duty Number, Hours and English Help
 const DESCRIPTION = 'Need an emergency vet in Hamburg? Call the official duty number, check current hours, GOT fees, warning signs and English phrases.';
 const URL = 'https://englishspeakinggermany.online/blog/emergency-vet-hamburg-english';
 const DATE_PUBLISHED = '2026-06-02';
-const DATE_MODIFIED = '2026-09-10';
+const DATE_MODIFIED = '2026-12-09';
 const DUTY_PHONE = '040 434379';
 const DUTY_PHONE_HREF = 'tel:+4940434379';
 const DUTY_SCHEDULE_URL = 'https://tieraerztekammer-hamburg.de/aktueller-notdienstplan';
@@ -106,13 +106,13 @@ export default function EmergencyVetHamburgGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Duty number, hours, and fees reviewed periodically against official sources on 10 September 2026.
+                            Duty number, hours and arrival instructions checked against the Hamburg Veterinary Chamber on 9 December 2026.
                         </p>
 
                         <div className="guide-emphasis text-secondary mb-10">
                             <p className="text-xs font-black uppercase tracking-widest text-accent mb-2">Official Hamburg duty line</p>
                             <p className="text-lg leading-relaxed mb-5">
-                                At night, on weekends, and on public holidays, call the central service to learn which practice is currently on duty. The assigned practice changes.
+                                At night, on weekends, and on public holidays, call the central service to learn which practice is currently on duty. Call the assigned practice before travelling.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-3">
                                 <a
@@ -157,7 +157,7 @@ export default function EmergencyVetHamburgGuide() {
                                 📞 1. The Official Hamburg Emergency Service
                             </h2>
                             <p>
-                                The central veterinary duty number is <strong>{DUTY_PHONE}</strong>. Call before travelling so the service can direct you to the current duty practice and that practice can prepare for your arrival.
+                                The central veterinary duty number is <strong>{DUTY_PHONE}</strong>. The chamber can tell you which practice is on duty. Use the practice’s own number to announce your arrival.
                             </p>
                             <div className="grid md:grid-cols-2 gap-4 my-6 not-prose">
                                 <div className="guide-entry">

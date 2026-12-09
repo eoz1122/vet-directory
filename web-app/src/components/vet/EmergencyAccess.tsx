@@ -1,11 +1,12 @@
 import type { Vet } from '../../types/vet';
 
-export function EmergencyAccess({ registration, arrival }: {
+export function EmergencyAccess({ registration, arrival, referral }: {
     registration: Vet['after_hours_registration'];
     arrival?: Vet['emergency_arrival'];
+    referral?: Vet['after_hours_referral'];
 }) {
     const source = registration?.source_url ?? arrival?.source_url;
-    if (!source) return null;
+    if (!source && !referral) return null;
     return (
         <div className="mb-3 text-sm text-primary">
             {registration && <>
@@ -16,10 +17,21 @@ export function EmergencyAccess({ registration, arrival }: {
                 </a>
             </>}
             {arrival && <p>{arrival.instructions}</p>}
-            <a href={source} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
+            {source && <a href={source} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
                 className="flex min-h-11 items-center text-xs underline">
                 Clinic emergency instructions
-            </a>
+            </a>}
+            {referral && <>
+                <p>{referral.instructions}</p>
+                <a href={'tel:' + referral.phone.replace(/\s/g, '')} onClick={event => event.stopPropagation()}
+                    className="flex min-h-11 items-center font-bold underline">
+                    {referral.service} {referral.phone}
+                </a>
+                <a href={referral.roster_url} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
+                    className="flex min-h-11 items-center text-xs underline">
+                    Current duty roster
+                </a>
+            </>}
         </div>
     );
 }
