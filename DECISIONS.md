@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-09T15:43:59+01:00 - Berlin campus and Biesdorf emergency access
+
+Use the FU-linked small-animal clinic map point for Oertzenweg 19b. Show the registration phone with the daytime exceptions before giving campus driving and parking directions. Describe FU separately from the chamber’s five 24-hour entries. At Biesdorf, use AniCura’s published map point, brown-door bell and advance arrangements for reptiles and other exotic pets.
+
 ## 2026-12-09T00:47:45+01:00 - Route Berlin emergency arrivals to the practice-selected points
 
 Use the location published by Bärenwiese for Uhlandstraße 151 and the destination of Valera’s emergency parking route for its Zehlendorf entrance. Directions start from the visitor’s own location. Record the two clinics’ different arrival instructions with their sources, separately from English-language evidence and FU Berlin’s after-hours registration rule. The 21 held listings stay on hold.

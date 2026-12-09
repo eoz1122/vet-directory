@@ -1175,13 +1175,13 @@
     "district": "Biesdorf",
     "address": "Alt-Biesdorf 22, 12683 Berlin (Biesdorf)",
     "coordinates": {
-      "lat": 52.5087397,
-      "lng": 13.5557345
+      "lat": 52.5087886,
+      "lng": 13.5556391
     },
     "contact": {
       "phone": "+49 30 5143760",
       "website": "https://www.anicura.de/standorte/berlin-biesdorf/kontakt/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=52.5087886,13.5556391"
     },
     "verification": {
       "status": "Community Sourced",
@@ -1194,7 +1194,11 @@
         "attested_on": "2026-12-05"
       }
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "emergency_arrival": {
+      "instructions": "For an emergency, ring the bell at the brown door on the main road. For reptiles and other exotic pets, call the clinic to arrange treatment in advance.",
+      "source_url": "https://www.anicura.de/standorte/berlin-biesdorf/kontakt/"
+    }
   },
   {
     "id": "Berlin-33",
@@ -1490,13 +1494,13 @@
       "source_url": "https://www.vetmed.fu-berlin.de/einrichtungen/kliniken/we20/tierhalter/notdienst/index.html"
     },
     "coordinates": {
-      "lat": 52.4290895,
-      "lng": 13.236957
+      "lat": 52.4302981,
+      "lng": 13.2373596
     },
     "contact": {
       "phone": "+49 30 838 62422",
       "website": "https://www.vetmed.fu-berlin.de/einrichtungen/kliniken/we20/index.html",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=52.4302981,13.2373596"
     },
     "verification": {
       "status": "Community Sourced",
@@ -1509,7 +1513,11 @@
         "attested_on": "2026-12-05"
       }
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "emergency_arrival": {
+      "instructions": "By car, turn from Potsdamer Chaussee into Oertzenweg. The pin marks the small-animal clinic. For parking, continue to the veterinary library.",
+      "source_url": "https://www.vetmed.fu-berlin.de/einrichtungen/kliniken/we20/tierhalter/notdienst/index.html"
+    }
   },
   {
     "id": "Berlin-6",

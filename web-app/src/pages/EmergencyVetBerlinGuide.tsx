@@ -43,12 +43,14 @@ const BREADCRUMB_SCHEMA = {
 const EMERGENCY_CLINICS = [
     {
         name: 'AniCura Tierklinik Berlin-Biesdorf',
-        district: 'Biesdorf',
+        district: 'Alt-Biesdorf 22, 12683 Berlin',
         phone: '030 51 43 760',
         phoneHref: 'tel:+49305143760',
         sourceUrl: 'https://www.anicura.de/standorte/berlin-biesdorf/kontakt/',
         sourceLabel: 'AniCura emergency information',
-        note: 'Small animals and exotics; use the main entrance bell after hours.',
+        note: 'For an emergency, ring the bell at the brown door on the main road. For reptiles and other exotic pets, call the clinic to arrange treatment in advance.',
+        directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=52.5087886,13.5556391',
+        directionsLabel: 'Directions to AniCura Biesdorf',
     },
     {
         name: 'Valera Tierklinik Berlin',
@@ -118,7 +120,7 @@ export default function EmergencyVetBerlinGuide() {
                         <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
                             {ARTICLE_TITLE}
                         </h1>
-                        <p className="mb-6 text-sm text-primary/60">Valera and Bärenwiese arrival instructions, map destinations and emergency numbers checked on 9 December 2026. Other clinic details and fees last reviewed on 10 September 2026.</p>
+                        <p className="mb-6 text-sm text-primary/60">Arrival instructions, map destinations and emergency numbers for FU Berlin, AniCura Biesdorf, Valera and Bärenwiese checked on 9 December 2026. Other clinic details and fees last reviewed on 10 September 2026.</p>
 
                         <p className="text-xl leading-relaxed text-primary mb-8">
                             <strong>Need an emergency vet in Berlin?</strong> Check the clinic entries below for the right number and arrival instructions. If your dog or cat has a life-threatening emergency, Valera asks you to come straight in. Bärenwiese requires a call before an out-of-hours visit.
@@ -206,6 +208,15 @@ export default function EmergencyVetBerlinGuide() {
                                     </div>
                                 ))}
                             </div>
+
+                            <section aria-labelledby="fu-overnight" className="guide-note my-6">
+                                <h3 id="fu-overnight">FU Berlin small-animal clinic overnight access</h3>
+                                <p>For a life-threatening emergency, you can arrive without calling on weekdays from 08:00 to 18:00 and on weekends and public holidays from 10:00 to 18:00. Outside those hours, call to register before travelling.</p>
+                                <a className="inline-flex min-h-11 items-center font-bold underline" href="tel:+491603758447">Call FU after hours +49 160 37 58 447</a>
+                                <p>Oertzenweg 19b, 14163 Berlin. By car, turn from Potsdamer Chaussee into Oertzenweg. The pin marks the small-animal clinic. For parking, continue to the veterinary library.</p>
+                                <a className="flex min-h-11 items-center underline" href="https://www.google.com/maps/dir/?api=1&destination=52.4302981,13.2373596">Directions to the FU small-animal clinic</a>
+                                <a className="flex min-h-11 items-center underline" href="https://www.vetmed.fu-berlin.de/einrichtungen/kliniken/we20/tierhalter/notdienst/index.html">FU emergency instructions and campus map</a>
+                            </section>
 
                             <div className="guide-note my-6 not-prose">
                                 <p className="text-sm font-bold text-primary mb-1">Berlin Veterinary Emergency Network</p>

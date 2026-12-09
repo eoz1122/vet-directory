@@ -29,6 +29,8 @@ it('flags the after-hours call requirement before opening the FU map pin', () =>
 });
 
 describe.each([
+    { id: 'Berlin-5', lat: 52.4302981, lng: 13.2373596, note: /Potsdamer Chaussee.*Oertzenweg.*veterinary library/i, source: 'https://www.vetmed.fu-berlin.de/einrichtungen/kliniken/we20/tierhalter/notdienst/index.html' },
+    { id: 'Berlin-32', lat: 52.5087886, lng: 13.5556391, note: /ring.*brown door.*main road.*reptiles.*exotic.*in advance/i, source: 'https://www.anicura.de/standorte/berlin-biesdorf/kontakt/' },
     { id: 'Berlin-9', lat: 52.4974137, lng: 13.3248514, note: /call.*before travelling/i, source: 'https://tierarzt-baerenwiese.de/kontakt/' },
     { id: 'Berlin-81', lat: 52.433666, lng: 13.247005, note: /dog or cat.*come straight.*weekend.*main entrance/i, source: 'https://www.valeratierklinikberlin.com/notfall/' },
 ])('verified emergency arrival for $id', ({ id, lat, lng, note, source }) => {

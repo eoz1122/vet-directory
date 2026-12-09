@@ -238,7 +238,16 @@ describe('traffic-focused search metadata', () => {
         expect(screen.getByText(/Do not use this page to decide whether a symptom can safely wait/i))
             .toBeTruthy();
         expect(screen.queryByText(/Can wait until morning/i)).toBeNull();
-        expect(screen.queryByText(/FU Berlin Small Animal Clinic/i)).toBeNull();
+        const fu = screen.getByRole('region', { name: /FU Berlin.*overnight/i });
+        expect(fu.textContent).toMatch(/life-threatening.*08:00.*18:00.*10:00.*18:00/i);
+        expect(fu.textContent).toMatch(/call.*register before travelling/i);
+        expect(fu.querySelector('a[href="tel:+491603758447"]')).toBeTruthy();
+        expect(fu.querySelector('a[href*="destination=52.4302981,13.2373596"]')).toBeTruthy();
+        expect(fu.textContent).toContain('veterinary library');
+        expect(fu.closest('.guide-entry')).toBeNull();
+        const biesdorf = screen.getByRole('heading', { name: /AniCura Tierklinik Berlin-Biesdorf/ }).closest('.guide-entry')!;
+        expect(biesdorf.textContent).toMatch(/ring.*brown door.*main road.*reptiles.*exotic.*in advance/i);
+        expect(biesdorf.querySelector('a[href*="destination=52.5087886,13.5556391"]')).toBeTruthy();
 
         const valera = screen.getByRole('heading', { name: 'Valera Tierklinik Berlin' }).closest('.guide-entry')!;
         expect(valera.textContent).toContain('Potsdamer Straße 23/24, 14163 Berlin');
