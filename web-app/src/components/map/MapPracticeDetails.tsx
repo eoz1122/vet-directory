@@ -5,7 +5,7 @@ import { is24HourEmergency } from '../../utils/emergency';
 import { appendUTM } from '../../utils/url';
 
 export function MapPracticeDetails({ vet }: { vet: Vet }) {
-    const entrances = vet.emergency_arrival?.separate_day_night_entrances ? vet.emergency_arrival.source_url : undefined;
+    const hasDayClinic = Boolean(vet.emergency_arrival?.day_clinic_address);
     const routinePhone = Boolean(vet.contact?.routine_phone_only || vet.after_hours_registration || vet.after_hours_referral);
     const evidence = directoryEvidence(vet);
     return <div className="surface-light p-2 min-w-[200px] max-w-[280px] font-sans text-primary">
@@ -22,16 +22,16 @@ export function MapPracticeDetails({ vet }: { vet: Vet }) {
         <p className="text-xs text-readable-muted leading-relaxed mb-2">Confirm English-speaking staff availability when booking.</p>
         {is24HourEmergency(vet.verification?.emergency_services) && <p className="text-xs font-bold text-red-700 mb-2">24h Emergency Service</p>}
         <EmergencyAccess registration={vet.after_hours_registration} arrival={vet.emergency_arrival} referral={vet.after_hours_referral} />
-        <p className="text-xs text-readable-muted mb-3 leading-relaxed">{vet.address}</p>
+        <p className="text-xs text-readable-muted mb-3 leading-relaxed">{hasDayClinic && 'Night clinic: '}{vet.address}</p>
         {vet.contact.phone && <a href={`tel:${vet.contact.phone}`} aria-label={routinePhone ? `Call ${vet.practice_name} for routine appointments` : `Call ${vet.practice_name}`}
             className="min-h-11 w-full inline-flex items-center justify-center rounded-lg bg-primary text-secondary px-3 py-2 text-xs font-bold mb-2">
             {routinePhone ? 'Routine appointments' : 'Call practice'}
         </a>}
         <div className="flex gap-2">
-            <a href={entrances || `https://www.google.com/maps/dir/?api=1&destination=${vet.coordinates.lat},${vet.coordinates.lng}`}
-                target="_blank" rel="noopener noreferrer" aria-label={entrances ? "Day and night entrances" : `Get directions to ${vet.practice_name} (opens in a new tab)`}
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${vet.coordinates.lat},${vet.coordinates.lng}`}
+                target="_blank" rel="noopener noreferrer" aria-label={hasDayClinic ? "Night clinic directions" : `Get directions to ${vet.practice_name} (opens in a new tab)`}
                 className="min-h-11 flex-1 inline-flex items-center justify-center rounded-lg bg-accent-ink text-white px-3 py-2 text-center text-xs font-bold">
-                {entrances ? "Day and night entrances" : "Directions"}
+                {hasDayClinic ? "Night clinic directions" : "Directions"}
             </a>
             {vet.contact.website && <a href={appendUTM(vet.contact.website)} target="_blank" rel="noopener noreferrer"
                 aria-label={`Visit ${vet.practice_name} website (opens in a new tab)`}

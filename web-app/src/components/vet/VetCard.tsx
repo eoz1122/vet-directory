@@ -77,10 +77,10 @@ export const VetCard: React.FC<VetCardProps> = ({
     const hasWebsite = Boolean(vet.contact?.website);
     const hasPhone = Boolean(vet.contact?.phone);
     const hasDirectContact = hasWebsite || hasPhone;
-    const entrances = vet.emergency_arrival?.separate_day_night_entrances ? vet.emergency_arrival.source_url : undefined;
+    const hasDayClinic = Boolean(vet.emergency_arrival?.day_clinic_address);
     const routinePhone = Boolean(vet.contact?.routine_phone_only || vet.after_hours_registration || vet.after_hours_referral);
     const isEmergency24h = is24HourEmergency(vet.verification?.emergency_services);
-    const mapUrl = entrances || vet.contact?.google_maps ||
+    const mapUrl = vet.contact?.google_maps ||
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
             `${vet.practice_name} ${mobileAddress ? vet.city : vet.address || vet.city}`,
         )}`;
@@ -145,7 +145,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     onClick={(event) => event.stopPropagation()}
                     className="block text-[12px] text-primary/80 mb-2 xl:mb-2 font-medium leading-relaxed p-2 rounded-xl border border-transparent transition-colors hover:text-accent-ink hover:bg-secondary/30"
                 >
-                    {vet.address}
+                    {hasDayClinic && 'Night clinic: '}{vet.address}
                 </a>
             )}
 
@@ -227,7 +227,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     href={mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={entrances ? "Day and night entrances" :
+                    aria-label={hasDayClinic ? "Night clinic directions" :
                         hasDirectContact
                             ? `View ${vet.practice_name} on Google Maps`
                             : `Search for ${vet.practice_name} on Google Maps`
@@ -237,7 +237,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                         hasDirectContact ? 'min-w-11' : 'flex-1'
                     }`}
                 >
-                    {entrances ? 'Day and night entrances' : localDirectory ? <span>Map</span> : <span aria-hidden="true">📍</span>}
+                    {hasDayClinic ? 'Night clinic directions' : localDirectory ? <span>Map</span> : <span aria-hidden="true">📍</span>}
                     {!localDirectory && !hasDirectContact && <span>Search on Google Maps</span>}
                 </a>}
 

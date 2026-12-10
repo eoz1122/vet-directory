@@ -7,7 +7,7 @@ export interface Vet {
     address: string;
     practice_focus?: string;
     emergency_arrival?: {
-        separate_day_night_entrances?: boolean;
+        day_clinic_address?: string;
         instructions: string;
         source_url: string;
     };

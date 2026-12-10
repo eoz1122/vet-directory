@@ -91,7 +91,10 @@ describe.each([
         const tel = screen.getByRole('link', { name: id === 'Internal-1' ? /routine appointments/i : /call/i });
         expect(tel.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:' + phone);
         if (id === 'Munich-132') {
-            expect(screen.getByRole('link', { name: /day and night entrances/i }).getAttribute('href')).toBe('https://tierklinik-oberhaching.de/kontakt-anfahrt/');
+            const day = screen.getByRole('link', { name: /day clinic directions/i });
+            const night = screen.getByRole('link', { name: /night clinic directions/i });
+            expect(new URL(day.getAttribute('href')!).searchParams.get('destination')).toBe('Bajuwarenring 12a, 82041 Oberhaching');
+            expect(new URL(night.getAttribute('href')!).searchParams.get('destination')).toBe('48.0321973,11.5817977');
         }
     });
 });

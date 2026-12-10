@@ -17,6 +17,11 @@ export function EmergencyAccess({ registration, arrival, referral }: {
                 </a>
             </>}
             {arrival && <p>{arrival.instructions}</p>}
+            {arrival?.day_clinic_address && <a href={'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(arrival.day_clinic_address)}
+                target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
+                className="flex min-h-11 items-center font-bold underline">
+                Day clinic directions
+            </a>}
             {source && <a href={source} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
                 className="flex min-h-11 items-center text-xs underline">
                 Clinic emergency instructions

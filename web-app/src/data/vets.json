@@ -3930,7 +3930,7 @@
     "emergency_arrival": {
       "instructions": "Call ahead at any hour. From 08:00 to 20:00 go to Bajuwarenring 12a and use the left entrance on the ground floor. From 20:00 to 08:00 go to Bajuwarenring 10. The pin marks the night clinic. These entrances also apply on weekends and holidays.",
       "source_url": "https://tierklinik-oberhaching.de/kontakt-anfahrt/",
-      "separate_day_night_entrances": true
+      "day_clinic_address": "Bajuwarenring 12a, 82041 Oberhaching"
     },
     "coordinates": {
       "lat": 48.0321973,

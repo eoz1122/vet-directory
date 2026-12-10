@@ -164,7 +164,8 @@ export default function PetEmergencyMunich() {
                         <h2 className="text-3xl font-bold text-primary mt-14 mb-6">Emergency clinics in Oberhaching and Haar</h2>
                         <div className="guide-entry">
                             <h3>Tierklinik Oberhaching</h3>
-                            <p>Call ahead on <a href="tel:+498963893020">089 63893020</a>. From 08:00 to 20:00, use the ground-floor left entrance at Bajuwarenring 12a. From 20:00 to 08:00, go to Bajuwarenring 10, including on weekends and holidays. <a href="https://tierklinik-oberhaching.de/kontakt-anfahrt/">Clinic directions for both entrances</a></p>
+                            <p>Call ahead on <a href="tel:+498963893020">089 63893020</a>. From 08:00 to 20:00, use the ground-floor left entrance at Bajuwarenring 12a. From 20:00 to 08:00, go to Bajuwarenring 10, including on weekends and holidays. <a href="https://tierklinik-oberhaching.de/kontakt-anfahrt/">Clinic entrance instructions</a></p>
+                            <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bajuwarenring%2012a%2C%2082041%20Oberhaching">Day clinic directions</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.0321973,11.5817977">Night clinic directions</a></p>
                             <h3>AniCura Tierklinik Haar</h3>
                             <p>Emergency intake is open 24 hours at Keferloher Straße 25. The clinic lists <a href="tel:+498946148510">089 46148510</a> for emergencies and treats dogs, cats and small mammals. It directs owners of reptiles, other exotic pets and birds to specialists. <a href="https://www.anicura.de/standorte/tierklinik-haar/informationen/informationen-zum-notdienst/">Haar emergency instructions</a></p>
                         </div>
