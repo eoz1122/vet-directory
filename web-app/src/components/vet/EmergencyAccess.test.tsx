@@ -70,3 +70,28 @@ describe('AniCura Niendorf daytime access', () => {
         expect(screen.getByRole('link', { name: /duty roster/i }).getAttribute('href')).toBe('https://tieraerztekammer-hamburg.de/aktueller-notdienstplan');
     });
 });
+
+describe.each([
+    { id: 'Internal-1', point: [48.1520803, 11.5870728], note: /come directly.*dogs and cats|dogs and cats.*come directly/i, phone: '08921802650' },
+    { id: 'Munich-132', point: [48.0321973, 11.5817977], note: /12a.*left.*20:00.*08:00.*Bajuwarenring 10/i, phone: '08963893020' },
+    { id: 'Munich-134', point: [48.1121654, 11.7159223], note: /small mammals.*reptiles.*birds/i, phone: '08946148510' },
+])('Munich emergency access for $id', ({ id, point, note, phone }) => {
+    const vet = vets.find(record => record.id === id) as Vet;
+    it('uses the clinic location for the marker', () => {
+        expect([vet.coordinates.lat, vet.coordinates.lng]).toEqual(point);
+    });
+    it.each([
+        ['city', <VetCard vet={vet} localDirectory />],
+        ['search', <VetCard vet={vet} directoryLayout />],
+        ['map', <MapPracticeDetails vet={vet} />],
+    ])('gives the correct arrival and phone action on the %s', (_, view) => {
+        const { container } = render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(container.textContent).toMatch(note);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        const tel = screen.getByRole('link', { name: id === 'Internal-1' ? /routine appointments/i : /call/i });
+        expect(tel.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:' + phone);
+        if (id === 'Munich-132') {
+            expect(screen.getByRole('link', { name: /day and night entrances/i }).getAttribute('href')).toBe('https://tierklinik-oberhaching.de/kontakt-anfahrt/');
+        }
+    });
+});

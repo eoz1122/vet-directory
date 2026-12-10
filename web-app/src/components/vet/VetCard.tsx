@@ -77,9 +77,10 @@ export const VetCard: React.FC<VetCardProps> = ({
     const hasWebsite = Boolean(vet.contact?.website);
     const hasPhone = Boolean(vet.contact?.phone);
     const hasDirectContact = hasWebsite || hasPhone;
-    const routinePhone = Boolean(vet.after_hours_registration || vet.after_hours_referral);
+    const entrances = vet.emergency_arrival?.separate_day_night_entrances ? vet.emergency_arrival.source_url : undefined;
+    const routinePhone = Boolean(vet.contact?.routine_phone_only || vet.after_hours_registration || vet.after_hours_referral);
     const isEmergency24h = is24HourEmergency(vet.verification?.emergency_services);
-    const mapUrl = vet.contact?.google_maps ||
+    const mapUrl = entrances || vet.contact?.google_maps ||
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
             `${vet.practice_name} ${mobileAddress ? vet.city : vet.address || vet.city}`,
         )}`;
@@ -226,7 +227,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     href={mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={
+                    aria-label={entrances ? "Day and night entrances" :
                         hasDirectContact
                             ? `View ${vet.practice_name} on Google Maps`
                             : `Search for ${vet.practice_name} on Google Maps`
@@ -236,7 +237,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                         hasDirectContact ? 'min-w-11' : 'flex-1'
                     }`}
                 >
-                    {localDirectory ? <span>Map</span> : <span aria-hidden="true">📍</span>}
+                    {entrances ? 'Day and night entrances' : localDirectory ? <span>Map</span> : <span aria-hidden="true">📍</span>}
                     {!localDirectory && !hasDirectContact && <span>Search on Google Maps</span>}
                 </a>}
 

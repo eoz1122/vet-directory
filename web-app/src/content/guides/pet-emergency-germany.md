@@ -80,8 +80,10 @@ Use the [Hamburg emergency duty guide](/blog/emergency-vet-hamburg-english) to r
 #### **Munich**
 
 **Tierklinik Oberhaching**  
-📍 Bajuwarenring 10, 82041 Oberhaching (south of Munich)  
-📞 089 63 89 30 20  
+From 08:00 to 20:00, use the ground-floor left entrance at Bajuwarenring 12a. From 20:00 to 08:00, use Bajuwarenring 10. [Day and night entrances](https://tierklinik-oberhaching.de/kontakt-anfahrt/)
+
+Call ahead on 089 63 89 30 20.
+
 🕒 24/7 emergency service
 
 **Kleintierklinik der LMU München**

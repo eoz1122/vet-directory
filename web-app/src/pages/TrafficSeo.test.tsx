@@ -452,7 +452,7 @@ describe('traffic-focused search metadata', () => {
             .toBe('https://www.vetmed.lmu.de/kleintierklinik/en/for-pet-owners/emergency/');
         expect(screen.getByRole('link', { name: 'Official LMU emergency information in German' }).getAttribute('href'))
             .toBe('https://www.vetmed.lmu.de/kleintierklinik/de/fuer-tierhalterinnen-und-tierhalter/notfaelle/');
-        expect(screen.getByRole('link', { name: 'Call LMU Small Animal Clinic' }).getAttribute('href'))
+        expect(screen.getByRole('link', { name: /LMU routine appointments/i }).getAttribute('href'))
             .toBe('tel:+498921802650');
         expect(screen.getByRole('link', { name: 'Browse English-speaking vets in Munich' }).getAttribute('href'))
             .toBe('/vets/munich');
@@ -462,7 +462,9 @@ describe('traffic-focused search metadata', () => {
         const articleText = document.body.textContent || '';
         expect(articleText).toMatch(/dogs and cats only/i);
         expect(articleText).toMatch(/dental and eye emergency care/i);
-        expect(articleText).toMatch(/do not delay.*waiting for.*phone/i);
+        expect(articleText).toMatch(/cannot take emergency calls/i);
+        expect(articleText).not.toMatch(/give short notice/i);
+        expect(screen.getByRole('link', { name: /directions to the LMU small animal clinic/i }).getAttribute('href')).toContain('48.1520803,11.5870728');
         expect(articleText).toMatch(/€50 net.*€59\.50 gross/i);
         expect(articleText).toMatch(/two to four times the GOT rate/i);
         expect(articleText).not.toMatch(/English-speaking staff/i);
@@ -472,7 +474,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-09-10');
+        expect(schema.dateModified).toBe('2026-12-10');
     });
 
     it('keeps the Munich emergency discovery card aligned with the LMU guide', () => {

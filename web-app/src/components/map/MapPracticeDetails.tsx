@@ -5,7 +5,8 @@ import { is24HourEmergency } from '../../utils/emergency';
 import { appendUTM } from '../../utils/url';
 
 export function MapPracticeDetails({ vet }: { vet: Vet }) {
-    const routinePhone = Boolean(vet.after_hours_registration || vet.after_hours_referral);
+    const entrances = vet.emergency_arrival?.separate_day_night_entrances ? vet.emergency_arrival.source_url : undefined;
+    const routinePhone = Boolean(vet.contact?.routine_phone_only || vet.after_hours_registration || vet.after_hours_referral);
     const evidence = directoryEvidence(vet);
     return <div className="surface-light p-2 min-w-[200px] max-w-[280px] font-sans text-primary">
         <h3 className="font-bold text-sm mb-2 leading-tight border-b border-primary/10 pb-2">{vet.practice_name}</h3>
@@ -27,10 +28,10 @@ export function MapPracticeDetails({ vet }: { vet: Vet }) {
             {routinePhone ? 'Routine appointments' : 'Call practice'}
         </a>}
         <div className="flex gap-2">
-            <a href={`https://www.google.com/maps/dir/?api=1&destination=${vet.coordinates.lat},${vet.coordinates.lng}`}
-                target="_blank" rel="noopener noreferrer" aria-label={`Get directions to ${vet.practice_name} (opens in a new tab)`}
+            <a href={entrances || `https://www.google.com/maps/dir/?api=1&destination=${vet.coordinates.lat},${vet.coordinates.lng}`}
+                target="_blank" rel="noopener noreferrer" aria-label={entrances ? "Day and night entrances" : `Get directions to ${vet.practice_name} (opens in a new tab)`}
                 className="min-h-11 flex-1 inline-flex items-center justify-center rounded-lg bg-accent-ink text-white px-3 py-2 text-center text-xs font-bold">
-                Directions
+                {entrances ? "Day and night entrances" : "Directions"}
             </a>
             {vet.contact.website && <a href={appendUTM(vet.contact.website)} target="_blank" rel="noopener noreferrer"
                 aria-label={`Visit ${vet.practice_name} website (opens in a new tab)`}

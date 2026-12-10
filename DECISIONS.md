@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-10T15:14:36+01:00 - Verify Munich emergency access by clinic and time of arrival
+
+LMU directs owners with dogs and cats to come in directly. Reserve its phone action for routine appointments and use the clinic-specific Anfahrt pin from its [contact page](https://www.vetmed.lmu.de/kleintierklinik/de/kontakt/). Enter the grounds from Veterinärstraße and follow [campus signs](https://www.tierkardiologie.lmu.de/besitzer/anfahrt.html). The pin identifies the clinic rather than a surveyed emergency door. Oberhaching asks owners to call ahead and publishes [two entrances](https://tierklinik-oberhaching.de/kontakt-anfahrt/). Show both in directions and mark the night clinic using the [mapped practice at number 10](https://www.openstreetmap.org/node/763533022). For Haar, use the [clinic’s own map destination](https://www.anicura.de/standorte/tierklinik-haar/kontakt/) and its [emergency service](https://www.anicura.de/notfallkliniken-und-praxen/?clinic-id=40650) number. Its instructions do not establish mandatory telephone registration.
+
 ## 2026-12-09T17:19:40+01:00 - List AniCura Hamburg Niendorf for daytime appointments
 
 AniCura publishes weekday hours of 08:00 to 18:30 at Garstedter Weg 274. Its [contact page](https://www.anicura.de/standorte/hamburg-niendorf/kontakt/) and the [Hamburg chamber duty roster](https://tieraerztekammer-hamburg.de/aktueller-notdienstplan) do not establish continuous overnight intake. Remove the unsupported 24-hour claim and retain the daytime phone and pin. Cards and pop-ups distinguish appointments from the chamber line, which identifies the practice to call before travelling.
