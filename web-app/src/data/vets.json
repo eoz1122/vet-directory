@@ -1873,18 +1873,24 @@
   },
   {
     "id": "Cologne-New-3",
-    "practice_name": "Vet Zentrum Köln (Kleintierklinik am Kö)",
+    "practice_name": "Vet Zentrum Köln",
     "city": "Cologne",
     "district": "Braunsfeld",
-    "address": "Scheidtweilerstraße 19 50933 Köln",
+    "address": "Scheidtweilerstraße 19, 50933 Köln",
     "coordinates": {
-      "lat": 50.94,
-      "lng": 6.89
+      "lat": 50.9384139,
+      "lng": 6.9040555
     },
     "contact": {
+      "phone_label": "Weekday phone (07:00 to 19:00)",
       "phone": "0221 545764",
       "website": "https://www.vetzentrum-koeln.de/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=50.9384139,6.9040555"
+    },
+    "emergency_arrival": {
+      "instructions": "Dogs and cats can receive emergency care on site around the clock. The phone is unanswered outside weekday consultation hours and on weekends. In a life-threatening emergency, come directly without waiting for a call back. The capacity page shows current inpatient space.",
+      "source_url": "https://www.vetzentrum-koeln.de/notfaelle/",
+      "capacity_url": "https://www.vetzentrum-koeln.de/klinikauslastung/"
     },
     "verification": {
       "status": "Community Sourced",

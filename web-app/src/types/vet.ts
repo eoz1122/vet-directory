@@ -13,6 +13,7 @@ export interface Vet {
             phone: string;
             campus_plan: string;
         };
+        capacity_url?: string;
         day_clinic_address?: string;
         instructions: string;
         source_url: string;

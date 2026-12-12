@@ -21,7 +21,7 @@ const TITLE = 'Emergency Vet Cologne: Official Numbers and 24/7 Help (2026)';
 const DESCRIPTION = 'Need an emergency vet in Cologne? Call the official duty line, compare two 24/7 clinics, check current hours, GOT fees, warning signs and English call phrases.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-cologne';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-07-25';
+const DATE_MODIFIED = '2026-12-12';
 
 const DUTY_PHONE = '02203 962339';
 const DUTY_PHONE_HREF = 'tel:+492203962339';
@@ -45,10 +45,13 @@ const EMERGENCY_CLINICS = [
         address: 'Scheidtweilerstr. 19, 50933 Köln',
         phone: '0221 545764',
         phoneHref: 'tel:+49221545764',
-        phoneLabel: 'Call Vet Zentrum Köln',
+        phoneLabel: 'Vet Zentrum Köln weekday phone (07:00 to 19:00)',
+        phoneHours: 'Weekdays 07:00 to 19:00',
+        capacityUrl: 'https://www.vetzentrum-koeln.de/klinikauslastung/',
+        directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=50.9384139,6.9040555',
         sourceLabel: 'Official Vet Zentrum Köln emergency information',
-        sourceUrl: 'https://www.vetzentrum-koeln.de/',
-        note: 'The clinic publishes a 24-hour emergency service. It asks patients to call first and may publish temporary capacity limits.',
+        sourceUrl: 'https://www.vetzentrum-koeln.de/notfaelle/',
+        note: 'Dogs and cats can receive emergency care on site around the clock. The phone is unanswered outside weekday consultation hours and on weekends. In a life-threatening emergency, come directly without waiting for a call back. The capacity page shows current inpatient space.',
     },
     {
         name: 'Tierklinik Köln-Süd',
@@ -58,7 +61,7 @@ const EMERGENCY_CLINICS = [
         phoneLabel: 'Call Tierklinik Köln-Süd emergency line',
         sourceLabel: 'Official Tierklinik Köln-Süd emergency information',
         sourceUrl: 'https://koelner-tierklinik.de/leistungen/notfallmedizin',
-        note: 'The clinic publishes a 24/7 emergency service. Call when possible so the team can prepare and give initial instructions.',
+        note: 'The clinic publishes a 24/7 emergency service. Call ahead if possible. In an acute emergency, the clinic says you can come directly.',
     },
 ];
 
@@ -126,7 +129,7 @@ export default function EmergencyVetCologneGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Duty number, clinic details, hours, and fees checked against official sources on 25 July 2026.
+                            Clinic access and phone details checked against official sources on 12 December 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
@@ -134,7 +137,7 @@ export default function EmergencyVetCologneGuide() {
                                 Official Cologne veterinary duty line
                             </p>
                             <p className="mb-5 text-lg leading-relaxed">
-                                Call before you travel. The official service directs you to the practice currently on duty during its published hours.
+                                Call before you travel. Use the duty line to find the practice on duty, then call that practice before setting out.
                             </p>
                             <div className="flex flex-col gap-3 sm:flex-row">
                                 <a
@@ -157,7 +160,7 @@ export default function EmergencyVetCologneGuide() {
 
                         <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
-                                If your pet may be in danger, call a veterinary professional now.
+                                If your pet may be in danger, seek emergency veterinary care now.
                             </p>
                             <p className="text-red-900/80">
                                 Do not use this page to decide that a symptom can safely wait. Services triage by medical urgency, so less critical patients may wait longer.
@@ -180,7 +183,7 @@ export default function EmergencyVetCologneGuide() {
                                 Official Cologne veterinary duty service
                             </h2>
                             <p>
-                                Cologne practices operate a rotating small-animal duty service. Always call <strong>{DUTY_PHONE}</strong> before travelling so you receive the current destination.
+                                Cologne practices operate a rotating small-animal duty service. Dial <strong>{DUTY_PHONE}</strong> to find the assigned practice. The duty service asks you to phone that practice before travelling.
                             </p>
                             <div className="my-6 grid gap-4 md:grid-cols-2 not-prose">
                                 <div className="guide-entry">
@@ -193,14 +196,14 @@ export default function EmergencyVetCologneGuide() {
                                 </div>
                             </div>
                             <p>
-                                Outside the rotating service hours, call a 24-hour clinic directly. Availability and capacity can change, even when a clinic normally provides emergency care.
+                                Outside the rotating service hours, use the arrival instructions for the clinics below. Availability and capacity can change, even when a clinic normally provides emergency care.
                             </p>
 
                             <h2 id="clinics" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Two current 24/7 emergency clinics in Cologne
                             </h2>
                             <p>
-                                These clinics publish round-the-clock emergency care on their own websites. Call first whenever possible to confirm capacity, the correct entrance, and whether the clinic can treat your animal.
+                                These clinics publish round-the-clock emergency care on their own websites. For Vet Zentrum Köln, check its current capacity online. Tierklinik Köln-Süd also publishes a dedicated emergency number.
                             </p>
                             <div className="my-8 grid gap-5 not-prose">
                                 {EMERGENCY_CLINICS.map((clinic) => (
@@ -211,13 +214,17 @@ export default function EmergencyVetCologneGuide() {
                                         <h3 className="text-xl font-bold text-primary">{clinic.name}</h3>
                                         <p className="mt-2 text-sm text-primary/70">{clinic.address}</p>
                                         <p className="mt-3 text-sm leading-relaxed text-primary/75">{clinic.note}</p>
-                                        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                                        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                                            {clinic.capacityUrl && <a href={clinic.capacityUrl} target="_blank" rel="noopener noreferrer"
+                                                className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold">Check current clinic capacity</a>}
+                                            {clinic.directionsUrl && <a href={clinic.directionsUrl} target="_blank" rel="noopener noreferrer"
+                                                className="inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold underline">Directions to Vet Zentrum Köln</a>}
                                             <a
                                                 href={clinic.phoneHref}
                                                 aria-label={clinic.phoneLabel}
                                                 className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                             >
-                                                📞 {clinic.phone}
+                                                {clinic.phoneHours && clinic.phoneHours + ' · '}{clinic.phone}
                                             </a>
                                             <a
                                                 href={clinic.sourceUrl}

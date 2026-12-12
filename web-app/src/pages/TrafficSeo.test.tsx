@@ -303,7 +303,7 @@ describe('traffic-focused search metadata', () => {
         })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Call Cologne veterinary duty service' }).getAttribute('href'))
             .toBe('tel:+492203962339');
-        expect(screen.getByRole('link', { name: /Call Vet Zentrum Köln/i }).getAttribute('href'))
+        expect(screen.getByRole('link', { name: /Vet Zentrum Köln weekday phone.*07:00.*19:00/i }).getAttribute('href'))
             .toBe('tel:+49221545764');
         expect(screen.getByRole('link', { name: /Call Tierklinik Köln-Süd emergency line/i }).getAttribute('href'))
             .toBe('tel:+49221474543911');
@@ -312,17 +312,20 @@ describe('traffic-focused search metadata', () => {
         expect(screen.getByRole('link', { name: 'Official Nordrhein emergency and fee information' }).getAttribute('href'))
             .toBe('https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/');
         expect(screen.getByRole('link', { name: 'Official Vet Zentrum Köln emergency information' }).getAttribute('href'))
-            .toBe('https://www.vetzentrum-koeln.de/');
+            .toBe('https://www.vetzentrum-koeln.de/notfaelle/');
         expect(screen.getByRole('link', { name: 'Official Tierklinik Köln-Süd emergency information' }).getAttribute('href'))
             .toBe('https://koelner-tierklinik.de/leistungen/notfallmedizin');
         expect(screen.getByRole('link', { name: 'Browse English-speaking vets in Cologne' }).getAttribute('href'))
             .toBe('/vets/cologne');
-        expect(screen.getByText(/checked against official sources on 25 July 2026/i)).toBeTruthy();
+        expect(screen.getByText(/checked against official sources on 12 December 2026/i)).toBeTruthy();
         expect(screen.getByText(/English availability is not guaranteed/i)).toBeTruthy();
         expect(screen.getByText(/€59\.50 gross emergency-service fee/i)).toBeTruthy();
         expect(screen.getByText(/two to four times the GOT rate/i)).toBeTruthy();
 
         const articleText = document.body.textContent || '';
+        expect(screen.getByRole('link', { name: 'Check current clinic capacity' }).getAttribute('href')).toBe('https://www.vetzentrum-koeln.de/klinikauslastung/');
+        expect(articleText).toMatch(/phone is unanswered.*weekends/i);
+        expect(articleText).toMatch(/life-threatening emergency.*come directly/i);
         expect(articleText).toMatch(/Monday to Friday: 18:00 to 22:00/i);
         expect(articleText).toMatch(/Weekends and public holidays: 08:00 to 22:00/i);
         expect(articleText).toMatch(/call before (you )?travel/i);
@@ -334,7 +337,7 @@ describe('traffic-focused search metadata', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-cologne',
         );
         expect(schema.datePublished).toBe('2026-07-25');
-        expect(schema.dateModified).toBe('2026-07-25');
+        expect(schema.dateModified).toBe('2026-12-12');
     });
 
     it('answers national night and weekend emergency intent without unsafe triage or hotline claims', async () => {

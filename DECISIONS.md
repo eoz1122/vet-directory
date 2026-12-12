@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-12T20:22:46+01:00 - Correct Cologne emergency arrival guidance
+
+Vet Zentrum Köln publishes 24-hour on-site emergency care for dogs and cats. Its weekday phone and current capacity page now appear with the arrival instructions in the directory and guide. The pin and directions use the mapped practice at Scheidtweilerstraße 19 (OpenStreetMap node 2916551949). The 21 listing holds remain in force.
+
 ## 2026-12-12T19:29:54+01:00 - Correct Hannover weekend emergency access
 
 [AniCura Wülfel](https://www.anicura.de/standorte/anicura-hannover/kontakt/) announced a planned return to continuous care on 14 December. Retain the daytime listing and require a fresh source check before restoring overnight visibility. Use clinic-published map points for Wülfel and [TiHo small animals](https://www.tiho-hannover.de/kliniken-institute/kliniken/klinik-fuer-kleintiere/kontakt). The [TiHo campus plan](https://www.tiho-hannover.de/fileadmin/Anfahrt/210120_TiHo_Lageplan_Buenteweg_140829_Klinikum_am_Buenteweg_.pdf) identifies buildings 280 and 282. The [exotics clinic](https://www.tiho-hannover.de/kliniken-institute/kliniken/klinik-fuer-heimtiere-reptilien-und-voegel/kontakt) accepts direct emergency arrivals if its line is unanswered and publishes the [right-hand emergency bell](https://www.tiho-hannover.de/kliniken-institute/kliniken/klinik-fuer-heimtiere-reptilien-und-voegel/notfaelle/heimtiere).

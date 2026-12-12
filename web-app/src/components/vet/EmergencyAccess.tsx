@@ -17,6 +17,8 @@ export function EmergencyAccess({ registration, arrival, referral }: {
                 </a>
             </>}
             {arrival && <p>{arrival.instructions}</p>}
+            {arrival?.capacity_url && <a href={arrival.capacity_url} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
+                className="flex min-h-11 items-center font-bold underline">Check current clinic capacity</a>}
             {arrival?.other_clinic && <>
                 <p>{arrival.other_clinic.instructions}</p>
                 <a href={'tel:' + arrival.other_clinic.phone.replace(/\s/g, '')} onClick={event => event.stopPropagation()}
