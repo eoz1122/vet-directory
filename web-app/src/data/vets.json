@@ -7888,9 +7888,14 @@
       "lng": 7.0109356
     },
     "contact": {
+      "phone_label": "Call the clinic",
       "phone": "+49 201 342604",
       "website": "https://www.tieraerztliche-klinik.de/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliche%20Klinik%20Dr.%20Jan%20Apelt%20Stankeitstra%C3%9Fe%2011%2C%2045326%20Essen"
+    },
+    "emergency_arrival": {
+      "instructions": "Emergency care is available around the clock. Regular consultations run Monday to Friday, 08:30 to 18:00. Outside those hours, the clinic asks you to call before you travel.",
+      "source_url": "https://tieraerztliche-klinik.de/kontakt/"
     },
     "verification": {
       "status": "Verified",

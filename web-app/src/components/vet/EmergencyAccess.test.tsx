@@ -162,3 +162,20 @@ describe.each([
         expect(screen.getByRole('link', { name: phoneLabel }).getAttribute('href')?.replace(/\s/g, '')).toBe(phone);
     });
 });
+
+describe('Essen after-hours arrivals', () => {
+    const vet = vets.find(row => row.id === 'essen-tierklinik-apelt') as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('pairs the emergency phone with the clinic’s call-ahead request on the %s', (_, view) => {
+        render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        expect(screen.getByText(/Monday to Friday.*08:30 to 18:00.*asks you to call before you travel/i)).toBeTruthy();
+        const phone = screen.getByRole('link', { name: /call the clinic.*201 342604/i });
+        expect(phone.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:+49201342604');
+        expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://tieraerztliche-klinik.de/kontakt/');
+    });
+});
