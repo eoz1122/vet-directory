@@ -142,3 +142,23 @@ describe('Vet Zentrum Köln weekend access', () => {
         expect([vet.coordinates.lat, vet.coordinates.lng]).toEqual([50.9384139, 6.9040555]);
     });
 });
+
+describe.each([
+    { id: 'stuttgart-anicura-plieningen', destination: '48.69803,9.21901', phoneLabel: /limited after hours/i, instructions: /emergencies can come directly.*phone cover is limited/i, phone: 'tel:+49711637380' },
+    { id: 'nuremberg-hafen-24h', destination: '49.4095742,11.0487749', phoneLabel: /regular hours/i, instructions: /life-threatening emergency.*come directly.*recorded message/i, phone: 'tel:+49911643110' },
+])('emergency access for $id', ({ id, destination, phoneLabel, instructions, phone }) => {
+    const vet = vets.find(row => row.id === id) as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('gives the clinic destination and the limits of phone access on the %s', (_, view) => {
+        const { container } = render(<MemoryRouter>{view}</MemoryRouter>);
+        expect([vet.coordinates.lat, vet.coordinates.lng].join(',')).toBe(destination);
+        expect(container.querySelector('a[href*="destination="]')?.getAttribute('href')).toBe('https://www.google.com/maps/dir/?api=1&destination=' + destination);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        expect(screen.getByText(instructions)).toBeTruthy();
+        expect(screen.getByRole('link', { name: phoneLabel }).getAttribute('href')?.replace(/\s/g, '')).toBe(phone);
+    });
+});

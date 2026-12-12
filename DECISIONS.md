@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-12T23:00:50+01:00 - Use the Stuttgart and Nuremberg clinics’ published destinations
+
+Use the destination from [AniCura Stuttgart’s route planner](https://www.tierklinik-stuttgart.de/th-de/kontakt/anfahrt.php) and the destination coordinates in [Nürnberg Hafen’s transport link](https://www.tierklinik-nbg.de/kontakt/) for the canonical cards, map pins and guide directions. Stuttgart accepts emergency arrivals around the clock with limited phone cover after hours. Nürnberg Hafen reserves after-hours intake for acutely life-threatening cases and plays a phone recording. Preserve both emergency filters and the existing 21 listing holds.
+
 ## 2026-12-12T20:22:46+01:00 - Correct Cologne emergency arrival guidance
 
 Vet Zentrum Köln publishes 24-hour on-site emergency care for dogs and cats. Its weekday phone and current capacity page now appear with the arrival instructions in the directory and guide. The pin and directions use the mapped practice at Scheidtweilerstraße 19 (OpenStreetMap node 2916551949). The 21 listing holds remain in force.

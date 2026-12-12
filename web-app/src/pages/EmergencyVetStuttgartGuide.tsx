@@ -21,7 +21,7 @@ const TITLE = 'Emergency Vet Stuttgart: Official Numbers & 24/7 Help (2026)';
 const DESCRIPTION = 'Need an emergency vet in Stuttgart? Call the official city duty line or a current 24h clinic, plus GOT fees, warning signs, and English phrases.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-stuttgart';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-07-25';
+const DATE_MODIFIED = '2026-12-12';
 
 const CITY_DUTY_PHONE = '0711 76 57 477';
 const CITY_DUTY_PHONE_HREF = 'tel:+497117657477';
@@ -29,7 +29,8 @@ const CLINIC_PHONE = '0711 63 73 8-0';
 const CLINIC_PHONE_HREF = 'tel:+49711637380';
 const CITY_INFO_URL = 'https://www.stuttgart.de/service/notdienste/';
 const CITY_ENGLISH_URL = 'https://www.stuttgart.de/en/service/notdienste/';
-const CLINIC_URL = 'https://www.tierklinik-stuttgart.de/';
+const CLINIC_URL = 'https://www.tierklinik-stuttgart.de/th-de/wGlobal/content/elements/notfall-overlay.php';
+const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=48.69803,9.21901';
 const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
 const ARTICLE_SCHEMA = {
@@ -102,15 +103,15 @@ export default function EmergencyVetStuttgartGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Phone details, service hours, and fees checked against official sources on 25 July 2026.
+                            Clinic directions and overnight access checked against official sources on 12 December 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Call before you travel
+                                Where to go in an emergency
                             </p>
                             <p className="mb-5 text-lg leading-relaxed">
-                                Stuttgart publishes a veterinary duty line, while AniCura Stuttgart publishes a 24-hour emergency service. Call first when it is safe to do so and follow the professional&apos;s instructions.
+                                For the practice on duty, call the city duty line. For an emergency at AniCura in Plieningen, you can go directly at any hour, even if the team cannot answer the phone.
                             </p>
                             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                 <a
@@ -122,10 +123,10 @@ export default function EmergencyVetStuttgartGuide() {
                                 </a>
                                 <a
                                     href={CLINIC_PHONE_HREF}
-                                    aria-label="Call Stuttgart 24-hour clinic"
+                                    aria-label="Call AniCura Stuttgart (limited after hours)"
                                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-secondary/30 px-5 py-3 text-center font-black text-secondary transition-colors hover:border-accent hover:text-accent"
                                 >
-                                    Call 24-hour clinic: {CLINIC_PHONE}
+                                    AniCura (limited after hours): {CLINIC_PHONE}
                                 </a>
                             </div>
                         </section>
@@ -182,7 +183,7 @@ export default function EmergencyVetStuttgartGuide() {
                                 A current 24-hour emergency clinic in Stuttgart
                             </h2>
                             <p>
-                                AniCura Tierklinik Stuttgart currently publishes a Monday to Sunday, 24-hour emergency service. Phone ahead when possible because capacity, waiting time, and species coverage can change.
+                                AniCura Tierklinik Stuttgart currently publishes a Monday to Sunday, 24-hour emergency service. Emergencies can come directly at any hour. Call ahead if possible during regular hours, Monday to Friday, 08:00 to 18:00. Phone cover is limited after hours while staff treat patients.
                             </p>
                             <section className="guide-entry my-8 not-prose">
                                 <p className="text-xs font-black uppercase tracking-widest text-red-700">
@@ -199,7 +200,11 @@ export default function EmergencyVetStuttgartGuide() {
                                         href={CLINIC_PHONE_HREF}
                                         className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
                                     >
-                                        {CLINIC_PHONE}
+                                        Clinic phone (limited after hours): {CLINIC_PHONE}
+                                    </a>
+                                    <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer"
+                                        className="inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold underline">
+                                        Directions to AniCura Stuttgart
                                     </a>
                                     <a
                                         href={CLINIC_URL}

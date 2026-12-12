@@ -54,7 +54,7 @@ describe('EmergencyVetStuttgartGuide', () => {
             name: 'Call Stuttgart veterinary duty service',
         }).getAttribute('href')).toBe('tel:+497117657477');
         expect(screen.getByRole('link', {
-            name: 'Call Stuttgart 24-hour clinic',
+            name: 'Call AniCura Stuttgart (limited after hours)',
         }).getAttribute('href')).toBe('tel:+49711637380');
         expect(screen.getByRole('link', {
             name: 'Official Stuttgart emergency services information',
@@ -64,7 +64,8 @@ describe('EmergencyVetStuttgartGuide', () => {
         }).getAttribute('href')).toBe('https://www.stuttgart.de/en/service/notdienste/');
         expect(screen.getByRole('link', {
             name: 'Official Stuttgart clinic emergency information',
-        }).getAttribute('href')).toBe('https://www.tierklinik-stuttgart.de/');
+        }).getAttribute('href')).toBe('https://www.tierklinik-stuttgart.de/th-de/wGlobal/content/elements/notfall-overlay.php');
+        expect(screen.getByRole('link', { name: 'Directions to AniCura Stuttgart' }).getAttribute('href')).toBe('https://www.google.com/maps/dir/?api=1&destination=48.69803,9.21901');
         expect(screen.getByRole('link', {
             name: 'Browse English-speaking vets in Stuttgart',
         }).getAttribute('href')).toBe('/vets/stuttgart');
@@ -73,14 +74,14 @@ describe('EmergencyVetStuttgartGuide', () => {
         }).getAttribute('href')).toBe('/guides/emergency-vets-munich');
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/checked against official sources on 25 July 2026/i);
+        expect(articleText).toMatch(/checked against official sources on 12 December 2026/i);
         expect(articleText).toMatch(/returns the phone number of the veterinarian currently on duty/i);
         expect(articleText).toMatch(/Monday to Sunday, 24-hour emergency service/i);
         expect(articleText).toMatch(/municipal animal emergency service is a separate service/i);
         expect(articleText).toMatch(/English availability is not guaranteed/i);
         expect(articleText).toMatch(/€59\.50 gross emergency-service fee/i);
         expect(articleText).toMatch(/two to four times the GOT rate/i);
-        expect(articleText).toMatch(/call before (you )?travel/i);
+        expect(articleText).toMatch(/emergencies can come directly.*phone cover is limited/i);
         expect(articleText).not.toMatch(/English-speaking staff/i);
         expect(articleText).not.toMatch(/can wait.*morning/i);
 
@@ -89,6 +90,6 @@ describe('EmergencyVetStuttgartGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-stuttgart',
         );
         expect(schema.datePublished).toBe('2026-07-25');
-        expect(schema.dateModified).toBe('2026-07-25');
+        expect(schema.dateModified).toBe('2026-12-12');
     });
 });

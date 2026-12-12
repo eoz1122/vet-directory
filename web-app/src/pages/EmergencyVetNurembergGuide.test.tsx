@@ -61,13 +61,13 @@ describe('EmergencyVetNurembergGuide', () => {
         }).getAttribute('href')).toBe('https://www.tierklinik-nbg.de/kontakt/');
         expect(screen.getByRole('link', {
             name: 'Directions to Tierklinik Nürnberg Hafen',
-        }).getAttribute('href')).toContain('Wertachstra%C3%9Fe+1');
+        }).getAttribute('href')).toBe('https://www.google.com/maps/dir/?api=1&destination=49.4095742,11.0487749');
         expect(screen.getByRole('link', {
             name: 'Browse English-speaking vets in Nuremberg',
         }).getAttribute('href')).toBe('/vets/nuremberg');
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/checked against first-party sources on 26 July 2026/i);
+        expect(articleText).toMatch(/checked against first-party sources on 12 December 2026/i);
         expect(articleText).toMatch(/Wertachstraße 1.*90451 Nürnberg/i);
         expect(articleText).toMatch(/Monday to Friday.*08:00.*13:00.*14:00.*19:00/i);
         expect(articleText).toMatch(/outside regular opening hours.*acutely life-threatening/i);
@@ -87,6 +87,6 @@ describe('EmergencyVetNurembergGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-nuremberg',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-07-26');
+        expect(schema.dateModified).toBe('2026-12-12');
     });
 });

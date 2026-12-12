@@ -4824,13 +4824,18 @@
     "district": "Plieningen",
     "address": "Hermann-Fein-Straße 15, 70599 Stuttgart",
     "coordinates": {
-      "lat": 48.7102,
-      "lng": 9.2155
+      "lat": 48.69803,
+      "lng": 9.21901
     },
     "contact": {
       "phone": "+49 711 637380",
       "website": "https://www.anicura.de/standorte/tierklinik-stuttgart/",
-      "google_maps": "https://maps.app.goo.gl/B9p9z"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=48.69803,9.21901",
+      "phone_label": "Clinic phone (limited after hours)"
+    },
+    "emergency_arrival": {
+      "instructions": "Emergencies can come directly at any hour. Call ahead if possible during regular hours, Monday to Friday, 08:00 to 18:00. Phone cover is limited after hours while staff treat patients.",
+      "source_url": "https://www.tierklinik-stuttgart.de/th-de/wGlobal/content/elements/notfall-overlay.php"
     },
     "verification": {
       "status": "Community Sourced",
@@ -4917,13 +4922,19 @@
     "district": "Maiach",
     "address": "Wertachstraße 1, 90451 Nuremberg",
     "coordinates": {
-      "lat": 49.3985,
-      "lng": 11.0547
+      "lat": 49.4095742,
+      "lng": 11.0487749
     },
     "contact": {
       "phone": "+49 911 643110",
       "website": "https://www.tierklinik-nbg.de/",
-      "google_maps": "https://maps.app.goo.gl/3A3qH"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=49.4095742,11.0487749",
+      "phone_label": "Regular hours (Mon-Fri 08:00 to 13:00 and 14:00 to 19:00)",
+      "routine_phone_only": true
+    },
+    "emergency_arrival": {
+      "instructions": "For an acutely life-threatening emergency, come directly at any hour. The duty vet decides on admission. Outside regular hours the phone plays a recorded message and staff cannot give telephone advice.",
+      "source_url": "https://www.tierklinik-nbg.de/"
     },
     "verification": {
       "status": "Community Sourced",
