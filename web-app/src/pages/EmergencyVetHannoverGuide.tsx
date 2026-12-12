@@ -21,7 +21,7 @@ const TITLE = 'Emergency Vet Hannover: TiHo 24-Hour Help (2026)';
 const DESCRIPTION = "Need an emergency vet in Hannover? Find TiHo's 24-hour dog-and-cat service, exotic-pet emergency access, warning signs, GOT fees, and call phrases.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-hannover';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-07-25';
+const DATE_MODIFIED = '2026-12-12';
 
 const SMALL_ANIMAL_PHONE = '0511 953-6200';
 const SMALL_ANIMAL_PHONE_HREF = 'tel:+495119536200';
@@ -106,7 +106,7 @@ export default function EmergencyVetHannoverGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Clinic access, phone details, warning signs, and fees checked against official sources on 25 July 2026.
+                            Clinic access and phone details checked against official sources on 12 December 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
@@ -152,6 +152,10 @@ export default function EmergencyVetHannoverGuide() {
                             </p>
                         </div>
 
+                        <div className="guide-caution mb-8">
+                            <p><strong>AniCura Wülfel overnight closure.</strong> On 12 December the clinic reported that emergency intake was closed from 19:00 to 08:00. It announced plans to resume overnight care on 14 December. <a className="underline" href="https://www.anicura.de/standorte/anicura-hannover/kontakt/">Check AniCura’s current notice before travelling.</a></p>
+                        </div>
+
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg max-w-none text-primary/80">
@@ -169,7 +173,7 @@ export default function EmergencyVetHannoverGuide() {
                                     TiHo Klinik für Kleintiere
                                 </h3>
                                 <p className="mt-2 text-sm text-primary/70">
-                                    Bünteweg 9, 30559 Hannover
+                                    Bünteweg 9, 30559 Hannover, building 280 (small-animal clinic).
                                 </p>
                                 <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     <a
@@ -219,7 +223,7 @@ export default function EmergencyVetHannoverGuide() {
                                     Klinik für Heimtiere, Reptilien und Vögel
                                 </p>
                                 <p className="mt-2 text-sm text-primary/70">
-                                    Call {EXOTIC_PHONE}. If you cannot reach the exotic-pet clinic by phone during an emergency, its official instructions say to come directly to the clinic.
+                                    Use building 282. The emergency bell is at the right-hand entrance. Call {EXOTIC_PHONE}. If you cannot reach the exotic-pet clinic by phone during an emergency, its official instructions say to come directly to the clinic.
                                 </p>
                                 <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     <a
@@ -228,6 +232,7 @@ export default function EmergencyVetHannoverGuide() {
                                     >
                                         {EXOTIC_PHONE}
                                     </a>
+                                    <a className="inline-flex min-h-11 items-center underline" href="https://www.tiho-hannover.de/fileadmin/Anfahrt/210120_TiHo_Lageplan_Buenteweg_140829_Klinikum_am_Buenteweg_.pdf">Campus plan for buildings 280 and 282 (PDF)</a>
                                     <a
                                         href={EXOTIC_URL}
                                         target="_blank"

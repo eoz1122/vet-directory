@@ -6,6 +6,7 @@ import { appendUTM } from '../../utils/url';
 
 export function MapPracticeDetails({ vet }: { vet: Vet }) {
     const hasDayClinic = Boolean(vet.emergency_arrival?.day_clinic_address);
+    const speciesPhone = vet.contact?.phone_label ? vet.contact.phone_label + " " + vet.contact.phone : undefined;
     const routinePhone = Boolean(vet.contact?.routine_phone_only || vet.after_hours_registration || vet.after_hours_referral);
     const evidence = directoryEvidence(vet);
     return <div className="surface-light p-2 min-w-[200px] max-w-[280px] font-sans text-primary">
@@ -23,9 +24,9 @@ export function MapPracticeDetails({ vet }: { vet: Vet }) {
         {is24HourEmergency(vet.verification?.emergency_services) && <p className="text-xs font-bold text-red-700 mb-2">24h Emergency Service</p>}
         <EmergencyAccess registration={vet.after_hours_registration} arrival={vet.emergency_arrival} referral={vet.after_hours_referral} />
         <p className="text-xs text-readable-muted mb-3 leading-relaxed">{hasDayClinic && 'Night clinic: '}{vet.address}</p>
-        {vet.contact.phone && <a href={`tel:${vet.contact.phone}`} aria-label={routinePhone ? `Call ${vet.practice_name} for routine appointments` : `Call ${vet.practice_name}`}
+        {vet.contact.phone && <a href={`tel:${vet.contact.phone}`} aria-label={speciesPhone ?? (routinePhone ? `Call ${vet.practice_name} for routine appointments` : `Call ${vet.practice_name}`)}
             className="min-h-11 w-full inline-flex items-center justify-center rounded-lg bg-primary text-secondary px-3 py-2 text-xs font-bold mb-2">
-            {routinePhone ? 'Routine appointments' : 'Call practice'}
+            {speciesPhone ?? (routinePhone ? 'Routine appointments' : 'Call practice')}
         </a>}
         <div className="flex gap-2">
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${vet.coordinates.lat},${vet.coordinates.lng}`}

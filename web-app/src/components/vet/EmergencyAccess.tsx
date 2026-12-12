@@ -17,6 +17,15 @@ export function EmergencyAccess({ registration, arrival, referral }: {
                 </a>
             </>}
             {arrival && <p>{arrival.instructions}</p>}
+            {arrival?.other_clinic && <>
+                <p>{arrival.other_clinic.instructions}</p>
+                <a href={'tel:' + arrival.other_clinic.phone.replace(/\s/g, '')} onClick={event => event.stopPropagation()}
+                    className="flex min-h-11 items-center font-bold underline">
+                    {arrival.other_clinic.phone_label} {arrival.other_clinic.phone}
+                </a>
+                <a href={arrival.other_clinic.campus_plan} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
+                    className="flex min-h-11 items-center underline">Campus plan (PDF)</a>
+            </>}
             {arrival?.day_clinic_address && <a href={'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(arrival.day_clinic_address)}
                 target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}
                 className="flex min-h-11 items-center font-bold underline">

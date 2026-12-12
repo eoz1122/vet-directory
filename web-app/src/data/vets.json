@@ -3620,14 +3620,18 @@
     "city": "Hannover",
     "district": "Wülfel",
     "address": "Hildesheimer Str. 386 30519 Hannover",
+    "emergency_arrival": {
+      "instructions": "Daytime emergency care only. On 12 December the clinic reported a nightly closure from 19:00 to 08:00. Check the clinic’s current notice before travelling.",
+      "source_url": "https://www.anicura.de/standorte/anicura-hannover/kontakt/"
+    },
     "coordinates": {
-      "lat": 52.333,
-      "lng": 9.775
+      "lat": 52.3275581,
+      "lng": 9.7786537
     },
     "contact": {
       "phone": "0511 98634848",
       "website": "https://www.anicura.de/standorte/anicura-hannover/kontakt/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=52.3275581,9.7786537"
     },
     "verification": {
       "status": "Community Sourced",
@@ -3635,7 +3639,7 @@
       "english_signals": [
         "English spoken"
       ],
-      "emergency_services": "24/7",
+      "emergency_services": "Emergency treatment during opening hours only",
       "directory_review": {
         "attested_on": "2026-12-05"
       }
@@ -3648,14 +3652,25 @@
     "city": "Hannover",
     "district": "Bunteweg",
     "address": "Bünteweg 9, 30559 Hannover",
+    "emergency_arrival": {
+      "instructions": "For a dog or cat emergency, go to the small-animal clinic in building 280 at Bünteweg 9. Call ahead if your animal’s condition allows. The map pin marks this clinic.",
+      "source_url": "https://www.tiho-hannover.de/kliniken-institute/kliniken/klinik-fuer-kleintiere/kontakt",
+      "other_clinic": {
+        "instructions": "For rabbits, small mammals, birds, reptiles and amphibians, use building 282 on the same campus. Ring the emergency bell at the right-hand entrance. If the clinic cannot answer during an emergency, come directly.",
+        "phone_label": "Rabbits, small mammals, birds, reptiles and amphibians",
+        "phone": "+49 511 953 6800",
+        "campus_plan": "https://www.tiho-hannover.de/fileadmin/Anfahrt/210120_TiHo_Lageplan_Buenteweg_140829_Klinikum_am_Buenteweg_.pdf"
+      }
+    },
     "coordinates": {
-      "lat": 52.3614,
-      "lng": 9.8143
+      "lat": 52.3553441,
+      "lng": 9.8005454
     },
     "contact": {
+      "phone_label": "Dogs and cats",
       "phone": "0511 9536200",
       "website": "https://www.tiho-hannover.de/kliniken-institute/kliniken/klinik-fuer-kleintiere",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierklinik+Hannover+%28TiHo%29+B%C3%BCnteweg+9%2C+30559+Hannover"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=52.3553441,9.8005454"
     },
     "verification": {
       "status": "Community Sourced",

@@ -7,6 +7,12 @@ export interface Vet {
     address: string;
     practice_focus?: string;
     emergency_arrival?: {
+        other_clinic?: {
+            instructions: string;
+            phone_label: string;
+            phone: string;
+            campus_plan: string;
+        };
         day_clinic_address?: string;
         instructions: string;
         source_url: string;
@@ -27,6 +33,7 @@ export interface Vet {
         lng: number;
     };
     contact: {
+        phone_label?: string;
         routine_phone_only?: boolean;
         website: string | null;
         phone: string | null;

@@ -98,3 +98,28 @@ describe.each([
         }
     });
 });
+
+describe.each([
+    { id: 'Hannover-New-1', point: [52.3275581, 9.7786537], overnight: false },
+    { id: 'Internal-6', point: [52.3553441, 9.8005454], overnight: true },
+])('Hannover emergency access for $id', ({ id, point, overnight }) => {
+    const vet = vets.find(row => row.id === id) as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('shows the clinic’s published route and intake on the %s', (_, view) => {
+        const { container } = render(<MemoryRouter>{view}</MemoryRouter>);
+        expect([vet.coordinates.lat, vet.coordinates.lng]).toEqual(point);
+        expect(Boolean(screen.queryByText(/24h Emergency Service/))).toBe(overnight);
+        if (overnight) {
+            expect(screen.getByRole('link', { name: /dogs and cats/i }).getAttribute('href')?.replace(/\s/g, '')).toBe('tel:05119536200');
+            expect(screen.getByRole('link', { name: /rabbits.*birds/i }).getAttribute('href')).toBe('tel:+495119536800');
+            expect(container.textContent).toMatch(/building 280.*building 282.*right-hand entrance/i);
+        } else {
+            expect(container.textContent).toMatch(/19:00 to 08:00/);
+            expect(screen.getByRole('heading', { name: vet.practice_name })).toBeTruthy();
+        }
+    });
+});

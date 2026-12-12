@@ -79,9 +79,13 @@ describe('EmergencyVetHannoverGuide', () => {
         }).getAttribute('href')).toBe('/blog/emergency-vet-hamburg-english');
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/checked against official sources on 25 July 2026/i);
+        expect(articleText).toMatch(/checked against official sources on 12 December 2026/i);
         expect(articleText).toMatch(/24-hour emergency service/i);
         expect(articleText).toMatch(/critical and acutely life-threatening emergencies.*around the clock/i);
+        expect(articleText).toMatch(/building 280/i);
+        expect(articleText).toMatch(/building 282/i);
+        expect(articleText).toMatch(/right-hand entrance/i);
+        expect(articleText).toMatch(/19:00 to 08:00/);
         expect(articleText).toMatch(/triage/i);
         expect(articleText).toMatch(/not time-critical.*another suitable provider/i);
         expect(articleText).toMatch(/rabbits, small mammals, birds, reptiles, and amphibians/i);
@@ -97,6 +101,6 @@ describe('EmergencyVetHannoverGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-hannover',
         );
         expect(schema.datePublished).toBe('2026-07-25');
-        expect(schema.dateModified).toBe('2026-07-25');
+        expect(schema.dateModified).toBe('2026-12-12');
     });
 });

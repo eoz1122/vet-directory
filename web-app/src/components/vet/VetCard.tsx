@@ -78,6 +78,7 @@ export const VetCard: React.FC<VetCardProps> = ({
     const hasPhone = Boolean(vet.contact?.phone);
     const hasDirectContact = hasWebsite || hasPhone;
     const hasDayClinic = Boolean(vet.emergency_arrival?.day_clinic_address);
+    const speciesPhone = vet.contact?.phone_label ? vet.contact.phone_label + " " + vet.contact.phone : undefined;
     const routinePhone = Boolean(vet.contact?.routine_phone_only || vet.after_hours_registration || vet.after_hours_referral);
     const isEmergency24h = is24HourEmergency(vet.verification?.emergency_services);
     const mapUrl = vet.contact?.google_maps ||
@@ -192,14 +193,14 @@ export const VetCard: React.FC<VetCardProps> = ({
                             event.stopPropagation();
                             trackVetPhoneClick(vet.id, vet.city, analyticsLocation);
                         }}
-                        aria-label={routinePhone ? `Call ${vet.practice_name} for routine appointments on ${vet.contact.phone}` : localDirectory ? `Call ${vet.practice_name} on ${vet.contact.phone}` : `Call ${vet.practice_name}`}
+                        aria-label={speciesPhone ?? (routinePhone ? `Call ${vet.practice_name} for routine appointments on ${vet.contact.phone}` : localDirectory ? `Call ${vet.practice_name} on ${vet.contact.phone}` : `Call ${vet.practice_name}`)}
                         className={`min-h-11 py-2 text-center text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2 ${
                             isEmergency24h && !routinePhone
                                 ? 'w-full bg-red-600 text-white hover:bg-red-700 shadow-red-600/15'
                                 : 'flex-1 bg-primary text-secondary hover:bg-primary/95 shadow-primary/10'
                         }`}
                     >
-                        {routinePhone ? 'Routine appointments ' + vet.contact.phone : localDirectory ? 'Call ' + vet.contact.phone : <><span aria-hidden="true">📞</span> Call Practice</>}
+                        {speciesPhone ?? (routinePhone ? 'Routine appointments ' + vet.contact.phone : localDirectory ? 'Call ' + vet.contact.phone : <><span aria-hidden="true">📞</span> Call Practice</>)}
                     </a>
                 )}
 
