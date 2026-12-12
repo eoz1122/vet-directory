@@ -326,6 +326,7 @@ describe('traffic-focused search metadata', () => {
         expect(screen.getByRole('link', { name: 'Check current clinic capacity' }).getAttribute('href')).toBe('https://www.vetzentrum-koeln.de/klinikauslastung/');
         expect(articleText).toMatch(/phone is unanswered.*weekends/i);
         expect(articleText).toMatch(/life-threatening emergency.*come directly/i);
+        expect(articleText).toMatch(/whether the dog and cat wards have space/i);
         expect(articleText).toMatch(/Monday to Friday: 18:00 to 22:00/i);
         expect(articleText).toMatch(/Weekends and public holidays: 08:00 to 22:00/i);
         expect(articleText).toMatch(/call before (you )?travel/i);

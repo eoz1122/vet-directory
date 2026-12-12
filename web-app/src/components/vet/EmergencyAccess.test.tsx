@@ -136,6 +136,7 @@ describe('Vet Zentrum Köln weekend access', () => {
         expect(screen.getByText(/24h Emergency Service/)).toBeTruthy();
         expect(screen.getByText(/phone is unanswered.*weekends/i)).toBeTruthy();
         expect(screen.getByText(/life-threatening emergency.*come directly/i)).toBeTruthy();
+        expect(screen.getByText(/whether the dog and cat wards have space/i)).toBeTruthy();
         expect(screen.getByRole('link', { name: /weekday phone.*07:00.*19:00/i }).getAttribute('href')?.replace(/\s/g, '')).toBe('tel:0221545764');
         expect(screen.getByRole('link', { name: /check current clinic capacity/i }).getAttribute('href')).toBe('https://www.vetzentrum-koeln.de/klinikauslastung/');
         expect([vet.coordinates.lat, vet.coordinates.lng]).toEqual([50.9384139, 6.9040555]);

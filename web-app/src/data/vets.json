@@ -1888,7 +1888,7 @@
       "google_maps": "https://www.google.com/maps/dir/?api=1&destination=50.9384139,6.9040555"
     },
     "emergency_arrival": {
-      "instructions": "Dogs and cats can receive emergency care on site around the clock. The phone is unanswered outside weekday consultation hours and on weekends. In a life-threatening emergency, come directly without waiting for a call back. The capacity page shows current inpatient space.",
+      "instructions": "Dogs and cats can receive emergency care on site around the clock. The phone is unanswered outside weekday consultation hours and on weekends. In a life-threatening emergency, come directly without waiting for a call back. The capacity page shows whether the dog and cat wards have space.",
       "source_url": "https://www.vetzentrum-koeln.de/notfaelle/",
       "capacity_url": "https://www.vetzentrum-koeln.de/klinikauslastung/"
     },

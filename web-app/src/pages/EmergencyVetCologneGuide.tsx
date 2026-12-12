@@ -51,7 +51,7 @@ const EMERGENCY_CLINICS = [
         directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=50.9384139,6.9040555',
         sourceLabel: 'Official Vet Zentrum Köln emergency information',
         sourceUrl: 'https://www.vetzentrum-koeln.de/notfaelle/',
-        note: 'Dogs and cats can receive emergency care on site around the clock. The phone is unanswered outside weekday consultation hours and on weekends. In a life-threatening emergency, come directly without waiting for a call back. The capacity page shows current inpatient space.',
+        note: 'Dogs and cats can receive emergency care on site around the clock. The phone is unanswered outside weekday consultation hours and on weekends. In a life-threatening emergency, come directly without waiting for a call back. The capacity page shows whether the dog and cat wards have space.',
     },
     {
         name: 'Tierklinik Köln-Süd',
