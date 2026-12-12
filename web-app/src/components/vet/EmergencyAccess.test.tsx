@@ -183,10 +183,6 @@ describe('Essen after-hours arrivals', () => {
 describe('Hofheim overnight access', () => {
     const vet = vets.find(row => row.id === 'Frankfurt-50') as Vet;
 
-    it('records the date the contact and emergency sources were rechecked', () => {
-        expect(vet.verification.last_scanned).toBe('2026-12-12');
-    });
-
     it.each([
         ['city card', <VetCard vet={vet} localDirectory />],
         ['directory card', <VetCard vet={vet} directoryLayout />],

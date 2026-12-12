@@ -862,7 +862,7 @@ describe('reverified existing practice records', () => {
         expect(practice?.verification.source_urls).toContain(
             'https://www.tierklinik-hofheim.de/dialog/englisch.html',
         );
-        expect(practice?.verification.last_scanned).toBe('2026-07-26');
+        expect(practice?.verification.last_scanned).toBe('2026-12-12');
     });
 });
 
