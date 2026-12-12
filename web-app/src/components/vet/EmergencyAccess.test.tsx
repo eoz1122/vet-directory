@@ -179,3 +179,21 @@ describe('Essen after-hours arrivals', () => {
         expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://tieraerztliche-klinik.de/kontakt/');
     });
 });
+
+describe('Hofheim overnight access', () => {
+    const vet = vets.find(row => row.id === 'Frankfurt-50') as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('distinguishes on-site emergency intake from weekday phone hours on the %s', (_, view) => {
+        render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        expect(screen.getByText(/at night and on weekends.*go directly.*phone is unstaffed/i)).toBeTruthy();
+        expect(screen.getByText(/life-threatening emergencies.*other acute cases.*written referral/i)).toBeTruthy();
+        const phone = screen.getByRole('link', { name: /weekday phone.*08:00 to 19:00/i });
+        expect(phone.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:+496192290290');
+        expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html');
+    });
+});

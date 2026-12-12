@@ -2033,9 +2033,14 @@
       "lng": 8.4623975
     },
     "contact": {
+      "phone_label": "Weekday phone (08:00 to 19:00)",
       "phone": "+49 6192 290290",
       "website": "https://www.tierklinik-hofheim.de/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik%20Hofheim%20Katharina-Kemmler-Stra%C3%9Fe%207%2C%2065719%20Hofheim"
+    },
+    "emergency_arrival": {
+      "instructions": "At night and on weekends, go directly to the clinic for emergency care. The phone is unstaffed then. Outside regular hours the clinic currently accepts life-threatening emergencies and other acute cases with a written referral from a vet. Monday to Friday, 08:00 to 19:00, call ahead if possible.",
+      "source_url": "https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html"
     },
     "verification": {
       "status": "Verified",

@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-12T23:43:41+01:00 - Show Hofheim’s overnight arrival instructions beside the weekday phone
+
+Use the canonical Tierklinik Hofheim listing for the [clinic’s emergency instructions](https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html). Its team receives emergencies on site at night and on weekends while the public phone is unstaffed. The public pin matches the [mapped practice](https://www.openstreetmap.org/relation/17875387) at the address on the [clinic directions page](https://www.tierklinik-hofheim.de/die-klinik/anfahrt.html).
+
 ## 2026-12-12T23:22:56+01:00 - Show Essen’s after-hours arrival request in the directory
 
 Dr. Apelt’s [clinic contact page](https://tieraerztliche-klinik.de/kontakt/) lists 24-hour emergency care and asks owners to call before arriving outside weekday consultation hours. Use the existing emergency arrival field so the city card, search card and map pop-up carry the same advice as the Ruhr guide.
