@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T00:27:16+01:00 - Show Kalbach’s call-ahead instruction on directory listings
+
+Tierklinik Kalbach asks owners to [phone before every emergency arrival](https://www.tierklinik-kalbach.de/notdienst). The canonical listing supplies the instruction and call link to both directory cards and the map pop-up. The [clinic’s contact page](https://www.tierklinik-kalbach.de/kontakt) confirms the public number and Max-Holder-Straße 37.
+
 ## 2026-12-12T23:43:41+01:00 - Show Hofheim’s overnight arrival instructions beside the weekday phone
 
 Use the canonical Tierklinik Hofheim listing for the [clinic’s emergency instructions](https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html). Its team receives emergencies on site at night and on weekends while the public phone is unstaffed. The public pin matches the [mapped practice](https://www.openstreetmap.org/relation/17875387) at the address on the [clinic directions page](https://www.tierklinik-hofheim.de/die-klinik/anfahrt.html).

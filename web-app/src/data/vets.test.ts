@@ -959,7 +959,7 @@ describe('Frankfurt directory data quality', () => {
         expect(practice?.verification.source_urls).toContain(
             'https://www.tierklinik-kalbach.de/kontakt',
         );
-        expect(practice?.verification.last_scanned).toBe('2026-07-26');
+        expect(practice?.verification.last_scanned).toBe('2026-12-13');
     });
 
     it('preserves the Bockenheim community evidence under one canonical public clinic', () => {

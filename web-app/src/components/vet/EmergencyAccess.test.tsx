@@ -197,3 +197,20 @@ describe('Hofheim overnight access', () => {
         expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html');
     });
 });
+
+describe('Kalbach emergency access', () => {
+    const vet = vets.find(row => row.id === 'Frankfurt-60') as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('pairs the clinic’s call-before-travel instruction with its number on the %s', (_, view) => {
+        render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        expect(screen.getByText(/life-threatening emergencies around the clock.*call before you travel/i)).toBeTruthy();
+        const phone = screen.getByRole('link', { name: /call before you travel.*69 300651550/i });
+        expect(phone.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:+4969300651550');
+        expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://www.tierklinik-kalbach.de/notdienst');
+    });
+});

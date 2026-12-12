@@ -2198,13 +2198,18 @@
       "lng": 8.6449
     },
     "contact": {
+      "phone_label": "Call before you travel",
       "phone": "+49 69 300651550",
       "website": "https://tierklinik-kalbach.de/",
       "google_maps": null
     },
+    "emergency_arrival": {
+      "instructions": "Kalbach treats life-threatening emergencies around the clock. Call before you travel so the emergency team knows you are coming.",
+      "source_url": "https://www.tierklinik-kalbach.de/notdienst"
+    },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2026-07-26",
+      "last_scanned": "2026-12-13",
       "english_signals": [
         "Verified English Support"
       ],
