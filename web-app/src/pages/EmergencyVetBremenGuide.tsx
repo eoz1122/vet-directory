@@ -4,7 +4,7 @@
     "title": "Emergency Vet Bremen: Official Duty Number & Hours",
     "emoji": "🏥",
     "category": "Emergency",
-    "desc": "Bremen's official duty number and hours, mandatory call-ahead process, chamber-listed fallback clinics, warning signs and GOT fees.",
+    "desc": "When to leave for Tierklinik Posthausen immediately and how to call Bremen’s city duty service before visiting the practice on duty.",
     "topics": ["emergency", "vet-care", "costs", "bremen", "dog", "cat"],
     "order": 10
 }
@@ -18,10 +18,10 @@ import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Bremen: Official Duty Number & Hours (2026)';
-const DESCRIPTION = 'Need an emergency vet in Bremen? Find the official veterinary duty number and hours, required call-ahead steps, fallback clinics, warning signs, and GOT fees.';
+const DESCRIPTION = 'Find the number to call before visiting Bremen’s duty practice and how to reach Tierklinik Posthausen immediately in a life-threatening emergency.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-bremen';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-07-26';
+const DATE_MODIFIED = '2026-12-13';
 
 const DUTY_PHONE = '0421 43 81 67';
 const DUTY_PHONE_HREF = 'tel:+49421438167';
@@ -35,14 +35,16 @@ const ARTICLE_SCHEMA = {
     url: URL,
 };
 
+const POSTHAUSEN = {
+    name: 'Tierklinik Posthausen',
+    phone: '04297 168990',
+    phoneHref: 'tel:+494297168990',
+    website: 'https://tierklinik-posthausen.de/notdienst-infos/',
+    description: 'Posthausen treats severe and life-threatening emergencies around the clock. If your pet’s life is in danger, leave immediately and phone the clinic as soon as it is safe.',
+};
+
 const FALLBACK_CLINICS = [
-    {
-        name: 'Tierklinik Posthausen',
-        phone: '04297 168990',
-        phoneHref: 'tel:+494297168990',
-        website: 'https://tierklinik-posthausen.de/notdienst-infos/',
-        description: 'The clinic publishes a 24-hour emergency service for severe and life-threatening cases. Call before arrival.',
-    },
+    POSTHAUSEN,
     {
         name: 'Klinik für Kleintiere Sottrum',
         phone: '04264 2240',
@@ -126,15 +128,27 @@ export default function EmergencyVetBremenGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Duty-service access, hours, fallback clinics, warning signs, and fees checked against official sources on 26 July 2026.
+                            Bremen duty hours and Posthausen arrival instructions checked on 13 December 2026. Other clinic details, warning signs and fees checked against official sources on 26 July 2026.
                         </p>
 
-                        <section className="guide-emphasis mb-8 text-secondary">
-                            <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Call before travelling
+                        <section aria-labelledby="posthausen-intake" className="guide-urgent mb-6">
+                            <h2 id="posthausen-intake" className="mb-2 text-lg font-bold text-red-900">
+                                Life-threatening emergency
+                            </h2>
+                            <p className="mb-4 text-red-900">
+                                If your pet’s life is in danger, leave for Tierklinik Posthausen immediately. Ask a passenger to call on the way. If you’re travelling alone, call as soon as it’s safe.
                             </p>
+                            <a href={POSTHAUSEN.phoneHref} className="guide-action inline-flex min-h-11 w-full items-center justify-center px-5 py-3 text-center font-bold sm:w-auto">
+                                Call {POSTHAUSEN.name} {POSTHAUSEN.phone}
+                            </a>
+                        </section>
+
+                        <section aria-labelledby="bremen-duty-intake" className="guide-emphasis mb-8 text-secondary">
+                            <h2 id="bremen-duty-intake" className="mb-2 text-lg font-bold">
+                                Bremen city duty service
+                            </h2>
                             <p className="mb-5 text-lg leading-relaxed">
-                                Bremen&apos;s official veterinary duty service requires telephone registration. Call the central number to confirm the current receiving practice before you leave.
+                                Call to register and find out which practice is on duty before you travel. The city line is open weekdays from 18:00 to 22:00 and weekends and public holidays from 08:00 to 22:00.
                             </p>
                             <a
                                 href={DUTY_PHONE_HREF}
@@ -250,7 +264,7 @@ export default function EmergencyVetBremenGuide() {
                                 ))}
                             </div>
                             <p>
-                                Capacity can change during a shift. Call the clinic before travelling whenever it is safe to do so, and follow its current instructions.
+                                Capacity can change during a shift. Follow the receiving clinic’s arrival instructions.
                             </p>
 
                             <h2 id="warning-signs" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">

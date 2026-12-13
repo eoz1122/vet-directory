@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T18:11:56+01:00 - Separate Bremen city duty registration from Posthausen emergency travel
+
+The [Bremen Veterinary Chamber](https://tieraerztekammer-bremen.org/notdienst/) requires registration before travelling to the duty practice. [Tierklinik Posthausen](https://tierklinik-posthausen.de/notdienst-infos/) asks owners travelling there with a life-threatening case to set off immediately and notify the clinic by phone. Pair each instruction with its own call link at the start of the guide.
+
 ## 2026-12-13T17:24:14+01:00 - Correct Leipzig University emergency intake and campus location
 
 The [university clinic](https://kleintierklinik.uni-leipzig.de/) accepts life-threatening small-animal emergencies by direct arrival around the clock. Its reception number serves appointments. Less urgent cases outside practice hours go through the [Saxon duty service](https://www.notdienst-tierarzt-leipzig.de/). Use the [mapped clinic building](https://www.openstreetmap.org/relation/2246772) at the university’s published address, An den Tierkliniken 23 in Zentrum-Südost, for the pin and directions.

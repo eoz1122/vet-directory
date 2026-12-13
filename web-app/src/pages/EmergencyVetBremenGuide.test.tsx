@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -26,6 +26,27 @@ const getArticleSchema = () => Array.from(
     .find((schema) => schema?.['@type'] === 'Article');
 
 describe('EmergencyVetBremenGuide', () => {
+    it('pairs each phone link with the correct departure instruction', () => {
+        renderGuide();
+
+        const urgent = screen.getByRole('region', { name: 'Life-threatening emergency' });
+        expect(urgent.textContent).toMatch(/leave for Tierklinik Posthausen immediately/i);
+        expect(urgent.textContent).toMatch(/passenger.*call on the way/i);
+        expect(within(urgent).getByRole('link', { name: /call Tierklinik Posthausen/i }).getAttribute('href'))
+            .toBe('tel:+494297168990');
+
+        const duty = screen.getByRole('region', { name: 'Bremen city duty service' });
+        expect(duty.textContent).toMatch(/call.*register.*before you travel/i);
+        expect(within(duty).getByRole('link', { name: 'Call the official Bremen veterinary duty service' }).getAttribute('href'))
+            .toBe('tel:+49421438167');
+
+        const clinicCard = screen.getByRole('heading', { name: 'Tierklinik Posthausen' }).closest('section')!;
+        expect(clinicCard.textContent).toMatch(/life-threatening.*leave immediately/i);
+        expect(within(clinicCard).getByRole('link', { name: 'Call Tierklinik Posthausen' }).getAttribute('href'))
+            .toBe('tel:+494297168990');
+        expect(document.body.textContent).not.toMatch(/call the clinic before travelling whenever/i);
+    });
+
     it('publishes the official Bremen duty service and its current limits', async () => {
         renderGuide();
 
@@ -38,7 +59,7 @@ describe('EmergencyVetBremenGuide', () => {
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
         ).toBe(
-            'Need an emergency vet in Bremen? Find the official veterinary duty number and hours, required call-ahead steps, fallback clinics, warning signs, and GOT fees.',
+            'Find the number to call before visiting Bremen’s duty practice and how to reach Tierklinik Posthausen immediately in a life-threatening emergency.',
         );
         expect(
             document.head.querySelector('link[rel="canonical"]')?.getAttribute('href'),
@@ -92,6 +113,6 @@ describe('EmergencyVetBremenGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-bremen',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-07-26');
+        expect(schema.dateModified).toBe('2026-12-13');
     });
 });
