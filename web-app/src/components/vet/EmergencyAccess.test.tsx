@@ -252,3 +252,31 @@ describe('Ismaning emergency access', () => {
         expect(container.querySelector('a[href*="destination="]')?.getAttribute('href')).toBe('https://www.google.com/maps/dir/?api=1&destination=48.23101,11.6797');
     });
 });
+
+describe('Leipzig University emergency access', () => {
+    const vet = vets.find(row => row.id === 'leipzig-university-kleintierklinik') as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('separates direct critical intake, reception and the duty service on the %s', (_, view) => {
+        render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        expect(screen.getByText(/life-threatening emergency.*go directly.*An den Tierkliniken 23/i)).toBeTruthy();
+        expect(screen.getByText(/less urgent.*regular vet.*outside opening hours/i)).toBeTruthy();
+        const reception = screen.getByRole('link', { name: /reception and appointments.*341 97 38711/i });
+        expect(reception.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:+493419738711');
+        const duty = screen.getByRole('link', { name: /Saxon veterinary duty service.*01805 843736/i });
+        expect(duty.getAttribute('href')).toBe('tel:01805843736');
+        expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://kleintierklinik.uni-leipzig.de/');
+        const maps = screen.getAllByRole('link').filter(a => a.getAttribute('href')?.includes('google.com/maps/'));
+        expect(maps.length).toBeGreaterThan(0);
+        for (const link of maps) expect(link.getAttribute('href')).toBe('https://www.google.com/maps/dir/?api=1&destination=51.318882,12.3926076');
+    });
+
+    it('places the marker at the small-animal clinic building in Zentrum-Südost', () => {
+        expect(vet.district).toBe('Zentrum-Südost');
+        expect(vet.coordinates).toEqual({ lat: 51.318882, lng: 12.3926076 });
+    });
+});

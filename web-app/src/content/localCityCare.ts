@@ -41,6 +41,11 @@ export const LOCAL_CITY_CARE: Record<string, LocalCityCare> = {
     Leipzig: {
         locationNote: 'Check the full address before travelling. For a mobile service, ask whether it visits your address and where you can bring your pet if an examination at a clinic is needed.',
         emergencyGuide: '/guides/emergency-vets-leipzig',
+        urgentCare: {
+            note: 'For a life-threatening emergency, go directly to the university small-animal clinic at An den Tierkliniken 23. For a less urgent problem outside opening hours, call the Saxon duty service before travelling to the practice on duty.',
+            href: 'https://kleintierklinik.uni-leipzig.de/',
+            label: 'Leipzig University emergency instructions',
+        },
         sources: [
             {
                 name: 'Tierarztpraxis Leutzsch',

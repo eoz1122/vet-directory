@@ -44,7 +44,7 @@ export function NearbyCityLinks({ currentCity, cities }: NearbyCityLinksProps) {
                 ))}
             </nav>
             <p className="mt-4 text-xs leading-relaxed text-primary/60">
-                For urgent care, call the practice before travelling.
+                For urgent care in a nearby city, follow the receiving clinic’s arrival instructions.
             </p>
         </section>
     );

@@ -31,9 +31,9 @@ export function LocalCityCare({ city }: { city: string }) {
                     </a>
                 </div>
             )}
-            <p className="mt-4 text-sm text-primary/75">For urgent care, call ahead and check the current duty pathway. English support on an emergency shift is not guaranteed by these sources.</p>
+            <p className="mt-4 text-sm text-primary/75">{!content.urgentCare && 'For urgent care, call ahead and check the current duty pathway. '}English support on an emergency shift is not guaranteed by these sources.</p>
             <Link to={content.emergencyGuide} className="inline-flex min-h-11 items-center text-sm font-bold text-accent-ink underline underline-offset-4">Emergency vet help in {city}</Link>
-            <p className="mt-3 text-xs text-primary/60">Sources checked 9 November 2026. Reviewed periodically; confirm details directly before travelling.</p>
+            <p className="mt-3 text-xs text-primary/60">English-language sources checked 9 November 2026. Confirm language availability when booking.</p>
         </section>
     );
 }

@@ -330,6 +330,15 @@ describe('CityVets search and trust contract', () => {
         expect(screen.queryByText(/Taucha/i)).toBeNull();
     });
 
+    it('gives Leipzig owners the direct-arrival exception in the booking notes', () => {
+        renderCity('/vets/leipzig');
+        const local = screen.getByRole('region', { name: 'Local booking notes for Leipzig' });
+        expect(local.textContent).toMatch(/life-threatening emergency.*go directly/i);
+        expect(local.textContent).not.toMatch(/for urgent care, call ahead/i);
+        expect(local.textContent).toMatch(/English-language sources checked 9 November 2026/i);
+        expect(screen.queryByText('For urgent care, call the practice before travelling.')).toBeNull();
+    });
+
     it('links Leipzig readers to the local emergency guide', () => {
         renderCity('/vets/leipzig');
 

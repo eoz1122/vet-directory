@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T17:24:14+01:00 - Correct Leipzig University emergency intake and campus location
+
+The [university clinic](https://kleintierklinik.uni-leipzig.de/) accepts life-threatening small-animal emergencies by direct arrival around the clock. Its reception number serves appointments. Less urgent cases outside practice hours go through the [Saxon duty service](https://www.notdienst-tierarzt-leipzig.de/). Use the [mapped clinic building](https://www.openstreetmap.org/relation/2246772) at the university’s published address, An den Tierkliniken 23 in Zentrum-Südost, for the pin and directions.
+
 ## 2026-12-13T14:14:09+01:00 - Correct Ismaning emergency arrival guidance and map destination
 
 Tierklinik Ismaning asks owners to call during its [published phone hours](https://tierklinik-ismaning.de/24-7-notfallversorgung-und-op-bereitschaft/) and welcomes direct emergency arrivals when the lines are busy or unstaffed. Use the place coordinates from the map on the [clinic’s directions page](https://tierklinik-ismaning.de/kontakt-anfahrt/) for the public pin and directions.

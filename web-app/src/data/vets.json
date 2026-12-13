@@ -4798,20 +4798,21 @@
     "id": "leipzig-university-kleintierklinik",
     "practice_name": "Klinik für Kleintiere  Universität Leipzig",
     "city": "Leipzig",
-    "district": "Zentrum-Nord",
+    "district": "Zentrum-Südost",
     "address": "An den Tierkliniken 23, 04103 Leipzig",
     "coordinates": {
-      "lat": 51.3457,
-      "lng": 12.3975
+      "lat": 51.318882,
+      "lng": 12.3926076
     },
     "contact": {
-      "phone": "+49 341 9738000",
-      "website": "https://www.vetmed.uni-leipzig.de",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Klinik+f%C3%BCr+Kleintiere++Universit%C3%A4t+Leipzig+An+den+Tierkliniken+23%2C+04103+Leipzig"
+      "phone": "+49 341 97 38711",
+      "phone_label": "Reception and appointments",
+      "website": "https://kleintierklinik.uni-leipzig.de/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=51.318882,12.3926076"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
+      "last_scanned": "2026-12-13",
       "english_signals": [
         "University veterinary hospital",
         "Used for referrals and complex cases",
@@ -4820,12 +4821,22 @@
         "Academic Staff",
         "English widely spoken"
       ],
-      "emergency_services": "Emergency Service (call first)",
+      "emergency_services": "24/7 Emergency Care",
       "directory_review": {
         "attested_on": "2026-12-05"
       }
     },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "emergency_arrival": {
+      "instructions": "For a life-threatening emergency, go directly to the small-animal clinic at An den Tierkliniken 23. The emergency team treats critically ill pets around the clock.",
+      "source_url": "https://kleintierklinik.uni-leipzig.de/"
+    },
+    "after_hours_referral": {
+      "instructions": "For less urgent problems, contact your regular vet. Outside opening hours, call the Saxon duty service before travelling to the practice on duty.",
+      "service": "Saxon veterinary duty service",
+      "phone": "01805 843736",
+      "roster_url": "https://www.notdienst-tierarzt-leipzig.de/"
+    }
   },
   {
     "id": "stuttgart-anicura-plieningen",
