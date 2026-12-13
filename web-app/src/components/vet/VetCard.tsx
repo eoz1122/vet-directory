@@ -5,6 +5,7 @@ import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
 import { englishEvidenceFragments, DIRECTORY_LAST_CHECKED_YEAR, isVetVerified, reviewedCommunityReport } from '../../utils/verifiedLabel';
+import { isMobileService } from '../../utils/directoryFilters';
 import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { ConfirmEnglish } from './ConfirmEnglish';
 import { EmergencyAccess } from './EmergencyAccess';
@@ -23,17 +24,6 @@ interface VetCardProps {
     linkDistrict?: boolean;
     directoryLayout?: boolean;
     localDirectory?: boolean;
-}
-
-function hasMobileAddress(vet: Vet): boolean {
-    return Boolean(
-        vet.address &&
-        (
-            vet.address.includes('Mobile Service') ||
-            vet.address.includes('Home Visits') ||
-            vet.address === 'Unknown'
-        ),
-    );
 }
 
 function formatEvidenceSignal(rawSignals: string[]): string | null {
@@ -55,7 +45,7 @@ function formatEvidenceSignal(rawSignals: string[]): string | null {
 export const VetCard: React.FC<VetCardProps> = ({
     vet,
     isSelected = false,
-    onSelect,
+    onSelect: selectLocation,
     onReportIssue,
     analyticsLocation = 'Home_VetCard',
     headingLevel = 2,
@@ -73,7 +63,8 @@ export const VetCard: React.FC<VetCardProps> = ({
         : report?.source_url ?? (isVetVerified(vet) ? vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url)) : undefined);
     const evidenceSource = candidateSource && /^https?:\/\//i.test(candidateSource) ? candidateSource : undefined;
     const Heading = headingLevel === 3 ? 'h3' : 'h2';
-    const mobileAddress = hasMobileAddress(vet);
+    const mobileAddress = isMobileService(vet);
+    const onSelect = vet.home_visits_only ? undefined : selectLocation;
     const hasWebsite = Boolean(vet.contact?.website);
     const hasPhone = Boolean(vet.contact?.phone);
     const hasDirectContact = hasWebsite || hasPhone;
@@ -126,7 +117,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                             </span>
                         )
                     )}
-                    {vet.distance !== undefined && vet.distance !== 9999 && (
+                    {!vet.home_visits_only && vet.distance !== undefined && vet.distance !== 9999 && (
                         <span className="ml-auto text-[11px] font-semibold text-primary/80 whitespace-nowrap">
                             📍 {vet.distance.toFixed(1)} km
                         </span>
@@ -134,7 +125,9 @@ export const VetCard: React.FC<VetCardProps> = ({
                 </div>
             </header>
 
-            {onlineOnly ? <p className="local-service-format">Online consultations</p> : mobileAddress ? (
+            {vet.home_visits_only ? (
+                <p className="local-service-format text-sm font-semibold">Home visits only</p>
+            ) : onlineOnly ? <p className="local-service-format">Online consultations</p> : mobileAddress ? (
                 <div className="text-[12px] text-primary/80 mb-2 font-semibold leading-relaxed bg-accent/5 p-2 rounded-xl border border-accent/15 flex items-center gap-2">
                     <span aria-hidden="true">🚐</span> Mobile Service - {vet.city}
                 </div>
@@ -224,7 +217,7 @@ export const VetCard: React.FC<VetCardProps> = ({
                     </a>
                 )}
 
-                {!onlineOnly && <a
+                {!onlineOnly && !vet.home_visits_only && <a
                     href={mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"

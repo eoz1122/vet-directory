@@ -1,10 +1,12 @@
 import { EmergencyAccess } from '../vet/EmergencyAccess';
+import { hasPracticeLocation } from '../../utils/mapCamera';
 import type { Vet } from '../../types/vet';
 import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { is24HourEmergency } from '../../utils/emergency';
 import { appendUTM } from '../../utils/url';
 
 export function MapPracticeDetails({ vet }: { vet: Vet }) {
+    if (!hasPracticeLocation(vet)) return null;
     const hasDayClinic = Boolean(vet.emergency_arrival?.day_clinic_address);
     const speciesPhone = vet.contact?.phone_label ? vet.contact.phone_label + " " + vet.contact.phone : undefined;
     const routinePhone = Boolean(vet.contact?.routine_phone_only || vet.after_hours_registration || vet.after_hours_referral);

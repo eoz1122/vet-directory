@@ -181,12 +181,14 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 "item": {
                     "@type": "VeterinaryCare",
                     "name": vet.practice_name,
-                    "address": {
-                        "@type": "PostalAddress",
-                        "streetAddress": vet.address,
-                        "addressLocality": vet.city,
-                        "addressCountry": "DE"
-                    }
+                    ...(vet.home_visits_only ? { areaServed: vet.city, telephone: vet.contact.phone } : {
+                        address: {
+                            "@type": "PostalAddress",
+                            streetAddress: vet.address,
+                            addressLocality: vet.city,
+                            addressCountry: "DE"
+                        }
+                    })
                 }
             }))
         }

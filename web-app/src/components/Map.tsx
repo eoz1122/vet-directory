@@ -8,7 +8,7 @@ import { MapPracticeDetails } from './map/MapPracticeDetails';
 import { ClusteredPracticeMarkers } from './map/ClusteredPracticeMarkers';
 import { MapPracticePicker } from './map/MapPracticePicker';
 import { groupMapPractices, mapPracticeScope } from '../utils/mapGroups';
-import { getMapSearchTarget, type MapSearchTarget } from '../utils/mapCamera';
+import { getMapSearchTarget, hasPracticeLocation, type MapSearchTarget } from '../utils/mapCamera';
 
 interface MapProps {
     vets: Vet[]; selectedCity: string; searchTarget?: MapSearchTarget; selectionRevision?: number;
@@ -52,7 +52,7 @@ export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet, s
             onClick={() => { setPicker(null); onSelectVet(null); }}>
             <MapCameraController target={target} selectedVet={selectedVet} selectionRevision={selectionRevision} />
             <ClusteredPracticeMarkers groups={groups} selectedVet={selectedVet} onSelect={select} onOpen={openGroup} />
-            {!visiblePicker && selectedVet && validVets.some(vet => vet.id === selectedVet.id) && <InfoWindow shouldFocus position={selectedVet.coordinates} onCloseClick={() => onSelectVet(null)}>
+            {!visiblePicker && selectedVet && hasPracticeLocation(selectedVet) && validVets.some(vet => vet.id === selectedVet.id) && <InfoWindow shouldFocus position={selectedVet.coordinates} onCloseClick={() => onSelectVet(null)}>
                 <MapPracticeDetails vet={selectedVet} />
             </InfoWindow>}
         </GoogleMap>

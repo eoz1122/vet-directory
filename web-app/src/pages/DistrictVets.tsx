@@ -5,6 +5,7 @@ import { DirectoryMasthead } from '../components/DirectoryMasthead';
 import { DistrictDirectory } from '../components/vet/DistrictDirectory';
 import Footer from '../components/Footer';
 import { slugify, titleCaseSlug } from '../utils/url';
+import { isMobileService } from '../utils/directoryFilters';
 import { isVetVerified } from '../utils/verifiedLabel';
 import { generateDistrictContent } from '../utils/districtContent';
 import type { CityPageData } from '../utils/cityPageData';
@@ -18,12 +19,6 @@ interface DistrictContent {
     description: string;
     content: string;
 }
-
-const hasPhysicalAddress = (vet: Vet): boolean =>
-    Boolean(vet.address) &&
-    vet.address !== 'Unknown' &&
-    !vet.address.includes('Mobile Service') &&
-    !vet.address.includes('Home Visits');
 
 function generateDistrictCollectionSchema(
     districtVets: Vet[],
@@ -48,7 +43,7 @@ function generateDistrictCollectionSchema(
                 item: {
                     '@type': 'VeterinaryCare',
                     name: vet.practice_name,
-                    ...(hasPhysicalAddress(vet) ? {
+                    ...(vet.home_visits_only ? { areaServed: vet.city } : vet.address && !isMobileService(vet) ? {
                         address: {
                             '@type': 'PostalAddress',
                             streetAddress: vet.address,
@@ -250,7 +245,7 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
         ((vet.practice_name || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             (vet.address || "").toLowerCase().includes(searchTerm.toLowerCase())) &&
         (!showVerifiedOnly || isVetVerified(vet)) &&
-        (!showMobileOnly || (vet.address && (vet.address.includes("Mobile Service") || vet.address.includes("Home Visits") || vet.address === 'Unknown')))
+        (!showMobileOnly || isMobileService(vet))
     );
 
     // Generate unique, data-driven content + FAQs (used for non-curated districts).

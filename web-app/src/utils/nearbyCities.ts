@@ -1,5 +1,6 @@
 import type { Vet } from '../types/vet';
 import { calculateDistance } from './distance';
+import { hasPracticeLocation } from './mapCamera';
 import { isVetVerified } from './verifiedLabel';
 
 export interface NearbyCity {
@@ -21,24 +22,12 @@ interface CityAccumulator {
     practiceCount: number;
 }
 
-function hasUsableCoordinates(vet: Vet): boolean {
-    const lat = vet.coordinates?.lat;
-    const lng = vet.coordinates?.lng;
-
-    return Number.isFinite(lat)
-        && Number.isFinite(lng)
-        && lat !== 0
-        && lng !== 0
-        && Math.abs(lat) <= 90
-        && Math.abs(lng) <= 180;
-}
-
 function buildCityCenters(records: Vet[]): CityCenter[] {
     const cityTotals = new Map<string, CityAccumulator>();
 
     for (const vet of records) {
         if (vet.verification?.status === 'Permanently Closed') continue;
-        if (!isVetVerified(vet) || !hasUsableCoordinates(vet)) continue;
+        if (!isVetVerified(vet) || !hasPracticeLocation(vet)) continue;
 
         const current = cityTotals.get(vet.city) ?? {
             latTotal: 0,

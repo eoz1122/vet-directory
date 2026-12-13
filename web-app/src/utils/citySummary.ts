@@ -1,5 +1,6 @@
 import type { Vet } from '../types/vet';
 import { calculateDistance } from './distance';
+import { hasPracticeLocation } from './mapCamera';
 import { hasEmergencyCare } from './emergency';
 import { countDirectoryEvidence, describeDirectoryEvidence } from './directoryEvidence';
 
@@ -17,7 +18,9 @@ export interface CitySummary {
 const prose = (names: string[]) =>
     names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
-function centroid(vets: Vet[]): { lat: number; lng: number } {
+function centroid(records: Vet[]) {
+    const vets = records.filter(hasPracticeLocation);
+    if (!vets.length) return null;
     const lat = vets.reduce((s, v) => s + v.coordinates.lat, 0) / vets.length;
     const lng = vets.reduce((s, v) => s + v.coordinates.lng, 0) / vets.length;
     return { lat, lng };
@@ -30,7 +33,7 @@ export function generateCitySummary(city: string, cityVets: Vet[], allVets: Vet[
     const withSite = cityVets.filter((v) => v.contact?.website).length;
     const emergency = cityVets.filter((v) => hasEmergencyCare(v.verification.emergency_services));
     const districts = [...new Set(cityVets.map((v) => v.district).filter((d) => d && d !== 'Unknown' && d !== city))];
-    const mobile = cityVets.filter((v) => /mobile|home visit/i.test(v.address || '') || /mobil/i.test(v.practice_name));
+    const mobile = cityVets.filter((v) => v.home_visits_only || /mobile|home visit/i.test(v.address || '') || /mobil/i.test(v.practice_name));
 
     const paragraphs: string[] = [];
 
@@ -63,8 +66,8 @@ export function generateCitySummary(city: string, cityVets: Vet[], allVets: Vet[
 
     // 4. Nearest bigger hub for small cities (real distance from coordinates)
     let nearestHub: CitySummary['nearestHub'] = null;
-    if (count < 5) {
-        const here = centroid(cityVets);
+    const here = count < 5 ? centroid(cityVets) : null;
+    if (here) {
         const byCity = new Map<string, Vet[]>();
         for (const v of allVets) {
             if (v.city === city) continue;
@@ -74,6 +77,7 @@ export function generateCitySummary(city: string, cityVets: Vet[], allVets: Vet[
         for (const [other, vets] of byCity) {
             if (vets.length < 5) continue;
             const c = centroid(vets);
+            if (!c) continue;
             const d = calculateDistance(here.lat, here.lng, c.lat, c.lng);
             if (d < 80 && (!best || d < best.distanceKm)) {
                 best = { city: other, count: vets.length, distanceKm: Math.round(d) };

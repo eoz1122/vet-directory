@@ -25,7 +25,7 @@ function renderCity(path: string) {
 describe('CityVets search and trust contract', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); });
     it.each([
-        ['berlin', 'Berlin', 10, 0, 54],
+        ['berlin', 'Berlin', 11, 0, 54],
         ['hamburg', 'Hamburg', 5, 0, 25],
         ['munich', 'Munich', 6, 0, 17],
         ['cologne', 'Cologne', 1, 0, 4],
@@ -127,21 +127,21 @@ describe('CityVets search and trust contract', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                '64 English-Speaking Vets in Berlin | EnglishSpeakingVets',
+                '65 English-Speaking Vets in Berlin | EnglishSpeakingVets',
             );
         });
 
         expect(screen.getByRole('heading', {
             level: 1,
-            name: '64 English-Speaking Vets in Berlin',
+            name: '65 English-Speaking Vets in Berlin',
         })).toBeTruthy();
-        expect(screen.getByText(/We currently list 64 English-speaking veterinary practices in Berlin/i))
+        expect(screen.getByText(/We currently list 65 English-speaking veterinary practices in Berlin/i))
             .toBeTruthy();
-        expect(screen.getByText(/10 are confirmed by their official websites/i)).toBeTruthy();
+        expect(screen.getByText(/11 are confirmed by their official websites/i)).toBeTruthy();
         expect(screen.queryByText(/Each listing has been carefully vetted/i)).toBeNull();
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
-        ).toContain('64 English-speaking veterinary practices in Berlin');
+        ).toContain('65 English-speaking veterinary practices in Berlin');
 
         await waitFor(() => {
             const collectionSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -149,7 +149,7 @@ describe('CityVets search and trust contract', () => {
                 .find((schema) => schema['@type'] === 'CollectionPage');
 
             expect(collectionSchema?.inLanguage).toBe('en');
-            expect(collectionSchema?.mainEntity.numberOfItems).toBe(64);
+            expect(collectionSchema?.mainEntity.numberOfItems).toBe(65);
             expect(collectionSchema?.mainEntity.itemListOrder)
                 .toBe('https://schema.org/ItemListUnordered');
         });

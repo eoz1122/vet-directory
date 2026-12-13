@@ -29,10 +29,11 @@ export interface Vet {
         phone: string;
         source_url: string;
     };
+    home_visits_only?: boolean;
     coordinates: {
         lat: number;
         lng: number;
-    };
+    } | null;
     contact: {
         phone_label?: string;
         routine_phone_only?: boolean;

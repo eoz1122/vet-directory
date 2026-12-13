@@ -15,6 +15,10 @@ export function isMappableCoordinates(point?: LocationPoint | null): point is Lo
     return isFinitePoint(point) && point.lat !== 0 && point.lng !== 0;
 }
 
+export function hasPracticeLocation(vet: Vet): vet is Vet & { coordinates: LocationPoint } {
+    return !vet.home_visits_only && isMappableCoordinates(vet.coordinates);
+}
+
 function radiusBounds(point: LocationPoint, radius: number): MapBounds {
     const angle = radius / 6371;
     const degrees = angle * 180 / Math.PI;
@@ -36,12 +40,10 @@ export function getMapSearchTarget(criteria: SearchCriteria, vets: readonly Vet[
             ...(radius && Number.isFinite(radius) && radius > 0 && radius <= 50 ? { bounds: radiusBounds(location, radius) } : {}),
         };
     }
-    const candidates = city !== 'All' || where ? vets.filter(vet =>
+    const points = city !== 'All' || where ? vets.filter(hasPracticeLocation).filter(vet =>
         (city === 'All' || vet.city === city) && matchDirectoryLocation(vet, where)
-        && isMappableCoordinates(vet.coordinates),
-    ) : [];
-    if (!candidates.length) return { key, ...GERMANY_CAMERA };
-    const points = candidates.map(vet => vet.coordinates);
+    ).map(vet => vet.coordinates) : [];
+    if (!points.length) return { key, ...GERMANY_CAMERA };
     const north = Math.max(...points.map(point => point.lat));
     const south = Math.min(...points.map(point => point.lat));
     const east = Math.max(...points.map(point => point.lng));

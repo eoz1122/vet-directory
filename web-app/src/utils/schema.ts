@@ -1,21 +1,26 @@
+import { hasPracticeLocation } from './mapCamera';
 import type { Vet } from '../types/vet';
 
 export function generateVetExampleSchema(vet: Vet) {
     return {
         "@type": "VeterinaryCare",
         "name": vet.practice_name,
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": vet.address || "",
-            "addressLocality": vet.city,
-            "addressRegion": vet.district !== "Unknown" ? vet.district : "",
-            "addressCountry": "DE"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": vet.coordinates.lat,
-            "longitude": vet.coordinates.lng
-        },
+        ...(vet.home_visits_only ? { areaServed: vet.city } : {
+            address: {
+                "@type": "PostalAddress",
+                streetAddress: vet.address || "",
+                addressLocality: vet.city,
+                addressRegion: vet.district !== "Unknown" ? vet.district : "",
+                addressCountry: "DE"
+            }
+        }),
+        ...(hasPracticeLocation(vet) ? {
+            geo: {
+                "@type": "GeoCoordinates",
+                latitude: vet.coordinates.lat,
+                longitude: vet.coordinates.lng
+            }
+        } : {}),
         "url": vet.contact.website,
         "telephone": vet.contact.phone
     };

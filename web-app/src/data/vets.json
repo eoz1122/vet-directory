@@ -8930,5 +8930,88 @@
       "emergency_services": ""
     },
     "community_status": "Verified"
+  },
+  {
+    "id": "grevenbroich-graefenstedt",
+    "practice_name": "Mobile Kleintierpraxis Bettina Graefenstedt",
+    "city": "Grevenbroich",
+    "district": "Unknown",
+    "address": "Home visits in and around Grevenbroich",
+    "contact": {
+      "phone": "+49 171 3502849",
+      "website": "https://www.mobile-kleintierpraxis.de/englisch/",
+      "google_maps": null
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The mobile vet offers full appointments in English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.mobile-kleintierpraxis.de/englisch/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified",
+    "home_visits_only": true,
+    "coordinates": null
+  },
+  {
+    "id": "berlin-urbanvet",
+    "practice_name": "UrbanVet",
+    "city": "Berlin",
+    "district": "Unknown",
+    "address": "Home visits in Berlin and surrounding areas",
+    "contact": {
+      "phone": "+49 171 6494610",
+      "website": "https://urbanvet.de/en/",
+      "google_maps": null
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The service offers English-speaking care at home for cats and dogs."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://urbanvet.de/en/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified",
+    "home_visits_only": true,
+    "coordinates": null
+  },
+  {
+    "id": "potsdam-pampa",
+    "practice_name": "PAMPA Mobiler Tierarzt",
+    "city": "Potsdam",
+    "district": "Unknown",
+    "address": "Home visits in and around Potsdam",
+    "contact": {
+      "phone": "+49 179 7322666",
+      "website": "https://www.pampa-mobiler-tierarzt.de/",
+      "google_maps": null
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The mobile team speaks English, German and Spanish for cat and dog visits."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.pampa-mobiler-tierarzt.de/",
+        "https://www.pampa-mobiler-tierarzt.de/termine",
+        "https://www.pampa-mobiler-tierarzt.de/impressum"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified",
+    "home_visits_only": true,
+    "coordinates": null
   }
 ]

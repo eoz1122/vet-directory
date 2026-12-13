@@ -8,6 +8,11 @@ export type DirectoryPatch = Record<string, string | number | null>;
 const fold = (value: string) => value.trim().toLocaleLowerCase('de').normalize('NFD').replace(/\p{Diacritic}/gu, '');
 const aliases: Record<string, string> = { koln: 'Cologne', koeln: 'Cologne', munchen: 'Munich', muenchen: 'Munich', nurnberg: 'Nuremberg', nuernberg: 'Nuremberg', frankfurtammain: 'Frankfurt' };
 
+export function isMobileService(vet: Vet): boolean {
+    return Boolean(vet.home_visits_only || vet.address?.includes('Mobile Service') ||
+        vet.address?.includes('Home Visits') || vet.address === 'Unknown');
+}
+
 export function resolveDirectoryCity(value: string, cities: readonly string[]): string | null {
     const normalized = fold(value);
     const canonical = aliases[normalized.replace(/\s+/g, '')] ?? value;

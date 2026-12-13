@@ -4,6 +4,16 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T19:51:03+01:00 - List home visits by service area and expand practice coverage
+
+The local candidate adds 30 practice locations and three home-visit services to the 256 public listings on `05c46b0`. It covers 87 municipalities, up from 64. Each record links to the practice's own English-language evidence. Team and clinician availability can vary. The two Berlin branches with a shared team statement have separate addresses and phone lines. No appointment, emergency capacity or direct phone confirmation is inferred. All 21 publication holds stay in place.
+
+An owner can find a home-visit vet in city results and use the phone or website. Set `home_visits_only` and leave coordinates and directions empty for these services. The flag takes precedence over stale coordinates in navigation, radius searches, map groups, nearby cities and structured data. Use `areaServed` for the city without publishing a private address. A clinic with public premises that also makes house calls retains its own location.
+
+For 24 locations, address or practice points come from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL via Photon. Six use the practice's map or published coordinates ([Friesoythe](https://tierarzt-friesoythe.de/), [Gersthofen](https://www.kleintierpraxis-gersthofen.de/), [Otto-Suhr-Allee 49](https://maps.app.goo.gl/6qt7Z55Gkvd9zgrj9), [Bismarckstraße 92](https://maps.app.goo.gl/BhwyGwHUdMyaiJoEA), [Appenweier](https://tierarzt-appenweier.de/), [Pürgen](https://www.tierarzt-puergen.de/tps-kontakt.php)). Street numbers identify buildings and may differ from patient entrances.
+
+Keep the catalogue, contact ID list, sitemap and UI together. To roll back the local expansion, revert the home-visit and clinic commits in reverse order and rebuild from the previous data. No database migration or production change is required.
+
 ## 2026-12-13T19:11:26+01:00 - Clarify Düsseldorf emergency calls and directions
 
 [AniCura’s emergency advice](https://www.anicura.de/leistungen/andere-tierarten/notfaelle-tiere/) recommends calling ahead when possible and checking the recorded message or contact page for alternatives if the call goes unanswered. Pair both call links with the [Düsseldorf clinic’s own directions](https://www.anicura.de/standorte/tierklinik-duesseldorf/kontakt/) so owners can start the trip without waiting for a callback.

@@ -23,14 +23,14 @@ import MapLoadingState from '../components/MapLoadingState';
 import MapUnavailable from '../components/MapUnavailable';
 import MapsErrorBoundary from '../components/MapsErrorBoundary';
 import { useDirectoryScrollRestore } from '../hooks/useDirectoryScrollRestore';
-import { getMapSearchTarget } from '../utils/mapCamera';
+import { getMapSearchTarget, hasPracticeLocation } from '../utils/mapCamera';
 import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
 import {
     trackDirectoryFilterChange,
     trackDirectoryNoResults,
     trackGuideDiscoveryClick,
 } from '../utils/analytics';
-import { isDirectoryOnlyEvidence, readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity, type DirectoryPatch } from '../utils/directoryFilters';
+import { isMobileService, isDirectoryOnlyEvidence, readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity, type DirectoryPatch } from '../utils/directoryFilters';
 
 // Lazy load the Map component to reduce initial bundle size causing TBT
 const AppMap = lazy(() => import('../components/Map'));
@@ -141,13 +141,13 @@ const Home: React.FC = () => {
             (vet.district || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
             vet.city.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesVerification = !showVerifiedOnly || isVetVerified(vet);
-        const matchesMobile = !showMobileOnly || (vet.address && (vet.address.includes("Mobile Service") || vet.address.includes("Home Visits") || vet.address === 'Unknown'));
+        const matchesMobile = !showMobileOnly || isMobileService(vet);
         const matchesEmergency = !showEmergencyOnly || is24HourEmergency(vet.verification?.emergency_services);
 
         // Distance filter
         let matchesDistance = true;
         if (userLocation && searchRadius) {
-            if (vet.coordinates && vet.coordinates.lat !== 0) {
+            if (hasPracticeLocation(vet)) {
                 const dist = calculateDistance(userLocation.lat, userLocation.lng, vet.coordinates.lat, vet.coordinates.lng);
                 if (dist > searchRadius) matchesDistance = false;
             } else {
@@ -164,7 +164,7 @@ const Home: React.FC = () => {
         if (!userLocation) return filteredVets as VetWithDistance[];
 
         return [...filteredVets].map(vet => {
-            const dist = (vet.coordinates && vet.coordinates.lat !== 0)
+            const dist = hasPracticeLocation(vet)
                 ? calculateDistance(userLocation.lat, userLocation.lng, vet.coordinates.lat, vet.coordinates.lng)
                 : 9999;
             return { ...vet, distance: dist };
@@ -180,6 +180,7 @@ const Home: React.FC = () => {
         currentPage * ITEMS_PER_PAGE
     );
     const selectedVet = sortedVets.find(vet => vet.id === selection?.id) ?? null;
+    const onlyHomeVisits = sortedVets.length > 0 && sortedVets.every(vet => vet.home_visits_only);
     const mapSearchTarget = getMapSearchTarget({ city: selectedCity, where: locationText, location: userLocation, radius: searchRadius }, vets);
     const handleMarkerSelect = (vet: Vet | null) => {
         const index = vet ? sortedVets.findIndex(candidate => candidate.id === vet.id) : -1;
@@ -419,7 +420,11 @@ const Home: React.FC = () => {
                 <aside id="directory-map-view" data-directory-map aria-label="Practice map"
                     className={`${compactView === 'map' ? 'block' : 'hidden'} mx-4 my-4 xl:block xl:sticky xl:top-4 xl:self-start xl:mx-0 xl:my-6 h-[calc(100dvh-14rem)] min-h-64 xl:h-[calc(100dvh-10rem)] xl:min-h-80 rounded-2xl overflow-hidden border border-primary/10 bg-secondary/10`}>
                     <MapsErrorBoundary fallback={<MapUnavailable />} onError={handleMapsError}>
-                    {prerendering ? (
+                    {onlyHomeVisits ? (
+                        <p role="status" className="p-6 text-primary">
+                            Home visits have no public map location. {compactMapOnly ? 'Switch to List to contact the vet.' : 'Use the list to contact the vet.'}
+                        </p>
+                    ) : prerendering ? (
                         <div data-prerender-map className="h-full min-h-80 flex items-center justify-center p-8 text-center text-sm text-primary/80">
                             Browse practices in the list. The interactive map loads on desktop.
                         </div>
@@ -429,7 +434,7 @@ const Home: React.FC = () => {
                         <MapUnavailable />
                     ) : (
                         <Suspense fallback={<MapLoadingState />}>
-                            <AppMap vets={sortedVets} selectedCity={selectedCity} searchTarget={mapSearchTarget} selectedVet={selectedVet} selectionRevision={selection?.revision ?? 0} onSelectVet={handleMarkerSelect} />
+                            <AppMap vets={sortedVets.filter(hasPracticeLocation)} selectedCity={selectedCity} searchTarget={mapSearchTarget} selectedVet={selectedVet} selectionRevision={selection?.revision ?? 0} onSelectVet={handleMarkerSelect} />
                         </Suspense>
                     )}
                     </MapsErrorBoundary>
