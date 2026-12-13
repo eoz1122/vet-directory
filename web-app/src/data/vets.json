@@ -9013,5 +9013,614 @@
     "community_status": "Verified",
     "home_visits_only": true,
     "coordinates": null
+  },
+  {
+    "id": "landstuhl-animova",
+    "practice_name": "Animova Kleintierzentrum",
+    "city": "Landstuhl",
+    "district": "Unknown",
+    "address": "Daimlerstraße 7, 66849 Landstuhl",
+    "coordinates": {
+      "lat": 49.4192912,
+      "lng": 7.5727834
+    },
+    "contact": {
+      "phone": "+49 6371 914314",
+      "website": "https://animova.de/en/pages/contact",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Animova%20Kleintierzentrum%20Daimlerstra%C3%9Fe%207%2C%2066849%20Landstuhl"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice says its vets and reception team speak English and German."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://animova.de/en/pages/faq",
+        "https://animova.de/en/pages/contact"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "stuttgart-ostendplatz",
+    "practice_name": "Tierarztpraxis am Ostendplatz",
+    "city": "Stuttgart",
+    "district": "Stuttgart-Ost",
+    "address": "Haußmannstraße 214, 70188 Stuttgart",
+    "coordinates": {
+      "lat": 48.78624269,
+      "lng": 9.210519215
+    },
+    "contact": {
+      "phone": "+49 711 2623117",
+      "website": "https://tierarztpraxis-ostendplatz.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20am%20Ostendplatz%20Hau%C3%9Fmannstra%C3%9Fe%20214%2C%2070188%20Stuttgart&query_place_id=ChIJaZoPZd3EmUcRsmYDZ45Fosw"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers English consultations for small animals."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarztpraxis-ostendplatz.de/team-praxis",
+        "https://tierarztpraxis-ostendplatz.de/",
+        "https://tierarztpraxis-ostendplatz.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "delmenhorst-cadomo-schillerstrasse",
+    "practice_name": "CADOMO Tierarztpraxis Schillerstraße",
+    "city": "Delmenhorst",
+    "district": "Unknown",
+    "address": "Schillerstraße 48, 27753 Delmenhorst",
+    "coordinates": {
+      "lat": 53.0587395,
+      "lng": 8.6247099
+    },
+    "contact": {
+      "phone": "+49 4221 689660",
+      "website": "https://www.cadomo-schillerstrasse.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=CADOMO%20Tierarztpraxis%20Schillerstra%C3%9Fe%20Schillerstra%C3%9Fe%2048%2C%2027753%20Delmenhorst"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers English consultations with Yamen Sayaf and Jennifer Geldmann."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.cadomo-schillerstrasse.de/das-team-der-cadomo-tierarztpraxis-schillerstrasse/",
+        "https://www.cadomo-schillerstrasse.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "donauwoerth-schellenberg",
+    "practice_name": "Tierärztliche Praxis am Schellenberg",
+    "city": "Donauwörth",
+    "district": "Unknown",
+    "address": "Benno-Benedicter-Straße 47, 86609 Donauwörth",
+    "coordinates": {
+      "lat": 48.729013076,
+      "lng": 10.788714031
+    },
+    "contact": {
+      "phone": "+49 906 4156",
+      "website": "https://tierarztpraxis-am-schellenberg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliche%20Praxis%20am%20Schellenberg%20Benno-Benedicter-Stra%C3%9Fe%2047%2C%2086609%20Donauw%C3%B6rth&query_place_id=ChIJq4PJk1HQnkcRt-wME1L2eH8"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers English consultations by appointment."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarztpraxis-am-schellenberg.de/team-praxis",
+        "https://tierarztpraxis-am-schellenberg.de/",
+        "https://tierarztpraxis-am-schellenberg.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "garmisch-partenkirchen-gap",
+    "practice_name": "Tierarztpraxis GAP",
+    "city": "Garmisch-Partenkirchen",
+    "district": "Unknown",
+    "address": "Hauptstraße 73, 82467 Garmisch-Partenkirchen",
+    "coordinates": {
+      "lat": 47.492466,
+      "lng": 11.107533
+    },
+    "contact": {
+      "phone": "+49 8821 76662",
+      "website": "https://www.tierarzt-garmisch.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20GAP%20Hauptstra%C3%9Fe%2073%2C%2082467%20Garmisch-Partenkirchen&query_place_id=ChIJXRXF7NQGnUcR6a0YMbGcjw0"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers consultations in English. Practice lead Lisa von Boehmer lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-garmisch.com/team-praxis",
+        "https://www.tierarzt-garmisch.com/",
+        "https://www.tierarzt-garmisch.com/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "hagen-paulshof",
+    "practice_name": "Tierarztpraxis am Paulshof",
+    "city": "Hagen",
+    "district": "Hohenlimburg",
+    "address": "Am Paulshof 4, 58119 Hagen",
+    "coordinates": {
+      "lat": 51.372098,
+      "lng": 7.5504258
+    },
+    "contact": {
+      "phone": "+49 2334 954977",
+      "website": "https://www.tierarzt-paulshof.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20am%20Paulshof%20Am%20Paulshof%204%2C%2058119%20Hagen&query_place_id=ChIJd6KyVaM-uUcR4kuDyQfEfC0"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers consultations in English. Dr. Lea Henze lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-paulshof.de/team-praxis",
+        "https://www.tierarzt-paulshof.de/",
+        "https://www.tierarzt-paulshof.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "kenn-tierarztpraxis",
+    "practice_name": "Tierarztpraxis Kenn",
+    "city": "Kenn",
+    "district": "Unknown",
+    "address": "Reihstraße 15, 54344 Kenn",
+    "coordinates": {
+      "lat": 49.801371944,
+      "lng": 6.725130827
+    },
+    "contact": {
+      "phone": "+49 6502 988866",
+      "website": "https://www.tierarzt-kenn.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Kenn%20Reihstra%C3%9Fe%2015%2C%2054344%20Kenn&query_place_id=ChIJM17DeEZMc0ERQ--guV4fB0k"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers consultations in English. Sophie Nägele lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-kenn.de/team-praxis",
+        "https://www.tierarzt-kenn.de/",
+        "https://www.tierarzt-kenn.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "lohmar-aggertal",
+    "practice_name": "Tiergesundheitszentrum Aggertal",
+    "city": "Lohmar",
+    "district": "Wahlscheid",
+    "address": "Hammerwerk 10, 53797 Lohmar-Wahlscheid",
+    "coordinates": {
+      "lat": 50.8921221,
+      "lng": 7.2491774
+    },
+    "contact": {
+      "phone": "+49 2206 910410",
+      "website": "https://www.tgz-aggertal.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tiergesundheitszentrum%20Aggertal%20Hammerwerk%2010%2C%2053797%20Lohmar-Wahlscheid"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Veterinarian Natalia Gawda lists English as a language she speaks and writes fluently."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tgz-aggertal.de/gawda",
+        "https://www.tgz-aggertal.de/terminbuchung",
+        "https://www.tgz-aggertal.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "neuss-kaarster-strasse",
+    "practice_name": "Kleintierpraxis Kaarsterstraße",
+    "city": "Neuss",
+    "district": "Unknown",
+    "address": "Kaarster Straße 194, 41462 Neuss",
+    "coordinates": {
+      "lat": 51.227308383,
+      "lng": 6.650095694
+    },
+    "contact": {
+      "phone": "+49 2131 541026",
+      "website": "https://www.kleintierpraxisneuss.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Kaarsterstra%C3%9Fe%20Kaarster%20Stra%C3%9Fe%20194%2C%2041462%20Neuss&query_place_id=ChIJKfNQXQm0uEcRtXqCC36ddM4"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers English consultations. Vet Anton Bohse lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.kleintierpraxisneuss.de/team-praxis",
+        "https://www.kleintierpraxisneuss.de/",
+        "https://www.kleintierpraxisneuss.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "pirmasens-doerr",
+    "practice_name": "Tierarztpraxis Dörr",
+    "city": "Pirmasens",
+    "district": "Winzeln",
+    "address": "Bottenbacher Straße 151, 66954 Pirmasens-Winzeln",
+    "coordinates": {
+      "lat": 49.184321731,
+      "lng": 7.56186328
+    },
+    "contact": {
+      "phone": "+49 6331 97984",
+      "website": "https://tierarztpraxis-winzeln.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20D%C3%B6rr%20Bottenbacher%20Stra%C3%9Fe%20151%2C%2066954%20Pirmasens-Winzeln&query_place_id=ChIJSdGKm6R-lkcRvcTey7SHseo"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers consultations in English. Dr. Andreas Dörr lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarztpraxis-winzeln.de/team-praxis",
+        "https://tierarztpraxis-winzeln.de/",
+        "https://tierarztpraxis-winzeln.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "salzkotten-hederauen",
+    "practice_name": "Tierarztpraxis an den Hederauen",
+    "city": "Salzkotten",
+    "district": "Unknown",
+    "address": "Tempelweg 2, 33154 Salzkotten",
+    "coordinates": {
+      "lat": 51.669900967,
+      "lng": 8.61337683
+    },
+    "contact": {
+      "phone": "+49 5258 5656",
+      "website": "https://tierarzt-salzkotten.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20an%20den%20Hederauen%20Tempelweg%202%2C%2033154%20Salzkotten&query_place_id=ChIJ0zczOHy1u0cRZr-zPsKfbww"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers English consultations. Dr. Alexa Rögels lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-salzkotten.de/team-praxis",
+        "https://tierarzt-salzkotten.de/",
+        "https://tierarzt-salzkotten.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "speyer-anicura",
+    "practice_name": "AniCura Kleintierzentrum Speyer",
+    "city": "Speyer",
+    "district": "Unknown",
+    "address": "Tullastraße 9, 67346 Speyer",
+    "coordinates": {
+      "lat": 49.3405528,
+      "lng": 8.4325242
+    },
+    "contact": {
+      "phone": "+49 6232 1001100",
+      "website": "https://www.anicura.de/standorte/speyer/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=AniCura%20Kleintierzentrum%20Speyer%20Tullastra%C3%9Fe%209%2C%2067346%20Speyer"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The clinic lists English on the profiles of Dr. Anna Fischer and Dr. Frederik Pfiester."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.anicura.de/standorte/speyer/team/dr-vet-univ-bud-frederik-pfister/",
+        "https://www.anicura.de/standorte/speyer/team/dr-vet-univ-bud-anna-klein/",
+        "https://www.anicura.de/standorte/speyer/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "vallendar-tierarztpraxis",
+    "practice_name": "Tierarztpraxis Vallendar",
+    "city": "Vallendar",
+    "district": "Unknown",
+    "address": "Rheinstraße 116, 56179 Vallendar",
+    "coordinates": {
+      "lat": 50.402233489,
+      "lng": 7.607742291
+    },
+    "contact": {
+      "phone": "+49 261 9624330",
+      "website": "https://www.tierarztpraxis-vallendar.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Vallendar%20Rheinstra%C3%9Fe%20116%2C%2056179%20Vallendar&query_place_id=ChIJ0Q_QMT19vkcRj-FTQ-HZvEo"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers consultations in English. Vet Christine Schunke lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-vallendar.de/team-praxis",
+        "https://www.tierarztpraxis-vallendar.de/",
+        "https://www.tierarztpraxis-vallendar.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "vlotho-roseneck",
+    "practice_name": "Tierarztpraxis am Roseneck",
+    "city": "Vlotho",
+    "district": "Unknown",
+    "address": "Herforder Straße 6, 32602 Vlotho",
+    "coordinates": {
+      "lat": 52.165166139,
+      "lng": 8.857374213
+    },
+    "contact": {
+      "phone": "+49 5733 80402",
+      "website": "https://www.tierarztpraxis-vlotho.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20am%20Roseneck%20Herforder%20Stra%C3%9Fe%206%2C%2032602%20Vlotho&query_place_id=ChIJkWKwjyNtukcRHgcd3CZkflc"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers English consultations. Vet Sina Sarikouch lists English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-vlotho.de/team-praxis",
+        "https://www.tierarztpraxis-vlotho.de/",
+        "https://www.tierarztpraxis-vlotho.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "sinsheim-ambrosi",
+    "practice_name": "Mobile Tierarztpraxis Claudia Ambrosi",
+    "city": "Sinsheim",
+    "district": "Unknown",
+    "address": "Home visits in and around Sinsheim",
+    "coordinates": null,
+    "contact": {
+      "phone": "+49 155 65454731",
+      "website": "https://mobilertierarzt-sinsheim.de/",
+      "google_maps": null
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Claudia Ambrosi speaks English and makes home visits in and around Sinsheim."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://mobilertierarzt-sinsheim.de/uber-die-praxis",
+        "https://mobilertierarzt-sinsheim.de/",
+        "https://mobilertierarzt-sinsheim.de/kontakt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified",
+    "home_visits_only": true
+  },
+  {
+    "id": "geilenkirchen-plum",
+    "practice_name": "Tierarztpraxis Nadja Plum, Gillrath",
+    "city": "Geilenkirchen",
+    "district": "Gillrath",
+    "address": "Karl-Arnold-Straße 190, 52511 Geilenkirchen-Gillrath",
+    "coordinates": {
+      "lat": 50.9827916,
+      "lng": 6.0629243
+    },
+    "contact": {
+      "phone": "+49 2451 9104200",
+      "website": "https://www.vet-gillrath.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Nadja%20Plum%2C%20Gillrath%20Karl-Arnold-Stra%C3%9Fe%20190%2C%2052511%20Geilenkirchen-Gillrath"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers communication in English. Visits are by appointment only."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.vet-gillrath.com/",
+        "https://www.tierarztpraxis-gillrath.de/impressum.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "oranienbaum-woerlitz-rehsen",
+    "practice_name": "Kleintierpraxis Rehsen",
+    "city": "Oranienbaum-Wörlitz",
+    "district": "Rehsen",
+    "address": "Rehsener Straße 37, 06785 Oranienbaum-Wörlitz (Rehsen)",
+    "coordinates": {
+      "lat": 51.8281785,
+      "lng": 12.4981633
+    },
+    "contact": {
+      "phone": "+49 34905 124819",
+      "website": "https://kleintierpraxis-rehsen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Rehsen%20Rehsener%20Stra%C3%9Fe%2037%2C%2006785%20Oranienbaum-W%C3%B6rlitz%20%28Rehsen%29"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers English support for small-animal care."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://kleintierpraxis-rehsen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "pinneberg-medivet",
+    "practice_name": "Medivet Pinneberg",
+    "city": "Pinneberg",
+    "district": "Unknown",
+    "address": "Flensburger Straße 6, 25421 Pinneberg",
+    "coordinates": {
+      "lat": 53.673762,
+      "lng": 9.8021095
+    },
+    "contact": {
+      "phone": "+49 4101 8317707",
+      "website": "https://www.medivetgroup.com/de-de/tierarzt/pinneberg/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.673762,9.8021095"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Pinneberg team lists English among its languages. Request an English-speaking vet when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.medivetgroup.com/de-de/tierarzt/pinneberg/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "teltow-medivet",
+    "practice_name": "Medivet Teltow",
+    "city": "Teltow",
+    "district": "Unknown",
+    "address": "Asternstraße 2, 14513 Teltow",
+    "coordinates": {
+      "lat": 52.3878406,
+      "lng": 13.2656372
+    },
+    "contact": {
+      "phone": "+49 3328 334020",
+      "website": "https://www.medivetgroup.com/de-de/tierarzt/teltow/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.3878406,13.2656372"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Teltow team lists English among its languages. Request an English-speaking vet when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.medivetgroup.com/de-de/tierarzt/teltow/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "wathlingen-duda",
+    "practice_name": "Tierarztpraxis Dr. Ilona Duda",
+    "city": "Wathlingen",
+    "district": "Unknown",
+    "address": "Grenzstraße 1, 29339 Wathlingen",
+    "coordinates": {
+      "lat": 52.539575,
+      "lng": 10.1479662
+    },
+    "contact": {
+      "phone": "+49 5144 6672867",
+      "website": "https://www.tierarztpraxis-duda.de/start",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Ilona%20Duda%20Grenzstra%C3%9Fe%201%2C%2029339%20Wathlingen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English and German for reptile and small-animal care."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-duda.de/start",
+        "https://www.tierarztpraxis-duda.de/anfahrt",
+        "https://www.tierarztpraxis-duda.de/impressum"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
   }
 ]

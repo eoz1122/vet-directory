@@ -4,6 +4,16 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T21:41:52+01:00 - Add 19 practice locations and a Sinsheim home-visit service
+
+The directory grows from 289 practices in 87 places to 309 in 106. Stuttgart gains one practice. Claudia Ambrosi serves homes around Sinsheim. Her listing uses the existing home-visit flag, service area and telephone, with no street, coordinates, distance or directions. All 21 publication holds remain in place. The earlier Frankfurt-74 archive refers to Animova in Landstuhl. Ostendplatz uses the current practice identity at the former Richter address in Stuttgart.
+
+The practice websites identify English-speaking clinicians or teams. These are website checks only. The Medivet branch pages timed out on a repeat visit. Their addresses and numbers also match the practice booking listings in [Pinneberg](https://www.petleo.net/de/pinneberg/praxis/medivet-tierarztpraxis-pinneberg) and [Teltow](https://www.petleo.net/de/teltow/praxis/medivet-tierarztpraxis-teltow).
+
+Thirteen locations use coordinates from practice directions, including the [Delmenhorst practice’s linked city map](https://www.unser-stadtplan.de/Stadtplan/Delmenhorst/Partner/Schillerstr-48/Tierarztpraxis-Schillerstra-e.map). Six use [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL via Photon. These are Landstuhl W338177823, Lohmar W218546898, Geilenkirchen W112608572, Pinneberg N2699671801, Teltow N2699695542 and Wathlingen N3621921266. The two Medivet markers use the veterinary points on their shared retail sites. Address points may differ from patient entrances.
+
+Keep the listings, API ID manifest and sitemap together. Restore the paired release at `044d1ac` if a rollback is needed. No database migration or outbound notification is required.
+
 ## 2026-12-13T21:19:59+01:00 - Separate Karlsruhe’s overnight recording from Durlach directions
 
 The [city](https://www.karlsruhe.de/stadt-rathaus/service-buergerinformation/notrufnummern) lists the 24-hour line. [Kleintierzentrum Arndt](https://www.tierarzt-notdienst-karlsruhe.de/) explains that the recording names the duty vet and owners should call that practice before leaving. Route overnight callers back to the recording. Keep the fixed address and direct call action with [Durlach’s mandatory advance call and daily 07:00 to 22:00 hours](https://tierarzt-karlsruhe-durlach.de/tierarzt-notdienst-karlsruhe/).

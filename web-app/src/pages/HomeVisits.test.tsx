@@ -83,9 +83,11 @@ describe('home visits without public premises', () => {
         });
     });
 
-    it('lists all three home services with public phone links and no premises', () => {
+    it('lists home services with public phone links and no premises', () => {
         const services = (records as Vet[]).filter(v => v.home_visits_only);
-        expect(services.map(v => v.id).sort()).toEqual(['berlin-urbanvet', 'grevenbroich-graefenstedt', 'potsdam-pampa']);
+        expect(services.map(v => v.id).sort()).toEqual([
+            'berlin-urbanvet', 'grevenbroich-graefenstedt', 'potsdam-pampa', 'sinsheim-ambrosi',
+        ]);
         for (const vet of services) {
             expect(vet.coordinates).toBeNull();
             expect(vet.contact.google_maps).toBeNull();
@@ -95,9 +97,12 @@ describe('home visits without public premises', () => {
         }
     });
 
-    it('explains why a matching city has no pins and keeps the list accessible', () => {
-        home('city=Grevenbroich&mobile=1');
-        expect(screen.getByRole('link', { name: /Call .*Graefenstedt/ })).toBeTruthy();
+    it.each([
+        ['Grevenbroich', /Call .*Graefenstedt/],
+        ['Sinsheim', /Call .*Ambrosi/],
+    ] as const)('explains why %s has no pins and keeps the list accessible', (city, callLabel) => {
+        home('city=' + city + '&mobile=1');
+        expect(screen.getByRole('link', { name: callLabel })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Map', exact: true }));
         expect(screen.getByText(/Home visits have no public map location/)).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'List', exact: true }));
