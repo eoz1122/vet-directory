@@ -21,10 +21,12 @@ const TITLE = 'Emergency Vet Düsseldorf: 24/7 Clinic Help (2026)';
 const DESCRIPTION = "Need an emergency vet in Düsseldorf? Call a current 24/7 clinic, see the chamber's hotline status, GOT fees, warning signs, and English phrases.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-duesseldorf';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-07-25';
+const DATE_MODIFIED = '2026-12-13';
 
 const CLINIC_PHONE = '0211 62 68 68';
 const CLINIC_PHONE_HREF = 'tel:+49211626868';
+const CLINIC_ADDRESS = 'Münsterstraße 359, 40470 Düsseldorf';
+const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=51.2534945,6.802864799999999';
 const CLINIC_URL = 'https://www.anicura.de/standorte/tierklinik-duesseldorf/kontakt/';
 const CLINIC_ENGLISH_URL = 'https://www.anicura.de/en/our-clinics/tierklinik-duesseldorf/';
 const NORDRHEIN_INFO_URL = 'https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/';
@@ -79,6 +81,20 @@ const TABLE_OF_CONTENTS = [
     { id: 'regular-vets', label: 'Find a regular local vet' },
 ];
 
+function ClinicActions() {
+    return (
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={CLINIC_PHONE_HREF} className="guide-action min-h-11 items-center justify-center px-5 py-3 text-center font-bold">
+                Call {CLINIC_PHONE}
+            </a>
+            <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer"
+                className="guide-secondary-action min-h-11 items-center justify-center px-5 py-3 text-center font-bold">
+                Directions to AniCura Düsseldorf
+            </a>
+        </div>
+    );
+}
+
 export default function EmergencyVetDuesseldorfGuide() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
@@ -106,22 +122,24 @@ export default function EmergencyVetDuesseldorfGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Clinic hours, phone details, chamber status, and fees checked against official sources on 25 July 2026.
+                            Clinic hours, phone and directions checked on 13 December 2026. Fees checked against official sources on 25 July 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Call before you travel
+                                AniCura Düsseldorf · 24-hour emergency care
                             </p>
-                            <p className="mb-5 text-lg leading-relaxed">
-                                AniCura publishes a 24-hour emergency service at its Düsseldorf clinic. Call first when it is safe to do so, describe the problem, and confirm the clinic can receive your animal.
+                            <p className="mb-3 text-lg leading-relaxed">
+                                <strong>Call ahead if you can.</strong> Tell the team what happened and how soon you can get there so they can prepare.
                             </p>
-                            <a
-                                href={CLINIC_PHONE_HREF}
-                                aria-label="Call Düsseldorf 24-hour clinic"
-                                className="guide-action inline-flex min-h-11 w-full items-center justify-center px-5 py-3 text-center font-black transition-colors sm:w-auto"
-                            >
-                                📞 Call {CLINIC_PHONE}
+                            <p className="mb-3 font-bold">{CLINIC_ADDRESS}</p>
+                            <ClinicActions />
+                            <p className="mt-4 leading-relaxed">
+                                <strong>If nobody answers promptly,</strong> listen for another number on the recorded message or check the{' '}
+                                <a className="underline" href={CLINIC_URL}>clinic contact page</a>. If your pet needs urgent help, do not wait for a callback. Go to the nearest available emergency clinic.
+                            </p>
+                            <a className="mt-1 inline-flex min-h-11 items-center font-bold underline" href="https://www.anicura.de/notfallkliniken-und-praxen/">
+                                Find another emergency clinic
                             </a>
                         </section>
 
@@ -160,17 +178,20 @@ export default function EmergencyVetDuesseldorfGuide() {
                                     AniCura Tierklinik Düsseldorf
                                 </h3>
                                 <p className="mt-2 text-sm text-primary/70">
-                                    Münsterstraße 359, 40470 Düsseldorf
+                                    {CLINIC_ADDRESS}
                                 </p>
                                 <p className="mt-3 text-sm leading-relaxed text-primary/70">
-                                    Phone ahead when possible. Current capacity, waiting time, and the specialists available for a particular species can change.
+                                    If you can call ahead, tell the team which animal you’re bringing. Specialist availability varies by shift.
                                 </p>
-                                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                                <div className="mt-5">
+                                    <ClinicActions />
+                                </div>
+                                <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     <a
-                                        href={CLINIC_PHONE_HREF}
-                                        className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold transition-colors"
+                                        href="https://www.anicura.de/leistungen/andere-tierarten/notfaelle-tiere/"
+                                        className="inline-flex min-h-11 items-center font-bold underline"
                                     >
-                                        📞 {CLINIC_PHONE}
+                                        AniCura’s advice on emergency calls
                                     </a>
                                     <a
                                         href={CLINIC_URL}

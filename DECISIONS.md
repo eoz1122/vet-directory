@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T19:11:26+01:00 - Clarify Düsseldorf emergency calls and directions
+
+[AniCura’s emergency advice](https://www.anicura.de/leistungen/andere-tierarten/notfaelle-tiere/) recommends calling ahead when possible and checking the recorded message or contact page for alternatives if the call goes unanswered. Pair both call links with the [Düsseldorf clinic’s own directions](https://www.anicura.de/standorte/tierklinik-duesseldorf/kontakt/) so owners can start the trip without waiting for a callback.
+
 ## 2026-12-13T18:33:45+01:00 - Clarify Dresden duty-line transfer and link directly to the small-animal map
 
 The [Saxon Veterinary Chamber](https://www.tieraerztekammer-sachsen.de/news/1/1012429/) connects callers to the duty practice for their location after a recorded announcement. Tell owners to stay on the line and link the alternative lookup directly to the [small-animal duty map](https://vetnotdienst.de/kleintiere).

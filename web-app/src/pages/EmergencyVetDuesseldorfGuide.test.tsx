@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -26,6 +26,35 @@ const getArticleSchema = () => Array.from(
     .find((schema) => schema?.['@type'] === 'Article');
 
 describe('EmergencyVetDuesseldorfGuide', () => {
+    it('gives an immediate fallback when the call goes unanswered', () => {
+        renderGuide();
+
+        const lead = screen.getAllByRole('link', { name: 'Call 0211 62 68 68' })[0].closest('section')!;
+        expect(lead.textContent).toMatch(/call ahead if you can/i);
+        expect(lead.textContent).toMatch(/if nobody answers.*recorded message/i);
+        expect(lead.textContent).toMatch(/do not wait for a callback/i);
+        expect(within(lead).getByRole('link', { name: 'clinic contact page' }).getAttribute('href'))
+            .toBe('https://www.anicura.de/standorte/tierklinik-duesseldorf/kontakt/');
+        expect(within(lead).getByRole('link', { name: 'Find another emergency clinic' }).getAttribute('href'))
+            .toBe('https://www.anicura.de/notfallkliniken-und-praxen/');
+        expect(document.body.textContent).not.toMatch(/confirm the clinic can receive|call before you travel/i);
+    });
+
+    it('pairs each phone link with the clinic’s own directions', () => {
+        renderGuide();
+
+        const calls = document.querySelectorAll('a[href^="tel:"]');
+        expect(calls).toHaveLength(2);
+        for (const call of calls) {
+            expect(call.getAttribute('href')).toBe('tel:+49211626868');
+            expect(call.textContent).toContain('0211 62 68 68');
+            const section = call.closest('section')!;
+            expect(section.textContent).toContain('Münsterstraße 359, 40470 Düsseldorf');
+            const directions = within(section).getByRole('link', { name: /directions to AniCura Düsseldorf/i });
+            expect(directions.getAttribute('href')).toBe('https://www.google.com/maps/dir/?api=1&destination=51.2534945,6.802864799999999');
+        }
+    });
+
     it('publishes the current 24-hour clinic and the chamber hotline limitation', async () => {
         renderGuide();
 
@@ -50,9 +79,6 @@ describe('EmergencyVetDuesseldorfGuide', () => {
             name: 'Emergency Vet Düsseldorf: 24/7 Clinic Help (2026)',
         })).toBeTruthy();
 
-        expect(screen.getByRole('link', {
-            name: 'Call Düsseldorf 24-hour clinic',
-        }).getAttribute('href')).toBe('tel:+49211626868');
         expect(screen.getByRole('link', {
             name: 'Official Düsseldorf clinic emergency information',
         }).getAttribute('href')).toBe(
@@ -82,7 +108,6 @@ describe('EmergencyVetDuesseldorfGuide', () => {
         expect(articleText).toMatch(/English availability is not guaranteed/i);
         expect(articleText).toMatch(/€59\.50 gross emergency-service fee/i);
         expect(articleText).toMatch(/two to four times the GOT rate/i);
-        expect(articleText).toMatch(/call before (you )?travel/i);
         expect(articleText).not.toMatch(/English-speaking staff/i);
         expect(articleText).not.toMatch(/can wait.*morning/i);
 
@@ -91,6 +116,6 @@ describe('EmergencyVetDuesseldorfGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-duesseldorf',
         );
         expect(schema.datePublished).toBe('2026-07-25');
-        expect(schema.dateModified).toBe('2026-07-25');
+        expect(schema.dateModified).toBe('2026-12-13');
     });
 });
