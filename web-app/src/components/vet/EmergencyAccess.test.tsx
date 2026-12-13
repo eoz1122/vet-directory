@@ -214,3 +214,21 @@ describe('Kalbach emergency access', () => {
         expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://www.tierklinik-kalbach.de/notdienst');
     });
 });
+
+describe('Bökelberg emergency access', () => {
+    const vet = vets.find(row => row.id === 'moenchengladbach-anicura-boekelberg') as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('distinguishes direct emergency arrival from the weekend duty service on the %s', (_, view) => {
+        render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        expect(screen.getByText(/life-threatening emergency.*go straight to a nearby small-animal clinic/i)).toBeTruthy();
+        expect(screen.getByText(/usual vet first.*call your local weekend duty service before travelling/i)).toBeTruthy();
+        const phone = screen.getByRole('link', { name: /call AniCura Bökelberg.*2161 926020/i });
+        expect(phone.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:+492161926020');
+        expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://www.anicura.de/standorte/tierarztliche-klinik-vom-bokelberg/kontakt/');
+    });
+});

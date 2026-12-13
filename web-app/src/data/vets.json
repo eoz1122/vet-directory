@@ -7839,13 +7839,18 @@
       "lng": 6.4768134
     },
     "contact": {
+      "phone_label": "Call AniCura Bökelberg",
       "phone": "+49 2161 926020",
       "website": "https://www.anicura.de/en/our-clinics/tierarztliche-klinik-vom-bokelberg/",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=AniCura%20B%C3%B6kelberg%20Krefelder%20Stra%C3%9Fe%20461%2C%2041066%20M%C3%B6nchengladbach"
     },
+    "emergency_arrival": {
+      "instructions": "For a life-threatening emergency, go straight to a nearby small-animal clinic. Bökelberg has an emergency team on site around the clock. For other illnesses, contact your usual vet first. If your vet has no emergency service, call your local weekend duty service before travelling to the practice on duty.",
+      "source_url": "https://www.anicura.de/standorte/tierarztliche-klinik-vom-bokelberg/kontakt/"
+    },
     "verification": {
       "status": "Verified",
-      "last_scanned": "2026-07-25",
+      "last_scanned": "2026-12-13",
       "english_signals": [
         "The official clinic page provides an English-language route with contact, booking and emergency information; confirm English availability when booking"
       ],
