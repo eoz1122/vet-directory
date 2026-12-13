@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T14:14:09+01:00 - Correct Ismaning emergency arrival guidance and map destination
+
+Tierklinik Ismaning asks owners to call during its [published phone hours](https://tierklinik-ismaning.de/24-7-notfallversorgung-und-op-bereitschaft/) and welcomes direct emergency arrivals when the lines are busy or unstaffed. Use the place coordinates from the map on the [clinic’s directions page](https://tierklinik-ismaning.de/kontakt-anfahrt/) for the public pin and directions.
+
 ## 2026-12-13T01:15:59+01:00 - Distinguish Bökelberg’s emergency intake from the weekend duty service
 
 [AniCura’s instructions](https://www.anicura.de/standorte/tierarztliche-klinik-vom-bokelberg/kontakt/) direct life-threatening emergencies straight to a nearby small-animal clinic. For other illness, owners should contact their usual vet first and phone the local weekend duty service before visiting the duty practice if needed. Label the existing phone action with the clinic name on the city card, search card and map pop-up.

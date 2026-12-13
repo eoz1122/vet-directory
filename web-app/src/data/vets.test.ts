@@ -522,21 +522,25 @@ const expectedNewFiluPractices = [
 const expectedCurrentOfficialRefreshes = [
     {
         id: 'Internal-6',
+        scanDate: '2026-09-16',
         website: 'https://www.tiho-hannover.de/kliniken-institute/kliniken/klinik-fuer-kleintiere',
         sourceUrl: 'https://www.tiho-hannover.de/kliniken-institute/kliniken/klinik-fuer-kleintiere',
     },
     {
         id: 'Internal-1',
+        scanDate: '2026-09-16',
         website: 'https://www.vetmed.lmu.de/kleintierklinik/',
         sourceUrl: 'https://www.vetmed.lmu.de/kleintierklinik/',
     },
     {
         id: 'Internal-Nuremberg-1',
+        scanDate: '2026-09-16',
         website: 'https://www.tierklinik-nbg.de/',
         sourceUrl: 'https://www.tierklinik-nbg.de/',
     },
     {
         id: 'Internal-4',
+        scanDate: '2026-12-13',
         website: 'https://www.tierklinik-ismaning.de/',
         sourceUrl: 'https://www.tierklinik-ismaning.de/',
     },
@@ -905,14 +909,14 @@ describe('new filu locations with first-party English evidence', () => {
 describe('current official refresh queue', () => {
     it.each(expectedCurrentOfficialRefreshes)(
         'keeps $id backed by a current clinic-owned source without overstating English availability',
-        ({ id, website, sourceUrl }) => {
+        ({ id, website, sourceUrl, scanDate }) => {
             const practice = vetsData.find((vet) => vet.id === id);
 
             expect(practice).toBeDefined();
             expect(practice?.contact.website).toBe(website);
             expect(practice?.verification.evidence_type).toBe('community');
             expect(practice?.verification.source_urls).toContain(sourceUrl);
-            expect(practice?.verification.last_scanned).toBe('2026-09-16');
+            expect(practice?.verification.last_scanned).toBe(scanDate);
             expect(practice?.verification.english_signals).toContain(
                 'Confirm English availability before booking',
             );

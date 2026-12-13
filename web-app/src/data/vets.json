@@ -5677,17 +5677,22 @@
     "district": "Munich Area",
     "address": "Oskar-Messter-Straße 6, 85737 Ismaning",
     "coordinates": {
-      "lat": 48.22687,
-      "lng": 11.67083
+      "lat": 48.23101,
+      "lng": 11.6797
     },
     "contact": {
+      "phone_label": "Call during phone hours",
       "phone": "089 54045640",
       "website": "https://www.tierklinik-ismaning.de/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik+Ismaning+Oskar-Messter-Stra%C3%9Fe+6%2C+85737+Ismaning"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=48.23101,11.6797"
+    },
+    "emergency_arrival": {
+      "instructions": "The emergency team is on site around the clock. Call ahead if you can. Phone hours are Monday to Friday, 08:00 to 20:00, and weekends and public holidays, 10:00 to 20:00. Outside phone hours or if the lines are busy, you can go directly to the clinic.",
+      "source_url": "https://tierklinik-ismaning.de/24-7-notfallversorgung-und-op-bereitschaft/"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2026-09-16",
+      "last_scanned": "2026-12-13",
       "english_signals": [
         "Large 24/7 Clinic",
         "Known to serve expat community in North Munich",

@@ -232,3 +232,23 @@ describe('Bökelberg emergency access', () => {
         expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://www.anicura.de/standorte/tierarztliche-klinik-vom-bokelberg/kontakt/');
     });
 });
+
+describe('Ismaning emergency access', () => {
+    const vet = vets.find(row => row.id === 'Internal-4') as Vet;
+
+    it.each([
+        ['city card', <VetCard vet={vet} localDirectory />],
+        ['directory card', <VetCard vet={vet} directoryLayout />],
+        ['map popup', <MapPracticeDetails vet={vet} />],
+    ])('shows when to call and routes owners to the clinic on the %s', (_, view) => {
+        const { container } = render(<MemoryRouter>{view}</MemoryRouter>);
+        expect(screen.getByText('24h Emergency Service', { exact: false })).toBeTruthy();
+        expect(screen.getByText(/Monday to Friday.*08:00 to 20:00.*weekends and public holidays.*10:00 to 20:00/i)).toBeTruthy();
+        expect(screen.getByText(/outside phone hours or if the lines are busy.*go directly/i)).toBeTruthy();
+        const phone = screen.getByRole('link', { name: /call during phone hours.*089 54045640/i });
+        expect(phone.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:08954045640');
+        expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://tierklinik-ismaning.de/24-7-notfallversorgung-und-op-bereitschaft/');
+        expect([vet.coordinates.lat, vet.coordinates.lng]).toEqual([48.23101, 11.6797]);
+        expect(container.querySelector('a[href*="destination="]')?.getAttribute('href')).toBe('https://www.google.com/maps/dir/?api=1&destination=48.23101,11.6797');
+    });
+});
