@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T18:33:45+01:00 - Clarify Dresden duty-line transfer and link directly to the small-animal map
+
+The [Saxon Veterinary Chamber](https://www.tieraerztekammer-sachsen.de/news/1/1012429/) connects callers to the duty practice for their location after a recorded announcement. Tell owners to stay on the line and link the alternative lookup directly to the [small-animal duty map](https://vetnotdienst.de/kleintiere).
+
 ## 2026-12-13T18:11:56+01:00 - Separate Bremen city duty registration from Posthausen emergency travel
 
 The [Bremen Veterinary Chamber](https://tieraerztekammer-bremen.org/notdienst/) requires registration before travelling to the duty practice. [Tierklinik Posthausen](https://tierklinik-posthausen.de/notdienst-infos/) asks owners travelling there with a life-threatening case to set off immediately and notify the clinic by phone. Pair each instruction with its own call link at the start of the guide.

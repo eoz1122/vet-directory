@@ -26,6 +26,18 @@ const getArticleSchema = () => Array.from(
     .find((schema) => schema?.['@type'] === 'Article');
 
 describe('EmergencyVetDresdenGuide', () => {
+    it('keeps callers on the line for the transfer in both sets of instructions', () => {
+        renderGuide();
+
+        const call = screen.getByRole('link', { name: 'Call the Saxony veterinary duty service' });
+        const steps = document.querySelector('#use-service + ol');
+        for (const instructions of [call.closest('section'), steps]) {
+            expect(instructions?.textContent).toMatch(/stay on the line after the announcement/i);
+            expect(instructions?.textContent).toMatch(/connects you to the (?:local )?duty practice/i);
+        }
+        expect(steps?.textContent).not.toMatch(/ending the call|contact the announced practice/i);
+    });
+
     it('publishes the official Saxony duty pathway without inventing a fixed clinic', async () => {
         renderGuide();
 
@@ -55,7 +67,7 @@ describe('EmergencyVetDresdenGuide', () => {
         }).getAttribute('href')).toBe('tel:+491805843736');
         expect(screen.getByRole('link', {
             name: 'Find the current Saxony duty practice',
-        }).getAttribute('href')).toBe('https://vetnotdienst.de/');
+        }).getAttribute('href')).toBe('https://vetnotdienst.de/kleintiere');
         expect(screen.getByRole('link', {
             name: 'Official Dresden veterinary emergency guidance',
         }).getAttribute('href')).toBe(
@@ -84,6 +96,6 @@ describe('EmergencyVetDresdenGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-dresden',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-07-26');
+        expect(schema.dateModified).toBe('2026-12-13');
     });
 });

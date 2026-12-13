@@ -21,11 +21,11 @@ const TITLE = 'Emergency Vet Dresden: Official Duty Service (2026)';
 const DESCRIPTION = 'Need an emergency vet in Dresden? Find the official Saxony duty number, live practice lookup, current night and weekend hours, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-dresden';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-07-26';
+const DATE_MODIFIED = '2026-12-13';
 
 const DUTY_PHONE = '01805 84 37 36';
 const DUTY_PHONE_HREF = 'tel:+491805843736';
-const DUTY_LOOKUP_URL = 'https://vetnotdienst.de/';
+const DUTY_LOOKUP_URL = 'https://vetnotdienst.de/kleintiere';
 const DRESDEN_AUTHORITY_URL = 'https://www.dresden.de/de/rathaus/aemter-und-einrichtungen/oe/dborg/stadt_dresden_6360.php?shortcut=gefluegelpest';
 const DRESDEN_PUBLICATION_URL = 'https://www.dresden.de/media/pdf/schoenfeld/HLK_01_2026_oA.pdf';
 const WARNING_SIGNS_URL = 'https://www.bundestieraerztekammer.de/d.php?id=8659';
@@ -103,7 +103,7 @@ export default function EmergencyVetDresdenGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Duty-service access, hours, warning signs, and fees checked against official sources on 26 July 2026.
+                            Call instructions checked on 13 December 2026. Hours, warning signs, and fees checked against official sources on 26 July 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
@@ -111,7 +111,7 @@ export default function EmergencyVetDresdenGuide() {
                                 Call before travelling
                             </p>
                             <p className="mb-5 text-lg leading-relaxed">
-                                Call Saxony&apos;s central veterinary duty service and listen to the complete recorded announcement. It provides the current duty pathway instead of relying on an old practice address.
+                                Call Saxony&apos;s veterinary duty service. <strong>Stay on the line after the announcement.</strong> The service connects you to the local duty practice.
                             </p>
                             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                 <a
@@ -215,13 +215,13 @@ export default function EmergencyVetDresdenGuide() {
                                 How to use the Saxony service
                             </h2>
                             <ol className="guide-entry my-6 space-y-3">
-                                <li>Call <strong>{DUTY_PHONE}</strong> or open the live practice map.</li>
-                                <li>Listen to the complete recorded announcement before ending the call.</li>
-                                <li>Contact the announced practice and describe the emergency.</li>
+                                <li>Call <strong>{DUTY_PHONE}</strong> and listen to the complete recorded announcement.</li>
+                                <li>Stay on the line after the announcement. The service connects you to the duty practice for your location.</li>
+                                <li>When the practice answers, describe what happened and ask where to go.</li>
                                 <li>Travel only after the practice confirms where and when to come.</li>
                             </ol>
                             <p>
-                                This routing process matters because the duty practice can change. The service is for urgent out-of-hours veterinary care, not routine appointments.
+                                If you use the <a href={DUTY_LOOKUP_URL}>duty-practice map</a> instead, call the practice shown for your area before setting off. The <a href="https://www.tieraerztekammer-sachsen.de/news/1/1012429/">Saxon Veterinary Chamber explains how calls are routed</a>.
                             </p>
 
                             <h2 id="warning-signs" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
