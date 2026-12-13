@@ -21,14 +21,16 @@ const TITLE = 'Emergency Vet Karlsruhe: Official 24-Hour Duty Line (2026)';
 const DESCRIPTION = 'Need an emergency vet in Karlsruhe? Find the official 24-hour duty number, rotating-practice instructions, Durlach centre hours, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-karlsruhe';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-07-26';
+const DATE_MODIFIED = '2026-12-13';
 
 const DUTY_PHONE = '0721 49 55 66';
 const DUTY_PHONE_HREF = 'tel:+49721495566';
 const CITY_URL = 'https://www.karlsruhe.de/stadt-rathaus/service-buergerinformation/notrufnummern';
 const DUTY_URL = 'https://www.tierarzt-notdienst-karlsruhe.de/';
 const DURLACH_URL = 'https://tierarzt-karlsruhe-durlach.de/tierarzt-notdienst-karlsruhe/';
-const DIRECTIONS_URL = 'https://www.google.com/maps/search/?api=1&query=Bergwaldstra%C3%9Fe+30+76227+Karlsruhe';
+const DURLACH_PHONE = '0721 75088610';
+const DURLACH_ADDRESS = 'Bergwaldstraße 30, 76227 Karlsruhe';
+const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DURLACH_ADDRESS)}`;
 const WARNING_SIGNS_URL = 'https://www.bundestieraerztekammer.de/d.php?id=8659';
 const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
@@ -104,7 +106,7 @@ export default function EmergencyVetKarlsruheGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Routing, hours, warning signs, and fees checked against official and first-party sources on 26 July 2026.
+                            Duty line and Durlach hours checked on 13 December 2026. Warning signs and fees checked on 26 July 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
@@ -112,15 +114,15 @@ export default function EmergencyVetKarlsruheGuide() {
                                 Call before travelling
                             </p>
                             <p className="mb-3 text-lg leading-relaxed">
-                                Karlsruhe&apos;s official veterinary duty number is available 24 hours a day, 365 days a year. A recorded announcement identifies the current duty veterinarian.
+                                Listen to the recording for the name of the vet on duty. Then <strong>call the practice before travelling</strong> and ask where to go.
                             </p>
                             <p className="mb-5 text-sm leading-relaxed text-secondary/75">
-                                Listen to the full announcement, then call the assigned practice before travelling. The receiving address changes with the duty rota.
+                                From 22:00 to 07:00, use this duty line. The Durlach centre closes at 22:00.
                             </p>
                             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                 <a
                                     href={DUTY_PHONE_HREF}
-                                    aria-label="Call the official Karlsruhe veterinary duty service"
+                                    aria-label={`Call ${DUTY_PHONE} for the Karlsruhe duty recording`}
                                     className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
                                     Call {DUTY_PHONE}
@@ -129,10 +131,9 @@ export default function EmergencyVetKarlsruheGuide() {
                                     href={DUTY_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label="Official Karlsruhe veterinary duty service"
                                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-secondary/30 px-5 py-3 text-center font-bold text-secondary transition-colors hover:border-accent hover:text-accent"
                                 >
-                                    Official duty service
+                                    How the duty recording works
                                 </a>
                             </div>
                         </section>
@@ -142,7 +143,7 @@ export default function EmergencyVetKarlsruheGuide() {
                                 Do not travel to an old or saved duty address.
                             </p>
                             <p className="text-red-900/80">
-                                The assigned practice rotates. Use the announcement to identify today&apos;s veterinarian and confirm the destination by phone before setting off.
+                                The practice on duty can change. Even if you went there last time, check the address with the vet who answers.
                             </p>
                         </div>
 
@@ -151,7 +152,7 @@ export default function EmergencyVetKarlsruheGuide() {
                                 English availability is not guaranteed.
                             </p>
                             <p className="mt-2 text-sm text-amber-900/80">
-                                The official duty information does not promise English coverage at every rotating practice. Keep the German phrases below ready.
+                                If you need help asking for an English speaker, use the German phrases below.
                             </p>
                         </div>
 
@@ -162,13 +163,13 @@ export default function EmergencyVetKarlsruheGuide() {
                                 Official 24-hour veterinary duty line
                             </h2>
                             <p>
-                                The City of Karlsruhe publishes <strong>{DUTY_PHONE}</strong> as the city&apos;s 24-hour veterinary emergency number. The regional duty service explains that the recorded announcement names the veterinarian currently responsible for emergency care.
+                                The City of Karlsruhe lists <strong>{DUTY_PHONE}</strong> for veterinary emergencies. The recording runs 24 hours a day, 365 days a year. Kleintierzentrum Arndt explains how to reach the vet on duty.
                             </p>
                             <ol className="guide-entry my-6 space-y-3">
                                 <li>Call the central duty number and listen to the full recording.</li>
-                                <li>Write down the name and phone number of the current duty veterinarian.</li>
+                                <li>Note the practice name and any phone number you hear.</li>
                                 <li>Call that veterinarian before leaving home.</li>
-                                <li>Describe the emergency, animal, age, and expected arrival time.</li>
+                                <li>Say what happened, your pet&apos;s species, breed and age, and how soon you can arrive. Give your name and mobile number.</li>
                                 <li>Travel only to the destination confirmed by the receiving practice.</li>
                             </ol>
                             <div className="my-6 flex flex-col gap-3 not-prose sm:flex-row sm:flex-wrap">
@@ -187,7 +188,7 @@ export default function EmergencyVetKarlsruheGuide() {
                                     rel="noopener noreferrer"
                                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/15 px-5 py-3 text-center font-bold text-accent transition-colors hover:border-accent"
                                 >
-                                    Duty service instructions
+                                    Kleintierzentrum Arndt’s duty instructions
                                 </a>
                             </div>
 
@@ -195,16 +196,19 @@ export default function EmergencyVetKarlsruheGuide() {
                                 Karlsruhe-Durlach emergency centre
                             </h2>
                             <p>
-                                Kleintierzentrum Karlsruhe-Durlach publishes emergency coverage every day from <strong>07:00 to 22:00</strong>, including weekends and public holidays, at:
+                                Kleintierzentrum Arndt in Durlach takes emergencies from <strong>07:00 to 22:00</strong> every day, including weekends and public holidays. You must <strong>call ahead</strong> and confirm the team can see your pet before you set off.
                             </p>
                             <address className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-italic">
-                                <strong className="block text-lg text-primary">Kleintierzentrum Karlsruhe-Durlach</strong>
-                                <span className="block">Bergwaldstraße 30, 76227 Karlsruhe</span>
+                                <strong className="block text-lg text-primary">Kleintierzentrum Arndt, Karlsruhe-Durlach</strong>
+                                <span className="block">{DURLACH_ADDRESS}</span>
                             </address>
-                            <p>
-                                The centre&apos;s current page says there is no fixed 24-hour clinic in Karlsruhe. Its published building coverage therefore does not replace the rotating service outside 07:00 to 22:00. Call the official duty line for the current pathway.
-                            </p>
                             <div className="my-6 flex flex-col gap-3 not-prose sm:flex-row sm:flex-wrap">
+                                <a
+                                    href="tel:+4972175088610"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black"
+                                >
+                                    Call Durlach {DURLACH_PHONE} (07:00 to 22:00)
+                                </a>
                                 <a
                                     href={DURLACH_URL}
                                     target="_blank"
@@ -223,6 +227,12 @@ export default function EmergencyVetKarlsruheGuide() {
                                     Directions to Bergwaldstraße 30
                                 </a>
                             </div>
+
+                            <p>
+                                <strong>Between 22:00 and 07:00</strong>, call the{' '}
+                                <a href={DUTY_PHONE_HREF}>overnight duty line {DUTY_PHONE}</a>.
+                                The centre reports there is no fixed 24-hour clinic in Karlsruhe. Call the practice named on the recording and follow its directions.
+                            </p>
 
                             <h2 id="warning-signs" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Emergency warning signs

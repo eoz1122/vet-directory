@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T21:19:59+01:00 - Separate Karlsruhe’s overnight recording from Durlach directions
+
+The [city](https://www.karlsruhe.de/stadt-rathaus/service-buergerinformation/notrufnummern) lists the 24-hour line. [Kleintierzentrum Arndt](https://www.tierarzt-notdienst-karlsruhe.de/) explains that the recording names the duty vet and owners should call that practice before leaving. Route overnight callers back to the recording. Keep the fixed address and direct call action with [Durlach’s mandatory advance call and daily 07:00 to 22:00 hours](https://tierarzt-karlsruhe-durlach.de/tierarzt-notdienst-karlsruhe/).
+
 ## 2026-12-13T20:37:33+01:00 - Distinguish Bonn rota calls from direct Cologne emergency arrivals
 
 The [Bonn duty service](https://www.bonner-tieraerzte.de/) requires patients of member practices to call before travelling. Link to the current shifts and membership lookup separately. [Tierklinik Köln-Süd](https://koelner-tierklinik.de/leistungen/notfallmedizin) lists a 24-hour emergency line and accepts direct acute arrivals. Use the clinic’s own destination for directions.
