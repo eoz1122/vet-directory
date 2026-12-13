@@ -267,8 +267,8 @@ describe('Leipzig University emergency access', () => {
         expect(screen.getByText(/less urgent.*regular vet.*outside opening hours/i)).toBeTruthy();
         const reception = screen.getByRole('link', { name: /reception and appointments.*341 97 38711/i });
         expect(reception.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:+493419738711');
-        const duty = screen.getByRole('link', { name: /Saxon veterinary duty service.*01805 843736/i });
-        expect(duty.getAttribute('href')).toBe('tel:01805843736');
+        const duty = screen.getByRole('link', { name: /Saxon veterinary duty service.*1805 843736/i });
+        expect(duty.getAttribute('href')).toBe('tel:+491805843736');
         expect(screen.getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href')).toBe('https://kleintierklinik.uni-leipzig.de/');
         const maps = screen.getAllByRole('link').filter(a => a.getAttribute('href')?.includes('google.com/maps/'));
         expect(maps.length).toBeGreaterThan(0);
