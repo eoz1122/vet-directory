@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/guides/emergency-vets-mainz",
-    "title": "Emergency Vet Mainz: Live Daily Rota and 24/7 Fallback",
+    "title": "Emergency Vet Mainz: Who to Call and When to Go to Hofheim",
     "emoji": "🏥",
     "category": "Emergency",
-    "desc": "Mainz's city-linked daily rota, call-ahead workflow, Tierklinik Hofheim fallback instructions, live capacity, warning signs and GOT fees.",
+    "desc": "Find the duty vet in Mainz and check Hofheim’s emergency admission rules, phone hours and directions.",
     "topics": ["emergency", "vet-care", "costs", "mainz", "hofheim", "dog", "cat"],
     "order": 17
 }
@@ -17,16 +17,17 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Mainz: Live Daily Rota and 24/7 Fallback';
-const DESCRIPTION = 'Need an emergency vet in Mainz? Use the city-linked daily rota, call-ahead steps, Tierklinik Hofheim 24/7 fallback, warning signs, and GOT fees.';
+const TITLE = 'Emergency Vet Mainz: Who to Call and When to Go to Hofheim';
+const DESCRIPTION = 'Find the duty vet in Mainz, call before travelling and check when to go directly to Tierklinik Hofheim, when a referral is needed and how to get there.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-mainz';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-07-26';
+const DATE_MODIFIED = '2026-12-13';
 
 const MAINZ_ROTA_URL = 'https://www.mainzer-marktplatz.de/notdienste/tieraerzte.htm';
 const MAINZ_CITY_SOURCE_URL = 'https://www.mainz.de/vv/produkte/z_haeufig-gesuchte-nichtstaedtische-dienstleistungen/tier-im-tierheim-abgeben';
-const MAINZ_CALL_AHEAD_SOURCE_URL = 'https://www.tierarzt-mainz.de/wordpress/sprechzeiten/';
+const MAINZ_CALL_AHEAD_SOURCE_URL = 'https://www.tierarztpraxis-rodelberg.de/notfall';
 const HOFHEIM_EMERGENCY_URL = 'https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html';
+const HOFHEIM_PARKING_URL = 'https://www.tierklinik-hofheim.de/die-klinik/anfahrt.html';
 const HOFHEIM_PHONE = '06192 290 290';
 const HOFHEIM_PHONE_HREF = 'tel:+496192290290';
 const HOFHEIM_DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=Katharina-Kemmler-Stra%C3%9Fe+7%2C+65719+Hofheim';
@@ -71,7 +72,7 @@ const GERMAN_PHRASES = [
 const TABLE_OF_CONTENTS = [
     { id: 'mainz-rota', label: 'Find today\'s Mainz practice' },
     { id: 'mainz-hours', label: 'Local hours and call-ahead rule' },
-    { id: 'hofheim', label: 'Hofheim 24-hour fallback' },
+    { id: 'hofheim', label: 'Hofheim emergency admissions' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
     { id: 'call', label: 'Information to prepare' },
     { id: 'fees', label: 'Fees and payment' },
@@ -105,18 +106,18 @@ export default function EmergencyVetMainzGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Rota access, call-ahead guidance, fallback care, warning signs, and fees checked against City of Mainz-linked and first-party sources on 26 July 2026.
+                            Mainz rota and Hofheim admissions checked on 13 December 2026. Warning signs and fees checked on 26 July 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Match today&apos;s date, then call
+                                Who is on duty in Mainz?
                             </p>
                             <p className="mb-3 text-lg leading-relaxed">
-                                The City of Mainz links residents to a daily rota for Mainz and the surrounding area. The receiving practice can change every day.
+                                Find today&apos;s date on the Mainz rota and <strong>call the practice listed for that date before travelling</strong>.
                             </p>
                             <p className="mb-5 text-sm leading-relaxed text-secondary/75">
-                                Open the live rota, find the entry for today, and call that practice before travelling. Never rely on an old screenshot or saved address.
+                                Ask if they can see your pet now and confirm the address. The practice may be outside Mainz.
                             </p>
                             <a
                                 href={MAINZ_ROTA_URL}
@@ -131,10 +132,11 @@ export default function EmergencyVetMainzGuide() {
 
                         <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
-                                Do not travel without checking the live entry.
+                                Heading to Tierklinik Hofheim with a life-threatening emergency?
                             </p>
                             <p className="text-red-900/80">
-                                The calendar is updated when arrangements change. Confirm the current practice, phone number, address, service availability, and arrival instructions before setting off.
+                                At night and on weekends, go directly to the clinic. Its phone is unstaffed then.{' '}
+                                <a className="font-bold underline" href="#hofheim">When to go to Hofheim</a>
                             </p>
                         </div>
 
@@ -154,14 +156,14 @@ export default function EmergencyVetMainzGuide() {
                                 Find today&apos;s Mainz duty practice
                             </h2>
                             <p>
-                                The City of Mainz links to the daily rota under its emergency-service resources. The live calendar was last changed on 23 July 2026 and says it was created with the listed veterinary practices. Current changes are marked on that page.
+                                The City of Mainz links to a daily rota compiled with local vets. Use the dated entries at the top. The list underneath is a directory of practices.
                             </p>
                             <ol className="guide-entry my-6 space-y-3">
                                 <li>Open the live rota and match the current date.</li>
                                 <li>Note the practice name, phone number, and address shown for that date.</li>
                                 <li>Call before travelling and ask whether the practice is currently receiving your type of emergency.</li>
                                 <li>Confirm the exact entrance and any arrival instructions.</li>
-                                <li>Check the live rota again if the practice cannot receive you or directs you elsewhere.</li>
+                                <li>If they cannot see your pet, ask where to go instead.</li>
                             </ol>
                             <div className="my-6 grid gap-3 not-prose sm:grid-cols-2">
                                 <a
@@ -188,28 +190,30 @@ export default function EmergencyVetMainzGuide() {
                                 Local hours and the call-ahead rule
                             </h2>
                             <p>
-                                The Mainz calendar assigns a practice to each date, but it does not publish one universal set of local duty hours. Treat the live listing as the route to the responsible practice, not as a guarantee that every listed location has the same walk-in hours.
+                                The calendar does not publish one universal set of local duty hours. Tierarztpraxis am Rodelberg, one of the participating practices, asks owners to call first even in an emergency.
                             </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <p className="text-xs font-black uppercase tracking-widest text-accent-ink">
-                                    Safe workflow
-                                </p>
-                                <p className="mt-2 text-xl font-black text-primary">
-                                    Check the date, call the named practice, then follow its instructions.
-                                </p>
-                                <p className="mt-3 text-sm text-primary/65">
-                                    A participating Mainz practice separately tells emergency callers to check its answering machine or the rota outside consultation hours and to arrange a visit by phone.
-                                </p>
-                            </div>
+                            <p>
+                                <strong lang="de">Haben Sie heute Notdienst? Kann ich jetzt zu Ihnen kommen?</strong>
+                                <br />
+                                Are you on duty today? Can I come in now?
+                            </p>
 
                             <h2 id="hofheim" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Separate 24-hour fallback in Hofheim
+                                When can I go straight to Tierklinik Hofheim?
                             </h2>
                             <p>
-                                The Mainz rota lists Tierklinik Hofheim separately after the rotating practices. Hofheim is outside Mainz, so use it as a distinct fallback for severe cases rather than assuming it is the local duty practice.
+                                Hofheim is outside Mainz. Its emergency team is on site 24 hours a day, all year.
+                                The clinic treats dogs, cats and other small pets. It does not treat birds or reptiles.
                             </p>
                             <p>
-                                The clinic states that its emergency department is staffed 24 hours a day, all year. It treats small companion animals and small mammals, but it does not treat birds or reptiles. Its out-of-hours emergency service is restricted to life-threatening patients, and less urgent patients can face long waits.
+                                <strong>For a life-threatening emergency, you can go to Hofheim at any time.</strong>{' '}
+                                Do not wait for a referral. The team sees the most urgent cases first.
+                            </p>
+                            <p>
+                                For other cases, check the clinic’s <strong lang="de">Notfallambulanz</strong> indicator.
+                                If it says <span lang="de">Stark frequentiert</span> (very busy) or <span lang="de">Überlastet</span> (overloaded),
+                                the clinic says other acute emergencies require a <strong>written referral</strong> from a vet.
+                                Hand the referral and any records to reception. If the light is red, also check whether another duty practice or clinic can see your pet.
                             </p>
 
                             <div className="my-6 grid gap-4 not-prose sm:grid-cols-2">
@@ -221,7 +225,7 @@ export default function EmergencyVetMainzGuide() {
                                         Call first when possible
                                     </p>
                                     <p className="mt-2 text-sm text-primary/65">
-                                        The clinic asks emergency patients to register by phone during these hours.
+                                        Tell the team what happened and when you expect to arrive.
                                     </p>
                                 </div>
                                 <div className="guide-caution">
@@ -229,10 +233,10 @@ export default function EmergencyVetMainzGuide() {
                                         Nights and weekends
                                     </p>
                                     <p className="mt-2 text-lg font-black text-amber-950">
-                                        The phone is not staffed, so arrive directly
+                                        Go directly for a life-threatening emergency
                                     </p>
                                     <p className="mt-2 text-sm text-amber-900/75">
-                                        Check the clinic&apos;s live capacity light before travel. If it is red, also seek another receiving practice or clinic.
+                                        The phone is unstaffed. Bring any records you have with you.
                                     </p>
                                 </div>
                             </div>
@@ -240,16 +244,14 @@ export default function EmergencyVetMainzGuide() {
                             <address className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-italic">
                                 <strong className="block text-lg text-primary">Tierklinik Hofheim</strong>
                                 <span className="block">Katharina-Kemmler-Straße 7, 65719 Hofheim</span>
-                                <span className="mt-2 block">{HOFHEIM_PHONE}</span>
                             </address>
 
                             <div className="my-6 flex flex-col gap-3 not-prose sm:flex-row sm:flex-wrap">
                                 <a
                                     href={HOFHEIM_PHONE_HREF}
-                                    aria-label="Call Tierklinik Hofheim during weekday phone hours"
                                     className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold transition-colors"
                                 >
-                                    Call {HOFHEIM_PHONE}
+                                    Call Hofheim {HOFHEIM_PHONE} (Mon to Fri, 08:00 to 19:00)
                                 </a>
                                 <a
                                     href={HOFHEIM_EMERGENCY_URL}
@@ -270,6 +272,13 @@ export default function EmergencyVetMainzGuide() {
                                     Directions to Hofheim
                                 </a>
                             </div>
+
+                            <p>
+                                On the A66, take the <strong>Hofheim (Nord) / Frankfurt Zeilsheim</strong> exit.
+                                Head towards Hofheim and turn right at the first traffic light towards Rhein-Main-Therme.
+                                Turn left just before the fire station, then immediately left again into the clinic car park.{' '}
+                                <a href={HOFHEIM_PARKING_URL} target="_blank" rel="noopener noreferrer">Hofheim parking instructions</a>
+                            </p>
 
                             <h2 id="warning-signs" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Emergency warning signs

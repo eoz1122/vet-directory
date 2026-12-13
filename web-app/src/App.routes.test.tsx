@@ -165,7 +165,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Mainz: Live Daily Rota and 24/7 Fallback',
+            name: 'Emergency Vet Mainz: Who to Call and When to Go to Hofheim',
         })).toBeTruthy();
     });
 

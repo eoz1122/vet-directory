@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T21:53:25+01:00 - Distinguish the Mainz duty rota from Hofheim emergency admission
+
+Use the [city-linked rota](https://www.mainzer-marktplatz.de/notdienste/tieraerzte.htm) without copying a changing number or calendar revision date. [Rodelberg](https://www.tierarztpraxis-rodelberg.de/notfall) asks callers to register by phone. Follow [Hofheim’s emergency department](https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html) for the weekday 08:00 to 19:00 call window and direct night and weekend arrivals, as its separate weekday page gives conflicting phone hours. Distinguish life-threatening cases from other acute cases requiring a written referral when the emergency department is very busy or overloaded. Use the [clinic’s parking directions](https://www.tierklinik-hofheim.de/die-klinik/anfahrt.html).
+
 ## 2026-12-13T21:41:52+01:00 - Add 19 practice locations and a Sinsheim home-visit service
 
 The directory grows from 289 practices in 87 places to 309 in 106. Stuttgart gains one practice. Claudia Ambrosi serves homes around Sinsheim. Her listing uses the existing home-visit flag, service area and telephone, with no street, coordinates, distance or directions. All 21 publication holds remain in place. The earlier Frankfurt-74 archive refers to Animova in Landstuhl. Ostendplatz uses the current practice identity at the former Richter address in Stuttgart.
