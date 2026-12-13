@@ -8039,5 +8039,896 @@
       "emergency_services": ""
     },
     "community_status": "Verified"
+  },
+  {
+    "id": "burgwedel-kleinburgwedel",
+    "practice_name": "Tierarztpraxis Kleinburgwedel",
+    "city": "Burgwedel",
+    "district": "Kleinburgwedel",
+    "address": "Schulstraße 2, 30938 Kleinburgwedel",
+    "coordinates": {
+      "lat": 52.5079977,
+      "lng": 9.8793878
+    },
+    "contact": {
+      "phone": "+49 5139 706700",
+      "website": "https://tierarztpraxis-kleinburgwedel.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Kleinburgwedel%20Schulstra%C3%9Fe%202%2C%2030938%20Kleinburgwedel"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team speaks English, French and German."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarztpraxis-kleinburgwedel.de/team",
+        "https://tierarztpraxis-kleinburgwedel.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "detmold-livania",
+    "practice_name": "Tierarztpraxis LIVANIA",
+    "city": "Detmold",
+    "district": "Detmold-Süd",
+    "address": "Hornsche Straße 37a, 32756 Detmold",
+    "coordinates": {
+      "lat": 51.9312434,
+      "lng": 8.8808423
+    },
+    "contact": {
+      "phone": "+49 5231 33111",
+      "website": "https://www.detmold-tierarzt.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20LIVANIA%20Hornsche%20Stra%C3%9Fe%2037a%2C%2032756%20Detmold"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English, German, Arabic and Spanish."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.detmold-tierarzt.de/kontakt",
+        "https://www.detmold-tierarzt.de/praxis/praxis"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "dudeldorf-mattern",
+    "practice_name": "Tierarztpraxis Dr. Thomas Mattern",
+    "city": "Dudeldorf",
+    "district": "Unknown",
+    "address": "Ringstraße 33, 54647 Dudeldorf",
+    "coordinates": {
+      "lat": 49.9727513,
+      "lng": 6.6308506
+    },
+    "contact": {
+      "phone": "+49 6565 93053",
+      "website": "https://www.tierarztpraxis-mattern.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Thomas%20Mattern%20Ringstra%C3%9Fe%2033%2C%2054647%20Dudeldorf"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The small-animal team offers care in German and English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-mattern.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "friesoythe-tgf",
+    "practice_name": "Tierärztliche Gemeinschaftspraxis Friesoythe",
+    "city": "Friesoythe",
+    "district": "Unknown",
+    "address": "Europastraße 24, 26169 Friesoythe",
+    "coordinates": {
+      "lat": 53.0247949,
+      "lng": 7.860514
+    },
+    "contact": {
+      "phone": "+49 4491 939511",
+      "website": "https://tierarzt-friesoythe.de/?page_id=1834",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliche%20Gemeinschaftspraxis%20Friesoythe%20Europastra%C3%9Fe%2024%2C%2026169%20Friesoythe"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team speaks English. This number reaches the small-animal practice."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-friesoythe.de/?page_id=1247",
+        "https://tierarzt-friesoythe.de/?page_id=1834",
+        "https://tierarzt-friesoythe.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "gersthofen-markowska-wrobel",
+    "practice_name": "Tierarztpraxis Markowska-Wrobel",
+    "city": "Gersthofen",
+    "district": "Unknown",
+    "address": "Bahnhofstraße 18, 86368 Gersthofen",
+    "coordinates": {
+      "lat": 48.4255879,
+      "lng": 10.8749872
+    },
+    "contact": {
+      "phone": "+49 821 496960",
+      "website": "https://www.kleintierpraxis-gersthofen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Markowska-Wrobel%20Bahnhofstra%C3%9Fe%2018%2C%2086368%20Gersthofen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team speaks English, German and Polish. The entrance is on Mendelssohnstraße."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.kleintierpraxis-gersthofen.de/",
+        "https://www.kleintierpraxis-gersthofen.de/impressum/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "neustadt-weinstrasse-perkhofer",
+    "practice_name": "Tierarztpraxis Dr. Katharina Perkhofer",
+    "city": "Neustadt an der Weinstraße",
+    "district": "Unknown",
+    "address": "Maximilianstraße 5, 67433 Neustadt an der Weinstraße",
+    "coordinates": {
+      "lat": 49.3556998,
+      "lng": 8.1393796
+    },
+    "contact": {
+      "phone": "+49 6321 83017",
+      "website": "https://www.tierarztpraxis-neustadt.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Katharina%20Perkhofer%20Maximilianstra%C3%9Fe%205%2C%2067433%20Neustadt%20an%20der%20Weinstra%C3%9Fe"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English and sees pets by appointment."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-neustadt.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "norden-janssen",
+    "practice_name": "Tierarztpraxis Dr. Tim Janssen",
+    "city": "Norden",
+    "district": "Westlintel",
+    "address": "Westlinteler Weg 15, 26506 Norden",
+    "coordinates": {
+      "lat": 53.6003334,
+      "lng": 7.1862423
+    },
+    "contact": {
+      "phone": "+49 4931 4513",
+      "website": "https://www.dr-janssen-norden.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Tim%20Janssen%20Westlinteler%20Weg%2015%2C%2026506%20Norden"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team speaks English. Call to arrange a visit."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.dr-janssen-norden.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "pressath-baur-schmelcher",
+    "practice_name": "Tierarztpraxis Baur-Schmelcher",
+    "city": "Pressath",
+    "district": "Unknown",
+    "address": "Lettenstraße 20, 92690 Pressath",
+    "coordinates": {
+      "lat": 49.76882,
+      "lng": 11.9432407
+    },
+    "contact": {
+      "phone": "+49 9644 300",
+      "website": "https://www.tierarztpraxis-pressath.de/english/home/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Baur-Schmelcher%20Lettenstra%C3%9Fe%2020%2C%2092690%20Pressath"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English-speaking staff for pet owners."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-pressath.de/english/home/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "rheinberg-lacey",
+    "practice_name": "Tierarztpraxis Susanne Lacey",
+    "city": "Rheinberg",
+    "district": "Unknown",
+    "address": "Orsoyer Straße 4, 47495 Rheinberg",
+    "coordinates": {
+      "lat": 51.5450656,
+      "lng": 6.6031907
+    },
+    "contact": {
+      "phone": "+49 2843 860794",
+      "website": "https://www.tierarzt-rheinberg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Susanne%20Lacey%20Orsoyer%20Stra%C3%9Fe%204%2C%2047495%20Rheinberg"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English on its services page."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-rheinberg.de/leistungen/",
+        "https://www.tierarzt-rheinberg.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "salzgitter-bruchmachtersen",
+    "practice_name": "Tierarztpraxis Bruchmachtersen",
+    "city": "Salzgitter",
+    "district": "Bruchmachtersen",
+    "address": "Große Straße 38 A, 38228 Salzgitter",
+    "coordinates": {
+      "lat": 52.1395009,
+      "lng": 10.3105756
+    },
+    "contact": {
+      "phone": "+49 5341 852626",
+      "website": "https://www.tierarztpraxis-bruchmachtersen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Bruchmachtersen%20Gro%C3%9Fe%20Stra%C3%9Fe%2038%20A%2C%2038228%20Salzgitter"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team lists English among its six languages."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-bruchmachtersen.de/ueber-uns/",
+        "https://www.tierarztpraxis-bruchmachtersen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "schutterwald-kopf",
+    "practice_name": "Tierarztpraxis Dr. Beate Kopf",
+    "city": "Schutterwald",
+    "district": "Unknown",
+    "address": "Bahnhofstraße 14, 77746 Schutterwald",
+    "coordinates": {
+      "lat": 48.4558083,
+      "lng": 7.8888209
+    },
+    "contact": {
+      "phone": "+49 781 9903737",
+      "website": "https://www.tierarztpraxis-schutterwald.de/en/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Beate%20Kopf%20Bahnhofstra%C3%9Fe%2014%2C%2077746%20Schutterwald"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers appointments in German, French and English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-schutterwald.de/en/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "timmendorfer-strand-kurpark",
+    "practice_name": "Tiermedizin am Kurpark",
+    "city": "Timmendorfer Strand",
+    "district": "Unknown",
+    "address": "Wilhelmstraße 4, 23669 Timmendorfer Strand",
+    "coordinates": {
+      "lat": 53.9975756,
+      "lng": 10.7782604
+    },
+    "contact": {
+      "phone": "+49 4503 7070750",
+      "website": "https://tiermedizin-kurpark.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tiermedizin%20am%20Kurpark%20Wilhelmstra%C3%9Fe%204%2C%2023669%20Timmendorfer%20Strand"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers English, Spanish and Polish."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tiermedizin-kurpark.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "wuerselen-schaefer",
+    "practice_name": "Kleintierpraxis Dr. Astrid Schäfer",
+    "city": "Würselen",
+    "district": "Pley",
+    "address": "Langau 7, 52146 Würselen-Pley",
+    "coordinates": {
+      "lat": 50.8468674,
+      "lng": 6.099007
+    },
+    "contact": {
+      "phone": "+49 2406 979474",
+      "website": "https://www.tierarzt-bardenberg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20Astrid%20Sch%C3%A4fer%20Langau%207%2C%2052146%20W%C3%BCrselen-Pley"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice states that staff speak English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-bardenberg.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "berlin-tante-kaethe-otto-suhr",
+    "practice_name": "Tante Käthe & Onkel Bolle (Otto-Suhr-Allee)",
+    "city": "Berlin",
+    "district": "Charlottenburg",
+    "address": "Otto-Suhr-Allee 49, 10585 Berlin",
+    "coordinates": {
+      "lat": 52.5150287,
+      "lng": 13.3130539
+    },
+    "contact": {
+      "phone": "+49 30 84511801",
+      "website": "https://tierarzt-otto-suhr.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tante%20K%C3%A4the%20%26%20Onkel%20Bolle%20%28Otto-Suhr-Allee%29%20Otto-Suhr-Allee%2049%2C%2010585%20Berlin"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The two-location practice lists English. Ask who is available at Otto-Suhr-Allee."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-otto-suhr.de/",
+        "https://tierarzt-otto-suhr.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "berlin-tante-kaethe-bismarckstrasse",
+    "practice_name": "Tante Käthe & Onkel Bolle (Bismarckstraße)",
+    "city": "Berlin",
+    "district": "Charlottenburg",
+    "address": "Bismarckstraße 92, 10625 Berlin",
+    "coordinates": {
+      "lat": 52.5115829,
+      "lng": 13.3100015
+    },
+    "contact": {
+      "phone": "+49 30 40602844",
+      "website": "https://tierarzt-otto-suhr.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tante%20K%C3%A4the%20%26%20Onkel%20Bolle%20%28Bismarckstra%C3%9Fe%29%20Bismarckstra%C3%9Fe%2092%2C%2010625%20Berlin"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The two-location practice lists English. Ask who is available at Bismarckstraße."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-otto-suhr.de/",
+        "https://tierarzt-otto-suhr.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "berlin-christian-koch",
+    "practice_name": "Tierarztpraxis Dr. Christian Koch",
+    "city": "Berlin",
+    "district": "Lichtenrade",
+    "address": "Lichtenrader Damm 39, 12305 Berlin",
+    "coordinates": {
+      "lat": 52.4107877,
+      "lng": 13.403669
+    },
+    "contact": {
+      "phone": "+49 30 67037657",
+      "website": "https://www.tierarztpraxis-koch.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Christian%20Koch%20Lichtenrader%20Damm%2039%2C%2012305%20Berlin"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English, German and Turkish."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-koch.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "duesseldorf-pintar",
+    "practice_name": "Kleintierpraxis Dr. Pintar",
+    "city": "Düsseldorf",
+    "district": "Wersten",
+    "address": "Kölner Landstraße 4, 40591 Düsseldorf",
+    "coordinates": {
+      "lat": 51.1975107,
+      "lng": 6.8124287
+    },
+    "contact": {
+      "phone": "+49 211 787978",
+      "website": "https://www.tierarzt-pintar.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20Pintar%20K%C3%B6lner%20Landstra%C3%9Fe%204%2C%2040591%20D%C3%BCsseldorf"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team speaks English. Routine visits use open consultation hours."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-pintar.de/impressum/",
+        "https://www.tierarzt-pintar.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "hamburg-am-eichtalpark",
+    "practice_name": "Tierarztpraxis Am Eichtalpark",
+    "city": "Hamburg",
+    "district": "Wandsbek",
+    "address": "Wandsbeker Zollstraße 11, 22041 Hamburg",
+    "coordinates": {
+      "lat": 53.5746793,
+      "lng": 10.0736197
+    },
+    "contact": {
+      "phone": "+49 40 75118040",
+      "website": "https://www.tierarztpraxis-wandsbek.de/de",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Am%20Eichtalpark%20Wandsbeker%20Zollstra%C3%9Fe%2011%2C%2022041%20Hamburg"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers advice in English or Turkish on request."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-wandsbek.de/de"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "hannover-listerturm",
+    "practice_name": "Kleintierpraxis Listerturm",
+    "city": "Hannover",
+    "district": "List",
+    "address": "Podbielskistraße 28, 30163 Hannover",
+    "coordinates": {
+      "lat": 52.3906428,
+      "lng": 9.7543938
+    },
+    "contact": {
+      "phone": "+49 511 663600",
+      "website": "https://kleintierpraxis-listerturm.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Listerturm%20Podbielskistra%C3%9Fe%2028%2C%2030163%20Hannover"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers English and French on request."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://kleintierpraxis-listerturm.de/index.php/80-kleintierpraxis/77-leistungsspektrum-arial",
+        "https://kleintierpraxis-listerturm.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "munich-laimer-tierliebe",
+    "practice_name": "Kleintierpraxis Laimer Tierliebe",
+    "city": "Munich",
+    "district": "Laim",
+    "address": "Neuburgerstraße 12, 80687 München",
+    "coordinates": {
+      "lat": 48.1408988,
+      "lng": 11.4976937
+    },
+    "contact": {
+      "phone": "+49 89 5469686",
+      "website": "https://tierarzt-muenchen-laim.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Laimer%20Tierliebe%20Neuburgerstra%C3%9Fe%2012%2C%2080687%20M%C3%BCnchen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers consultations in English, French and German."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-muenchen-laim.de/",
+        "https://tierarzt-muenchen-laim.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "appenweier-kleintierzentrum",
+    "practice_name": "Kleintierzentrum Appenweier",
+    "city": "Appenweier",
+    "district": "Unknown",
+    "address": "Ortenauer Straße 2, 77767 Appenweier",
+    "coordinates": {
+      "lat": 48.53553554,
+      "lng": 7.97661832
+    },
+    "contact": {
+      "phone": "+49 7805 9156860",
+      "website": "https://tierarzt-appenweier.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierzentrum%20Appenweier%20Ortenauer%20Stra%C3%9Fe%202%2C%2077767%20Appenweier"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English for veterinarian Susanne Arndt. Ask about her availability."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-appenweier.de/team/",
+        "https://tierarzt-appenweier.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "aschheim-kleintierpraxis",
+    "practice_name": "Kleintierpraxis Aschheim",
+    "city": "Aschheim",
+    "district": "Unknown",
+    "address": "Erdinger Straße 9, 85609 Aschheim",
+    "coordinates": {
+      "lat": 48.1716798,
+      "lng": 11.7186609
+    },
+    "contact": {
+      "phone": "+49 89 9033583",
+      "website": "https://www.kleintierpraxis-aschheim.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Aschheim%20Erdinger%20Stra%C3%9Fe%209%2C%2085609%20Aschheim"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Aschheim team offers English and Spanish for consultations."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpluspartner.de/standort/108-aschheim/",
+        "https://www.kleintierpraxis-aschheim.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "bayreuth-fachzentrum",
+    "practice_name": "Tierärztliches Fachzentrum Bayreuth",
+    "city": "Bayreuth",
+    "district": "Unknown",
+    "address": "Spitzwegstraße 55, 95447 Bayreuth",
+    "coordinates": {
+      "lat": 49.9316973,
+      "lng": 11.5564109
+    },
+    "contact": {
+      "phone": "+49 921 78778880",
+      "website": "https://www.xn--tierrztliches-fachzentrum-oec.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliches%20Fachzentrum%20Bayreuth%20Spitzwegstra%C3%9Fe%2055%2C%2095447%20Bayreuth"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The small-animal team lists English among its four languages."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.xn--tierrztliches-fachzentrum-oec.de/ueber-uns/",
+        "https://www.xn--tierrztliches-fachzentrum-oec.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "dietzenbach-schoeppenthau",
+    "practice_name": "Tierarztpraxis Dr. Christian von Schöppenthau",
+    "city": "Dietzenbach",
+    "district": "Unknown",
+    "address": "Breslauer Straße 27, 63128 Dietzenbach",
+    "coordinates": {
+      "lat": 49.9934434,
+      "lng": 8.7666046
+    },
+    "contact": {
+      "phone": "+49 6074 23441",
+      "website": "https://www.tierarztdietzenbach.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Christian%20von%20Sch%C3%B6ppenthau%20Breslauer%20Stra%C3%9Fe%2027%2C%2063128%20Dietzenbach"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists English and Italian."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztdietzenbach.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "haimhausen-hellmeier",
+    "practice_name": "Tierarztpraxis Dr. Albert Hellmeier",
+    "city": "Haimhausen",
+    "district": "Unknown",
+    "address": "Hauptstraße 11, 85778 Haimhausen",
+    "coordinates": {
+      "lat": 48.3136418,
+      "lng": 11.5508581
+    },
+    "contact": {
+      "phone": "+49 8133 2028",
+      "website": "https://tierarzt-hellmeier.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Albert%20Hellmeier%20Hauptstra%C3%9Fe%2011%2C%2085778%20Haimhausen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice brochure confirms English support."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-hellmeier.de/download/praxisflyer.pdf#page=2",
+        "https://tierarzt-hellmeier.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "mandelbachtal-bliesgau",
+    "practice_name": "Tiergesundheitszentrum Bliesgau",
+    "city": "Mandelbachtal",
+    "district": "Unknown",
+    "address": "Große Heide 5, 66399 Mandelbachtal",
+    "coordinates": {
+      "lat": 49.2104714,
+      "lng": 7.1797843
+    },
+    "contact": {
+      "phone": "+49 6803 995880",
+      "website": "https://www.tiergesundheitszentrum-bliesgau.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tiergesundheitszentrum%20Bliesgau%20Gro%C3%9Fe%20Heide%205%2C%2066399%20Mandelbachtal"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Two vets at the practice list English, including a general practitioner."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tiergesundheitszentrum-bliesgau.de/team",
+        "https://www.tiergesundheitszentrum-bliesgau.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "potsdam-activet",
+    "practice_name": "Tierarztpraxis Activet Potsdam",
+    "city": "Potsdam",
+    "district": "Stern",
+    "address": "Großbeerenstraße 225-227, 14480 Potsdam",
+    "coordinates": {
+      "lat": 52.3817595,
+      "lng": 13.1258127
+    },
+    "contact": {
+      "phone": "+49 331 60033680",
+      "website": "https://activet-potsdam.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Activet%20Potsdam%20Gro%C3%9Fbeerenstra%C3%9Fe%20225-227%2C%2014480%20Potsdam"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Potsdam team offers consultations in English, Italian and Romanian."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpluspartner.de/standort/tierarztpraxis-activet-potsdam/",
+        "https://activet-potsdam.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "puergen-tiermedizin",
+    "practice_name": "Zentrum für Tiermedizin Pürgen",
+    "city": "Pürgen",
+    "district": "Lengenfeld",
+    "address": "Unteres Feld 15, 86932 Pürgen-Lengenfeld",
+    "coordinates": {
+      "lat": 48.013122,
+      "lng": 10.928479
+    },
+    "contact": {
+      "phone": "+49 8196 9988880",
+      "website": "https://www.tierarzt-puergen.de/tps-kontakt.php",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Zentrum%20f%C3%BCr%20Tiermedizin%20P%C3%BCrgen%20Unteres%20Feld%2015%2C%2086932%20P%C3%BCrgen-Lengenfeld"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The clinic lists English for veterinarian Simone Stroh. Request her when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-puergen.de/tps-team.php?p=simone-stroh",
+        "https://www.tierarzt-puergen.de/tps-kontakt.php"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "schweinfurt-schwaab",
+    "practice_name": "Tierarztpraxis Schwaab",
+    "city": "Schweinfurt",
+    "district": "Innenstadt",
+    "address": "Frühlingstraße 12, 97421 Schweinfurt",
+    "coordinates": {
+      "lat": 50.0485404,
+      "lng": 10.2212322
+    },
+    "contact": {
+      "phone": "+49 9721 25778",
+      "website": "https://www.tieraerzte-schwaab.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Schwaab%20Fr%C3%BChlingstra%C3%9Fe%2012%2C%2097421%20Schweinfurt"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers English when requested by phone in advance."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tieraerzte-schwaab.de/",
+        "https://www.tieraerzte-schwaab.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "wuestenrot-kocsis",
+    "practice_name": "Tierarztpraxis Dr. Rudolf Kocsis",
+    "city": "Wüstenrot",
+    "district": "Finsterrot",
+    "address": "Gustav-Vogelmann-Straße 5, 71543 Wüstenrot-Finsterrot",
+    "coordinates": {
+      "lat": 49.0865046,
+      "lng": 9.49989
+    },
+    "contact": {
+      "phone": "+49 7945 1671",
+      "website": "https://tierarzt-kocsis.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Rudolf%20Kocsis%20Gustav-Vogelmann-Stra%C3%9Fe%205%2C%2071543%20W%C3%BCstenrot-Finsterrot"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team lists English among five languages. Call before visiting."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-kocsis.de/",
+        "https://tierarzt-kocsis.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
   }
 ]
