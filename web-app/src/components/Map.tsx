@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Map as GoogleMap, InfoWindow } from '@vis.gl/react-google-maps';
 import { trackMapPinClick } from '../utils/analytics';
 import type { Vet } from '../types/vet';
@@ -26,6 +26,19 @@ export default function AppMap({ vets, selectedCity, selectedVet, onSelectVet, s
     const [picker, setPicker] = useState<PickerState | null>(null);
     const container = useRef<HTMLDivElement>(null);
     const visiblePicker = picker?.scope === scope && picker.selectionKey === selectionKey ? picker : null;
+    useLayoutEffect(() => {
+        const root = container.current;
+        if (!root || !visiblePicker) return;
+        // Maps can open the picker during touchend. Stop the browser's follow-up click
+        // from landing on the practice that just appeared under the user's finger.
+        const preventTapThrough = (event: TouchEvent) => {
+            if (event.cancelable && event.target instanceof Element && event.target.closest('gmp-advanced-marker')) {
+                event.preventDefault();
+            }
+        };
+        root.addEventListener('touchend', preventTapThrough, { capture: true, passive: false });
+        return () => root.removeEventListener('touchend', preventTapThrough, true);
+    }, [visiblePicker]);
     useEffect(() => {
         if (picker && (picker.scope !== scope || picker.selectionKey !== selectionKey)) {
             queueMicrotask(() => setPicker(current => current === picker ? null : current));

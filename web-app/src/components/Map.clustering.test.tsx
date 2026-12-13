@@ -83,6 +83,27 @@ describe('clustered directory map', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Zoom to area' }));
         expect(sdk.map.fitBounds).toHaveBeenCalled(); expect(screen.queryByRole('dialog')).toBeNull();
     });
+    it('stops a marker touch from clicking through a newly opened picker and allows a deliberate selection', () => {
+        const onSelect = vi.fn();
+        render(<AppMap vets={[vet('a'), vet('b', 53)]} selectedCity="Berlin" selectedVet={null} onSelectVet={onSelect} />);
+        const map = screen.getByLabelText('Practice map and location picker');
+        const marker = document.createElement('gmp-advanced-marker');
+        const badge = document.createElement('div');
+        marker.append(badge);
+        map.append(marker);
+        expect(fireEvent.touchEnd(badge, { cancelable: true })).toBe(true);
+
+        const cluster = sdk.instances.at(-1)!;
+        act(() => (cluster.onClusterClick as (...args: unknown[]) => void)({}, { markers: cluster.markers }, sdk.map));
+        expect(fireEvent.touchEnd(badge, { cancelable: true })).toBe(false);
+        expect(onSelect).not.toHaveBeenCalled();
+        const choice = screen.getByRole('button', { name: 'Select Practice b' });
+        expect(fireEvent.touchEnd(choice, { cancelable: true })).toBe(true);
+        expect(fireEvent.touchEnd(map, { cancelable: true })).toBe(true);
+        fireEvent.click(choice);
+        expect(onSelect).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: 'b' }));
+        expect(fireEvent.touchEnd(badge, { cancelable: true })).toBe(true);
+    });
     it('does not resurrect a dismissed-by-filter picker after browser Back restores the old results', async () => {
         const callback = vi.fn();
         const view = render(<AppMap vets={[vet('a'), vet('b')]} selectedCity="Berlin" selectedVet={null} onSelectVet={callback} />);

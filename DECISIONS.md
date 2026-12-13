@@ -4,6 +4,16 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T23:52:41+01:00 - Prevent a single map tap from choosing the wrong practice
+
+The live Berlin directory and local Kaiserslautern directory reproduced a blocking mobile selection defect. During touchend, Maps opened a cluster picker, then WebKit delivered a compatibility click to a different vet under the original finger position. The result could expose contact details or directions for an unintended practice without a selection.
+
+While the practice picker is open, listen for a cancelable marker touchend inside this map only. Suppress the browser's subsequent simulated click without blocking the Maps event, a new tap on a picker choice or keyboard controls. Remove the listener when the picker closes or the map unmounts. No third-party library or delay is involved.
+
+Mobile WebKit and Chromium at 390 px and keyboard Chromium at 1440 px covered deliberate selection, zoom and Reset in Berlin and Kaiserslautern. Reverting the isolated picker change restores the prior input handling. Keep publication on hold if the wrong-practice behaviour returns.
+
+The [Erlangen house-number register](https://erlangen.de/uwao-api/faila/files/bypath/Dokumente/Statistik/Statistik%20Open%20Data/bezirke_strassenabschnitte_2025.10.xlsx) resolves the district discrepancy noted during review. Sheet 1 row 255 assigns odd house numbers 1 through 7 on Eichendorffstraße to district 24, Buckenhofer Siedlung. This includes the published address at number 5.
+
 ## 2026-12-13T23:45:09+01:00 - Leave room for Google Maps controls above fitted pins
 
 With Ansbach selected, Google's Satellite control intercepted taps on the northern practice at 390 × 844 and 390 × 667, including after Reset. The old 32 px inset positioned the marker's bottom anchor, leaving its tap target underneath the switch. The issue also occurs when a name filter leaves just Dr. Wittmann visible because the camera preserves the geographic search.
