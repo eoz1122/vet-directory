@@ -15,6 +15,7 @@ import EmergencyVetHamburgGuide from './EmergencyVetHamburgGuide';
 import FirstVetVisitGermany from './FirstVetVisitGermany';
 import GermanDogEtiquette from './GermanDogEtiquette';
 import MovingWithPetChecklist from './MovingWithPetChecklist';
+import { GUIDE_CATALOG } from '../content/guideCatalog';
 import PetEmergencyGermany from './PetEmergencyGermany';
 import PetEmergencyMunich from './PetEmergencyMunich';
 import PetFriendlyApartments from './PetFriendlyApartments';
@@ -341,6 +342,35 @@ describe('traffic-focused search metadata', () => {
         expect(schema.dateModified).toBe('2026-12-12');
     });
 
+    it('lists every regional emergency guide once and distinguishes different arrival rules', () => {
+        renderPage(<PetEmergencyGermany />);
+        const guides = screen.getByRole('navigation', { name: 'Regional emergency guides' });
+        const links = within(guides).getAllByRole('link');
+        const regional = GUIDE_CATALOG.filter(({ category, url }) =>
+            category === 'Emergency' && url !== '/guides/pet-emergency-germany');
+        expect(links.map(link => link.getAttribute('href')).sort()).toEqual(regional.map(g => g.url).sort());
+        const instructions = (slug: string) => guides.querySelector(`a[href$="-${slug}"]`)?.textContent;
+        expect(instructions('frankfurt')).toMatch(/call Kalbach.*Hofheim.*night/i);
+        expect(instructions('munich')).toMatch(/LMU.*go directly/i);
+        expect(instructions('bremen')).toMatch(/Posthausen.*leave immediately/i);
+        expect(instructions('dresden')).toMatch(/stay on the line/i);
+        expect(instructions('karlsruhe')).toMatch(/call the practice named/i);
+        expect(instructions('ruhr')).toMatch(/Essen.*Dortmund.*Recklinghausen/i);
+        expect(document.querySelector('.guide-urgent')?.textContent).toMatch(/go straight in.*do not wait/i);
+    });
+
+    it('separates emergency fee periods from opening hours and explains the fixed charge', () => {
+        renderPage(<PetEmergencyGermany />);
+        const text = document.body.textContent || '';
+        expect(text).toMatch(/18:00 to 08:00.*Friday 18:00 to Monday 08:00.*public holidays.*all day/i);
+        expect(text).toMatch(/regular consultation.*evening or weekend/i);
+        expect(text).toMatch(/only once.*same matter/i);
+        expect(screen.getByRole('link', { name: 'Federal GOT section 2' }).getAttribute('href'))
+            .toBe('https://www.gesetze-im-internet.de/got_2022/__2.html');
+        expect(screen.getByRole('link', { name: 'VAT Act section 12' }).getAttribute('href'))
+            .toBe('https://www.gesetze-im-internet.de/ustg_1980/__12.html');
+    });
+
     it('answers national night and weekend emergency intent without unsafe triage or hotline claims', async () => {
         renderPage(<PetEmergencyGermany />);
 
@@ -351,7 +381,7 @@ describe('traffic-focused search metadata', () => {
         });
 
         expect(getMetaContent('description')).toBe(
-            'Need an emergency vet in Germany? Find local night and weekend services, call before travelling, check warning signs and GOT fees.',
+            'Find an emergency vet in Germany. Check when to call or go directly, what to say in German and how much the night or weekend fee adds to your bill.',
         );
         expect(screen.getByRole('heading', {
             level: 1,
@@ -365,20 +395,20 @@ describe('traffic-focused search metadata', () => {
             item: 'https://englishspeakinggermany.online/guides/pet-emergency-germany',
         });
         expect(screen.getByRole('link', { name: 'Official German veterinary emergency guide' }).getAttribute('href'))
-            .toBe('https://www.bundestieraerztekammer.de/presse/2019/08/notdienst-flyer.php');
+            .toBe('https://www.bundestieraerztekammer.de/tierhalter/');
         expect(screen.getByRole('link', { name: 'Federal GOT section 4' }).getAttribute('href'))
             .toBe('https://www.gesetze-im-internet.de/got_2022/__4.html');
         expect(screen.getByRole('link', { name: 'German state veterinary chambers' }).getAttribute('href'))
             .toBe('https://bundestieraerztekammer.de/btk/mitglieder/');
         expect(screen.getByRole('link', { name: 'Berlin emergency vet guide' }).getAttribute('href'))
             .toBe('/guides/emergency-vets-berlin');
-        expect(screen.getByRole('link', { name: 'Hamburg emergency duty guide' }).getAttribute('href'))
+        expect(screen.getByRole('link', { name: 'Hamburg emergency vet guide' }).getAttribute('href'))
             .toBe('/blog/emergency-vet-hamburg-english');
         expect(screen.getByRole('link', { name: 'Munich emergency vet guide' }).getAttribute('href'))
             .toBe('/guides/emergency-vets-munich');
         expect(screen.getByRole('link', { name: 'Cologne emergency vet guide' }).getAttribute('href'))
             .toBe('/guides/emergency-vets-cologne');
-        expect(screen.getByRole('link', { name: 'Ruhr emergency vet guide' }).getAttribute('href'))
+        expect(screen.getByRole('link', { name: 'Essen and Dortmund (Ruhr) emergency vet guide' }).getAttribute('href'))
             .toBe('/guides/emergency-vets-ruhr');
         expect(screen.getByRole('link', { name: 'Düsseldorf emergency vet guide' }).getAttribute('href'))
             .toBe('/guides/emergency-vets-duesseldorf');
@@ -408,7 +438,10 @@ describe('traffic-focused search metadata', () => {
         const articleText = document.body.textContent || '';
         expect(articleText).toMatch(/no single nationwide veterinary emergency number/i);
         expect(articleText).toMatch(/same-day appointment/i);
-        expect(articleText).toMatch(/call before (you )?travel/i);
+        expect(articleText).toMatch(/call the duty practice before travelling/i);
+        expect(articleText).not.toContain('Call the receiving practice before you travel.');
+        expect(articleText).not.toContain('before visiting or booking');
+        expect(articleText).toContain('details can change between reviews. Follow the emergency service’s arrival instructions');
         expect(articleText).toMatch(/€50 net.*€59\.50 gross/i);
         expect(articleText).toMatch(/two to four times the GOT rate/i);
         expect(articleText).not.toMatch(/can wait.*morning/i);
@@ -420,7 +453,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-09-10');
+        expect(schema.dateModified).toBe('2026-12-14');
     });
 
     it('keeps the emergency discovery card aligned with the verified national guide', () => {
@@ -431,7 +464,7 @@ describe('traffic-focused search metadata', () => {
         });
         expect(guideLink.getAttribute('href')).toBe('/guides/pet-emergency-germany');
         expect(screen.getByText(
-            'Find local night and weekend veterinary services, official warning signs, call-ahead steps, and the federal GOT emergency-fee rules.',
+            'Find your local emergency vet, check when to call or go straight in, and see how night and weekend fees work.',
         )).toBeTruthy();
         expect(guideLink.textContent).not.toMatch(/emergency numbers/i);
     });

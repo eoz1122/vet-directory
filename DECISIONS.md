@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-14T00:40:34+01:00 - Match national emergency guidance to regional admission instructions
+
+Link every regional emergency guide, including Frankfurt. Check the links against the guide catalogue in tests. Follow local instructions for direct arrivals such as [LMU](https://www.vetmed.lmu.de/kleintierklinik/de/fuer-tierhalterinnen-und-tierhalter/notfaelle/) and distinguish these from rotating duty practices. Use the [federal chamber’s public leaflet index](https://www.bundestieraerztekammer.de/tierhalter/) for warning signs. Separate [GOT billing periods](https://www.gesetze-im-internet.de/got_2022/__2.html) from clinic opening hours and explain [the fixed fee and multiplier](https://www.gesetze-im-internet.de/got_2022/__4.html) and [standard VAT](https://www.gesetze-im-internet.de/ustg_1980/__12.html).
+
 ## 2026-12-13T23:52:41+01:00 - Prevent a single map tap from choosing the wrong practice
 
 The live Berlin directory and local Kaiserslautern directory reproduced a blocking mobile selection defect. During touchend, Maps opened a cluster picker, then WebKit delivered a compatibility click to a different vet under the original finger position. The result could expose contact details or directions for an unintended practice without a selection.

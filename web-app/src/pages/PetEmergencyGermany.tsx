@@ -4,23 +4,24 @@
     "title": "Emergency Vet Germany: Night & Weekend Help",
     "emoji": "🚑",
     "category": "Emergency",
-    "desc": "Find local night and weekend veterinary services, official warning signs, call-ahead steps, and the federal GOT emergency-fee rules.",
+    "desc": "Find your local emergency vet, check when to call or go straight in, and see how night and weekend fees work.",
     "topics": ["emergency", "vet-care", "costs", "dog", "cat"],
     "order": 1
 }
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import { generateArticleSchema } from '../utils/schema';
 
 const ARTICLE_TITLE = 'Emergency Vet Germany (2026): Night, Weekend and 24-Hour Help';
-const ARTICLE_DESCRIPTION = 'Need an emergency vet in Germany? Find local night and weekend services, call before travelling, check warning signs and GOT fees.';
+const ARTICLE_DESCRIPTION = 'Find an emergency vet in Germany. Check when to call or go directly, what to say in German and how much the night or weekend fee adds to your bill.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/guides/pet-emergency-germany';
 const DATE_PUBLISHED = '2025-01-01';
-const DATE_MODIFIED = '2026-09-10';
+const DATE_MODIFIED = '2026-12-14';
 
 const articleSchema = generateArticleSchema(
     ARTICLE_TITLE,
@@ -40,14 +41,34 @@ const breadcrumbSchema = {
     ],
 };
 
+const regionalGuides = [
+    ['Berlin', '/guides/emergency-vets-berlin', 'Valera asks you to come straight in for life-threatening cases. Call Bärenwiese first after hours.'],
+    ['Bonn', '/guides/emergency-vets-bonn', 'The rota is for patients of member practices. Check membership and call the duty vet.'],
+    ['Bremen', '/guides/emergency-vets-bremen', 'Call first for city duty. Heading to Posthausen with a life-threatening case? Leave immediately and call when safe.'],
+    ['Cologne', '/guides/emergency-vets-cologne', 'Call the assigned duty practice first. Köln-Süd accepts direct arrivals in acute emergencies.'],
+    ['Dresden', '/guides/emergency-vets-dresden', 'Stay on the line after the announcement to reach the duty practice.'],
+    ['Düsseldorf', '/guides/emergency-vets-duesseldorf', 'Call AniCura if you can. If nobody answers, check the alternatives without waiting for a callback.'],
+    ['Essen and Dortmund (Ruhr)', '/guides/emergency-vets-ruhr', 'Essen has a paid duty line. Dortmund’s rota ends in the evening. Find overnight clinics in Essen and Recklinghausen.'],
+    ['Frankfurt', '/guides/emergency-vets-frankfurt', 'Call Kalbach first. Hofheim’s phone is unstaffed at night and on weekends. Check its admission rules.'],
+    ['Hamburg', '/blog/emergency-vet-hamburg-english', 'Use the duty line, then call the assigned practice before leaving.'],
+    ['Hannover', '/guides/emergency-vets-hannover', 'TiHo has different emergency contacts for dogs and cats than for exotic pets.'],
+    ['Karlsruhe', '/guides/emergency-vets-karlsruhe', 'Call the practice named on the recording. Use the duty line overnight.'],
+    ['Leipzig', '/guides/emergency-vets-leipzig', 'Go straight to the university small-animal clinic for life-threatening emergencies.'],
+    ['Mainz', '/guides/emergency-vets-mainz', 'Call the practice on today’s rota. Check when Hofheim accepts direct arrivals and when you need a referral.'],
+    ['Munich', '/guides/emergency-vets-munich', 'For a dog or cat emergency at LMU, go directly. Check its current treatment limits.'],
+    ['Münster', '/guides/emergency-vets-muenster', 'Weekend and holiday duty changes at 08:00. Check the calendar and call the listed practice.'],
+    ['Nuremberg', '/guides/emergency-vets-nuremberg', 'Go directly to Hafen for an acute life-threatening emergency. After hours it only sees critical cases.'],
+    ['Stuttgart', '/guides/emergency-vets-stuttgart', 'Call the vet named by the city service. Plieningen accepts direct emergency arrivals.'],
+] as const;
+
 const emergencySigns = [
     'Loss of consciousness or collapse',
     'Difficulty breathing',
     'Heavy or uncontrolled bleeding',
-    'Very pale mucous membranes',
+    'Very pale gums or other mucous membranes',
     'Seizures',
     'Difficulty urinating',
-    'Persistent bloody diarrhoea or vomiting with increasing weakness',
+    'Persistent bloody diarrhoea or bloody vomiting with increasing weakness',
     'Sudden paralysis of the legs',
     'Eye injuries',
     'Swallowed foreign objects or toxins',
@@ -55,16 +76,16 @@ const emergencySigns = [
 ];
 
 const preparationItems = [
-    'Save your regular vet phone number and ask which service covers nights and weekends.',
+    'Save your regular vet’s phone number and ask which service covers nights and weekends.',
     'Keep a secure carrier or lead where you can reach it quickly.',
     'Save your pet insurance details, medication list, and important medical records.',
     'Ask the receiving practice which payment methods it accepts.',
 ];
 
 const tableOfContents = [
-    { id: 'find-help', label: 'Find night or weekend help' },
+    { id: 'find-help', label: 'Find your city' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
-    { id: 'call-first', label: 'Call before travel' },
+    { id: 'call-first', label: 'What to say in German' },
     { id: 'fees', label: 'Official GOT emergency fees' },
     { id: 'same-day', label: 'Same-day appointments' },
     { id: 'prepare', label: 'Prepare before an emergency' },
@@ -92,246 +113,68 @@ export default function PetEmergencyGermany() {
             </Helmet>
 
             <ArticleLayout>
-                        <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">
-                            Emergency Guide
-                        </span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-6 leading-tight">
-                            {ARTICLE_TITLE}
-                        </h1>
-
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-sm text-primary/60 mb-8">
-                            <span>Last verified periodically: 10 September 2026</span>
-                            <span className="hidden sm:inline" aria-hidden="true">·</span>
-                            <span>Call the receiving practice before you travel.</span>
-                        </div>
-
+                        <ArticleHeader
+                            eyebrow="Emergency guide"
+                            title={ARTICLE_TITLE}
+                            review="Local routes, warning signs and fees checked on 14 December 2026."
+                        />
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <div className="guide-urgent my-8 not-prose">
+                            <div className="guide-urgent my-6 not-prose">
                                 <p className="font-bold text-red-900 text-lg mb-2">
-                                    If your pet may be in danger, call a veterinary practice or local duty service now.
+                                    Where should you go for emergency vet care in Germany?
                                 </p>
-                                <p className="text-red-900/80 mb-0">
-                                    Do not use this page to decide that a symptom can safely wait. A veterinary professional
-                                    who can ask follow-up questions should make that assessment.
+                                <p>
+                                    If your pet may be in danger, seek veterinary help now. If the emergency clinic says to
+                                    <strong> go straight in</strong>, do not wait for someone to answer the phone.
+                                    For a rotating service, call the duty practice before travelling.
                                 </p>
+                                <a className="mt-3 inline-flex min-h-11 items-center font-bold underline" href="#find-help">
+                                    Find emergency help near you
+                                </a>
                             </div>
-
-                            <p className="text-xl text-primary/75 mb-8">
-                                Germany has no single nationwide veterinary emergency number. Night and weekend care is
-                                organised locally through veterinary clinics, practices, duty rosters, and state veterinary
-                                chambers. The correct contact can change by city, date, and time.
-                            </p>
-
-                            <p className="text-xl leading-relaxed text-primary mb-8">
-                                <strong>Where should you go for emergency vet care in Germany?</strong> Call your regular vet or the local duty service first, then use the city guide for the place where you are physically located. Confirm the receiving practice, opening status, species accepted, and safest route before travelling when it is safe to do so.
-                            </p>
-
                             <TableOfContents items={tableOfContents} />
 
-                            <h2 id="find-help" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                How to find an emergency vet at night or on weekends
+                            <h2 id="find-help" className="text-3xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
+                                Choose the city where you are now
                             </h2>
-
-                            <ol className="space-y-4">
-                                <li>
-                                    <strong>Call your regular vet.</strong> Its voicemail or website may name the current
-                                    out-of-hours service.
-                                </li>
-                                <li>
-                                    <strong>Use a verified local route.</strong> Berlin publishes a chamber list of
-                                    24-hour providers, while Hamburg uses a rotating veterinary duty service.
-                                </li>
-                                <li>
-                                    <strong>Check your state veterinary chamber.</strong> Emergency arrangements are
-                                    regional, so use the chamber for the place where you are physically located.
-                                </li>
-                                <li>
-                                    <strong>Call before you travel.</strong> Confirm that the service is open, can treat
-                                    your animal, and wants you to come to that location.
-                                </li>
-                            </ol>
-
-                            <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
-                                <Link
-                                    to="/guides/emergency-vets-berlin"
-                                    aria-label="Berlin emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Berlin emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">Verified chamber-listed 24-hour providers and phone numbers.</span>
-                                </Link>
-                                <Link
-                                    to="/blog/emergency-vet-hamburg-english"
-                                    aria-label="Hamburg emergency duty guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Hamburg emergency duty guide</span>
-                                    <span className="text-sm text-primary/70">Current duty-service workflow, hours, and central phone number.</span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-cologne"
-                                    aria-label="Cologne emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Cologne emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">Official duty line, two current 24/7 clinics, and GOT fees.</span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-ruhr"
-                                    aria-label="Ruhr emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Ruhr emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Official Essen duty line, a current 24-hour clinic, and Dortmund&apos;s rotating duty schedule.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-duesseldorf"
-                                    aria-label="Düsseldorf emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Düsseldorf emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Current 24-hour clinic details and the chamber&apos;s central-hotline status.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-stuttgart"
-                                    aria-label="Stuttgart emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Stuttgart emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Official city duty line and a current 24-hour clinic.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-munich"
-                                    aria-label="Munich emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Munich emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">LMU&apos;s 24-hour dog-and-cat route, service limits, phone and arrival guidance.</span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-hannover"
-                                    aria-label="Hannover emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Hannover emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        TiHo&apos;s current 24-hour dog-and-cat service and separate exotic-pet emergency access.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-bremen"
-                                    aria-label="Bremen emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Bremen emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Official duty number and hours, required call-ahead process, and chamber-listed fallback clinics.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-leipzig"
-                                    aria-label="Leipzig emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Leipzig emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Current night and weekend care, University critical-patient access, and bird and reptile help.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-dresden"
-                                    aria-label="Dresden emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Dresden emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Official Saxony duty number, live receiving-practice lookup, and current night and weekend coverage.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-nuremberg"
-                                    aria-label="Nuremberg emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Nuremberg emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Hafen clinic access for life-threatening cases, address, after-hours call limits, and GOT fees.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-karlsruhe"
-                                    aria-label="Karlsruhe emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Karlsruhe emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Official 24-hour duty number, rotating-practice instructions, and Durlach centre hours.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-bonn"
-                                    aria-label="Bonn emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Bonn emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Current member-practice rota, exact duty hours, eligibility limits, and Cologne fallback.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-muenster"
-                                    aria-label="Münster emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Münster emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        Official 2026 calendar, participating-practice lookup, 08:00 handover, and transport rules.
-                                    </span>
-                                </Link>
-                                <Link
-                                    to="/guides/emergency-vets-mainz"
-                                    aria-label="Mainz emergency vet guide"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Mainz emergency vet guide</span>
-                                    <span className="text-sm text-primary/70">
-                                        City-linked daily rota, call-ahead workflow, and Hofheim 24-hour fallback instructions.
-                                    </span>
-                                </Link>
-                                <a
-                                    href="https://bundestieraerztekammer.de/btk/mitglieder/"
-                                    aria-label="German state veterinary chambers"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">German state veterinary chambers</span>
-                                    <span className="text-sm text-primary/70">Official list covering every German chamber region.</span>
-                                </a>
-                                <a
-                                    href="https://www.bundestieraerztekammer.de/presse/2019/08/notdienst-flyer.php"
-                                    aria-label="Official German veterinary emergency guide"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="guide-resource block min-h-11 transition-colors"
-                                >
-                                    <span className="font-bold text-primary block mb-1">Official German veterinary emergency guide</span>
-                                    <span className="text-sm text-primary/70">Warning signs, safe transport, and how emergency services work.</span>
-                                </a>
-                            </div>
+                            <p>
+                                There’s no single nationwide veterinary emergency number for local duty services.
+                                Check the date, time and type of animal. A clinic can have a team on site overnight even when its phone is unstaffed.
+                            </p>
+                            <p>
+                                <strong>Outside these areas?</strong> Your vet’s voicemail may name the duty practice.
+                                You can also find your region in the{' '}
+                                <a href="https://bundestieraerztekammer.de/btk/mitglieder/" aria-label="German state veterinary chambers"
+                                    target="_blank" rel="noopener noreferrer">German state veterinary chambers</a> list
+                                and look for <span lang="de">Notdienst</span> (emergency service).
+                            </p>
+                            <nav aria-label="Regional emergency guides" className="grid md:grid-cols-2 gap-x-5 my-6 not-prose">
+                                {regionalGuides.map(([city, path, guidance]) => {
+                                    const descriptionId = path.split('/').pop();
+                                    return (
+                                        <Link
+                                            key={path}
+                                            to={path}
+                                            aria-label={city + ' emergency vet guide'}
+                                            aria-describedby={descriptionId}
+                                            className="guide-resource transition-colors"
+                                        >
+                                            <strong className="block mb-1">{city}</strong>
+                                            <span className="block text-sm leading-relaxed" id={descriptionId}>{guidance}</span>
+                                        </Link>
+                                    );
+                                })}
+                            </nav>
 
                             <h2 id="warning-signs" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Warning signs in the official veterinary guide
                             </h2>
                             <p>
-                                The German Federal Chamber of Veterinarians lists the following examples as signs of an
-                                emergency. This is not a complete diagnostic checklist.
+                                The German Federal Chamber of Veterinarians lists these examples in its{' '}
+                                <a href="https://www.bundestieraerztekammer.de/tierhalter/" target="_blank" rel="noopener noreferrer"
+                                    aria-label="Official German veterinary emergency guide">official German veterinary emergency guide</a>.
+                                Look for <span lang="de">Schnelle Hilfe für Hund, Katze &amp; Co.</span> on the page.
+                                If you are unsure, ask a vet immediately, even if your pet’s symptoms are missing from this list.
                             </p>
                             <div className="guide-entry my-8 not-prose">
                                 <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-primary/80">
@@ -344,64 +187,67 @@ export default function PetEmergencyGermany() {
                                 </ul>
                             </div>
                             <p>
-                                If poisoning or a swallowed object is suspected, tell the veterinary professional what
-                                substance or object may be involved and follow their instructions. This guide does not
-                                publish a national animal poison hotline because no verified nationwide veterinary number
-                                was identified.
+                                If your pet may have swallowed something dangerous, tell the vet what it was and when it happened.
+                                Follow the vet’s instructions for getting there safely.
                             </p>
 
                             <h2 id="call-first" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Call before you travel
+                                What can I say on the phone?
                             </h2>
                             <p>
-                                Telephone pre-registration lets the service assess urgency, confirm the correct location,
-                                prepare for arrival, and give transport instructions. Availability can change, even when
-                                an older directory entry or search result says a clinic is open.
+                                Say what happened, where you are and how soon you can get there. Ask whether the team can treat
+                                your animal and which entrance to use. English may not be available on every shift.
                             </p>
-
                             <div className="guide-emphasis text-secondary my-8 not-prose">
-                                <p className="text-xs uppercase tracking-widest text-accent font-bold mb-3">
-                                    Useful German phrase
+                                <p className="text-lg mb-3" lang="de">
+                                    Mein Tier hat einen Notfall. Können wir jetzt zu Ihnen kommen?
+                                    Welchen Eingang sollen wir nehmen? Spricht jemand Englisch?
                                 </p>
-                                <p className="text-lg mb-2">
-                                    Hallo, ich habe einen tiermedizinischen Notfall. Mein Hund / meine Katze hat
-                                    [symptoms]. Kann ich jetzt kommen?
-                                </p>
-                                <p className="text-sm text-secondary/75 mb-0">
-                                    Hello, I have a veterinary emergency. My dog / cat has [symptoms]. Can I come now?
+                                <p>
+                                    My pet has an emergency. Can we come to you now? Which entrance should we use?
+                                    Does anyone speak English?
                                 </p>
                             </div>
 
                             <h2 id="fees" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Official GOT emergency-service fees
+                                What does an emergency visit cost?
                             </h2>
                             <p>
-                                Under section 4 of the federal veterinary fee regulation, qualifying emergency-service
-                                work is billed at two to four times the GOT rate, plus a €50 net emergency-service fee.
-                                With 19 percent VAT, that fixed fee is €59.50 gross. Diagnostics, treatment, medicines,
-                                materials, and other invoice items are additional, so there is no reliable universal
-                                minimum total.
+                                The standard emergency charge is <strong>€50 net, or €59.50 gross</strong> with 19% VAT.
+                                That is the fixed fee alone. For qualifying emergency care, the vet also charges
+                                <strong> two to four times the GOT rate</strong> for each veterinary service.
+                                The GOT is Germany’s veterinary fee schedule. Medicines and materials can add to the bill.
                             </p>
                             <p>
-                                These emergency rules apply only when care is provided as part of a veterinary emergency
-                                service during the defined night, weekend, or public-holiday periods. A regular scheduled
-                                consultation offered during those hours is not automatically emergency service.
+                                The vet may charge the fixed fee only once for the same matter, even if several of your animals need care.
+                                A vet can waive it in a justified individual case by prior written agreement.
                             </p>
-                            <a
-                                href="https://www.gesetze-im-internet.de/got_2022/__4.html"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-11 items-center text-accent-ink font-bold underline underline-offset-4"
-                            >
-                                Federal GOT section 4
-                            </a>
+                            <h3>When does the emergency fee apply?</h3>
+                            <ul className="guide-entry space-y-2">
+                                <li><strong>Nights</strong> from 18:00 to 08:00 the following day</li>
+                                <li><strong>Weekends</strong> from Friday 18:00 to Monday 08:00</li>
+                                <li><strong>Public holidays</strong> all day, from midnight to midnight</li>
+                            </ul>
+                            <p>
+                                These are billing periods. Each practice sets its own opening hours.
+                                The charge applies to emergency service during those periods.
+                                A regular consultation does not automatically incur the fee just because it falls on an evening or weekend.
+                            </p>
+                            <div className="flex flex-wrap gap-x-5 text-base font-bold">
+                                <a href="https://www.gesetze-im-internet.de/got_2022/__2.html" target="_blank" rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 items-center underline">Federal GOT section 2</a>
+                                <a href="https://www.gesetze-im-internet.de/got_2022/__4.html" target="_blank" rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 items-center underline">Federal GOT section 4</a>
+                                <a href="https://www.gesetze-im-internet.de/ustg_1980/__12.html" target="_blank" rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 items-center underline">VAT Act section 12</a>
+                            </div>
 
                             <h2 id="same-day" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Can you book a same-day vet appointment online?
                             </h2>
                             <p>
                                 Some practices offer online booking, but a same-day appointment is never guaranteed and
-                                an online calendar should not delay an emergency call. For a non-emergency same-day
+                                an online calendar should never delay emergency care. For a non-emergency same-day
                                 request, find a nearby practice and call to ask about current availability. For urgent
                                 symptoms, use the emergency route above instead.
                             </p>
@@ -427,7 +273,7 @@ export default function PetEmergencyGermany() {
                             </div>
                         </div>
 
-                        <GuideDisclaimer />
+                        <GuideDisclaimer emergency />
             </ArticleLayout>
         </div>
     );
