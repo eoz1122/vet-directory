@@ -21,10 +21,10 @@ const TITLE = 'Emergency Vet Münster: Official 2026 Duty Rota';
 const DESCRIPTION = 'Need an emergency vet in Münster? Use the official 2026 rota and participating-practice list, call-ahead steps, 08:00 handover time, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-muenster';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-07-26';
+const DATE_MODIFIED = '2026-12-13';
 
 const FINDER_URL = 'https://www.tieraerztekammer-wl.de/fuer-tierhalter/notdienst-finder/';
-const CALENDAR_URL = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NotdienstMuenster2026_040626.pdf';
+const CALENDAR_URL = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NotdienstMuenster2026_240926.pdf';
 const PRACTICE_LIST_URL = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NamenslisteKollegenNotdienstMuenster2025Neu.pdf';
 const INSTRUCTIONS_URL = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/Was_tun_im_Notfall.pdf';
 const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
@@ -102,36 +102,54 @@ export default function EmergencyVetMuensterGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Calendar workflow, hours, warning signs, transport, and fees checked against official chamber sources on 26 July 2026.
+                            Calendar, practice list and handover checked on 13 December 2026. Warning signs, transport and fees checked against official chamber sources on 26 July 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Match the date, then call
+                                Which practice is on duty now?
                             </p>
                             <p className="mb-3 text-lg leading-relaxed">
-                                The Westfalen-Lippe Veterinary Chamber publishes Münster&apos;s current 2026 duty calendar. It names the practice responsible for each date.
+                                On weekends and public holidays, each shift starts at 08:00.
+                                <strong> Before 08:00, check yesterday’s date. From 08:00, check today’s date.</strong>
                             </p>
-                            <p className="mb-5 text-sm leading-relaxed text-secondary/75">
-                                Find today&apos;s practice, use the chamber-linked list to get its phone number, and call before travelling. Never rely on an old screenshot.
+                            <p className="mb-4">
+                                Find the name on the calendar, look up the phone number in the practice list and call to arrange your visit before travelling.
                             </p>
-                            <a
-                                href={CALENDAR_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Open the official Münster 2026 veterinary duty calendar"
-                                className="guide-action inline-flex min-h-11 w-full items-center justify-center px-5 py-3 text-center font-black transition-colors sm:w-auto"
-                            >
-                                Open the official 2026 calendar
-                            </a>
+                            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                                <a
+                                    href={CALENDAR_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Open 2026 calendar (PDF) for Münster veterinary duty"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
+                                >
+                                    Open 2026 calendar (PDF)
+                                </a>
+                                <a
+                                    href={PRACTICE_LIST_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Practice phone list (PDF) for Münster"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
+                                >
+                                    Practice phone list (PDF)
+                                </a>
+                            </div>
+                            <p className="mt-4">
+                                If a link fails or you need a newer rota, look for <strong lang="de">Kreisstelle Münster</strong> in the{' '}
+                                <a href={FINDER_URL} target="_blank" rel="noopener noreferrer" className="underline"
+                                    aria-label="Chamber finder for Westfalen-Lippe veterinary emergencies">chamber finder</a>.
+                            </p>
                         </section>
 
                         <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
-                                Do not travel using only the practice abbreviation.
+                                Can’t match the name?
                             </p>
                             <p className="text-red-900/80">
-                                Cross-reference the calendar with the participating-practice list, call the practice, and confirm both the address and arrival instructions before setting off.
+                                Call your regular vet or a nearby Münster practice. Your regular veterinarian’s voicemail may identify the current duty practice. Listen to the full message.
+                                Confirm the address with the team before you set off.
                             </p>
                         </div>
 
@@ -148,58 +166,35 @@ export default function EmergencyVetMuensterGuide() {
 
                         <div className="prose prose-lg max-w-none text-primary/80">
                             <h2 id="find-practice" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Find today&apos;s duty practice
+                                How to match the calendar to the phone list
                             </h2>
                             <p>
-                                The chamber&apos;s Münster entry does not publish a central citywide number. Instead, it links the calendar and a separate list of participating practices with their phone numbers and addresses. The current 2026 calendar was updated on 4 June 2026.
+                                The Westfalen-Lippe Veterinary Chamber does not publish a central duty number for Münster.
+                                The July to December page of the calendar is dated 24 September 2026.
+                                The chamber still links to the practice list dated 10 June 2025.
                             </p>
                             <ol className="guide-entry my-6 space-y-3">
-                                <li>Open the 2026 calendar and find the abbreviation or name for today&apos;s date.</li>
-                                <li>Open the chamber-linked participating-practice list and match that entry.</li>
-                                <li>Call the listed practice before leaving home.</li>
-                                <li>Confirm that the practice is currently responsible and wants you to travel there.</li>
-                                <li>Write down the exact address and any arrival instructions.</li>
+                                <li>Find the month and day in the calendar. For example, at 07:30 on Sunday, use Saturday’s entry. At 08:00, switch to Sunday’s.</li>
+                                <li>Match the name in the practice list. For example, “Radev Schilp” appears as “Radev/Schilp” in the row marked “R/S”.</li>
+                                <li>Call the number in the <strong lang="de">Tel</strong> column. Ask whether the practice is on duty, describe the emergency and confirm where and when to arrive.</li>
                             </ol>
-                            <p>
-                                The participating-practice list currently linked by the chamber is marked 10 June 2025. Use it only through the current chamber finder and confirm all details by phone.
-                            </p>
-                            <div className="my-6 grid gap-3 not-prose sm:grid-cols-2">
-                                <a
-                                    href={FINDER_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Official Westfalen-Lippe veterinary emergency finder"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/15 px-5 py-3 text-center font-bold text-accent transition-colors hover:border-accent"
-                                >
-                                    Official chamber finder
-                                </a>
-                                <a
-                                    href={PRACTICE_LIST_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Official Münster participating-practice list"
-                                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/15 px-5 py-3 text-center font-bold text-accent transition-colors hover:border-accent"
-                                >
-                                    Participating-practice list
-                                </a>
-                            </div>
 
                             <h2 id="hours" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Duty hours and telephone registration
                             </h2>
                             <div className="guide-entry my-6 not-prose">
                                 <p className="text-xs font-black uppercase tracking-widest text-accent-ink">
-                                    Published duty-day coverage
+                                    Weekend and public holiday duty
                                 </p>
                                 <p className="mt-2 text-2xl font-black text-primary">
                                     08:00 until the following day at 08:00
                                 </p>
                                 <p className="mt-3 text-sm text-primary/65">
-                                    The assigned practice is continuously reachable by telephone during its duty period.
+                                    This is an on-call service. Arrange your visit by phone before setting off.
                                 </p>
                             </div>
                             <p>
-                                The chamber strongly recommends telephone registration. Münster&apos;s own instructions are firmer: call first and never travel without arranging the visit. Your regular veterinarian&apos;s voicemail may also identify the current duty practice.
+                                Calling ahead lets the vet assess the emergency and tell you how to bring your pet in safely.
                             </p>
                             <a
                                 href={INSTRUCTIONS_URL}

@@ -26,6 +26,20 @@ const getArticleSchema = () => Array.from(
     .find((schema) => schema?.['@type'] === 'Article');
 
 describe('EmergencyVetMuensterGuide', () => {
+    it('explains which date to use before and after the weekend handover beside both PDFs', () => {
+        renderGuide();
+
+        const calendar = screen.getByRole('link', { name: /Open 2026 calendar/i });
+        const lead = calendar.closest('section');
+        expect(lead?.textContent).toMatch(/weekends and public holidays/i);
+        expect(lead?.textContent).toMatch(/before 08:00.*yesterday/i);
+        expect(lead?.textContent).toMatch(/from 08:00.*today/i);
+        expect(lead?.textContent).toMatch(/call.*before travelling/i);
+        expect(lead?.contains(screen.getByRole('link', { name: /Practice phone list/i }))).toBe(true);
+        expect(lead?.textContent).toContain('Kreisstelle Münster');
+        expect(document.body.textContent).not.toMatch(/find the abbreviation or name for today.s date/i);
+    });
+
     it('publishes the chamber calendar workflow without freezing a daily practice into the guide', async () => {
         renderGuide();
 
@@ -51,13 +65,13 @@ describe('EmergencyVetMuensterGuide', () => {
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {
-            name: 'Open the official Münster 2026 veterinary duty calendar',
-        }).getAttribute('href')).toBe('https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NotdienstMuenster2026_040626.pdf');
+            name: 'Open 2026 calendar (PDF) for Münster veterinary duty',
+        }).getAttribute('href')).toBe('https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NotdienstMuenster2026_240926.pdf');
         expect(screen.getByRole('link', {
-            name: 'Official Westfalen-Lippe veterinary emergency finder',
+            name: 'Chamber finder for Westfalen-Lippe veterinary emergencies',
         }).getAttribute('href')).toBe('https://www.tieraerztekammer-wl.de/fuer-tierhalter/notdienst-finder/');
         expect(screen.getByRole('link', {
-            name: 'Official Münster participating-practice list',
+            name: 'Practice phone list (PDF) for Münster',
         }).getAttribute('href')).toBe('https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NamenslisteKollegenNotdienstMuenster2025Neu.pdf');
         expect(screen.getByRole('link', {
             name: 'Official Münster veterinary emergency instructions',
@@ -68,7 +82,7 @@ describe('EmergencyVetMuensterGuide', () => {
 
         const articleText = document.body.textContent || '';
         expect(articleText).toMatch(/checked against official chamber sources on 26 July 2026/i);
-        expect(articleText).toMatch(/2026 calendar.*updated on 4 June 2026/i);
+        expect(articleText).toMatch(/24 September 2026/i);
         expect(articleText).toMatch(/does not publish a central.*number/i);
         expect(articleText).toMatch(/08:00.*following day at 08:00/i);
         expect(articleText).toMatch(/call.*before travelling/i);
@@ -88,6 +102,6 @@ describe('EmergencyVetMuensterGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-muenster',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-07-26');
+        expect(schema.dateModified).toBe('2026-12-13');
     });
 });

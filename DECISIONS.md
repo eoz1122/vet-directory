@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T20:11:32+01:00 - Use the current Münster rota and explain the 08:00 handover
+
+The [Westfalen-Lippe chamber finder](https://www.tieraerztekammer-wl.de/fuer-tierhalter/notdienst-finder/) replaced the June calendar. Put the current calendar and practice list together with the finder as a fallback. For weekend and holiday duty, use the previous date before 08:00 and arrange the visit by phone.
+
 ## 2026-12-13T19:51:03+01:00 - List home visits by service area and expand practice coverage
 
 The local candidate adds 30 practice locations and three home-visit services to the 256 public listings on `05c46b0`. It covers 87 municipalities, up from 64. Each record links to the practice's own English-language evidence. Team and clinician availability can vary. The two Berlin branches with a shared team statement have separate addresses and phone lines. No appointment, emergency capacity or direct phone confirmation is inferred. All 21 publication holds stay in place.
