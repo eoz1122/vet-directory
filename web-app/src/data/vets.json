@@ -9622,5 +9622,365 @@
       "emergency_services": ""
     },
     "community_status": "Verified"
+  },
+  {
+    "id": "schwerin-zogall",
+    "practice_name": "Tierarztpraxis Dr. Anja Zogall",
+    "city": "Schwerin",
+    "district": "Altstadt",
+    "address": "Mecklenburgstraße 115, 19053 Schwerin",
+    "coordinates": {
+      "lat": 53.6224431,
+      "lng": 11.4096211
+    },
+    "contact": {
+      "phone": "+49 385 5571842",
+      "website": "https://www.tierarztpraxis-schwerin.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Anja%20Zogall%20Mecklenburgstra%C3%9Fe%20115%2C%2019053%20Schwerin"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice offers all treatments in German and English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-schwerin.de/leistungen",
+        "https://www.tierarztpraxis-schwerin.de/kontakt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "lorch-fritsch",
+    "practice_name": "Tierarztpraxis Angelica Fritsch",
+    "city": "Lorch",
+    "district": "Unknown",
+    "address": "August-Wilhelm-Pfäffle-Str. 1, 73547 Lorch",
+    "coordinates": {
+      "lat": 48.797637,
+      "lng": 9.690156
+    },
+    "contact": {
+      "phone": "+49 7172 9118443",
+      "website": "https://tierarzt-lorch.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Angelica%20Fritsch%20August-Wilhelm-Pf%C3%A4ffle-Str.%201%2C%2073547%20Lorch"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "This small-animal practice welcomes English-speaking pet owners and offers integrative care."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-lorch.de/",
+        "https://tierarzt-lorch.de/kontakt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "ruethen-hendricks",
+    "practice_name": "Tierarztpraxis Hendricks",
+    "city": "Rüthen",
+    "district": "Unknown",
+    "address": "Boeklerstraße 10, 59602 Rüthen",
+    "coordinates": {
+      "lat": 51.4971204,
+      "lng": 8.4289094
+    },
+    "contact": {
+      "phone": "+49 2952 1655",
+      "website": "https://www.tierarztpraxis-ruethen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Hendricks%20Boeklerstra%C3%9Fe%2010%2C%2059602%20R%C3%BCthen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The practice lists German and English on its team page. Call to book."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-ruethen.de/team/",
+        "https://www.tierarztpraxis-ruethen.de/oeffnungszeiten-kontakt-termine/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "laatzen-zuckerhaus",
+    "practice_name": "Tierarztpraxis Zuckerhaus",
+    "city": "Laatzen",
+    "district": "Rethen",
+    "address": "Zuckerstraße 17, 30880 Laatzen-Rethen",
+    "coordinates": {
+      "lat": 52.283059061,
+      "lng": 9.823906423
+    },
+    "contact": {
+      "phone": "+49 5102 6752266",
+      "website": "https://www.tierarztpraxis-zuckerhaus.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Zuckerhaus%20Zuckerstra%C3%9Fe%2017%2C%2030880%20Laatzen-Rethen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers treatment in German and English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-zuckerhaus.de/team-praxis",
+        "https://www.tierarztpraxis-zuckerhaus.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "rheda-wiedenbrueck-emssee",
+    "practice_name": "Tierarztpraxis am Emssee",
+    "city": "Rheda-Wiedenbrück",
+    "district": "Wiedenbrück",
+    "address": "Friedhofsweg 2, 33378 Rheda-Wiedenbrück",
+    "coordinates": {
+      "lat": 51.840270014,
+      "lng": 8.308396516
+    },
+    "contact": {
+      "phone": "+49 5242 577460",
+      "website": "https://www.tierarztpraxis-emssee.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20am%20Emssee%20Friedhofsweg%202%2C%2033378%20Rheda-Wiedenbr%C3%BCck"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers care in English, German, Romanian and Spanish."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-emssee.de/team-praxis",
+        "https://www.tierarztpraxis-emssee.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "pliezhausen-schoenbuch",
+    "practice_name": "Tierärztliche Praxis am Schönbuch",
+    "city": "Pliezhausen",
+    "district": "Unknown",
+    "address": "Greutstraße 8, 72124 Pliezhausen",
+    "coordinates": {
+      "lat": 48.565027385,
+      "lng": 9.194511136
+    },
+    "contact": {
+      "phone": "+49 7127 7427",
+      "website": "https://www.tierarzt-schoenbuch.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliche%20Praxis%20am%20Sch%C3%B6nbuch%20Greutstra%C3%9Fe%208%2C%2072124%20Pliezhausen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers care in English, German, Russian, Italian and French."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-schoenbuch.de/team-praxis",
+        "https://www.tierarzt-schoenbuch.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "krummesse-bauer",
+    "practice_name": "Tierarztpraxis Eckard Bauer",
+    "city": "Krummesse",
+    "district": "Unknown",
+    "address": "Krummesser Moorweg 1, 23628 Krummesse",
+    "coordinates": {
+      "lat": 53.7847026,
+      "lng": 10.6438687
+    },
+    "contact": {
+      "phone": "+49 4508 303",
+      "website": "https://www.tierarzt-bauer.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Eckard%20Bauer%20Krummesser%20Moorweg%201%2C%2023628%20Krummesse"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Vet Kornblum speaks English. Ask for her when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-bauer.de/praxis.htm",
+        "https://www.tierarzt-bauer.de/kontakt.htm"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "berlin-wildrosengehoelz",
+    "practice_name": "Tierarztpraxis am Wildrosengehölz",
+    "city": "Berlin",
+    "district": "Mahlsdorf",
+    "address": "Hönower Straße 263, 12623 Berlin",
+    "coordinates": {
+      "lat": 52.5279603,
+      "lng": 13.624325
+    },
+    "contact": {
+      "phone": "+49 30 99285501",
+      "website": "https://www.tierarztpraxis-mahlsdorf.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20am%20Wildrosengeh%C3%B6lz%20H%C3%B6nower%20Stra%C3%9Fe%20263%2C%2012623%20Berlin"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Mahlsdorf team offers care in English, German, Polish and Finnish."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-mahlsdorf.de/team-praxis",
+        "https://www.tierarztpraxis-mahlsdorf.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "berlin-kaulsdorf",
+    "practice_name": "Tierarztpraxis Kaulsdorf",
+    "city": "Berlin",
+    "district": "Kaulsdorf",
+    "address": "Planitzstraße 19, 12621 Berlin",
+    "coordinates": {
+      "lat": 52.509493569,
+      "lng": 13.589760892
+    },
+    "contact": {
+      "phone": "+49 30 53018585",
+      "website": "https://tierarzt-kaulsdorf.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Kaulsdorf%20Planitzstra%C3%9Fe%2019%2C%2012621%20Berlin"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaulsdorf team offers care in English, German and Italian."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-kaulsdorf.de/team-praxis",
+        "https://tierarzt-kaulsdorf.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "bremen-seide",
+    "practice_name": "Tierarztpraxis Dr. Andreas Seide",
+    "city": "Bremen",
+    "district": "Blockdiek",
+    "address": "Max-Säume-Straße 34, 28327 Bremen",
+    "coordinates": {
+      "lat": 53.07396,
+      "lng": 8.9262806
+    },
+    "contact": {
+      "phone": "+49 421 470777",
+      "website": "https://www.tierarzt-blockdiek.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Andreas%20Seide%20Max-S%C3%A4ume-Stra%C3%9Fe%2034%2C%2028327%20Bremen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Vet Nina Weber speaks English. Ask for her when booking an appointment."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-blockdiek.de/home/team/",
+        "https://www.tierarzt-blockdiek.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "cologne-hirschgraben",
+    "practice_name": "Kleintierpraxis am Hirschgraben",
+    "city": "Cologne",
+    "district": "Eil",
+    "address": "Hirschgraben 11, 51145 Köln",
+    "coordinates": {
+      "lat": 50.8963936,
+      "lng": 7.080473
+    },
+    "contact": {
+      "phone": "+49 2203 33323",
+      "website": "https://www.kleintierpraxis-hirschgraben.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20am%20Hirschgraben%20Hirschgraben%2011%2C%2051145%20K%C3%B6ln"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Stephanie Krätschmer, Lena Kremer and Dhea Fany Rahayuningtyas offer consultations in English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.kleintierpraxis-hirschgraben.de/unser-team",
+        "https://www.kleintierpraxis-hirschgraben.de/kontakt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "hannover-docpox",
+    "practice_name": "Kleintierpraxis DOCPOX",
+    "city": "Hannover",
+    "district": "Kirchrode",
+    "address": "Lange-Hop-Straße 115, 30559 Hannover",
+    "coordinates": {
+      "lat": 52.351804061,
+      "lng": 9.820868073
+    },
+    "contact": {
+      "phone": "+49 511 5295291",
+      "website": "https://docpox.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20DOCPOX%20Lange-Hop-Stra%C3%9Fe%20115%2C%2030559%20Hannover"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The team offers treatment in German and English."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://docpox.de/team-praxis",
+        "https://docpox.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
   }
 ]

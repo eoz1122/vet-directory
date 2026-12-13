@@ -4,6 +4,16 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T22:31:51+01:00 - Add twelve practices with published English support
+
+The directory grows from 309 practices in 106 cities to 321 in 113. All twelve additions have a physical practice address. Keep the four existing home-visit services without pins and all 21 held records offline. Use the current Lorch address and list Rethen under Laatzen. Mahlsdorf and Kaulsdorf have separate addresses and phone numbers.
+
+The practices describe English support on their own sites. Name the clinicians where the evidence is specific to them. These are website checks only. The Rüthen team and contact pages opened in WebKit and desktop Chrome. The external site blocked headless Chromium requests.
+
+Eight locations use practice website coordinates. Four use [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL via Photon. Rüthen W118029364 and Cologne N448204248 identify veterinary practices. Bremen N4456604123 and Krummesse W276749173 match the published street numbers. Use the Krummesse building instead of the centre of its embedded map. Address points may differ from patient entrances.
+
+Keep the directory, API ID manifest and sitemap together. If needed, restore the paired Mainz release at `40b0cf0`. No database migration is required.
+
 ## 2026-12-13T21:53:25+01:00 - Distinguish the Mainz duty rota from Hofheim emergency admission
 
 Use the [city-linked rota](https://www.mainzer-marktplatz.de/notdienste/tieraerzte.htm) without copying a changing number or calendar revision date. [Rodelberg](https://www.tierarztpraxis-rodelberg.de/notfall) asks callers to register by phone. Follow [Hofheim’s emergency department](https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html) for the weekday 08:00 to 19:00 call window and direct night and weekend arrivals, as its separate weekday page gives conflicting phone hours. Distinguish life-threatening cases from other acute cases requiring a written referral when the emergency department is very busy or overloaded. Use the [clinic’s parking directions](https://www.tierklinik-hofheim.de/die-klinik/anfahrt.html).

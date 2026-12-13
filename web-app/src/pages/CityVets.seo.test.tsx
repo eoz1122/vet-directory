@@ -25,10 +25,10 @@ function renderCity(path: string) {
 describe('CityVets search and trust contract', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); });
     it.each([
-        ['berlin', 'Berlin', 11, 0, 54],
+        ['berlin', 'Berlin', 13, 0, 54],
         ['hamburg', 'Hamburg', 5, 0, 25],
         ['munich', 'Munich', 6, 0, 17],
-        ['cologne', 'Cologne', 1, 0, 4],
+        ['cologne', 'Cologne', 2, 0, 4],
         ['frankfurt', 'Frankfurt', 5, 2, 15],
         ['stuttgart', 'Stuttgart', 3, 0, 10],
         ['leipzig', 'Leipzig', 4, 0, 5],
@@ -116,7 +116,7 @@ describe('CityVets search and trust contract', () => {
         expect(local.textContent).toMatch(/call the duty practice before travelling/i);
         expect(local.textContent).toMatch(/not a 24-hour service/i);
         expect(local.textContent).toMatch(/English support on an emergency shift is not guaranteed/);
-        expect(screen.getAllByText('Practice website')).toHaveLength(1);
+        expect(screen.getAllByText('Practice website')).toHaveLength(2);
         expect(screen.getAllByRole('article').filter(card =>
             within(card).queryAllByText('Community evidence').length > 0,
         )).toHaveLength(0);
@@ -127,21 +127,21 @@ describe('CityVets search and trust contract', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                '65 English-Speaking Vets in Berlin | EnglishSpeakingVets',
+                '67 English-Speaking Vets in Berlin | EnglishSpeakingVets',
             );
         });
 
         expect(screen.getByRole('heading', {
             level: 1,
-            name: '65 English-Speaking Vets in Berlin',
+            name: '67 English-Speaking Vets in Berlin',
         })).toBeTruthy();
-        expect(screen.getByText(/We currently list 65 English-speaking veterinary practices in Berlin/i))
+        expect(screen.getByText(/We currently list 67 English-speaking veterinary practices in Berlin/i))
             .toBeTruthy();
-        expect(screen.getByText(/11 are confirmed by their official websites/i)).toBeTruthy();
+        expect(screen.getByText(/13 are confirmed by their official websites/i)).toBeTruthy();
         expect(screen.queryByText(/Each listing has been carefully vetted/i)).toBeNull();
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
-        ).toContain('65 English-speaking veterinary practices in Berlin');
+        ).toContain('67 English-speaking veterinary practices in Berlin');
 
         await waitFor(() => {
             const collectionSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -149,7 +149,7 @@ describe('CityVets search and trust contract', () => {
                 .find((schema) => schema['@type'] === 'CollectionPage');
 
             expect(collectionSchema?.inLanguage).toBe('en');
-            expect(collectionSchema?.mainEntity.numberOfItems).toBe(65);
+            expect(collectionSchema?.mainEntity.numberOfItems).toBe(67);
             expect(collectionSchema?.mainEntity.itemListOrder)
                 .toBe('https://schema.org/ItemListUnordered');
         });

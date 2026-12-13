@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import vetsData from './vets.json';
 import heldPractices from '../../../data/held_practices.json';
 import { filterDisplayableVets } from '../utils/activeVets';
+import { englishEvidenceFragments } from '../utils/verifiedLabel';
 
 const reviewedRecords = [...vetsData, ...heldPractices];
 
@@ -1148,11 +1149,23 @@ describe('English support advertised by the listed practice', () => {
         ['mainz-rheinallee-neustadt', 'https://www.tierarztpraxis-rheinallee.de/englisch'],
         ['dresden-lunavet', 'https://www.luna-vet.de/kontakt'],
         ['Herford-DeineHaustierpraxis', 'https://deine-haustierpraxis.de/en/'],
+        ['schwerin-zogall', 'https://www.tierarztpraxis-schwerin.de/leistungen'],
+        ['lorch-fritsch', 'https://tierarzt-lorch.de/'],
+        ['ruethen-hendricks', 'https://www.tierarztpraxis-ruethen.de/team/'],
+        ['laatzen-zuckerhaus', 'https://www.tierarztpraxis-zuckerhaus.de/team-praxis'],
+        ['rheda-wiedenbrueck-emssee', 'https://www.tierarztpraxis-emssee.de/team-praxis'],
+        ['pliezhausen-schoenbuch', 'https://www.tierarzt-schoenbuch.de/team-praxis'],
+        ['krummesse-bauer', 'https://www.tierarzt-bauer.de/praxis.htm'],
+        ['berlin-wildrosengehoelz', 'https://www.tierarztpraxis-mahlsdorf.de/team-praxis'],
+        ['berlin-kaulsdorf', 'https://tierarzt-kaulsdorf.de/team-praxis'],
+        ['bremen-seide', 'https://www.tierarzt-blockdiek.de/home/team/'],
+        ['cologne-hirschgraben', 'https://www.kleintierpraxis-hirschgraben.de/unser-team'],
+        ['hannover-docpox', 'https://docpox.de/team-praxis'],
     ])('preserves the official source for %s', (id, url) => {
         const vet = filterDisplayableVets(vetsData).find(record => record.id === id);
         expect(vet?.verification.evidence_type).toBe('official_website');
         expect(vet?.verification.source_urls?.[0]).toBe(url);
-        expect(vet?.verification.english_signals.join(' ')).toMatch(/English/i);
+        expect(englishEvidenceFragments(vet?.verification.english_signals ?? []).join(' ')).toMatch(/English/i);
         expect(vet?.verification.community_report).toBeUndefined();
     });
 });
