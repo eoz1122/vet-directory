@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import vetsData from './vets.json';
 import heldPractices from '../../../data/held_practices.json';
 import { filterDisplayableVets } from '../utils/activeVets';
-import { englishEvidenceFragments } from '../utils/verifiedLabel';
+import { englishEvidenceFragments, isVetVerified } from '../utils/verifiedLabel';
+import { directoryEvidence } from '../utils/directoryEvidence';
 
 const reviewedRecords = [...vetsData, ...heldPractices];
 
@@ -1140,6 +1141,73 @@ describe('public directory entry quality', () => {
 
         expect(practice).toBeDefined();
         expect(practice?.contact.website).toBeNull();
+    });
+});
+
+describe('English evidence for new directory locations', () => {
+    const active = filterDisplayableVets(vetsData);
+
+    it('uses the municipal district for Eichendorffstraße in Erlangen', () => {
+        expect(active.find(vet => vet.id === 'erlangen-leitenstorfer')).toMatchObject({
+            address: 'Eichendorffstraße 5, 91054 Erlangen',
+            district: 'Buckenhofer Siedlung',
+        });
+    });
+
+    it('routes to the practice coordinates in Dettelbach despite the matching street in Würzburg', () => {
+        const vet = active.find(record => record.id === 'dettelbach-rentmeister');
+        expect(vet?.coordinates).toEqual({ lat: 49.8033155, lng: 10.1805731 });
+        expect(new URL(vet!.contact.google_maps!).searchParams.get('query')).toBe('49.8033155,10.1805731');
+    });
+
+    it.each([
+        ['darmstadt-kniese-weber', 'Darmstadt', 'community'],
+        ['kaiserslautern-vetcare', 'Kaiserslautern', 'official_website'],
+        ['altenglan-schwinn', 'Altenglan', 'government_source'],
+        ['freisen-oberkirchen-dausend', 'Freisen', 'government_source'],
+        ['trier-anicura-feyen', 'Trier', 'government_source'],
+        ['monzelfeld-neuberger', 'Monzelfeld', 'government_source'],
+        ['weiden-krinninger', 'Weiden in der Oberpfalz', 'government_source'],
+        ['ansbach-groetzner', 'Ansbach', 'government_source'],
+        ['ansbach-wittmann', 'Ansbach', 'government_source'],
+        ['heilsbronn-goetz', 'Heilsbronn', 'government_source'],
+        ['spiesen-elversberg-tierklinik', 'Spiesen-Elversberg', 'government_source'],
+        ['wallhalben-grunder', 'Wallhalben', 'government_source'],
+        ['kaiserslautern-weisgerber', 'Kaiserslautern', 'government_source'],
+        ['landstuhl-schilling-knapp', 'Landstuhl', 'government_source'],
+        ['kaiserslautern-scotland', 'Kaiserslautern', 'government_source'],
+        ['landstuhl-ivs', 'Landstuhl', 'government_source'],
+        ['ramstein-michelberger', 'Ramstein-Miesenbach', 'government_source'],
+        ['homburg-schroeder-schunck', 'Homburg', 'government_source'],
+        ['sulzbach-rosenberg-loderhof', 'Sulzbach-Rosenberg', 'government_source'],
+        ['speicher-kleintiere', 'Speicher', 'government_source'],
+        ['dettelbach-rentmeister', 'Dettelbach', 'government_source'],
+        ['grafenwoehr-weigl', 'Grafenwöhr', 'government_source'],
+        ['kaiserslautern-creutz', 'Kaiserslautern', 'government_source'],
+        ['erlangen-leitenstorfer', 'Erlangen', 'directory_research'],
+        ['ulm-kallweit', 'Ulm', 'directory_research'],
+        ['swisttal-von-kannen', 'Swisttal', 'directory_research'],
+        ['muelheim-froehlich', 'Mülheim an der Ruhr', 'directory_research'],
+        ['griesheim-von-kriegsheim', 'Griesheim', 'directory_research'],
+        ['weissach-hodeau', 'Weissach', 'directory_research'],
+        ['ilsfeld-franke', 'Ilsfeld', 'directory_research'],
+        ['schoemberg-feser', 'Schömberg', 'directory_research'],
+    ] as const)('keeps the correct location and evidence for %s', (id, city, evidence) => {
+        const vet = active.find(record => record.id === id);
+        expect(vet).toBeDefined();
+        expect(vet?.city).toBe(city);
+        expect(vet?.coordinates).toMatchObject({ lat: expect.any(Number), lng: expect.any(Number) });
+        expect(vet?.contact.phone).toMatch(/^\+49 /);
+        expect(directoryEvidence(vet!)).toBe(evidence);
+        expect(isVetVerified(vet!)).toBe(evidence !== 'directory_research');
+        if (evidence === 'directory_research') {
+            const review = vet?.verification.directory_review;
+            expect(review?.source_url).toMatch(/^https:\/\/www\.jameda\.de\//);
+            expect(review?.source_note).toMatch(/Jameda lists English for .+\. Ask for her/);
+        } else {
+            expect(englishEvidenceFragments(vet!.verification.english_signals).join(' ')).toMatch(/English/);
+            expect(vet?.verification.source_urls?.[0]).toMatch(/^https:\/\//);
+        }
     });
 });
 

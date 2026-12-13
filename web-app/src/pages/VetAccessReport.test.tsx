@@ -15,7 +15,7 @@ vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
 describe('VetAccessReport', () => {
     it('explains mapped and community-verified totals together', () => {
         const displayable = filterDisplayableVets(vetsData as Vet[]);
-        const verified = ['Frankfurt-51', 'Frankfurt-61'];
+        const verified = ['Frankfurt-51', 'Frankfurt-61', 'darmstadt-kniese-weber'];
         expect(displayable.filter(vet => getVerificationPresentation(vet).badge === 'Community Confirmed')
             .map(vet => vet.id).sort()).toEqual(verified);
 

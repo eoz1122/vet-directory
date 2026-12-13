@@ -4,6 +4,22 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T23:43:40+01:00 - Prepare 31 practices and distinguish named clinician evidence
+
+The local candidate takes 321 public practices in 113 cities to 352 in 138 cities. Landstuhl already has a city page. Two practices in Grübentälchen meet the existing district threshold. The four home-visit services remain unpinned and the 21 held records remain excluded. Keep the catalogue, API report IDs and generated sitemap together.
+
+Of the 31, 21 have explicit English evidence from US Army referral lists, including older lists. Use current practice contact details. The Vilseck list refers to Dr. Hans Weigl at his previous Mantel location. His practice now advertises Grafenwöhr with the same phone number. Use the Mittelfranken chamber contact for Wittmann and omit the practice website with the failing TLS connection. VetCare publishes English in its own website data. The Darmstadt source is a firsthand visit report. None of these checks involved calling the practices.
+
+As requested, list the eight matched Jameda language profiles as Directory research. Link to the individual profile, name the clinician to request and exclude these profiles from Verified only. The scan date records this online review. For Erlangen use the [municipal street list](https://erlangen.de/uwao-api/faila/files/bypath/Dokumente/Statistik/Statistik%20Aktuell/13-4_b_2025_7.pdf?q=normal&s=list&tn=1#page=36) for the district, independently of the profile.
+
+VetCare, Trier, Scotland, Dettelbach and Grafenwöhr use practice-published map points. Use coordinates for both Dettelbach map links because the [practice warns of a misroute to Würzburg](https://www.tierneurologie.de/anfahrt/). The other 26 locations use [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL via Photon. Points may mark buildings instead of patient entrances. For Ulm use the current business centre and specify the separate entrance.
+
+- Darmstadt N6995559056, Altenglan N10156073680, Freisen N4796506573, Monzelfeld W1317838627, Weiden W238413901, Grötzner N2092346278, Wittmann N4230806828, Heilsbronn N2123653639.
+- Elversberg W358220346, Wallhalben W401462873, Weisgerber W165047552, Schilling-Knapp N2640204055, IVS W429863072, Ramstein W631270566, Homburg W365840209, Loderhof N12416087013, Speicher N13589247749, Creutz W184072833.
+- Erlangen N535396605, Ulm W445460041, Swisttal W136418134, Mülheim N306502221, Griesheim N12792183322, Weissach W219127471, Ilsfeld W55933111, Schömberg N7522023430.
+
+Rollback restores the prior paired release at `5fcea7b` and its catalogue, API manifest and sitemap. No database migration or source import is required.
+
 ## 2026-12-13T22:31:51+01:00 - Add twelve practices with published English support
 
 The directory grows from 309 practices in 106 cities to 321 in 113. All twelve additions have a physical practice address. Keep the four existing home-visit services without pins and all 21 held records offline. Use the current Lorch address and list Rethen under Laatzen. Mahlsdorf and Kaulsdorf have separate addresses and phone numbers.

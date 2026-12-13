@@ -9982,5 +9982,998 @@
       "emergency_services": ""
     },
     "community_status": "Verified"
+  },
+  {
+    "id": "darmstadt-kniese-weber",
+    "practice_name": "Kleintierpraxis im Zentrum",
+    "city": "Darmstadt",
+    "district": "Darmstadt-Mitte",
+    "address": "Wilhelm-Glässing-Straße 2, 64283 Darmstadt",
+    "coordinates": {
+      "lat": 49.8693928,
+      "lng": 8.6537484
+    },
+    "contact": {
+      "phone": "+49 6151 21112",
+      "website": "https://www.kleintierpraxis-im-zentrum.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20im%20Zentrum%20Wilhelm-Gl%C3%A4ssing-Stra%C3%9Fe%202%2C%2064283%20Darmstadt"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "A cat owner who visits this practice reported that the team speaks English. Call for an appointment."
+      ],
+      "evidence_type": "community",
+      "community_report": {
+        "source_url": "https://www.reddit.com/r/Darmstadt/comments/1p6mxg1/looking_for_a_good_veterinarian/",
+        "summary": "A cat owner who visits this practice reported that the team speaks English. Call for an appointment.",
+        "reviewed_on": "2026-12-13"
+      },
+      "source_urls": [
+        "https://www.reddit.com/r/Darmstadt/comments/1p6mxg1/looking_for_a_good_veterinarian/",
+        "https://www.kleintierpraxis-im-zentrum.de/",
+        "https://www.kleintierpraxis-im-zentrum.de/impressum/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "kaiserslautern-vetcare",
+    "practice_name": "VetCare Kaiserslautern",
+    "city": "Kaiserslautern",
+    "district": "Grübentälchen",
+    "address": "Mainzer Straße 65, 67657 Kaiserslautern",
+    "coordinates": {
+      "lat": 49.45171569548168,
+      "lng": 7.784301762373592
+    },
+    "contact": {
+      "phone": "+49 631 31039705",
+      "website": "https://vetcare-kl.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=VetCare%20Kaiserslautern%20Mainzer%20Stra%C3%9Fe%2065%2C%2067657%20Kaiserslautern"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "VetCare lists English, German and Romanian. Book online or call before visiting."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://vetcare-kl.de/en",
+        "https://vetcare-kl.de/",
+        "https://www.top-rated.online/cities/Kaiserslautern/place/p/13738473/VetCare%2BTierarzt%2BKaiserslautern"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "altenglan-schwinn",
+    "practice_name": "Tierarztpraxis Schwinn",
+    "city": "Altenglan",
+    "district": "Unknown",
+    "address": "Glanstraße 31, 66885 Altenglan",
+    "coordinates": {
+      "lat": 49.55342,
+      "lng": 7.4649399
+    },
+    "contact": {
+      "phone": "+49 6381 2291",
+      "website": "https://www.tierarzt-schwinn.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Schwinn%20Glanstra%C3%9Fe%2031%2C%2066885%20Altenglan"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Baumholder veterinary list identifies English support. Call for an appointment and check holiday hours."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/BAUMHOLDER%20VTF%20Referral%20Services_NOV2024.pdf#page=2",
+        "https://www.tierarzt-schwinn.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "freisen-oberkirchen-dausend",
+    "practice_name": "Tierarztpraxis Dausend & Weyand-Regge",
+    "city": "Freisen",
+    "district": "Oberkirchen",
+    "address": "Gartenstraße 8, 66629 Freisen-Oberkirchen",
+    "coordinates": {
+      "lat": 49.5251935,
+      "lng": 7.2654435
+    },
+    "contact": {
+      "phone": "+49 6855 258",
+      "website": "https://www.viehdok.de/de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dausend%20%26%20Weyand-Regge%20Gartenstra%C3%9Fe%208%2C%2066629%20Freisen-Oberkirchen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Baumholder veterinary list identifies English support at the Oberkirchen practice. Call this branch to book."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/BAUMHOLDER%20VTF%20Referral%20Services_NOV2024.pdf#page=2",
+        "https://www.viehdok.de/de/",
+        "https://www.viehdok.de/de/Kontakt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "trier-anicura-feyen",
+    "practice_name": "AniCura Tierklinik Trier",
+    "city": "Trier",
+    "district": "Feyen",
+    "address": "Pellinger Straße 57, 54294 Trier-Feyen",
+    "coordinates": {
+      "lat": 49.7247505,
+      "lng": 6.6317032
+    },
+    "contact": {
+      "phone": "+49 651 938660",
+      "website": "https://www.anicura.de/standorte/tierklinik-trier/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=AniCura%20Tierklinik%20Trier%20Pellinger%20Stra%C3%9Fe%2057%2C%2054294%20Trier-Feyen"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Baumholder veterinary list identifies English support at this clinic. Ask about the team on duty before travelling."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/BAUMHOLDER%20VTF%20Referral%20Services_NOV2024.pdf#page=2",
+        "https://www.anicura.de/standorte/tierklinik-trier/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "monzelfeld-neuberger",
+    "practice_name": "Tierarztpraxis Dr. Tobias Neuberger",
+    "city": "Monzelfeld",
+    "district": "Unknown",
+    "address": "Auf der Gaß 8, 54472 Monzelfeld",
+    "coordinates": {
+      "lat": 49.8938591,
+      "lng": 7.0795456
+    },
+    "contact": {
+      "phone": "+49 6531 5002422",
+      "website": "https://www.neuberger-tierarzt.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Tobias%20Neuberger%20Auf%20der%20Ga%C3%9F%208%2C%2054472%20Monzelfeld"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Spangdahlem veterinary list says Dr. Neuberger speaks English. Ask for him when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/LOCAL%20VETS%202024%20Spangdahlem.pdf#page=1",
+        "https://www.neuberger-tierarzt.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "weiden-krinninger",
+    "practice_name": "Kleintierpraxis Dr. Eduard Krinninger",
+    "city": "Weiden in der Oberpfalz",
+    "district": "Unknown",
+    "address": "Hammerweg 64, 92637 Weiden in der Oberpfalz",
+    "coordinates": {
+      "lat": 49.6907307,
+      "lng": 12.1694275
+    },
+    "contact": {
+      "phone": "+49 961 31791",
+      "website": "https://www.weiden-tierarzt.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20Eduard%20Krinninger%20Hammerweg%2064%2C%2092637%20Weiden%20in%20der%20Oberpfalz"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Vilseck veterinary list says Dr. Krinninger speaks English. Call for an appointment."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/Vilseck%20VTF%20Off%20Post%20Packet%20%28002%29.pdf#page=3",
+        "https://www.weiden-tierarzt.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "ansbach-groetzner",
+    "practice_name": "TierärzteZentrum Ansbach",
+    "city": "Ansbach",
+    "district": "Unknown",
+    "address": "Triesdorfer Straße 59, 91522 Ansbach",
+    "coordinates": {
+      "lat": 49.2932164,
+      "lng": 10.5739919
+    },
+    "contact": {
+      "phone": "+49 981 970660",
+      "website": "https://tieraerztezentrum.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rzteZentrum%20Ansbach%20Triesdorfer%20Stra%C3%9Fe%2059%2C%2091522%20Ansbach"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Ansbach veterinary list identifies English support with Dr. Grötzner. Ask for him when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/Off%20Post%20Veterinary%20Resources.pdf#page=1",
+        "https://tieraerztezentrum.de/",
+        "https://tierarztnotdienst-mittelfranken.de/teilnehmer-am-tierarztnotdienst/ansbach.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "ansbach-wittmann",
+    "practice_name": "Kleintierpraxis Dr. Frank Wittmann",
+    "city": "Ansbach",
+    "district": "Unknown",
+    "address": "Eichendorffstraße 1, 91522 Ansbach",
+    "coordinates": {
+      "lat": 49.3102116,
+      "lng": 10.5700804
+    },
+    "contact": {
+      "phone": "+49 981 85333",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20Frank%20Wittmann%20Eichendorffstra%C3%9Fe%201%2C%2091522%20Ansbach"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Ansbach veterinary list says Dr. Wittmann speaks English. Call to arrange a visit."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/Off%20Post%20Veterinary%20Resources.pdf#page=1",
+        "https://www.tierarztnotdienst-mittelfranken.de/teilnehmer-am-tierarztnotdienst/ansbach/kleintierpraxis-dr-frank-wittmann.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "heilsbronn-goetz",
+    "practice_name": "Tierarztpraxis Dr. Friedrich Götz",
+    "city": "Heilsbronn",
+    "district": "Unknown",
+    "address": "Neuendettelsauer Straße 43, 91560 Heilsbronn",
+    "coordinates": {
+      "lat": 49.3302488,
+      "lng": 10.7908253
+    },
+    "contact": {
+      "phone": "+49 9872 957150",
+      "website": "https://tierarzt-heilsbronn.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Friedrich%20G%C3%B6tz%20Neuendettelsauer%20Stra%C3%9Fe%2043%2C%2091560%20Heilsbronn"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Ansbach veterinary list says Dr. Götz speaks English. Ask for him when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/Off%20Post%20Veterinary%20Resources.pdf#page=1",
+        "https://tierarzt-heilsbronn.de/",
+        "https://tierarzt-heilsbronn.de/index.php/impressum"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "spiesen-elversberg-tierklinik",
+    "practice_name": "Tierklinik Elversberg",
+    "city": "Spiesen-Elversberg",
+    "district": "Elversberg",
+    "address": "Hüttenstraße 20, 66583 Spiesen-Elversberg",
+    "coordinates": {
+      "lat": 49.320157,
+      "lng": 7.1296125
+    },
+    "contact": {
+      "phone": "+49 6821 179494",
+      "website": "https://tierklinik-elversberg.de/kontakt.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik%20Elversberg%20H%C3%BCttenstra%C3%9Fe%2020%2C%2066583%20Spiesen-Elversberg"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support. Call to check which vet is available."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=2",
+        "https://tierklinik-elversberg.de/kontakt.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "wallhalben-grunder",
+    "practice_name": "Praxis für Katzenmedizin Anne Grunder",
+    "city": "Wallhalben",
+    "district": "Unknown",
+    "address": "Fabrikstraße 16, 66917 Wallhalben",
+    "coordinates": {
+      "lat": 49.3165545,
+      "lng": 7.5156965
+    },
+    "practice_focus": "Feline medicine",
+    "contact": {
+      "phone": "+49 6375 9943440",
+      "website": "https://www.annegrunder.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Praxis%20f%C3%BCr%20Katzenmedizin%20Anne%20Grunder%20Fabrikstra%C3%9Fe%2016%2C%2066917%20Wallhalben"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support at this cat practice. Call to book."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://www.annegrunder.de/",
+        "https://www.annegrunder.de/kontakt.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "kaiserslautern-weisgerber",
+    "practice_name": "Tierarztpraxis Dr. Christina Weisgerber",
+    "city": "Kaiserslautern",
+    "district": "Unknown",
+    "address": "Pfaffenbergstraße 88, 67663 Kaiserslautern",
+    "coordinates": {
+      "lat": 49.4278064,
+      "lng": 7.7592973
+    },
+    "contact": {
+      "phone": "+49 631 3112304",
+      "website": "https://www.tierarztpraxis-weisgerber.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Christina%20Weisgerber%20Pfaffenbergstra%C3%9Fe%2088%2C%2067663%20Kaiserslautern"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support at Dr. Weisgerber’s practice. Ask when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://www.tierarztpraxis-weisgerber.de/",
+        "https://www.tierarztpraxis-weisgerber.de/impressum.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "landstuhl-schilling-knapp",
+    "practice_name": "Tierarztpraxis Dr. Schilling-Knapp",
+    "city": "Landstuhl",
+    "district": "Unknown",
+    "address": "Kaiserstraße 60, 66849 Landstuhl",
+    "coordinates": {
+      "lat": 49.4116748,
+      "lng": 7.572968
+    },
+    "contact": {
+      "phone": "+49 6371 3300",
+      "website": "https://tierarzt-schilling-knapp.de/de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Schilling-Knapp%20Kaiserstra%C3%9Fe%2060%2C%2066849%20Landstuhl"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support at Dr. Schilling-Knapp’s practice. Call to book."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://tierarzt-schilling-knapp.de/de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "kaiserslautern-scotland",
+    "practice_name": "Tierarztpraxis im Grübentälchen, Christine Scotland",
+    "city": "Kaiserslautern",
+    "district": "Grübentälchen",
+    "address": "Friedenstraße 68A, 67657 Kaiserslautern",
+    "coordinates": {
+      "lat": 49.44921,
+      "lng": 7.787
+    },
+    "contact": {
+      "phone": "+49 631 93177",
+      "website": "https://www.tierarzt-scotland.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20im%20Gr%C3%BCbent%C3%A4lchen%2C%20Christine%20Scotland%20Friedenstra%C3%9Fe%2068A%2C%2067657%20Kaiserslautern"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support at this practice. Call to arrange an appointment."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://www.tierarzt-scotland.de/kontakt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "landstuhl-ivs",
+    "practice_name": "Tierarztpraxis IVS",
+    "city": "Landstuhl",
+    "district": "Unknown",
+    "address": "Auf der Pick 2b, 66849 Landstuhl",
+    "coordinates": {
+      "lat": 49.4081995,
+      "lng": 7.5827389
+    },
+    "contact": {
+      "phone": "+49 6371 9188440",
+      "website": "https://www.tierarztpraxis-ivs.de/en",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20IVS%20Auf%20der%20Pick%202b%2C%2066849%20Landstuhl"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support at Andrés De Lima’s practice. Book before visiting."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://www.tierarztpraxis-ivs.de/en",
+        "https://www.tierarztpraxis-ivs.de/impressum"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "ramstein-michelberger",
+    "practice_name": "Tierarztpraxis Michelberger",
+    "city": "Ramstein-Miesenbach",
+    "district": "Ramstein",
+    "address": "Kindsbacher Straße 9, 66877 Ramstein-Miesenbach",
+    "coordinates": {
+      "lat": 49.4444538,
+      "lng": 7.5585117
+    },
+    "contact": {
+      "phone": "+49 6371 70040",
+      "website": "https://tierarzt-michelberger.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Michelberger%20Kindsbacher%20Stra%C3%9Fe%209%2C%2066877%20Ramstein-Miesenbach"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support at this practice. Call to request an English-speaking vet."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://tierarzt-michelberger.de/",
+        "https://tierarzt-michelberger.de/anfahrt",
+        "https://tierarzt-michelberger.de/team"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "homburg-schroeder-schunck",
+    "practice_name": "Kleintierpraxis Schröder-Schunck",
+    "city": "Homburg",
+    "district": "Unknown",
+    "address": "Fabrikstraße 51, 66424 Homburg",
+    "coordinates": {
+      "lat": 49.3452314,
+      "lng": 7.3278735
+    },
+    "practice_focus": "Small-animal care and veterinary dentistry",
+    "contact": {
+      "phone": "+49 6841 4585",
+      "website": "https://www.vetdentist-saarpfalz.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Schr%C3%B6der-Schunck%20Fabrikstra%C3%9Fe%2051%2C%2066424%20Homburg"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support with Katja Schröder-Schunck. Ask for her when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://www.vetdentist-saarpfalz.de/",
+        "https://www.vetdentist-saarpfalz.de/index.php/team",
+        "https://www.tierarzt-saar.de/tieraerzte/tieraerztin-schroeder-schunck/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "sulzbach-rosenberg-loderhof",
+    "practice_name": "Kleintierpraxis am Loderhof",
+    "city": "Sulzbach-Rosenberg",
+    "district": "Unknown",
+    "address": "Goethestraße 6, 92237 Sulzbach-Rosenberg",
+    "coordinates": {
+      "lat": 49.4965465,
+      "lng": 11.7446198
+    },
+    "contact": {
+      "phone": "+49 9661 810755",
+      "website": "https://www.kleintierpraxisamloderhof.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20am%20Loderhof%20Goethestra%C3%9Fe%206%2C%2092237%20Sulzbach-Rosenberg"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Vilseck veterinary list identifies English support with Dr. Hartmut Burkhardt. Ask for him when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/Vilseck%20VTF%20Off%20Post%20Packet%20%28002%29.pdf#page=3",
+        "https://www.kleintierpraxisamloderhof.de/",
+        "https://www.kleintierpraxisamloderhof.de/team/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "speicher-kleintiere",
+    "practice_name": "Tierärztliche Gemeinschaftspraxis Speicher",
+    "city": "Speicher",
+    "district": "Unknown",
+    "address": "Merscheider Weg 1, 54662 Speicher",
+    "coordinates": {
+      "lat": 49.9366295,
+      "lng": 6.6398872
+    },
+    "contact": {
+      "phone": "+49 6562 930081",
+      "website": "https://tierarztpraxis-speicher.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliche%20Gemeinschaftspraxis%20Speicher%20Merscheider%20Weg%201%2C%2054662%20Speicher"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Spangdahlem veterinary list identifies English support at this practice. Ask about staff availability when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/LOCAL%20VETS%202024%20Spangdahlem.pdf#page=2",
+        "https://tierarztpraxis-speicher.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "dettelbach-rentmeister",
+    "practice_name": "Tierärztliche Praxis für Neurologie Dr. Kai Rentmeister",
+    "city": "Dettelbach",
+    "district": "Unknown",
+    "address": "Sandäcker 7, 97337 Dettelbach",
+    "coordinates": {
+      "lat": 49.8033155,
+      "lng": 10.1805731
+    },
+    "practice_focus": "Veterinary neurology by appointment",
+    "contact": {
+      "phone": "+49 9324 9787630",
+      "website": "https://www.tierneurologie.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.8033155%2C10.1805731"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Vilseck veterinary list says Dr. Rentmeister speaks English. Call first. Check that your destination is Sandäcker 7 in Dettelbach."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/Vilseck%20VTF%20Off%20Post%20Packet%20%28002%29.pdf#page=4",
+        "https://www.tierneurologie.de/",
+        "https://www.tierneurologie.de/anfahrt/",
+        "https://www.tierneurologie.de/impressum/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "grafenwoehr-weigl",
+    "practice_name": "Tierarztpraxis Dr. Hans Weigl",
+    "city": "Grafenwöhr",
+    "district": "Unknown",
+    "address": "Beim Flugplatz 8, 92655 Grafenwöhr",
+    "coordinates": {
+      "lat": 49.7045555,
+      "lng": 11.9366417
+    },
+    "contact": {
+      "phone": "+49 9605 8715",
+      "website": "https://vet-clinic-grafenwoehr.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Hans%20Weigl%20Beim%20Flugplatz%208%2C%2092655%20Grafenw%C3%B6hr"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Vilseck veterinary list identifies English support with Dr. Hans Weigl. Use the current Grafenwöhr address when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/Vilseck%20VTF%20Off%20Post%20Packet%20%28002%29.pdf#page=3",
+        "https://vet-clinic-grafenwoehr.com/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "kaiserslautern-creutz",
+    "practice_name": "Kleintierpraxis Nadine Creutz",
+    "city": "Kaiserslautern",
+    "district": "Bännjerrück",
+    "address": "Leipziger Straße 108a, 67663 Kaiserslautern",
+    "coordinates": {
+      "lat": 49.4329633,
+      "lng": 7.7234394
+    },
+    "contact": {
+      "phone": "+49 631 3577550",
+      "website": "https://www.tierarzt-kl.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Nadine%20Creutz%20Leipziger%20Stra%C3%9Fe%20108a%2C%2067663%20Kaiserslautern"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "The Kaiserslautern veterinary list identifies English support at Nadine Creutz’s practice. Call to book."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://mrc-europe.army.mil/Portals/106/host_nation_vet%202024.pdf#page=1",
+        "https://www.tierarzt-kl.de/",
+        "https://www.tierarzt-kl.de/impressum.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "erlangen-leitenstorfer",
+    "practice_name": "Kleintierpraxis Dr. Petra Leitenstorfer",
+    "city": "Erlangen",
+    "district": "Buckenhofer Siedlung",
+    "address": "Eichendorffstraße 5, 91054 Erlangen",
+    "coordinates": {
+      "lat": 49.5964565,
+      "lng": 11.0317682
+    },
+    "contact": {
+      "phone": "+49 9131 5339898",
+      "website": "https://www.vet-leitenstorfer.de/html/praxisinformation.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20Petra%20Leitenstorfer%20Eichendorffstra%C3%9Fe%205%2C%2091054%20Erlangen"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Dr. Petra Leitenstorfer. Ask for her when booking by phone."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/petra-leitenstorfer",
+        "source_note": "Jameda lists English for Dr. Petra Leitenstorfer. Ask for her when booking by phone."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/petra-leitenstorfer",
+        "https://www.vet-leitenstorfer.de/html/praxisinformation.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "ulm-kallweit",
+    "practice_name": "Kleintierpraxis Dr. Nicole Kallweit",
+    "city": "Ulm",
+    "district": "Söflingen",
+    "address": "Magirus-Deutz-Straße 13, 89077 Ulm",
+    "coordinates": {
+      "lat": 48.3996622,
+      "lng": 9.9567405
+    },
+    "contact": {
+      "phone": "+49 731 3782814",
+      "website": "https://www.nicole-kallweit.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20Nicole%20Kallweit%20Magirus-Deutz-Stra%C3%9Fe%2013%2C%2089077%20Ulm"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Dr. Nicole Kallweit. Ask for her when booking. Use the separate ground-floor entrance on the right."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/nicole-kallweit",
+        "source_note": "Jameda lists English for Dr. Nicole Kallweit. Ask for her when booking. Use the separate ground-floor entrance on the right."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/nicole-kallweit",
+        "https://www.nicole-kallweit.de/",
+        "https://www.nicole-kallweit.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "swisttal-von-kannen",
+    "practice_name": "Kleintierpraxis Mirjam von Kannen",
+    "city": "Swisttal",
+    "district": "Heimerzheim",
+    "address": "Pützgasse 53, 53913 Swisttal",
+    "coordinates": {
+      "lat": 50.7214152,
+      "lng": 6.9124158
+    },
+    "contact": {
+      "phone": "+49 2254 6446",
+      "website": "https://www.kleintierpraxis-heimerzheim.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Mirjam%20von%20Kannen%20P%C3%BCtzgasse%2053%2C%2053913%20Swisttal"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Mirjam von Kannen. Ask for her when booking in Heimerzheim."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/mirjam-von-kannen",
+        "source_note": "Jameda lists English for Mirjam von Kannen. Ask for her when booking in Heimerzheim."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/mirjam-von-kannen",
+        "https://www.kleintierpraxis-heimerzheim.de/",
+        "https://www.kleintierpraxis-heimerzheim.de/impressum/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "muelheim-froehlich",
+    "practice_name": "Tierarztpraxis Dr. Helena Fröhlich",
+    "city": "Mülheim an der Ruhr",
+    "district": "Speldorf",
+    "address": "Lindenstraße 69, 45478 Mülheim an der Ruhr",
+    "coordinates": {
+      "lat": 51.4212781,
+      "lng": 6.8464186
+    },
+    "practice_focus": "Veterinary dentistry for dogs and cats",
+    "contact": {
+      "phone": "+49 208 50882",
+      "website": "https://tierarzt-froehlich.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Helena%20Fr%C3%B6hlich%20Lindenstra%C3%9Fe%2069%2C%2045478%20M%C3%BClheim%20an%20der%20Ruhr"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Dr. Helena Fröhlich. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/helena-froehlich",
+        "source_note": "Jameda lists English for Dr. Helena Fröhlich. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/helena-froehlich",
+        "https://tierarzt-froehlich.de/",
+        "https://tierarzt-froehlich.de/impressum/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "griesheim-von-kriegsheim",
+    "practice_name": "Tierarztpraxis Dr. Ada von Kriegsheim",
+    "city": "Griesheim",
+    "district": "Unknown",
+    "address": "Pfützenstraße 91, 64347 Griesheim",
+    "coordinates": {
+      "lat": 49.8701408,
+      "lng": 8.5450726
+    },
+    "contact": {
+      "phone": "+49 6155 3736",
+      "website": "https://tierarzt-kriegsheim.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Ada%20von%20Kriegsheim%20Pf%C3%BCtzenstra%C3%9Fe%2091%2C%2064347%20Griesheim"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Dr. Ada von Kriegsheim. Ask for her when booking by phone."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/ada-von-kriegsheim",
+        "source_note": "Jameda lists English for Dr. Ada von Kriegsheim. Ask for her when booking by phone."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/ada-von-kriegsheim",
+        "https://tierarzt-kriegsheim.de/",
+        "https://tierarzt-kriegsheim.de/kontakt-2/",
+        "https://tierarzt-kriegsheim.de/das-praxis-team/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "weissach-hodeau",
+    "practice_name": "Tierzahnmedizin Dr. Alexandra Hodeau",
+    "city": "Weissach",
+    "district": "Unknown",
+    "address": "Iptinger Straße 48, 71287 Weissach",
+    "coordinates": {
+      "lat": 48.8515643,
+      "lng": 8.9197768
+    },
+    "practice_focus": "Veterinary dentistry and oral surgery",
+    "contact": {
+      "phone": "+49 7044 9095966",
+      "website": "https://www.tier-zahnmedizin.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierzahnmedizin%20Dr.%20Alexandra%20Hodeau%20Iptinger%20Stra%C3%9Fe%2048%2C%2071287%20Weissach"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Dr. Alexandra Hodeau. Ask for her when booking dental care."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/alexandra-hodeau",
+        "source_note": "Jameda lists English for Dr. Alexandra Hodeau. Ask for her when booking dental care."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/alexandra-hodeau",
+        "https://www.tier-zahnmedizin.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "ilsfeld-franke",
+    "practice_name": "Tierarztpraxis Dr. Maren Franke",
+    "city": "Ilsfeld",
+    "district": "Unknown",
+    "address": "Nordstraße 36/1, 74360 Ilsfeld",
+    "coordinates": {
+      "lat": 49.0565337,
+      "lng": 9.2409289
+    },
+    "contact": {
+      "phone": "+49 7062 9760930",
+      "website": "https://tierarzt-franke.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Maren%20Franke%20Nordstra%C3%9Fe%2036%2F1%2C%2074360%20Ilsfeld"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Dr. Maren Franke. Ask for her when booking a small-animal appointment by phone."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/maren-franke",
+        "source_note": "Jameda lists English for Dr. Maren Franke. Ask for her when booking a small-animal appointment by phone."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/maren-franke",
+        "https://tierarzt-franke.de/kontakt/",
+        "https://tierarzt-franke.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "schoemberg-feser",
+    "practice_name": "Tierarztpraxis Dr. Margit Feser",
+    "city": "Schömberg",
+    "district": "Unknown",
+    "address": "Hugo-Römpler-Straße 11, 75328 Schömberg",
+    "coordinates": {
+      "lat": 48.7874469,
+      "lng": 8.6445261
+    },
+    "contact": {
+      "phone": "+49 7084 4673",
+      "website": "https://www.docfeser.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Dr.%20Margit%20Feser%20Hugo-R%C3%B6mpler-Stra%C3%9Fe%2011%2C%2075328%20Sch%C3%B6mberg"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-13",
+      "english_signals": [
+        "Jameda lists English for Dr. Margit Feser. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-13",
+        "source_url": "https://www.jameda.de/profil/margit-feser",
+        "source_note": "Jameda lists English for Dr. Margit Feser. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/margit-feser",
+        "https://www.docfeser.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
   }
 ]
