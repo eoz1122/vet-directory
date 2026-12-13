@@ -44,7 +44,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Essen & Ruhr Area: 24/7 Help (2026)',
+            name: 'Emergency Vets in Essen and Dortmund: Who to Call at Night',
         })).toBeTruthy();
     });
 

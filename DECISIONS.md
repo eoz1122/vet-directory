@@ -14,6 +14,10 @@ Eight locations use practice website coordinates. Four use [© OpenStreetMap con
 
 Keep the directory, API ID manifest and sitemap together. If needed, restore the paired Mainz release at `40b0cf0`. No database migration is required.
 
+## 2026-12-13T22:26:12+01:00 - Separate Ruhr duty services from overnight clinics
+
+Keep the paid [Essen number](https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/) separate from the [Dortmund rota](https://www.tiernotdienst-dortmund.de/). Show Dortmund’s hours before the link and direct callers to the dated phone entry. Do not copy a rotating practice into the guide. Pair each 24-hour clinic with its own call and directions. [Dr Apelt](https://tieraerztliche-klinik.de/kontakt/) asks for advance calls after hours. [AniCura Recklinghausen](https://www.anicura.de/standorte/recklinghausen-tieraerztliche-klinik-fuer-kleintiere/kontakt/) publishes its own routing coordinates and [recommends calling ahead](https://www.anicura.de/leistungen/andere-tierarten/notfaelle-tiere/).
+
 ## 2026-12-13T21:53:25+01:00 - Distinguish the Mainz duty rota from Hofheim emergency admission
 
 Use the [city-linked rota](https://www.mainzer-marktplatz.de/notdienste/tieraerzte.htm) without copying a changing number or calendar revision date. [Rodelberg](https://www.tierarztpraxis-rodelberg.de/notfall) asks callers to register by phone. Follow [Hofheim’s emergency department](https://www.tierklinik-hofheim.de/die-klinik/notfallambulanz.html) for the weekday 08:00 to 19:00 call window and direct night and weekend arrivals, as its separate weekday page gives conflicting phone hours. Distinguish life-threatening cases from other acute cases requiring a written referral when the emergency department is very busy or overloaded. Use the [clinic’s parking directions](https://www.tierklinik-hofheim.de/die-klinik/anfahrt.html).
