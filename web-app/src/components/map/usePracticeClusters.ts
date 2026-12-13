@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMap } from '@vis.gl/react-google-maps';
 import { MarkerClusterer, type Marker } from '@googlemaps/markerclusterer';
+import { PRACTICE_MAP_PADDING } from '../../utils/mapCamera';
 import { mapPracticeScope, type MapPracticeGroup } from '../../utils/mapGroups';
 
 export type OpenMapGroup = (ids: string[], zoom?: () => void) => void;
@@ -43,7 +44,7 @@ export function usePracticeClusters(groups: MapPracticeGroup[], onOpen: OpenMapG
             onClusterClick: (_event, cluster) => {
                 const ids = idsFor(cluster.markers);
                 const bounds = cluster.bounds;
-                if (active && ids.length > 1) latest.current.onOpen(ids, bounds ? () => map.fitBounds(bounds, 32) : undefined);
+                if (active && ids.length > 1) latest.current.onOpen(ids, bounds ? () => map.fitBounds(bounds, PRACTICE_MAP_PADDING) : undefined);
             },
         });
         return () => { active = false; clusterer.setMap(null); clusterer.clearMarkers(true); };

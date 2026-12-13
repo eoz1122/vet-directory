@@ -5,6 +5,8 @@ export type MapBounds = { north: number; south: number; east: number; west: numb
 export type MapSearchTarget = { key: string; center: LocationPoint; zoom: number; bounds?: MapBounds };
 type SearchCriteria = { city: string; where: string; location: LocationPoint | null; radius: number | null };
 export const GERMANY_CAMERA = { center: { lat: 51.1657, lng: 10.4515 }, zoom: 6 };
+// The Map/Satellite control occupies the first 50 px. Pins extend up to 48 px above their anchor.
+export const PRACTICE_MAP_PADDING = { top: 50 + 48 + 8, right: 32, bottom: 32, left: 32 };
 
 function isFinitePoint(point?: LocationPoint | null): point is LocationPoint {
     return Boolean(point && Number.isFinite(point.lat) && Number.isFinite(point.lng)

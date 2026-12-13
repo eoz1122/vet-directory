@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useMap } from '@vis.gl/react-google-maps';
 import type { Vet } from '../../types/vet';
-import { hasPracticeLocation, type MapSearchTarget } from '../../utils/mapCamera';
+import { hasPracticeLocation, PRACTICE_MAP_PADDING, type MapSearchTarget } from '../../utils/mapCamera';
 
 export function MapCameraController({ target, selectedVet, selectionRevision }: {
     target: MapSearchTarget; selectedVet: Vet | null; selectionRevision: number;
@@ -19,7 +19,7 @@ export function MapCameraController({ target, selectedVet, selectionRevision }: 
             map.panTo(selectedVet.coordinates);
             map.setZoom(15);
         } else if (newMap || newSearch) {
-            if (target.bounds) map.fitBounds(target.bounds, 32);
+            if (target.bounds) map.fitBounds(target.bounds, PRACTICE_MAP_PADDING);
             else map.moveCamera({ center: target.center, zoom: target.zoom });
         }
         applied.current = { map, searchKey: target.key, selectionKey };

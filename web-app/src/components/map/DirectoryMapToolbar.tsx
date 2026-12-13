@@ -1,5 +1,5 @@
 import { useMap } from '@vis.gl/react-google-maps';
-import type { MapSearchTarget } from '../../utils/mapCamera';
+import { PRACTICE_MAP_PADDING, type MapSearchTarget } from '../../utils/mapCamera';
 
 export function DirectoryMapToolbar({ title, target }: { title: string; target: MapSearchTarget }) {
     const map = useMap();
@@ -10,7 +10,7 @@ export function DirectoryMapToolbar({ title, target }: { title: string; target: 
     }
 
     function reset() {
-        if (target.bounds) map?.fitBounds(target.bounds, 32);
+        if (target.bounds) map?.fitBounds(target.bounds, PRACTICE_MAP_PADDING);
         else map?.moveCamera({ center: target.center, zoom: target.zoom });
     }
 

@@ -116,7 +116,9 @@ describe('clustered directory map', () => {
         act(() => (instance.onClusterClick as (...args: unknown[]) => void)({}, cluster, sdk.map));
         bounds = undefined;
         fireEvent.click(screen.getByRole('button', { name: 'Zoom to area' }));
-        expect(sdk.map.fitBounds).toHaveBeenCalledWith('original bounds', 32);
+        expect(sdk.map.fitBounds).toHaveBeenCalledWith('original bounds', {
+            top: 106, right: 32, bottom: 32, left: 32,
+        });
     });
     it('does not rebuild clusters on unrelated rerenders and uses the current selection callback', () => {
         const oldCallback = vi.fn(); const currentCallback = vi.fn();

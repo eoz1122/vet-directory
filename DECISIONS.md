@@ -4,6 +4,12 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T23:45:09+01:00 - Leave room for Google Maps controls above fitted pins
+
+With Ansbach selected, Google's Satellite control intercepted taps on the northern practice at 390 × 844 and 390 × 667, including after Reset. The old 32 px inset positioned the marker's bottom anchor, leaving its tap target underneath the switch. The issue also occurs when a name filter leaves just Dr. Wittmann visible because the camera preserves the geographic search.
+
+For a fitted city, radius, cluster or Reset, allow 50 px for the top control, 48 px for the largest marker and 8 px of clearance. Keep the 32 px inset on the other edges. Leave explicit selection, manual movement, single-point centering and the control set unchanged. The wider framing can reduce the initial zoom by a step. Reverting this isolated change restores the prior camera behaviour without changing any address or coordinates.
+
 ## 2026-12-13T23:43:40+01:00 - Prepare 31 practices and distinguish named clinician evidence
 
 The local candidate takes 321 public practices in 113 cities to 352 in 138 cities. Landstuhl already has a city page. Two practices in Grübentälchen meet the existing district threshold. The four home-visit services remain unpinned and the 21 held records remain excluded. Keep the catalogue, API report IDs and generated sitemap together.
