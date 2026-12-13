@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-13T20:37:33+01:00 - Distinguish Bonn rota calls from direct Cologne emergency arrivals
+
+The [Bonn duty service](https://www.bonner-tieraerzte.de/) requires patients of member practices to call before travelling. Link to the current shifts and membership lookup separately. [Tierklinik Köln-Süd](https://koelner-tierklinik.de/leistungen/notfallmedizin) lists a 24-hour emergency line and accepts direct acute arrivals. Use the clinic’s own destination for directions.
+
 ## 2026-12-13T20:11:32+01:00 - Use the current Münster rota and explain the 08:00 handover
 
 The [Westfalen-Lippe chamber finder](https://www.tieraerztekammer-wl.de/fuer-tierhalter/notdienst-finder/) replaced the June calendar. Put the current calendar and practice list together with the finder as a fallback. For weekend and holiday duty, use the previous date before 08:00 and arrange the visit by phone.

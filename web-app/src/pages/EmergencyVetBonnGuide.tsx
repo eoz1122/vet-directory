@@ -21,14 +21,16 @@ const TITLE = 'Emergency Vet Bonn: Official Duty Rota and Hours (2026)';
 const DESCRIPTION = 'Need an emergency vet in Bonn? Find the current rotating practice, official duty hours, patient eligibility, Cologne 24-hour fallback, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-bonn';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-07-26';
+const DATE_MODIFIED = '2026-12-13';
 
-const BONN_ROTA_URL = 'https://www.bonner-tieraerzte.de/';
+const BONN_ROTA_URL = 'https://www.bonner-tieraerzte.de/#notdienst';
+const BONN_MEMBERS_URL = 'https://www.bonner-tieraerzte.de/#praxen';
 const CHAMBER_URL = 'https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/';
 const COLOGNE_CLINIC_URL = 'https://koelner-tierklinik.de/leistungen/notfallmedizin';
 const COLOGNE_PHONE = '0221 474543911';
 const COLOGNE_PHONE_HREF = 'tel:+49221474543911';
-const COLOGNE_DIRECTIONS_URL = 'https://www.google.com/maps/search/?api=1&query=Tierklinik+K%C3%B6ln-S%C3%BCd+Br%C3%BChler+Stra%C3%9Fe+183-185+50968+K%C3%B6ln';
+const COLOGNE_ADDRESS = 'Brühler Str. 183-185, 50968 Köln';
+const COLOGNE_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Tierklinik Köln-Süd, ' + COLOGNE_ADDRESS)}`;
 const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
 const ARTICLE_SCHEMA = {
@@ -104,36 +106,45 @@ export default function EmergencyVetBonnGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Rota access, hours, warning signs, fallback care, and fees checked against official and first-party sources on 26 July 2026.
+                            Bonn duty hours and Cologne emergency access checked on 13 December 2026. Warning signs and fees checked against official and first-party sources on 26 July 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Check the current practice, then call
+                                Is your vet in the Bonn rota?
                             </p>
                             <p className="mb-3 text-lg leading-relaxed">
-                                Bonn has no central veterinary duty phone number. Its live rota identifies the practice responsible for each current service period.
+                                Bonn’s duty service is <strong>only for patients of member practices</strong>. There’s no central phone number.
                             </p>
                             <p className="mb-5 text-sm leading-relaxed text-secondary/75">
-                                Open the current rota and always call the listed practice before travelling. Do not rely on an old screenshot or saved address.
+                                Check which practice is on duty now. Always call that practice before travelling.
                             </p>
-                            <a
-                                href={BONN_ROTA_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Open the current Bonn veterinary duty rota"
-                                className="guide-action inline-flex min-h-11 w-full items-center justify-center px-5 py-3 text-center font-black transition-colors sm:w-auto"
-                            >
-                                Open the current Bonn duty rota
-                            </a>
+                            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                                <a
+                                    href={BONN_ROTA_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
+                                >
+                                    Open the current Bonn veterinary duty rota
+                                </a>
+                                <a
+                                    href={BONN_MEMBERS_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
+                                >
+                                    Check Bonn member practices
+                                </a>
+                            </div>
                         </section>
 
                         <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
-                                The Bonn rota is not open to every caller.
+                                If your vet isn’t a member
                             </p>
                             <p className="text-red-900/80">
-                                The service states that it is only for patients of member practices. If your pet is not registered with a participating practice, call your own veterinarian&apos;s current emergency contact or use the severe-case fallback below.
+                                Use your own vet’s emergency contact. In an acute emergency, you can go directly to <a className="font-bold underline" href="#fallback">Tierklinik Köln-Süd in Cologne</a>.
                             </p>
                         </div>
 
@@ -156,8 +167,8 @@ export default function EmergencyVetBonnGuide() {
                                 The Bonn Veterinary Representation Circle publishes the next duty practices on its live page. The Nordrhein Veterinary Chamber links to that service for Bonn and confirms that the region has no central phone number.
                             </p>
                             <ol className="guide-entry my-6 space-y-3">
-                                <li>Open the live Bonn duty rota and find the practice for the current period.</li>
-                                <li>Check that your regular practice belongs to the Bonn circle.</li>
+                                <li>Search for your regular vet under <strong lang="de">Alle Praxen</strong>.</li>
+                                <li>If your vet is listed, check the <strong lang="de">Notdienstplan</strong> for the current shift. Look for <strong lang="de">Im Dienst</strong> (on duty).</li>
                                 <li>Call the displayed duty practice before leaving home.</li>
                                 <li>Describe the emergency and confirm that the practice wants you to travel there.</li>
                                 <li>Use only the current address and instructions given by the receiving practice.</li>
@@ -169,7 +180,7 @@ export default function EmergencyVetBonnGuide() {
                                     rel="noopener noreferrer"
                                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/15 px-5 py-3 text-center font-bold text-accent transition-colors hover:border-accent"
                                 >
-                                    Current rota and member practices
+                                    Bonn duty schedule
                                 </a>
                                 <a
                                     href={CHAMBER_URL}
@@ -212,18 +223,19 @@ export default function EmergencyVetBonnGuide() {
                                 </div>
                             </div>
                             <p>
-                                The responsible practice changes with the rota. Always check the live service again even if you used it previously.
+                                Before 08:00, check whether the previous day’s shift is still running. For example, Sunday’s duty practice covers Monday until 08:00. Check the live rota for holiday shifts, including special entries on Christmas Eve and New Year’s Eve.
                             </p>
 
                             <h2 id="fallback" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Separate 24-hour fallback in Cologne
                             </h2>
                             <p>
-                                A Bonn member practice identifies Tierklinik Köln-Süd as the nearest veterinary clinic for particularly severe cases, approximately 30 kilometres from Bonn. The clinic currently publishes a 24-hour emergency number and asks callers to phone first when possible.
+                                Tierklinik Köln-Süd has a 24-hour emergency line. <strong>In an acute emergency, you can go directly to the clinic.</strong>{' '}
+                                Call ahead if you can so the team can prepare. You don’t need to wait for an answer before setting off.
                             </p>
                             <address className="my-6 rounded-2xl border border-primary/10 bg-white p-6 not-italic">
                                 <strong className="block text-lg text-primary">Tierklinik Köln-Süd</strong>
-                                <span className="block">Brühler Straße 183 - 185, 50968 Köln</span>
+                                <span className="block">{COLOGNE_ADDRESS}</span>
                                 <span className="mt-2 block">{COLOGNE_PHONE}</span>
                             </address>
                             <div className="my-6 flex flex-col gap-3 not-prose sm:flex-row sm:flex-wrap">
@@ -249,7 +261,7 @@ export default function EmergencyVetBonnGuide() {
                                     rel="noopener noreferrer"
                                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/15 px-5 py-3 text-center font-bold text-accent transition-colors hover:border-accent"
                                 >
-                                    Directions to the clinic
+                                    Directions to Tierklinik Köln-Süd
                                 </a>
                             </div>
 

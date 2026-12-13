@@ -26,6 +26,34 @@ const getArticleSchema = () => Array.from(
     .find((schema) => schema?.['@type'] === 'Article');
 
 describe('EmergencyVetBonnGuide', () => {
+    it('puts Bonn eligibility and required call before travel beside the live rota', () => {
+        renderGuide();
+
+        const rota = screen.getByRole('link', { name: 'Open the current Bonn veterinary duty rota' });
+        const lead = rota.closest('section');
+        expect(lead?.textContent).toMatch(/only for patients of member practices/i);
+        expect(lead?.textContent).toMatch(/always call.*before travelling/i);
+        expect(screen.getByRole('link', { name: 'Check Bonn member practices' }).getAttribute('href'))
+            .toBe('https://www.bonner-tieraerzte.de/#praxen');
+        expect(document.body.textContent).toMatch(/before 08:00.*previous day/i);
+    });
+
+    it('allows direct acute arrivals in Cologne and routes to the clinic address', () => {
+        renderGuide();
+
+        const fallback = document.querySelector('#fallback + p');
+        expect(fallback?.textContent).toMatch(/acute emergency.*go directly/i);
+        expect(fallback?.textContent).toMatch(/clinic\. Call ahead if you can/);
+        expect(fallback?.textContent).toMatch(/24-hour emergency line/i);
+        expect(document.body.textContent).not.toMatch(/nearest veterinary clinic/i);
+
+        const link = screen.getByRole('link', { name: 'Directions to Tierklinik Köln-Süd' });
+        const route = new URL(link.getAttribute('href')!);
+        expect(route.origin + route.pathname).toBe('https://www.google.com/maps/dir/');
+        expect(route.searchParams.get('api')).toBe('1');
+        expect(route.searchParams.get('destination')).toBe('Tierklinik Köln-Süd, Brühler Str. 183-185, 50968 Köln');
+    });
+
     it('publishes the current rota, eligibility limits, and separate Cologne fallback', async () => {
         renderGuide();
 
@@ -52,7 +80,7 @@ describe('EmergencyVetBonnGuide', () => {
 
         expect(screen.getByRole('link', {
             name: 'Open the current Bonn veterinary duty rota',
-        }).getAttribute('href')).toBe('https://www.bonner-tieraerzte.de/');
+        }).getAttribute('href')).toBe('https://www.bonner-tieraerzte.de/#notdienst');
         expect(screen.getByRole('link', {
             name: 'Official Nordrhein veterinary emergency guidance',
         }).getAttribute('href')).toBe('https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/');
@@ -76,7 +104,7 @@ describe('EmergencyVetBonnGuide', () => {
         expect(articleText).toMatch(/public holidays.*08:00.*next morning at 08:00/i);
         expect(articleText).toMatch(/Monday, Tuesday, and Thursday.*own regular veterinarian/i);
         expect(articleText).toMatch(/payment.*immediately.*no later invoice/i);
-        expect(articleText).toMatch(/Brühler Straße 183.*185.*50968 Köln/i);
+        expect(articleText).toMatch(/Brühler Str\. 183.*185.*50968 Köln/i);
         expect(articleText).toMatch(/English availability is not guaranteed/i);
         expect(articleText).toMatch(/€59\.50 gross emergency-service fee/i);
         expect(articleText).toMatch(/two to four times the GOT rate/i);
@@ -89,6 +117,6 @@ describe('EmergencyVetBonnGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-bonn',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-07-26');
+        expect(schema.dateModified).toBe('2026-12-13');
     });
 });
