@@ -14,9 +14,9 @@ function RouteContent() {
     if (root.hasAttribute('data-directory-pending')) {
       root.removeAttribute('data-directory-pending');
       root.removeAttribute('data-directory-unavailable');
-      window.dispatchEvent(new Event('directory-ready'));
     }
-  });
+    window.dispatchEvent(new Event('directory-ready'));
+  }, []);
   return <div data-route-ready>{content}</div>;
 }
 

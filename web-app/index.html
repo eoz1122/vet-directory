@@ -12,8 +12,17 @@
         document.documentElement.setAttribute('data-saved-analytics-choice', '');
       }
     } catch { /* Storage can be blocked. Keep the consent prompt available. */ }
+    const directory = location.pathname === '/' || location.pathname.startsWith('/vets/');
+    // Mark only fields the visitor edited, including a change back to All.
+    if (directory) {
+      const markEdit = event => {
+        if (event.target.matches?.('[data-directory-field]')) event.target.setAttribute('data-directory-edited', '');
+      };
+      document.addEventListener('input', markEdit, true);
+      window.addEventListener('directory-ready', () => document.removeEventListener('input', markEdit, true), { once: true });
+    }
     // The path snapshot has no saved filters. Do not paint unrelated results.
-    if ((location.pathname === '/' || location.pathname.startsWith('/vets/')) &&
+    if (directory &&
         ['city', 's', 'q', 'verified', 'mobile', 'emergency', 'lat', 'lng', 'radius', 'where', 'page', 'district', 'evidence']
           .some(key => new URLSearchParams(location.search).has(key))) {
       const root = document.documentElement;

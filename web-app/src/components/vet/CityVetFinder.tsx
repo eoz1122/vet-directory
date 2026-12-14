@@ -102,6 +102,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                             Search
                         </span>
                         <input
+                            data-directory-field="s"
                             type="search"
                             maxLength={200}
                             aria-label={`Search ${city} vets`}
@@ -118,6 +119,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                         </span>
                         <span className="local-district-choice">
                             <select
+                                data-directory-field="district"
                                 aria-label="Filter by district"
                                 value={district}
                                 onChange={(event) => setDistrict(event.target.value)}
@@ -134,6 +136,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                             Evidence
                         </span>
                         <select
+                            data-directory-field="evidence"
                             aria-label="Filter by evidence source"
                             value={evidence}
                             onChange={(event) => setEvidence(event.target.value)}

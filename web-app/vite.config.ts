@@ -45,7 +45,7 @@ export default defineConfig({
             './src/components/InformationPage.tsx',
           ],
           'directory-listings': [
-            './src/components/vet/VetCard.tsx', './src/utils/directoryFilters.ts',
+            './src/components/vet/VetCard.tsx', './src/utils/directoryFilters.ts', './src/utils/directoryStartup.ts',
             './src/hooks/useDirectoryScrollRestore.ts', './src/utils/vetDirectoryStats.ts',
           ],
           'maps-vendor': ['@vis.gl/react-google-maps']

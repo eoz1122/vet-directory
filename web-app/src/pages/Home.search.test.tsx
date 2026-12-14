@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { startClient } from '../utils/clientStartup';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -30,6 +32,33 @@ function show(url = '/') {
 
 describe('homepage URL and search recovery', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); HTMLElement.prototype.scrollTo = vi.fn(); });
+    it('opens the actual city and evidence selected while the static directory is visible', async () => {
+        const view = show();
+        const snapshot = document.createElement('div');
+        snapshot.id = 'root';
+        snapshot.innerHTML = view.container.innerHTML;
+        view.unmount();
+        document.body.append(snapshot);
+        const bootstrap = readFileSync('index.html', 'utf8').match(/<script data-directory-bootstrap>([\s\S]*?)<\/script>/)![1];
+        try {
+            new Function('location', 'document', bootstrap)(location, document);
+            fireEvent.input(screen.getByLabelText('City'), { target: { value: 'Berlin' } });
+            fireEvent.input(screen.getByLabelText('English evidence'), { target: { value: 'practice_confirmed' } });
+            fireEvent.input(screen.getByLabelText('Practice or place'), { target: { value: 'Mitte' } });
+            await startClient(async () => {}, () => {
+                snapshot.remove();
+                show(location.pathname + location.search);
+            });
+            expect(screen.getByLabelText('Current query').textContent).toContain('city=Berlin');
+            expect(screen.getByLabelText('Practice or place')).toHaveProperty('value', 'Mitte');
+            expect(screen.getByLabelText('English evidence')).toHaveProperty('value', 'practice_confirmed');
+            expect(screen.getAllByRole('article').map(article => article.textContent)).toEqual(['Berlin Practice']);
+        } finally {
+            window.dispatchEvent(new Event('directory-ready'));
+            snapshot.remove();
+            history.replaceState(null, '', '/');
+        }
+    });
     it('shows the full city and narrows it only when the visitor selects Verified', () => {
         show('/');
         const selectedCity = screen.getByRole('combobox', { name: 'City', exact: true });

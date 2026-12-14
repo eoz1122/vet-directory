@@ -103,7 +103,9 @@ describe('CityVetFinder', () => {
         const articles = within(getResults()).getAllByRole('article');
         expect(articles).toHaveLength(3);
         expect(screen.getByText('3 practices shown')).toBeTruthy();
-        expect(screen.getByRole('searchbox', { name: 'Search Berlin vets' })).toBeTruthy();
+        expect(screen.getByRole('searchbox', { name: 'Search Berlin vets' }).dataset.directoryField).toBe('s');
+        expect(screen.getByLabelText('Filter by district').dataset.directoryField).toBe('district');
+        expect(screen.getByLabelText('Filter by evidence source').dataset.directoryField).toBe('evidence');
 
         const firstCardContainer = articles[0].parentElement;
         expect(firstCardContainer?.style.containIntrinsicBlockSize).toBe('auto 440px');

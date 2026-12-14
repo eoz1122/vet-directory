@@ -23,6 +23,14 @@ export function isDirectoryOnlyEvidence(value: string | null) {
     return value === 'unspecified' || value === 'directory_research';
 }
 
+export function cityFilterPatch(city: string): DirectoryPatch {
+    return { city: city === 'All' ? null : city, lat: null, lng: null, radius: null, where: null };
+}
+
+export function evidenceFilterPatch(evidence: string): DirectoryPatch {
+    return { evidence: evidence === 'all' ? null : evidence, ...(isDirectoryOnlyEvidence(evidence) ? { verified: null } : {}) };
+}
+
 export function readDirectoryFilters(params: URLSearchParams, cities: readonly string[]) {
     const lat = params.get('lat');
     const lng = params.get('lng');

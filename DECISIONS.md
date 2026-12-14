@@ -4,6 +4,12 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-14T20:47:50+01:00 - Keep directory edits made while scripts load
+
+Visitors can use the native search and filter controls in the static page while the interactive directory downloads. Mark only the controls they change. Immediately before React replaces that page, merge their latest choices into the current history entry with the same filter rules used after startup. Preserve untouched saved filters, focus and text selection. Stop observing edits when the directory is ready. This requires no new storage or service.
+
+The local build passed city selection and city-page search and reset checks in all 187 cities, both after startup and with scripts delayed, at 390 px in WebKit and 1440 px in Chromium. To roll back, revert this change and rebuild the frontend from the previous directory implementation at 5f19fa7. No listing or database migration is involved.
+
 ## 2026-12-14T02:49:16+01:00 - Add 26 practice locations and give Rutesheim its own city page
 
 Keep one record per practice. The local candidate goes from 374 practices in 160 cities to 400 in 187. Move the existing Wasserturm practice to Rutesheim and retain Stuttgart-141, its phone and its map destination. This preserves report links. Stuttgart now has 12 public entries. Keep the four home-visit services unpinned and leave all 21 held records out.

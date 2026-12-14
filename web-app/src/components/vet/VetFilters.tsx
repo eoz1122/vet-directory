@@ -105,18 +105,18 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
             <div className="directory-fields">
                 <div>
                     <label id={refineLabelId} htmlFor={refineInputId}>Practice or place</label>
-                    <input id={refineInputId} aria-labelledby={refineLabelId} type="text" maxLength={200}
+                    <input data-directory-field="s" id={refineInputId} aria-labelledby={refineLabelId} type="text" maxLength={200}
                         placeholder="Name, district or postcode" value={searchTerm}
                         onChange={event => handleSearchChange(event.target.value)} />
                 </div>
                 <label>City
-                    <select value={selectedCity} onChange={event => handleCityChange(event.target.value)}>
+                    <select data-directory-field="city" value={selectedCity} onChange={event => handleCityChange(event.target.value)}>
                         <option value="All">All cities</option>
                         {allCities.filter(city => city !== 'Unknown').map(city => <option key={city}>{city}</option>)}
                     </select>
                 </label>
                 {onEvidenceChange && <label>English evidence
-                    <select value={evidence} onChange={event => onEvidenceChange(event.target.value)}>
+                    <select data-directory-field="evidence" value={evidence} onChange={event => onEvidenceChange(event.target.value)}>
                         <option value="">All evidence</option>
                         {Object.entries(evidenceFilterLabels).filter(([value]) => value !== 'unspecified' || hasPendingReview).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                     </select>

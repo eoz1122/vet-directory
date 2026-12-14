@@ -30,7 +30,7 @@ import {
     trackDirectoryNoResults,
     trackGuideDiscoveryClick,
 } from '../utils/analytics';
-import { isMobileService, isDirectoryOnlyEvidence, readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity, type DirectoryPatch } from '../utils/directoryFilters';
+import { cityFilterPatch, evidenceFilterPatch, isMobileService, isDirectoryOnlyEvidence, readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity, type DirectoryPatch } from '../utils/directoryFilters';
 
 // Lazy load the Map component to reduce initial bundle size causing TBT
 const AppMap = lazy(() => import('../components/Map'));
@@ -117,7 +117,7 @@ const Home: React.FC = () => {
         setSelectedVet(null);
         setSearchParams(patchDirectoryParams(searchParams, {}, true), { preventScrollReset: true });
     };
-    const setSelectedCity = (city: string) => updateFilters({ city: city === 'All' ? null : city, lat: null, lng: null, radius: null, where: null });
+    const setSelectedCity = (city: string) => updateFilters(cityFilterPatch(city));
     const setSearchTerm = (text: string) => updateFilters({ s: text }, true);
     const setShowVerifiedOnly = (value: boolean) => updateFilters({
         verified: value ? '1' : null,
@@ -276,7 +276,7 @@ const Home: React.FC = () => {
                         <VetFilters
                             vets={vets}
                             evidence={filters.evidence}
-                            onEvidenceChange={evidence => updateFilters({ evidence, ...(isDirectoryOnlyEvidence(evidence) ? { verified: null } : {}) })}
+                            onEvidenceChange={evidence => updateFilters(evidenceFilterPatch(evidence))}
                             selectedCity={selectedCity}
                             setSelectedCity={(city) => {
                                 trackDirectoryFilterChange('city', city);
