@@ -4,6 +4,20 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-14T01:27:55+01:00 - Match 22 veterinary practices to their booking lines and map destinations
+
+The batch adds one practice in each of 22 previously uncovered municipalities, taking the directory from 352 to 374 public practices in 160 cities. Retain all 21 holds, all four unpinned home-visit services and the existing aliases. Keep new catalogue records, report IDs and the generated sitemap together. Revert the batch together to restore the prior directory. The prior release is cc2bfdd in release-384yepvr.
+
+The Birkenfeld centre says it cares for English-speaking owners on its careers page. Nomayo mentions English-speaking customers on its small-animal page. Use the Ansbach referral list on page 2 for Dr. Backert-Isert and Dr. Thevis and each clinic's current phone. The other 18 language sources are named Jameda profiles. Use Directory research and ask for the named clinician. Leave those 18 out of the verified-only filter. Omit website buttons for Kolbermoor, Laichingen, Ludwigshafen and Weinheim. Their booking numbers match separate directories. These are online checks only.
+
+Use the same coordinates on the card and in the map pop-up. Birkenfeld and Bad Windsheim publish their destinations in their route links. For Schwarzenbach the [Tierarztkompass entry](https://tierarztkompass.de/bayern/schwarzenbach/harry-nomayo-hdejka/) and [Spatz entry](https://www.spatz.vet/de/tierarzt/harry-nomayo) match the practice address and agree on the location. Use the practice location instead of the centre of its embedded map. For Kevelaer use the building at Marktstraße 26 in Winnekendonk, as the Jameda pin is over 3 km away. The [municipal street register](https://ludwigshafen.de/fileadmin/ludwigshafen/verwaltung_und_politik/stadtverwaltung_rathaus/dezernat_1/1-16/2025/strassenverzeichnis_2025.pdf#page=52) puts Uhlandstraße 81 in Edigheim.
+
+Other points come from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL via Photon. Building points may differ from patient entrances.
+
+- Herzogenaurach N5763343960, Hohendubrau W757285276, Kevelaer W334337148, Passau N411497866, Saarwellingen N6313023300, Schladen-Werla N3700687279, Schwabmünchen W225899656.
+- Stein N2302516966, Trossingen W477309985, Viernheim W304632406, Wenzenbach W129543163, Wermelskirchen W284021397, Worms N11031971189.
+- Wuppertal N8600435239, Kolbermoor W117406831, Laichingen N6213397216, Ludwigshafen am Rhein W389028407, Weinheim N12839999177, Reichenberg N359891369.
+
 ## 2026-12-14T00:40:34+01:00 - Match national emergency guidance to regional admission instructions
 
 Link every regional emergency guide, including Frankfurt. Check the links against the guide catalogue in tests. Follow local instructions for direct arrivals such as [LMU](https://www.vetmed.lmu.de/kleintierklinik/de/fuer-tierhalterinnen-und-tierhalter/notfaelle/) and distinguish these from rotating duty practices. Use the [federal chamber’s public leaflet index](https://www.bundestieraerztekammer.de/tierhalter/) for warning signs. Separate [GOT billing periods](https://www.gesetze-im-internet.de/got_2022/__2.html) from clinic opening hours and explain [the fixed fee and multiplier](https://www.gesetze-im-internet.de/got_2022/__4.html) and [standard VAT](https://www.gesetze-im-internet.de/ustg_1980/__12.html).

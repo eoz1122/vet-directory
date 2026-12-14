@@ -1147,6 +1147,49 @@ describe('public directory entry quality', () => {
 describe('English evidence for new directory locations', () => {
     const active = filterDisplayableVets(vetsData);
 
+    it.each([
+        ['herzogenaurach-wingess', 'Herzogenaurach', 'directory_research', '+49 9132 40000'],
+        ['hohendubrau-hiller', 'Hohendubrau', 'directory_research', '+49 35876 823676'],
+        ['kevelaer-klahold', 'Kevelaer', 'directory_research', '+49 2832 978855'],
+        ['passau-krause', 'Passau', 'directory_research', '+49 851 21246615'],
+        ['saarwellingen-waschbuesch', 'Saarwellingen', 'directory_research', '+49 6838 81242'],
+        ['schladen-werla-schweer', 'Schladen-Werla', 'directory_research', '+49 5335 905917'],
+        ['schwabmuenchen-fink', 'Schwabmünchen', 'directory_research', '+49 151 22971447'],
+        ['stein-lindgens', 'Stein', 'directory_research', '+49 911 6880088'],
+        ['trossingen-huber', 'Trossingen', 'directory_research', '+49 7425 21081'],
+        ['viernheim-straub-holz', 'Viernheim', 'directory_research', '+49 6204 4820'],
+        ['wenzenbach-knue', 'Wenzenbach', 'directory_research', '+49 9407 9589280'],
+        ['wermelskirchen-sieg', 'Wermelskirchen', 'directory_research', '+49 2196 8847535'],
+        ['worms-hengst', 'Worms', 'directory_research', '+49 6241 76177'],
+        ['wuppertal-kim', 'Wuppertal', 'directory_research', '+49 202 555514'],
+        ['kolbermoor-koehler', 'Kolbermoor', 'directory_research', '+49 8031 299770'],
+        ['laichingen-schmid', 'Laichingen', 'directory_research', '+49 7333 954808'],
+        ['ludwigshafen-patschke', 'Ludwigshafen am Rhein', 'directory_research', '+49 621 6296741'],
+        ['weinheim-mueller', 'Weinheim', 'directory_research', '+49 6201 700700'],
+        ['bad-windsheim-backert-isert', 'Bad Windsheim', 'government_source', '+49 9841 6895090'],
+        ['reichenberg-thevis', 'Reichenberg', 'government_source', '+49 931 69017'],
+        ['schwarzenbach-nomayo', 'Schwarzenbach', 'official_website', '+49 9644 6895340'],
+        ['birkenfeld-zentrum', 'Birkenfeld', 'official_website', '+49 6782 109090'],
+    ] as const)('matches the booking line, English evidence and map destination for %s', (id, city, evidence, phone) => {
+        const vet = active.find(record => record.id === id);
+        expect(vet).toMatchObject({ city, contact: { phone } });
+        expect(directoryEvidence(vet!)).toBe(evidence);
+        expect(isVetVerified(vet!)).toBe(evidence !== 'directory_research');
+        const point = vet!.coordinates!;
+        expect(new URL(vet!.contact.google_maps!).searchParams.get('query')).toBe(`${point.lat},${point.lng}`);
+        const { source_urls, directory_review, english_signals } = vet!.verification;
+        if (evidence === 'directory_research') {
+            expect(directory_review?.source_url).toMatch(/^https:\/\/www\.jameda\.de\//);
+            expect(directory_review?.source_url).toBe(source_urls?.[0]);
+            expect(directory_review?.source_note).toMatch(/Jameda lists English for .+\. Ask for/);
+        } else {
+            expect(source_urls?.[0]).toMatch(evidence === 'government_source'
+                ? /^https:\/\/home\.army\.mil\/ansbach\/.+\.pdf#page=2$/
+                : /^https:\/\/(www\.)?(tierarztpraxis-nomayo|tieraerztlicheszentrum-birkenfeld)\.de\//);
+            expect(englishEvidenceFragments(english_signals).join(' ')).toContain('English');
+        }
+    });
+
     it('uses the municipal district for Eichendorffstraße in Erlangen', () => {
         expect(active.find(vet => vet.id === 'erlangen-leitenstorfer')).toMatchObject({
             address: 'Eichendorffstraße 5, 91054 Erlangen',

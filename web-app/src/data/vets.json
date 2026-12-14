@@ -10975,5 +10975,756 @@
       "emergency_services": ""
     },
     "community_status": "Community Sourced"
+  },
+  {
+    "id": "herzogenaurach-wingess",
+    "practice_name": "Tierarztpraxis Dr. Thomas Wingeß",
+    "city": "Herzogenaurach",
+    "district": "Herzo Base",
+    "address": "Ohmstraße 3, 91074 Herzogenaurach",
+    "coordinates": {
+      "lat": 49.5769499,
+      "lng": 10.884641
+    },
+    "contact": {
+      "phone": "+49 9132 40000",
+      "website": "https://www.tierarztpraxis-herzogenaurach.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.5769499%2C10.884641"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Thomas Wingeß. Ask for him when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/thomas-wingess/tierarzt/herzogenaurach",
+        "source_note": "Jameda lists English for Dr. Thomas Wingeß. Ask for him when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/thomas-wingess/tierarzt/herzogenaurach",
+        "https://www.tierarztpraxis-herzogenaurach.de/kontakt",
+        "https://www.tierarztpraxis-herzogenaurach.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "hohendubrau-hiller",
+    "practice_name": "Kleintierpraxis Am Schloß",
+    "city": "Hohendubrau",
+    "district": "Gebelzig",
+    "address": "Am Schloß 1, 02906 Hohendubrau",
+    "coordinates": {
+      "lat": 51.2231728,
+      "lng": 14.6690872
+    },
+    "contact": {
+      "phone": "+49 35876 823676",
+      "website": "https://kleintierpraxis-am-schloss.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.2231728%2C14.6690872"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Mandy Hiller. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/mandy-hiller",
+        "source_note": "Jameda lists English for Mandy Hiller. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/mandy-hiller",
+        "https://kleintierpraxis-am-schloss.de/LeistungenTeam/",
+        "https://kleintierpraxis-am-schloss.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kevelaer-klahold",
+    "practice_name": "Tierarztpraxis Klahold",
+    "city": "Kevelaer",
+    "district": "Winnekendonk",
+    "address": "Marktstraße 26, 47626 Kevelaer",
+    "coordinates": {
+      "lat": 51.5967623,
+      "lng": 6.288162
+    },
+    "contact": {
+      "phone": "+49 2832 978855",
+      "website": "https://www.tierarztpraxis-klahold.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.5967623%2C6.288162"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Ruth Klahold. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/ruth-klahold",
+        "source_note": "Jameda lists English for Ruth Klahold. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/ruth-klahold",
+        "https://www.tierarztpraxis-klahold.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "passau-krause",
+    "practice_name": "Tierarztpraxis Dr. Petra Krause",
+    "city": "Passau",
+    "district": "Haidenhof",
+    "address": "Spitalhofstraße 60, 94032 Passau",
+    "coordinates": {
+      "lat": 48.5709395,
+      "lng": 13.4358885
+    },
+    "contact": {
+      "phone": "+49 851 21246615",
+      "website": "https://www.tierarztpraxis-passau.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.5709395%2C13.4358885"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Petra Krause. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/petra-krause",
+        "source_note": "Jameda lists English for Dr. Petra Krause. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/petra-krause",
+        "https://www.tierarztpraxis-passau.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "saarwellingen-waschbuesch",
+    "practice_name": "Tierarztpraxis Dr. Jörg Waschbüsch",
+    "city": "Saarwellingen",
+    "district": "Unknown",
+    "address": "Schloßstraße 46, 66793 Saarwellingen",
+    "coordinates": {
+      "lat": 49.3530009,
+      "lng": 6.8100938
+    },
+    "contact": {
+      "phone": "+49 6838 81242",
+      "website": "https://tierarzt-waschbuesch.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.3530009%2C6.8100938"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Jörg Waschbüsch. Ask for him when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/joerg-waschbuesch",
+        "source_note": "Jameda lists English for Dr. Jörg Waschbüsch. Ask for him when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/joerg-waschbuesch",
+        "https://tierarzt-waschbuesch.de/kontakt/",
+        "https://tierarzt-waschbuesch.de/kompetentes-team/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "schladen-werla-schweer",
+    "practice_name": "Tierarztpraxis Christine Schweer",
+    "city": "Schladen-Werla",
+    "district": "Isingerode",
+    "address": "Eckerweg 1, 38315 Schladen-Werla",
+    "coordinates": {
+      "lat": 52.0217758,
+      "lng": 10.5721462
+    },
+    "contact": {
+      "phone": "+49 5335 905917",
+      "website": "https://www.tierarztpraxis-schweer.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.0217758%2C10.5721462"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Christine Schweer. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/christine-schweer",
+        "source_note": "Jameda lists English for Christine Schweer. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/christine-schweer",
+        "https://www.tierarztpraxis-schweer.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "schwabmuenchen-fink",
+    "practice_name": "Tierarztpraxis Tamara Fink",
+    "city": "Schwabmünchen",
+    "district": "Unknown",
+    "address": "Luitpoldstraße 11, 86830 Schwabmünchen",
+    "coordinates": {
+      "lat": 48.177082,
+      "lng": 10.75821
+    },
+    "contact": {
+      "phone": "+49 151 22971447",
+      "website": "https://tierarztpraxis-fink.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.177082%2C10.75821"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Tamara Fink. Ask for her when booking an appointment at the practice."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/tamara-fink",
+        "source_note": "Jameda lists English for Tamara Fink. Ask for her when booking an appointment at the practice."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/tamara-fink",
+        "https://tierarztpraxis-fink.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "stein-lindgens",
+    "practice_name": "Kleintierpraxis Stein",
+    "city": "Stein",
+    "district": "Deutenbach",
+    "address": "Regelsbacher Straße 40, 90547 Stein",
+    "coordinates": {
+      "lat": 49.4006575,
+      "lng": 11.0067814
+    },
+    "contact": {
+      "phone": "+49 911 6880088",
+      "website": "https://www.tierarzt-stein.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.4006575%2C11.0067814"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Jasmin Lindgens. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/jasmin-lindgens",
+        "source_note": "Jameda lists English for Jasmin Lindgens. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/jasmin-lindgens",
+        "https://www.tierarzt-stein.de/kontakt/",
+        "https://www.tierarzt-stein.de/jasmin-lindgens/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "trossingen-huber",
+    "practice_name": "Tierarztpraxis Ewa Huber & Team",
+    "city": "Trossingen",
+    "district": "Unknown",
+    "address": "Heinz-Mecherlein-Straße 8, 78647 Trossingen",
+    "coordinates": {
+      "lat": 48.0714007,
+      "lng": 8.6258572
+    },
+    "contact": {
+      "phone": "+49 7425 21081",
+      "website": "https://www.tierarztpraxis-trossingen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.0714007%2C8.6258572"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Ewa Huber. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/ewa-huber",
+        "source_note": "Jameda lists English for Ewa Huber. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/ewa-huber",
+        "https://www.tierarztpraxis-trossingen.de/kontakt.html",
+        "https://www.tierarztpraxis-trossingen.de/team.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "viernheim-straub-holz",
+    "practice_name": "Tierarztpraxis Dr. Straub-Holz",
+    "city": "Viernheim",
+    "district": "Unknown",
+    "address": "Franconvillestraße 5, 68519 Viernheim",
+    "coordinates": {
+      "lat": 49.5414895,
+      "lng": 8.5892319
+    },
+    "contact": {
+      "phone": "+49 6204 4820",
+      "website": "https://www.tierarztpraxis-straub-holz.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.5414895%2C8.5892319"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Annette Straub-Holz. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/annette-straub-holz",
+        "source_note": "Jameda lists English for Annette Straub-Holz. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/annette-straub-holz",
+        "https://www.tierarztpraxis-straub-holz.de/kontakt",
+        "https://www.tierarztpraxis-straub-holz.de/%C3%BCber-uns"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wenzenbach-knue",
+    "practice_name": "Kleintierpraxis Dr. Sabine Knue",
+    "city": "Wenzenbach",
+    "district": "Unknown",
+    "address": "Bahnhofstraße 14, 93173 Wenzenbach",
+    "coordinates": {
+      "lat": 49.0753926,
+      "lng": 12.1937905
+    },
+    "contact": {
+      "phone": "+49 9407 9589280",
+      "website": "https://www.kleintierpraxis-wenzenbach.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.0753926%2C12.1937905"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Sabine Knue. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/sabine-knue",
+        "source_note": "Jameda lists English for Dr. Sabine Knue. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/sabine-knue",
+        "https://www.kleintierpraxis-wenzenbach.de/",
+        "https://www.kleintierpraxis-wenzenbach.de/WordPress/das-praxisteam/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wermelskirchen-sieg",
+    "practice_name": "Tierarztpraxis Dr. Jessica Sieg",
+    "city": "Wermelskirchen",
+    "district": "Unknown",
+    "address": "Stockhauser Straße 18, 42929 Wermelskirchen",
+    "coordinates": {
+      "lat": 51.1381194,
+      "lng": 7.2192585
+    },
+    "contact": {
+      "phone": "+49 2196 8847535",
+      "website": "https://tierarzt-wk.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.1381194%2C7.2192585"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Jessica Sieg. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/jessica-sieg",
+        "source_note": "Jameda lists English for Dr. Jessica Sieg. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/jessica-sieg",
+        "https://tierarzt-wk.de/kontakt/",
+        "https://tierarzt-wk.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "worms-hengst",
+    "practice_name": "Tierarztpraxis Dr. Annette Hengst",
+    "city": "Worms",
+    "district": "Hochheim",
+    "address": "Klosterweg 16, 67549 Worms",
+    "coordinates": {
+      "lat": 49.6376361,
+      "lng": 8.32972
+    },
+    "contact": {
+      "phone": "+49 6241 76177",
+      "website": "https://www.tierarzt-hengst.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.6376361%2C8.32972"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Annette Hengst. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/annette-hengst",
+        "source_note": "Jameda lists English for Dr. Annette Hengst. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/annette-hengst",
+        "https://www.tierarzt-hengst.de/kontakt",
+        "https://www.tierarzt-hengst.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wuppertal-kim",
+    "practice_name": "Kleintierpraxis Dr. Kim",
+    "city": "Wuppertal",
+    "district": "Heckinghausen",
+    "address": "Gewerbeschulstraße 13, 42289 Wuppertal",
+    "coordinates": {
+      "lat": 51.2679408,
+      "lng": 7.1995173
+    },
+    "contact": {
+      "phone": "+49 202 555514",
+      "website": "https://www.kleintierpraxis-kim.de/team/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.2679408%2C7.1995173"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Andrea Kim. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/andrea-kim",
+        "source_note": "Jameda lists English for Dr. Andrea Kim. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/andrea-kim",
+        "https://www.kleintierpraxis-kim.de/team/",
+        "https://www.kleintierpraxis-kim.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kolbermoor-koehler",
+    "practice_name": "Tierarztpraxis Köhler",
+    "city": "Kolbermoor",
+    "district": "Unknown",
+    "address": "Sepp-Straßberger-Straße 39, 83059 Kolbermoor",
+    "coordinates": {
+      "lat": 47.8384281,
+      "lng": 12.0516718
+    },
+    "contact": {
+      "phone": "+49 8031 299770",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=47.8384281%2C12.0516718"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Heinz Köhler. Ask for him when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/heinz-koehler",
+        "source_note": "Jameda lists English for Heinz Köhler. Ask for him when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/heinz-koehler",
+        "https://www.tierarzt-onlineverzeichnis.de/tierarztpraxis/83059-kolbermoor/heinz-koehler/12218/",
+        "https://tierarzt-im-netz.de/tierarzt/Kolbermoor/Tierarzt-Heinz-Koehler"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "laichingen-schmid",
+    "practice_name": "Tierarztpraxis Dr. Edith Schmid",
+    "city": "Laichingen",
+    "district": "Unknown",
+    "address": "Daniel-Mangold-Straße 10, 89150 Laichingen",
+    "coordinates": {
+      "lat": 48.4905565,
+      "lng": 9.6816131
+    },
+    "contact": {
+      "phone": "+49 7333 954808",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.4905565%2C9.6816131"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Edith Schmid. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/edith-schmid",
+        "source_note": "Jameda lists English for Dr. Edith Schmid. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/edith-schmid",
+        "https://www.dasoertliche.de/Themen/Dr-Edith-Schmid-praktische-Tier%C3%A4rztin-Laichingen-Daniel-Mangold-Str",
+        "https://www.dasgesundetier.de/verzeichnis/eintrag/459/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "ludwigshafen-patschke",
+    "practice_name": "Tierarztpraxis Lars Patschke",
+    "city": "Ludwigshafen am Rhein",
+    "district": "Edigheim",
+    "address": "Uhlandstraße 81, 67069 Ludwigshafen am Rhein",
+    "coordinates": {
+      "lat": 49.527537,
+      "lng": 8.3850664
+    },
+    "contact": {
+      "phone": "+49 621 6296741",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.527537%2C8.3850664"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Lars Patschke. Ask for him when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/lars-patschke",
+        "source_note": "Jameda lists English for Lars Patschke. Ask for him when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/lars-patschke",
+        "https://tierarztkompass.de/rheinland-pfalz/ludwigshafen-am-rhein/tierarztpraxis-ludwigshafen-tierarzt-lars-patschke-5egszi/",
+        "https://www.dasoertliche.de/Themen/Patschke-Lars-Tierarzt-Ludwigshafen-am-Rhein-Edigheim-Uhlandstr"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "weinheim-mueller",
+    "practice_name": "Kleintierpraxis Corinna Müller",
+    "city": "Weinheim",
+    "district": "Unknown",
+    "address": "Institutstraße 1, 69469 Weinheim",
+    "coordinates": {
+      "lat": 49.5490718,
+      "lng": 8.6717321
+    },
+    "contact": {
+      "phone": "+49 6201 700700",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.5490718%2C8.6717321"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Corinna Müller. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/corinna-mueller-6",
+        "source_note": "Jameda lists English for Corinna Müller. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/corinna-mueller-6",
+        "https://www.tierarzt-onlineverzeichnis.de/tierarztpraxis/69469-weinheim/corinna-mueller/6730/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bad-windsheim-backert-isert",
+    "practice_name": "Tierarztpraxis Dr. Jutta Backert-Isert",
+    "city": "Bad Windsheim",
+    "district": "Unknown",
+    "address": "Ergersheimer Straße 4, 91438 Bad Windsheim",
+    "coordinates": {
+      "lat": 49.4987367,
+      "lng": 10.4066094
+    },
+    "contact": {
+      "phone": "+49 9841 6895090",
+      "website": "https://www.tierarztpraxis-bad-windsheim.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.4987367%2C10.4066094"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "An older US Army referral list says Dr. Jutta Backert-Isert speaks English. Call the practice on the number shown here to arrange a visit."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://home.army.mil/ansbach/application/files/3415/4418/1418/AnsbachVet18.pdf#page=2",
+        "https://www.tierarztpraxis-bad-windsheim.de/kontakt",
+        "https://www.tierarztpraxis-bad-windsheim.de/tierarztpraxis"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "reichenberg-thevis",
+    "practice_name": "Tierärztliche Klinik Würzburg Reichenberg",
+    "city": "Reichenberg",
+    "district": "Unknown",
+    "address": "Steige 9, 97234 Reichenberg",
+    "coordinates": {
+      "lat": 49.7315806,
+      "lng": 9.9225085
+    },
+    "contact": {
+      "phone": "+49 931 69017",
+      "website": "https://www.tieraerzte-reichenberg.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.7315806%2C9.9225085"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "An older US Army referral list says Dr. Wilhelm Thevis speaks English. Ask for him when booking."
+      ],
+      "evidence_type": "government_source",
+      "source_urls": [
+        "https://home.army.mil/ansbach/application/files/3415/4418/1418/AnsbachVet18.pdf#page=2",
+        "https://www.tieraerzte-reichenberg.de/kontakt",
+        "https://www.tieraerzte-reichenberg.de/ueber-uns/unser-team",
+        "https://www.tieraerzte-reichenberg.de/ueber-uns"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "schwarzenbach-nomayo",
+    "practice_name": "Tierarztpraxis Harry Nomayo",
+    "city": "Schwarzenbach",
+    "district": "Unknown",
+    "address": "Pechhofer Straße 6, 92720 Schwarzenbach",
+    "coordinates": {
+      "lat": 49.7233526,
+      "lng": 11.9895725
+    },
+    "contact": {
+      "phone": "+49 9644 6895340",
+      "website": "https://www.tierarztpraxis-nomayo.de/kleintierpraxis/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.7233526%2C11.9895725"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice welcomes English-speaking owners. Call ahead to arrange a small-animal appointment at the practice."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-nomayo.de/kleintierpraxis/",
+        "https://www.tierarztpraxis-nomayo.de/anfahrt/",
+        "https://tierarztkompass.de/bayern/schwarzenbach/harry-nomayo-hdejka/",
+        "https://www.spatz.vet/de/tierarzt/harry-nomayo"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "birkenfeld-zentrum",
+    "practice_name": "Tierärztliches Zentrum Birkenfeld",
+    "city": "Birkenfeld",
+    "district": "Unknown",
+    "address": "Schönenwaldstraße 14, 55765 Birkenfeld",
+    "coordinates": {
+      "lat": 49.6574294,
+      "lng": 7.1712224
+    },
+    "contact": {
+      "phone": "+49 6782 109090",
+      "website": "https://tieraerztlicheszentrum-birkenfeld.de/kontakt/kontakt-anfahrt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.6574294%2C7.1712224"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The centre says it cares for English-speaking pet owners. Ask for an appointment in English when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tieraerztlicheszentrum-birkenfeld.de/karriere",
+        "https://tieraerztlicheszentrum-birkenfeld.de/kontakt/kontakt-anfahrt",
+        "https://tieraerztlicheszentrum-birkenfeld.de/tieraerztliches-zentrum"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
   }
 ]
