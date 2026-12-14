@@ -4,6 +4,22 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-15T00:55:35+01:00 - Prepare 69 practices in 67 new municipalities
+
+The candidate adds 69 in-person practices and corresponding API IDs. It produces 497 public listings across 272 municipalities and 67 new sitemap entries. Preserve all prior records, the 21 holds and the four unpinned home-visit practices. The Asperg correction and the other 22 prospects are separate.
+
+[Reichling in Weeze](https://www.tierarztpraxis-weeze.de/kleintierpraxis) offers consultations in English. Keep the 68 directory profiles in Directory research, with linked language evidence and a booking note. Only Weeze joins the nearby-city group, bringing that total to 123. No calls were placed.
+
+The first map pass checked the card, marker and directions against one another. The follow-up checked the Bavarian house numbers. Three location changes supersede the first pass. All three passed new taps at 390 px in WebKit and clicks at 1440 px in Chromium. They identify premises. Patient entrances were not independently confirmed.
+
+- [Königsberg in Bayern](https://tierarztpraxis-natascha-hahn.de/kontakt/) uses the [published point](https://sellwerk.de/firmenprofil/tierarztpraxis-natascha-hahn) on [Altershausen 57a](https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=by_alkis_parzellarkarte_farbe&STYLES=&CRS=EPSG:4326&BBOX=50.05801892,10.59399300,50.05896908,10.59547300&WIDTH=740&HEIGHT=740&FORMAT=image/png). The language directory point was about 45 metres north, near 57.
+- [Michelau](https://www.tieraerzte-michelau.de/) uses the part of the building marked [Obere Mühlenstraße 19](https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=by_alkis_parzellarkarte_farbe&STYLES=&CRS=EPSG:4326&BBOX=50.16072731,11.11682600,50.16131669,11.11774600&WIDTH=540&HEIGHT=540&FORMAT=image/png). The original point fell on the section marked 19a.
+- [Bamberg](https://www.anicura.de/standorte/tierklinik-bamberg/kontakt/) uses [the veterinary building](https://www.openstreetmap.org/way/54049535) at [Rothofer Weg 40](https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=by_alkis_parzellarkarte_farbe&STYLES=&CRS=EPSG:4326&BBOX=49.89493902,10.83639570,49.89591818,10.83791570&WIDTH=494&HEIGHT=494&FORMAT=image/png). The clinic's own directions refer to the road by the site.
+
+Location sources include the linked practices and directories, Photon and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL. Bavarian building checks and the point selected for Michelau use the [ALKIS parcel map](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=parzellarkarte), © Bayerische Vermessungsverwaltung, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The selected point is an approximation based on the labelled part of the building.
+
+For rollback restore the previous frontend and API together from `36c3895`, preserving newer submissions. No database migration is required.
+
 ## 2026-12-14T23:28:10+01:00 - Add in-person choices and keep map controls clear of pins
 
 Add 28 public practices across 27 municipalities. The directory now contains 428 practices in 205 cities. Sinsheim and Grevenbroich each gain an in-person option alongside a home-visit service. Keep all four home-visit records unpinned and the 21 held records offline. The new Stuttgart-West district qualifies for the sitemap. Preserve the existing practice IDs and add only the 28 new IDs to the API list.
