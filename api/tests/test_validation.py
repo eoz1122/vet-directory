@@ -610,7 +610,8 @@ def test_berlin_emergency_content_has_one_canonical_url():
     assert article_listing_url(web_app, "EmergencyVetBerlinGuide.tsx") == canonical_path
     assert retired_path not in sidebar_source
     assert retired_path not in emergency_source
-    assert f'to="{canonical_path}"' in emergency_source
+    # TrafficSeo.test.tsx checks the rendered Berlin link from the regional guide list.
+    assert emergency_source.count(canonical_path) == 1
     assert retired_path not in article_source
     assert f"const ARTICLE_URL = '{base_url}{canonical_path}';" in article_source
     assert article_source.count("ARTICLE_URL") >= 4
