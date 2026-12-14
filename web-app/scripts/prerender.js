@@ -21,6 +21,7 @@ import {
     isRouteContentReady,
     markPrerenderRouteMetadata,
     PRERENDER_FALLBACK_SELECTOR,
+    renderCityIndex,
     renderPrerenderRoutes,
     resolvePrerenderConcurrency,
     resolvePrerenderDistDir,
@@ -265,20 +266,14 @@ async function prerender() {
 
             if (route === '/') {
                 // Reuse the same rendered catalog links as the interactive directory.
-                const cityNav = await page.$eval('nav[aria-label="All city directories"]', nav => {
-                    if (!nav.querySelector('a[href^="/vets/"]')) throw new Error('City links are missing');
-                    return nav.outerHTML;
-                });
+                const cityIndex = await page.$eval(
+                    'nav[aria-label="All city directories"]',
+                    renderCityIndex,
+                    canonicalForRoute('/cities'),
+                );
                 const cityDir = path.join(DIST_DIR, 'cities');
                 fs.mkdirSync(cityDir, { recursive: true });
-                fs.writeFileSync(path.join(cityDir, 'index.html'), `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Browse veterinary practices by city | EnglishSpeakingVets</title>
-<style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#1b4332}
-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.25rem}
-a{display:flex;align-items:center;min-height:44px;color:inherit}</style></head>
-<body><main><h1>Browse veterinary practices by city</h1><p>Choose a city to see its unfiltered listings.</p>
-${cityNav}</main></body></html>`);
+                fs.writeFileSync(path.join(cityDir, 'index.html'), cityIndex);
             }
 
         } finally {

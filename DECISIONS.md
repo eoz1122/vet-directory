@@ -4,6 +4,12 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-14T02:36:11+01:00 - Match directory metadata to the public city list
+
+Use the existing public city count for the homepage search and social descriptions. Leave the initial HTML fallback free of numbers. Generate the standalone /cities description from the rendered links, use its own canonical URL and include it once in the sitemap. Leave lastmod off this index because a practice scan date does not establish when the city list changed. Keep the HTML page usable without JavaScript.
+
+The previous build is 98fe053. To roll back, revert the metadata change and rebuild the static site and sitemap together.
+
 ## 2026-12-14T01:27:55+01:00 - Match 22 veterinary practices to their booking lines and map destinations
 
 The batch adds one practice in each of 22 previously uncovered municipalities, taking the directory from 352 to 374 public practices in 160 cities. Retain all 21 holds, all four unpinned home-visit services and the existing aliases. Keep new catalogue records, report IDs and the generated sitemap together. Revert the batch together to restore the prior directory. The prior release is cc2bfdd in release-384yepvr.

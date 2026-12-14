@@ -5,6 +5,20 @@ import * as readiness from './prerender-readiness.js';
 describe('SDK-free directory prerendering', () => {
     afterEach(() => { document.body.innerHTML = ''; vi.unstubAllGlobals(); });
 
+    it('gives the standalone city list its own canonical URL and a current description', () => {
+        const nav = document.createElement('nav');
+        nav.innerHTML = '<a href="/vets/berlin">Berlin</a><a href="/vets/kiel">Kiel</a>';
+        const markup = readiness.renderCityIndex(nav, readiness.canonicalForRoute('/cities'));
+        const page = new DOMParser().parseFromString(markup, 'text/html');
+        expect(page.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+        expect(page.querySelector('link[rel="canonical"]').href).toBe('https://englishspeakinggermany.online/cities');
+        expect(page.querySelector('meta[name="description"]').content).toContain('2 German cities');
+        expect(page.querySelector('nav').outerHTML).toBe(nav.outerHTML);
+        expect(page.querySelector('script')).toBeNull();
+        nav.replaceChildren();
+        expect(() => readiness.renderCityIndex(nav, readiness.canonicalForRoute('/cities'))).toThrow('City links are missing');
+    });
+
     it('enables the build-only mode before any app script executes', () => {
         readiness.enablePrerenderMode();
         expect(window.__ESV_PRERENDER__).toBe(true);

@@ -3,6 +3,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DIRECTORY_FILTER_KEYS } from './utils/directoryFilters';
 
 const html = readFileSync('index.html', 'utf8');
+it('keeps fallback descriptions independent of the number of cities', () => {
+    const snapshot = new DOMParser().parseFromString(html, 'text/html');
+    const tags = snapshot.querySelectorAll('meta[data-prerender-fallback][name$="description"], meta[data-prerender-fallback][property$="description"]');
+    expect(tags).toHaveLength(3);
+    for (const tag of tags) {
+        expect(tag.getAttribute('content')).toMatch(/English-speaking vet/i);
+        expect(tag.getAttribute('content')).not.toMatch(/\d+\+? (?:German )?cities/);
+    }
+});
+
 describe('filtered snapshot first paint', () => {
     afterEach(() => document.documentElement.removeAttribute('data-directory-pending'));
     it('scopes pending visibility to results in both directory layouts', () => {

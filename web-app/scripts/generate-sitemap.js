@@ -34,6 +34,7 @@ const MIN_INDEXABLE_DISTRICT_LISTINGS = 2;
 // 1. Static Routes (with proper priority tiering)
 const staticRoutes = [
     { url: '/', changefreq: 'weekly', priority: 1.0 },
+    { url: '/cities', changefreq: 'weekly', priority: 0.8 },
     { url: '/about', changefreq: 'monthly', priority: 0.6 },
     { url: '/quality-promise', changefreq: 'monthly', priority: 0.5 },
     { url: '/contact', changefreq: 'monthly', priority: 0.5 },

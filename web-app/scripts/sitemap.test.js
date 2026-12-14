@@ -9,6 +9,12 @@ import {
 } from './sitemap.js';
 
 describe('sitemap metadata', () => {
+    it('lists the standalone city index once in the published sitemap', () => {
+        const xml = fs.readFileSync('public/sitemap.xml', 'utf8');
+        const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+        expect(paths.filter(url => url === 'https://englishspeakinggermany.online/cities')).toHaveLength(1);
+    });
+
     it('reads a guide modification date from prerendered Article JSON-LD', () => {
         const html = `
             <script type="application/ld+json">

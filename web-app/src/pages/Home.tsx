@@ -41,7 +41,7 @@ const vets = filterDisplayableVets(vetsData as Vet[], { preserveMissingEvidence:
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
 const ITEMS_PER_PAGE = 10;
 const HOME_TITLE = 'English-Speaking Vets in Berlin & Germany | Verified Directory';
-const HOME_DESCRIPTION = 'Find an English-speaking vet in Berlin, Hamburg, Munich, Frankfurt and 30+ German cities. Filter local practices and emergency care before booking.';
+const HOME_DESCRIPTION = `Find an English-speaking vet in ${directoryCounts.cities} German cities, including Berlin, Hamburg, Munich and Frankfurt. Filter by location and emergency care.`;
 const filterableCityNames = Array.from(new Set(vets.map((vet) => vet.city)));
 const cityDirectoryNames = [...filterableCityNames]
     .sort((left, right) => left.localeCompare(right, 'en'));
