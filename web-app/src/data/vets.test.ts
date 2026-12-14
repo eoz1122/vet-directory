@@ -1147,6 +1147,12 @@ describe('public directory entry quality', () => {
 describe('English evidence for new directory locations', () => {
     const active = filterDisplayableVets(vetsData);
 
+    it('keeps Stein callable without sending visitors to a login page through a tagged website link', () => {
+        const vet = active.find(record => record.id === 'stein-lindgens');
+        expect(vet?.contact).toMatchObject({ phone: '+49 911 6880088', website: null });
+        expect(vet?.verification.source_urls).toContain('https://www.tierarzt-stein.de/kontakt/');
+    });
+
     it.each([
         ['herzogenaurach-wingess', 'Herzogenaurach', 'directory_research', '+49 9132 40000'],
         ['hohendubrau-hiller', 'Hohendubrau', 'directory_research', '+49 35876 823676'],
