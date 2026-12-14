@@ -6,6 +6,9 @@ import { mapPracticeScope, type MapPracticeGroup } from '../../utils/mapGroups';
 
 export type OpenMapGroup = (ids: string[], zoom?: () => void) => void;
 
+// Supercluster uses 512 units per 256 px map tile. Group pins within one 48 px marker width.
+const algorithmOptions = { maxZoom: 20, radius: 2 * 48 };
+
 /** React owns location markers; the clusterer owns only their visibility and cluster pins. */
 export function usePracticeClusters(groups: MapPracticeGroup[], onOpen: OpenMapGroup, selectedId?: string) {
     const map = useMap();
@@ -30,7 +33,7 @@ export function usePracticeClusters(groups: MapPracticeGroup[], onOpen: OpenMapG
         const idsFor = (clusterMarkers: Marker[]) => [...new Set(clusterMarkers.flatMap(marker => members.get(marker) ?? []))];
         let active = true;
         const clusterer = new MarkerClusterer({
-            map, markers: entries.map(entry => entry.marker), algorithmOptions: { maxZoom: 20 },
+            map, markers: entries.map(entry => entry.marker), algorithmOptions,
             renderer: { render: cluster => {
                 const ids = idsFor(cluster.markers);
                 const count = ids.length;

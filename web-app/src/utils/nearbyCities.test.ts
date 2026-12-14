@@ -72,7 +72,10 @@ describe('getNearbyCities', () => {
             filterDisplayableVets(vetsData as Vet[]),
         );
 
-        expect(nearbyByCity.size).toBe(119);
+        expect(nearbyByCity.size).toBe(122);
+        expect(nearbyByCity.has('Thalfang')).toBe(true);
+        expect(nearbyByCity.has('Vaihingen an der Enz')).toBe(true);
+        expect(nearbyByCity.has('Zusmarshausen')).toBe(true);
         expect(nearbyByCity.has('Lübeck')).toBe(true);
         expect(nearbyByCity.has('Bocholt')).toBe(false);
         expect(nearbyByCity.has('Birkenfeld')).toBe(true);

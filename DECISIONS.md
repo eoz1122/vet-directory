@@ -4,6 +4,24 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-14T23:28:10+01:00 - Add in-person choices and keep map controls clear of pins
+
+Add 28 public practices across 27 municipalities. The directory now contains 428 practices in 205 cities. Sinsheim and Grevenbroich each gain an in-person option alongside a home-visit service. Keep all four home-visit records unpinned and the 21 held records offline. The new Stuttgart-West district qualifies for the sitemap. Preserve the existing practice IDs and add only the 28 new IDs to the API list.
+
+Use the five practice language statements for Thalfang, Vaihingen an der Enz, Zusmarshausen, Sindelfingen and Wiesbaden. For the other 23, show Directory research with a booking note and link to the profile listing English. Match postal addresses and telephone numbers to the practice websites. In Hatten, identify the referral centre by its location even though its name refers to Oldenburg. Keep it separate from Dr. Sander in Oldenburg. No phone calls were placed.
+
+For city framing, Reset and cluster zoom, allow 50 px for Google's camera controls on the right, plus the 24 px half-width of a marker and 8 px clearance. At 390 px the previous 32 px inset let the camera button receive taps intended for the Sindelfingen practice. Preserve the map type controls, current zoom buttons and manual panning.
+
+The extra space changes the initial zoom in Hamburg. At the new zoom, two marker centres were covered by adjacent groups. Set the grouping radius to one marker width (48 CSS pixels, or 96 Supercluster units). The picker still lists each practice. On the rebuilt site at 390 and 1440 px, all 28 cities with multiple mapped practices had reachable marker centres and matching practice totals.
+
+Location checks used Photon and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL. Points identify the premises and may differ from patient entrances.
+
+- Practice or address points: Grevenbroich W268398662, Sinsheim W164616099, Thalfang W329182372, Vaihingen N324242633, Amberg N14284044901, Böblingen W34570344, Düren N292273377, Fellbach N5462233393 and Göttingen N6117237651.
+- Additional points: Großheirath N841485048, Hatten W182752531, Kehl N5088519021, Oldenburg N4405535688 (38d), Rosenheim N3961713488, Wasbek N470895254 and N4391504112, Wildeshausen W114589913 and Münster N11976204218.
+- Prefer published practice directions for Sindelfingen, Wiesbaden, Freiburg, Peißenberg, Stephanskirchen, Augsburg, Bielefeld, Lüneburg and Stuttgart. Use the clinic's own Am Moosweiher marker in Freiburg. For Zusmarshausen use the address point for Arnulfstraße 16 in [Jameda](https://www.jameda.de/profil/hubert-mueller) corroborated by [11880](https://www.11880.com/branchenbuch/zusmarshausen/171705287B54234326/dr-silvia-krauss-mueller-tieraerztin.html). Photon returned only the street centre.
+
+Roll back the frontend and API together to the working pair at `79aadce` (public ID `3d831d48daad4db7a5ef388c21dde6d3`) or revert the batch and rebuild both. Preserve newer submissions. No data migration is required.
+
 ## 2026-12-14T20:47:50+01:00 - Keep directory edits made while scripts load
 
 Visitors can use the native search and filter controls in the static page while the interactive directory downloads. Mark only the controls they change. Immediately before React replaces that page, merge their latest choices into the current history entry with the same filter rules used after startup. Preserve untouched saved filters, focus and text selection. Stop observing edits when the directory is ready. This requires no new storage or service.

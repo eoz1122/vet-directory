@@ -12601,5 +12601,940 @@
       "emergency_services": ""
     },
     "community_status": "Community Sourced"
+  },
+  {
+    "id": "grevenbroich-kapellen",
+    "practice_name": "Kleintierpraxis Kapellen, Dr. Dirk Nösler",
+    "city": "Grevenbroich",
+    "district": "Kapellen",
+    "address": "Neusser Straße 24, 41516 Grevenbroich",
+    "coordinates": {
+      "lat": 51.1284931,
+      "lng": 6.6260737
+    },
+    "contact": {
+      "phone": "+49 2182 886080",
+      "website": "https://www.kleintierpraxis-kapellen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.1284931%2C6.6260737"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Request an in-person appointment in Kapellen when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Kleintierpraxis-Kapellen-Dr-N%C3%B6sler-Grevenbroich-Kapellen-Neusser-Str",
+        "source_note": "Das Örtliche lists English for this practice. Request an in-person appointment in Kapellen when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Kleintierpraxis-Kapellen-Dr-N%C3%B6sler-Grevenbroich-Kapellen-Neusser-Str",
+        "https://www.kleintierpraxis-kapellen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "sinsheim-tierzentrum",
+    "practice_name": "Tierärztliches Zentrum Sinsheim",
+    "city": "Sinsheim",
+    "district": "Unknown",
+    "address": "Kurpfalzstraße 57, 74889 Sinsheim",
+    "coordinates": {
+      "lat": 49.253811,
+      "lng": 8.8939409
+    },
+    "contact": {
+      "phone": "+49 7261 659870",
+      "website": "https://www.tierzentrum-sinsheim.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.253811%2C8.8939409"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarzt-Sinsheim-Tier%C3%A4rztliches-Zentrum-Sinsheim-Sinsheim-Kurpfalzstr",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarzt-Sinsheim-Tier%C3%A4rztliches-Zentrum-Sinsheim-Sinsheim-Kurpfalzstr",
+        "https://www.tierzentrum-sinsheim.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "thalfang-backhaus",
+    "practice_name": "Tierarztpraxis Thomas Backhaus",
+    "city": "Thalfang",
+    "district": "Unknown",
+    "address": "Vorwald 11, 54424 Thalfang",
+    "coordinates": {
+      "lat": 49.7507935,
+      "lng": 7.0148678
+    },
+    "contact": {
+      "phone": "+49 6504 7433863",
+      "website": "https://www.tierarztpraxis-thomasbackhaus.de/en/contact/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.7507935%2C7.0148678"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice lists English for Dr. Dávid Zárecký. Ask for an in-person appointment with him when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-thomasbackhaus.de/en/about-us/our-team/david-zarecky/",
+        "https://www.tierarztpraxis-thomasbackhaus.de/en/contact/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "vaihingen-khelladi",
+    "practice_name": "Kleintierpraxis Khelladi",
+    "city": "Vaihingen an der Enz",
+    "district": "Unknown",
+    "address": "Grabenstraße 17, 71665 Vaihingen an der Enz",
+    "coordinates": {
+      "lat": 48.9330565,
+      "lng": 8.9583779
+    },
+    "contact": {
+      "phone": "+49 7042 950248",
+      "website": "https://www.kleintierpraxis-khelladi.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.9330565%2C8.9583779"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The team lists English for Mohamed Fahd A. Haddou, who is completing licensing. Ask who will lead the consultation when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.kleintierpraxis-khelladi.de/team/",
+        "https://www.kleintierpraxis-khelladi.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "zusmarshausen-zusamtal",
+    "practice_name": "Tierarztpraxis Zusamtal",
+    "city": "Zusmarshausen",
+    "district": "Unknown",
+    "address": "Arnulfstraße 16, 86441 Zusmarshausen",
+    "coordinates": {
+      "lat": 48.400589,
+      "lng": 10.5986166
+    },
+    "contact": {
+      "phone": "+49 8291 9503",
+      "website": "https://tierarztpraxis-zusamtal.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.400589%2C10.5986166"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice lists English among its languages. Use the small-animal number and request English when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarztpraxis-zusamtal.de/",
+        "https://tierarzt-liste.de/tierarztpraxis/dr-silvia-krauss-mueller-tieraerztin-arnulfstrasse-zusmarshausen"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "sindelfingen-medivet",
+    "practice_name": "Medivet Sindelfingen",
+    "city": "Sindelfingen",
+    "district": "Unknown",
+    "address": "Eschenbrünnlestraße 12, 71065 Sindelfingen",
+    "coordinates": {
+      "lat": 48.7031382,
+      "lng": 9.0254037
+    },
+    "contact": {
+      "phone": "+49 7031 7246010",
+      "website": "https://www.medivetgroup.com/de-de/tierarzt/sindelfingen/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.7031382%2C9.0254037"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The Sindelfingen team lists English. Ask for an English-speaking vet when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.medivetgroup.com/de-de/tierarzt/sindelfingen/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "wiesbaden-medivet",
+    "practice_name": "Medivet Wiesbaden",
+    "city": "Wiesbaden",
+    "district": "Biebrich",
+    "address": "Hagenauer Straße 38, 65203 Wiesbaden",
+    "coordinates": {
+      "lat": 50.048113,
+      "lng": 8.218427
+    },
+    "contact": {
+      "phone": "+49 611 2400641",
+      "website": "https://www.medivetgroup.com/de-de/tierarzt/wiesbaden/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.048113%2C8.218427"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The Wiesbaden team lists English. Ask for an English-speaking vet when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.medivetgroup.com/de-de/tierarzt/wiesbaden/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "amberg-lukas",
+    "practice_name": "Fachärztliche Tierpraxis Dr. Lukas",
+    "city": "Amberg",
+    "district": "Unknown",
+    "address": "Jahnstraße 6, 92224 Amberg",
+    "coordinates": {
+      "lat": 49.4463853,
+      "lng": 11.8696036
+    },
+    "contact": {
+      "phone": "+49 9621 24848",
+      "website": "https://www.tierarzt-amberg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.4463853%2C11.8696036"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Lukas-Bernd-Dr-Lukas-Nadja-Dr-Fachtierarzt-f%C3%BCr-Kleintiere-prakt-Tier%C3%A4rzte-Amberg-Jahnstr",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Lukas-Bernd-Dr-Lukas-Nadja-Dr-Fachtierarzt-f%C3%BCr-Kleintiere-prakt-Tier%C3%A4rzte-Amberg-Jahnstr",
+        "https://www.tierarzt-amberg.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "boeblingen-ramirez",
+    "practice_name": "Tierarztpraxis Tania Ramirez",
+    "city": "Böblingen",
+    "district": "Unknown",
+    "address": "Keilbergstraße 29, 71032 Böblingen",
+    "coordinates": {
+      "lat": 48.682946,
+      "lng": 9.030492
+    },
+    "contact": {
+      "phone": "+49 7031 289000",
+      "website": "https://tieraerzte-boeblingen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.682946%2C9.030492"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/tierarztpraxis-tania-ramirez",
+        "source_note": "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/tierarztpraxis-tania-ramirez",
+        "https://tieraerzte-boeblingen.de/?page_id=5",
+        "https://tieraerzte-boeblingen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "dueren-roelsdorf",
+    "practice_name": "Kleintierpraxis Rölsdorf",
+    "city": "Düren",
+    "district": "Rölsdorf",
+    "address": "Monschauer Straße 198, 52355 Düren",
+    "coordinates": {
+      "lat": 50.7863287,
+      "lng": 6.4654819
+    },
+    "contact": {
+      "phone": "+49 2421 61888",
+      "website": "https://www.kleintierpraxis-roelsdorf.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.7863287%2C6.4654819"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/kleintierpraxis-roelsdorf",
+        "source_note": "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/kleintierpraxis-roelsdorf",
+        "https://www.kleintierpraxis-roelsdorf.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "fellbach-pflanz",
+    "practice_name": "Tierarztpraxis Dr. Mark Pflanz",
+    "city": "Fellbach",
+    "district": "Schmiden",
+    "address": "Gutenbergstraße 28, 70736 Fellbach",
+    "coordinates": {
+      "lat": 48.8295685,
+      "lng": 9.2586663
+    },
+    "contact": {
+      "phone": "+49 711 5108888",
+      "website": "https://www.tierarzt-fellbach.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.8295685%2C9.2586663"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-mark-pflanz-gutenbergstr-fellbach",
+        "source_note": "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-mark-pflanz-gutenbergstr-fellbach",
+        "https://www.tierarzt-fellbach.de/",
+        "https://www.dasoertliche.de/Themen/Tierarzt-Fellbach-Tierarztpraxis-Pflanz-Fellbach-Schmiden-Gutenbergstra%C3%9Fe"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "freiburg-landwasser",
+    "practice_name": "Kleintierzentrum Landwasser",
+    "city": "Freiburg im Breisgau",
+    "district": "Unknown",
+    "address": "Am Moosweiher 2, 79108 Freiburg im Breisgau",
+    "coordinates": {
+      "lat": 48.0331,
+      "lng": 7.8013
+    },
+    "contact": {
+      "phone": "+49 761 16808",
+      "website": "https://kleintierzentrum-landwasser.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.0331%2C7.8013"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-sebastian-geiger-dr-dino-kessler-kleintierzentrum-landwasser-am-moosweiher-freiburg-im-breisgau",
+        "source_note": "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-sebastian-geiger-dr-dino-kessler-kleintierzentrum-landwasser-am-moosweiher-freiburg-im-breisgau",
+        "https://kleintierzentrum-landwasser.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "goettingen-runge",
+    "practice_name": "Tierarztpraxis Dr. Andrea Runge",
+    "city": "Göttingen",
+    "district": "Ostviertel",
+    "address": "Hanssenstraße 20, 37073 Göttingen",
+    "coordinates": {
+      "lat": 51.5396185,
+      "lng": 9.9450117
+    },
+    "contact": {
+      "phone": "+49 551 30679960",
+      "website": "https://tierarzt-runge.de/start.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.5396185%2C9.9450117"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-andrea-runge",
+        "source_note": "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-andrea-runge",
+        "https://tierarzt-runge.de/start.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "grossheirath-beck",
+    "practice_name": "Fachtierärztliche Praxis Dr. Peter Beck",
+    "city": "Großheirath",
+    "district": "Rossach",
+    "address": "Altenbanzer Weg 8, 96269 Großheirath",
+    "coordinates": {
+      "lat": 50.1614415,
+      "lng": 10.9416959
+    },
+    "contact": {
+      "phone": "+49 9565 94060",
+      "website": "https://www.dr-beck.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.1614415%2C10.9416959"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarzt-Beck-Rossach-Dr-Peter-Beck-Fachtier%C3%A4rztliche-Praxis-f%C3%BCr-Kleintiere-Gro%C3%9Fheirath-Altenbanzer-Weg?niceidSimilar=true",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarzt-Beck-Rossach-Dr-Peter-Beck-Fachtier%C3%A4rztliche-Praxis-f%C3%BCr-Kleintiere-Gro%C3%9Fheirath-Altenbanzer-Weg?niceidSimilar=true",
+        "https://www.dr-beck.com/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "hatten-tiergesundheitszentrum",
+    "practice_name": "Tiergesundheitszentrum Oldenburg",
+    "city": "Hatten",
+    "district": "Unknown",
+    "address": "Theodor-Heuss-Straße 7, 26209 Hatten",
+    "coordinates": {
+      "lat": 53.0574036,
+      "lng": 8.2412558
+    },
+    "contact": {
+      "phone": "+49 4482 9899010",
+      "website": "https://www.tgz-ol.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.0574036%2C8.2412558"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Ortsdienst lists English for this practice. This referral centre is in Hatten. Ask about referral requirements and request English when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.ortsdienst.de/niedersachsen/oldenburg/hatten/branchenbuch-tierarzt/tiergesundheitszentrum-oldenburg-bid495838/",
+        "source_note": "Ortsdienst lists English for this practice. This referral centre is in Hatten. Ask about referral requirements and request English when booking."
+      },
+      "source_urls": [
+        "https://www.ortsdienst.de/niedersachsen/oldenburg/hatten/branchenbuch-tierarzt/tiergesundheitszentrum-oldenburg-bid495838/",
+        "https://www.tgz-ol.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kehl-hanauerland",
+    "practice_name": "Fachtierärztliches Zentrum Kehl-Hanauerland",
+    "city": "Kehl",
+    "district": "Sundheim",
+    "address": "Hauptstraße 186, 77694 Kehl",
+    "coordinates": {
+      "lat": 48.5675026,
+      "lng": 7.8252
+    },
+    "contact": {
+      "phone": "+49 7851 76278",
+      "website": "https://www.tierarzt-kehl.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.5675026%2C7.8252"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarzt-M%C3%B6hnle-Kehl-Fachtier%C3%A4rztliches-Zentrum-f%C3%BCr-Kleintiere-Kehl-Hanauerland-Kehl-Hauptstra%C3%9Fe",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarzt-M%C3%B6hnle-Kehl-Fachtier%C3%A4rztliches-Zentrum-f%C3%BCr-Kleintiere-Kehl-Hanauerland-Kehl-Hauptstra%C3%9Fe",
+        "https://www.tierarzt-kehl.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "oldenburg-sander",
+    "practice_name": "Vogel- und Heimtierpraxis Dr. Inken Sander",
+    "city": "Oldenburg",
+    "district": "Ofenerdiek",
+    "address": "Neusüdender Weg 38 D, 26125 Oldenburg",
+    "coordinates": {
+      "lat": 53.1954144,
+      "lng": 8.2041241
+    },
+    "contact": {
+      "phone": "+49 441 94919000",
+      "website": "https://www.vogeltierarzt-oldenburg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.1954144%2C8.2041241"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Ortsdienst lists English for this practice. This practice specialises in birds and small pets. Mention the species and request English when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.ortsdienst.de/niedersachsen/oldenburg-oldenburg/branchenbuch-tierarzt/dr-inken-sander-vogel-und-heimtierpraxis-bid515248/",
+        "source_note": "Ortsdienst lists English for this practice. This practice specialises in birds and small pets. Mention the species and request English when booking."
+      },
+      "source_urls": [
+        "https://www.ortsdienst.de/niedersachsen/oldenburg-oldenburg/branchenbuch-tierarzt/dr-inken-sander-vogel-und-heimtierpraxis-bid515248/",
+        "https://www.vogeltierarzt-oldenburg.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "peissenberg-oberland",
+    "practice_name": "Tierärzte Oberland",
+    "city": "Peißenberg",
+    "district": "Unknown",
+    "address": "Hauptstraße 2, 82380 Peißenberg",
+    "coordinates": {
+      "lat": 47.80301,
+      "lng": 11.08097
+    },
+    "contact": {
+      "phone": "+49 8803 615240",
+      "website": "https://www.tieraerzte-oberland.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=47.80301%2C11.08097"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Tier%C3%A4rzte-Oberland-Dr-med-vet-Evelin-C-Lindner-Pei%C3%9Fenberg-Hauptstr",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tier%C3%A4rzte-Oberland-Dr-med-vet-Evelin-C-Lindner-Pei%C3%9Fenberg-Hauptstr",
+        "https://www.tieraerzte-oberland.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "rosenheim-frey",
+    "practice_name": "Tierarztpraxis Dr. Tanja Frey",
+    "city": "Rosenheim",
+    "district": "Unknown",
+    "address": "Prinzregentenstraße 94, 83024 Rosenheim",
+    "coordinates": {
+      "lat": 47.8644377,
+      "lng": 12.1061854
+    },
+    "contact": {
+      "phone": "+49 8031 3520400",
+      "website": "https://www.tierarztpraxis-frey.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=47.8644377%2C12.1061854"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarztpraxis-Dr-Tanja-Frey-Rosenheim-West-Prinzregentenstr",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarztpraxis-Dr-Tanja-Frey-Rosenheim-West-Prinzregentenstr",
+        "https://www.tierarztpraxis-frey.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "stephanskirchen-vetzentrum",
+    "practice_name": "Vet-Zentrum Rosenheim",
+    "city": "Stephanskirchen",
+    "district": "Kragling",
+    "address": "Lackermannweg 4, 83071 Stephanskirchen",
+    "coordinates": {
+      "lat": 47.8645,
+      "lng": 12.1654
+    },
+    "contact": {
+      "phone": "+49 8036 3033473",
+      "website": "https://www.vetzentrum-rosenheim.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=47.8645%2C12.1654"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. The practice is in Stephanskirchen. Check whether a referral is needed when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Vet-Zentrum-Rosenheim-Stephanskirchen-Kragling-Lackermannweg",
+        "source_note": "Das Örtliche lists English for this practice. The practice is in Stephanskirchen. Check whether a referral is needed when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Vet-Zentrum-Rosenheim-Stephanskirchen-Kragling-Lackermannweg",
+        "https://www.vetzentrum-rosenheim.de/kontakt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wasbek-kleintierklinik",
+    "practice_name": "Kleintierklinik Wasbek",
+    "city": "Wasbek",
+    "district": "Unknown",
+    "address": "Bahnhofstraße 46, 24647 Wasbek",
+    "coordinates": {
+      "lat": 54.0811397,
+      "lng": 9.9014068
+    },
+    "contact": {
+      "phone": "+49 4321 66006",
+      "website": "https://www.kleintierklinik-wasbek.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.0811397%2C9.9014068"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask about referrals and request an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/kleintierklinik-wasbek",
+        "source_note": "Spatz lists English for this practice. Ask about referrals and request an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/kleintierklinik-wasbek",
+        "https://www.kleintierklinik-wasbek.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wasbek-bullenbek",
+    "practice_name": "Tierarztpraxis Dr. Beata von der Ropp-Brenner",
+    "city": "Wasbek",
+    "district": "Bullenbek",
+    "address": "Krusenhofer Weg 101, 24647 Wasbek",
+    "coordinates": {
+      "lat": 54.0774156,
+      "lng": 9.9346815
+    },
+    "contact": {
+      "phone": "+49 151 72301129",
+      "website": "https://www.tierarztpraxis-bullenbek.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.0774156%2C9.9346815"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Appointments are by phone only. Request English when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/tierarztpraxis-dr-beata-ropp-brenner",
+        "source_note": "Spatz lists English for this practice. Appointments are by phone only. Request English when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/tierarztpraxis-dr-beata-ropp-brenner",
+        "https://www.tierarztpraxis-bullenbek.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wildeshausen-uebermuth",
+    "practice_name": "Kleintierpraxis Kim Übermuth",
+    "city": "Wildeshausen",
+    "district": "Unknown",
+    "address": "Kornweg 10, 27793 Wildeshausen",
+    "coordinates": {
+      "lat": 52.8907008,
+      "lng": 8.4204535
+    },
+    "contact": {
+      "phone": "+49 4431 929444",
+      "website": "https://www.tierarztpraxis-akupunktur.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.8907008%2C8.4204535"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Ortsdienst lists English for this practice. The practice focuses on pain management, acupuncture and physiotherapy. Request English when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.ortsdienst.de/niedersachsen/oldenburg/wildeshausen/branchenbuch-tierarzt/tieraerztliche-praxis-fuer-kleintiere-kim-uebermuth-bid515146/",
+        "source_note": "Ortsdienst lists English for this practice. The practice focuses on pain management, acupuncture and physiotherapy. Request English when booking."
+      },
+      "source_urls": [
+        "https://www.ortsdienst.de/niedersachsen/oldenburg/wildeshausen/branchenbuch-tierarzt/tieraerztliche-praxis-fuer-kleintiere-kim-uebermuth-bid515146/",
+        "https://www.tierarztpraxis-akupunktur.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "augsburg-anicura-klinkerberg",
+    "practice_name": "AniCura Tierärztliche Fachpraxis am Klinkerberg",
+    "city": "Augsburg",
+    "district": "Innenstadt",
+    "address": "Klinkerberg 3, 86152 Augsburg",
+    "coordinates": {
+      "lat": 48.3708702,
+      "lng": 10.8881425
+    },
+    "contact": {
+      "phone": "+49 821 31959090",
+      "website": "https://www.anicura.de/standorte/tierarztliche-fachpraxis-am-klinkerberg/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.3708702%2C10.8881425"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this practice. Request English when booking at Klinkerberg. After-hours care is at a different location."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tieraerztliche-fachpraxis-am-klinkerberg-klinkerberg-augsburg",
+        "source_note": "Tierarzt-Liste lists English for this practice. Request English when booking at Klinkerberg. After-hours care is at a different location."
+      },
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tieraerztliche-fachpraxis-am-klinkerberg-klinkerberg-augsburg",
+        "https://www.anicura.de/standorte/tierarztliche-fachpraxis-am-klinkerberg/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bielefeld-wilk",
+    "practice_name": "Kleintierpraxis Dr. Maciej E. Wilk",
+    "city": "Bielefeld",
+    "district": "Schildesche",
+    "address": "Hägerweg 12, 33613 Bielefeld",
+    "coordinates": {
+      "lat": 52.048565,
+      "lng": 8.511363
+    },
+    "contact": {
+      "phone": "+49 521 98857939",
+      "website": "https://www.kleintierpraxis-wilk.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.048565%2C8.511363"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/wilk-tierarzt-fuer-kleintiere-haegerweg-bielefeld",
+        "source_note": "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/wilk-tierarzt-fuer-kleintiere-haegerweg-bielefeld",
+        "https://www.kleintierpraxis-wilk.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "lueneburg-luenevet",
+    "practice_name": "Kleintierpraxis Lünevet",
+    "city": "Lüneburg",
+    "district": "Rotes Feld",
+    "address": "Goethestraße 10, 21335 Lüneburg",
+    "coordinates": {
+      "lat": 53.2379639,
+      "lng": 10.40819
+    },
+    "contact": {
+      "phone": "+49 4131 47616",
+      "website": "https://luenevet.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.2379639%2C10.40819"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarzt-Jacobi-L%C3%BCneburg-Kleintierpraxis-L%C3%BCnevet-L%C3%BCneburg-Goethestra%C3%9Fe",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarzt-Jacobi-L%C3%BCneburg-Kleintierpraxis-L%C3%BCnevet-L%C3%BCneburg-Goethestra%C3%9Fe",
+        "https://luenevet.de/",
+        "https://luenevet.de/anfahrt-und-oeffnungszeiten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "muenster-tims",
+    "practice_name": "TiM's Tierarztpraxis",
+    "city": "Münster",
+    "district": "Altstadt",
+    "address": "Schlossplatz 24, 48143 Münster",
+    "coordinates": {
+      "lat": 51.9657823,
+      "lng": 7.6181226
+    },
+    "contact": {
+      "phone": "+49 251 76249559",
+      "website": "https://www.tims-tierarztpraxis.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.9657823%2C7.6181226"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/tim-s-tierarztpraxis",
+        "source_note": "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/tim-s-tierarztpraxis",
+        "https://www.tims-tierarztpraxis.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "stuttgart-cenzoo",
+    "practice_name": "CENZOO",
+    "city": "Stuttgart",
+    "district": "Stuttgart-West",
+    "address": "Schwabstraße 36b, 70197 Stuttgart",
+    "coordinates": {
+      "lat": 48.7720507,
+      "lng": 9.1571997
+    },
+    "contact": {
+      "phone": "+49 711 23438370",
+      "website": "https://www.cenzoo.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.7720507%2C9.1571997"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. For small mammals, birds and other exotic pets. Mention the species and request English when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/cenzoo",
+        "source_note": "Spatz lists English for this practice. For small mammals, birds and other exotic pets. Mention the species and request English when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/cenzoo",
+        "https://www.cenzoo.de/",
+        "https://www.cenzoo.de/english/",
+        "https://www.cenzoo.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
   }
 ]

@@ -39,7 +39,7 @@ describe('imperative map camera synchronization', () => {
         const bounds = { north: 51, south: 50, east: 7, west: 6 };
         view.rerender(<MapCameraController target={{ ...target, key: 'radius25', bounds }} selectedVet={vet} selectionRevision={2} />);
         expect(map.fitBounds).toHaveBeenCalledWith(bounds, {
-            top: 106, right: 32, bottom: 32, left: 32,
+            top: 106, right: 82, bottom: 32, left: 32,
         });
     });
 });

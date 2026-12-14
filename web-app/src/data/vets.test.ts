@@ -1174,6 +1174,34 @@ describe('New city contacts and English evidence', () => {
         ['luebeck-dreilingsberg', 'Lübeck', '+49 4502 2311', 'practice'],
         ['ronnenberg-roegener', 'Ronnenberg', '+49 511 47559140', 'petla'],
         ['werl-kaiser-lindenstruth', 'Werl', '+49 2922 3240', 'petla'],
+        ['grevenbroich-kapellen', 'Grevenbroich', '+49 2182 886080', 'oertliche'],
+        ['sinsheim-tierzentrum', 'Sinsheim', '+49 7261 659870', 'oertliche'],
+        ['thalfang-backhaus', 'Thalfang', '+49 6504 7433863', 'practice'],
+        ['vaihingen-khelladi', 'Vaihingen an der Enz', '+49 7042 950248', 'practice'],
+        ['zusmarshausen-zusamtal', 'Zusmarshausen', '+49 8291 9503', 'practice'],
+        ['sindelfingen-medivet', 'Sindelfingen', '+49 7031 7246010', 'practice'],
+        ['wiesbaden-medivet', 'Wiesbaden', '+49 611 2400641', 'practice'],
+        ['amberg-lukas', 'Amberg', '+49 9621 24848', 'oertliche'],
+        ['boeblingen-ramirez', 'Böblingen', '+49 7031 289000', 'spatz'],
+        ['dueren-roelsdorf', 'Düren', '+49 2421 61888', 'tierarztListe'],
+        ['fellbach-pflanz', 'Fellbach', '+49 711 5108888', 'tierarztListe'],
+        ['freiburg-landwasser', 'Freiburg im Breisgau', '+49 761 16808', 'tierarztListe'],
+        ['goettingen-runge', 'Göttingen', '+49 551 30679960', 'spatz'],
+        ['grossheirath-beck', 'Großheirath', '+49 9565 94060', 'oertliche'],
+        ['hatten-tiergesundheitszentrum', 'Hatten', '+49 4482 9899010', 'ortsdienst'],
+        ['kehl-hanauerland', 'Kehl', '+49 7851 76278', 'oertliche'],
+        ['oldenburg-sander', 'Oldenburg', '+49 441 94919000', 'ortsdienst'],
+        ['peissenberg-oberland', 'Peißenberg', '+49 8803 615240', 'oertliche'],
+        ['rosenheim-frey', 'Rosenheim', '+49 8031 3520400', 'oertliche'],
+        ['stephanskirchen-vetzentrum', 'Stephanskirchen', '+49 8036 3033473', 'oertliche'],
+        ['wasbek-kleintierklinik', 'Wasbek', '+49 4321 66006', 'spatz'],
+        ['wasbek-bullenbek', 'Wasbek', '+49 151 72301129', 'spatz'],
+        ['wildeshausen-uebermuth', 'Wildeshausen', '+49 4431 929444', 'ortsdienst'],
+        ['augsburg-anicura-klinkerberg', 'Augsburg', '+49 821 31959090', 'tierarztListe'],
+        ['bielefeld-wilk', 'Bielefeld', '+49 521 98857939', 'tierarztListe'],
+        ['lueneburg-luenevet', 'Lüneburg', '+49 4131 47616', 'oertliche'],
+        ['muenster-tims', 'Münster', '+49 251 76249559', 'spatz'],
+        ['stuttgart-cenzoo', 'Stuttgart', '+49 711 23438370', 'spatz'],
     ] as const)('maps %s once and distinguishes practice evidence from directory research', (id, city, phone, source) => {
         const vet = active.find(row => row.id === id);
         expect(vet).toMatchObject({ city, contact: { phone } });
@@ -1189,11 +1217,20 @@ describe('New city contacts and English evidence', () => {
         } else {
             expect(directoryEvidence(vet!)).toBe('directory_research');
             expect(new URL(directory_review!.source_url!).hostname).toBe(
-                { jameda: 'www.jameda.de', petla: 'petla.app', spatz: 'www.spatz.vet' }[source],
+                {
+                    jameda: 'www.jameda.de', petla: 'petla.app', spatz: 'www.spatz.vet',
+                    oertliche: 'www.dasoertliche.de', tierarztListe: 'tierarzt-liste.de', ortsdienst: 'www.ortsdienst.de',
+                }[source],
             );
             expect(directory_review?.source_url).toBe(source_urls?.[0]);
             expect(directory_review?.source_note).toMatch(/English.*when booking/);
         }
+    });
+
+    it.each(['Grevenbroich', 'Sinsheim'])('keeps the home visit in %s separate from the clinic pin', city => {
+        const local = active.filter(vet => vet.city === city);
+        expect(local.some(vet => vet.home_visits_only && !vet.coordinates)).toBe(true);
+        expect(local.some(vet => !vet.home_visits_only && vet.coordinates)).toBe(true);
     });
 
     it('keeps the existing Rutesheim ID and phone without a duplicate Stuttgart card', () => {

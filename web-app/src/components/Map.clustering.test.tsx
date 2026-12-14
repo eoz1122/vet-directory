@@ -72,6 +72,7 @@ describe('clustered directory map', () => {
         const clusterer = sdk.instances.at(-1)!;
         expect(clusterer).toBeTruthy();
         expect(clusterer.markers).toHaveLength(2);
+        expect(clusterer.algorithmOptions).toMatchObject({ maxZoom: 20, radius: 96 });
         view.unmount(); expect(clusterer.setMap).toHaveBeenCalledWith(null);
     });
     it('opens an area cluster as a listing picker with an optional zoom action', () => {
@@ -138,7 +139,7 @@ describe('clustered directory map', () => {
         bounds = undefined;
         fireEvent.click(screen.getByRole('button', { name: 'Zoom to area' }));
         expect(sdk.map.fitBounds).toHaveBeenCalledWith('original bounds', {
-            top: 106, right: 32, bottom: 32, left: 32,
+            top: 106, right: 82, bottom: 32, left: 32,
         });
     });
     it('does not rebuild clusters on unrelated rerenders and uses the current selection callback', () => {

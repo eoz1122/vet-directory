@@ -18,7 +18,7 @@ describe('directory map controls', () => {
         view.rerender(<DirectoryMapToolbar title="Berlin" target={{ ...target, bounds }} />);
         fireEvent.click(screen.getByRole('button', { name: 'Reset map zoom' }));
         expect(map.fitBounds).toHaveBeenCalledWith(bounds, {
-            top: 106, right: 32, bottom: 32, left: 32,
+            top: 106, right: 82, bottom: 32, left: 32,
         });
     });
 });
