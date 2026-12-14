@@ -190,11 +190,13 @@ describe('Home WebSite structured data', () => {
         expect(cityLinks).toHaveLength(expectedCities.length);
         expect(cityLinks.map((link) => link.textContent)).toEqual(expectedCities);
 
-        for (const city of expectedCities) {
-            expect(within(allCitiesNav).getByRole('link', {
-                name: `English-speaking vets in ${city}`,
-            }).getAttribute('href')).toBe(`/vets/${slugify(city)}`);
-        }
+        // Check accessible names in one pass instead of rescanning every link per city.
+        const labelledLinks = within(allCitiesNav).getAllByRole('link', {
+            name: (name, link) => name === `English-speaking vets in ${link?.textContent}`,
+        });
+        expect(labelledLinks).toHaveLength(cityLinks.length);
+        expect(cityLinks.map((link) => link.getAttribute('href')))
+            .toEqual(expectedCities.map((city) => `/vets/${slugify(city)}`));
     });
 
     it('routes homepage authority to the practical vet cost guide', () => {
