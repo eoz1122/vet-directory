@@ -4,6 +4,22 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-14T02:49:16+01:00 - Add 26 practice locations and give Rutesheim its own city page
+
+Keep one record per practice. The local candidate goes from 374 practices in 160 cities to 400 in 187. Move the existing Wasserturm practice to Rutesheim and retain Stuttgart-141, its phone and its map destination. This preserves report links. Stuttgart now has 12 public entries. Keep the four home-visit services unpinned and leave all 21 held records out.
+
+Use the practice's own language information for Esslingen am Neckar, Freudenstadt, Lübeck, Rheinstetten and Rietberg. Rheinstetten welcomes enquiries in English. A consultation in English should be requested when booking. For the other 21 additions, use Directory research, link to the relevant language entry (16 Petla, three Spatz and two Jameda), and show a booking note. Name the individual vet in Hilden and Sögel. Describe the physiotherapy focus in Gäufelden. Match phone numbers and locations to the practices' own sites. No calls were made.
+
+Use current practice addresses in Cremlingen (Im Moorbusche 100) and Wachtberg (Gimmersdorfer Straße 75) where the third-party coordinates differed. For the new locations the address checks used Photon and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL. Points identify the practice or building. They may differ from patient entrances.
+
+- Hilden W181047052, Wittlich W507536764, Sögel N10945974028, Bocholt N4822632722, Rheinbach N14065070969, Rheinstetten W124238491.
+- Sinzheim W108546848, Kronshagen N1793659074, Renningen W80838254, Freudenstadt W612927762, Rietberg W437502021, Daaden R16470031.
+- Wachtberg W220306318, Cremlingen W243647534, Parchim W114327652, Rheinfelden (Baden) W177010446, Ochsenfurt W906573885, Bad Salzuflen N1925158050.
+- Esslingen am Neckar W281435331, Reuth N13928896035, Bad Camberg W1160634214, Gäufelden N4466826689, Quickborn N13294873134, Lübeck W130285620.
+- Ronnenberg N8267341094, Werl N3492885715.
+
+Regenerate city pages, the sitemap and the API ID list together. For a full rollback, return to the matching frontend and API at 98fe053. To keep the metadata work alone, revert the directory batch and rebuild from c9c1275.
+
 ## 2026-12-14T02:36:11+01:00 - Match directory metadata to the public city list
 
 Use the existing public city count for the homepage search and social descriptions. Leave the initial HTML fallback free of numbers. Generate the standalone /cities description from the rendered links, use its own canonical URL and include it once in the sitemap. Leave lastmod off this index because a practice scan date does not establish when the city list changed. Keep the HTML page usable without JavaScript.

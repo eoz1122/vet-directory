@@ -1144,6 +1144,74 @@ describe('public directory entry quality', () => {
     });
 });
 
+describe('New city contacts and English evidence', () => {
+    const active = filterDisplayableVets(vetsData);
+
+    it.each([
+        ['hilden-schroeder', 'Hilden', '+49 2103 254804', 'jameda'],
+        ['wittlich-tietz', 'Wittlich', '+49 6571 96146', 'spatz'],
+        ['soegel-hofer', 'Sögel', '+49 5952 9681134', 'jameda'],
+        ['bocholt-tolhuysen', 'Bocholt', '+49 2871 7206', 'petla'],
+        ['rheinbach-blaues-tor', 'Rheinbach', '+49 2225 7097618', 'petla'],
+        ['rheinstetten-aydin', 'Rheinstetten', '+49 721 558117', 'practice'],
+        ['sinzheim-weinberg', 'Sinzheim', '+49 7221 9952825', 'spatz'],
+        ['kronshagen-kleintierpraxis', 'Kronshagen', '+49 431 582899', 'spatz'],
+        ['renningen-rankbach', 'Renningen', '+49 7159 8054910', 'petla'],
+        ['freudenstadt-koenig', 'Freudenstadt', '+49 7441 9508181', 'practice'],
+        ['rietberg-ruch', 'Rietberg', '+49 5244 928200', 'practice'],
+        ['daaden-schmitz', 'Daaden', '+49 2743 7529265', 'petla'],
+        ['wachtberg-pfahl-kreis', 'Wachtberg', '+49 228 326731', 'petla'],
+        ['cremlingen-kleintierpraxis', 'Cremlingen', '+49 5306 5722841', 'petla'],
+        ['parchim-merker', 'Parchim', '+49 3871 6869440', 'petla'],
+        ['rheinfelden-siyanovich', 'Rheinfelden (Baden)', '+49 7623 7418118', 'petla'],
+        ['ochsenfurt-schiller', 'Ochsenfurt', '+49 9331 7271', 'petla'],
+        ['bad-salzuflen-gieselmann', 'Bad Salzuflen', '+49 5222 94840', 'petla'],
+        ['esslingen-zell', 'Esslingen am Neckar', '+49 711 366670', 'practice'],
+        ['reuth-bungartz', 'Reuth', '+49 6552 980210', 'petla'],
+        ['bad-camberg-hornung-ilieff', 'Bad Camberg', '+49 6434 1337', 'petla'],
+        ['gaeufelden-strauch', 'Gäufelden', '+49 7032 202675', 'petla'],
+        ['quickborn-klickvet', 'Quickborn', '+49 4106 2266', 'petla'],
+        ['luebeck-dreilingsberg', 'Lübeck', '+49 4502 2311', 'practice'],
+        ['ronnenberg-roegener', 'Ronnenberg', '+49 511 47559140', 'petla'],
+        ['werl-kaiser-lindenstruth', 'Werl', '+49 2922 3240', 'petla'],
+    ] as const)('maps %s once and distinguishes practice evidence from directory research', (id, city, phone, source) => {
+        const vet = active.find(row => row.id === id);
+        expect(vet).toMatchObject({ city, contact: { phone } });
+        expect(active.filter(row => row.contact.phone === phone)).toHaveLength(1);
+        const point = vet!.coordinates!;
+        expect(new URL(vet!.contact.google_maps!).searchParams.get('query')).toBe(`${point.lat},${point.lng}`);
+        const { source_urls, directory_review, english_signals } = vet!.verification;
+        expect(source_urls).toContain(vet!.contact.website);
+        expect(isVetVerified(vet!)).toBe(source === 'practice');
+        if (source === 'practice') {
+            expect(directoryEvidence(vet!)).toBe('official_website');
+            expect(englishEvidenceFragments(english_signals).join(' ')).toContain('English');
+        } else {
+            expect(directoryEvidence(vet!)).toBe('directory_research');
+            expect(new URL(directory_review!.source_url!).hostname).toBe(
+                { jameda: 'www.jameda.de', petla: 'petla.app', spatz: 'www.spatz.vet' }[source],
+            );
+            expect(directory_review?.source_url).toBe(source_urls?.[0]);
+            expect(directory_review?.source_note).toMatch(/English.*when booking/);
+        }
+    });
+
+    it('keeps the existing Rutesheim ID and phone without a duplicate Stuttgart card', () => {
+        const matches = active.filter(row => row.contact.phone === '+49 7152 3069693');
+        expect(matches).toHaveLength(1);
+        expect(matches[0]).toMatchObject({
+            id: 'Stuttgart-141', city: 'Rutesheim', address: 'Drescherstraße 53, 71277 Rutesheim',
+        });
+    });
+
+    it('uses the practice address and veterinary point after the Cremlingen move', () => {
+        expect(active.find(row => row.id === 'cremlingen-kleintierpraxis')).toMatchObject({
+            address: 'Im Moorbusche 100, 38162 Cremlingen',
+            coordinates: { lat: 52.2539201, lng: 10.6554948 },
+        });
+    });
+});
+
 describe('English evidence for new directory locations', () => {
     const active = filterDisplayableVets(vetsData);
 

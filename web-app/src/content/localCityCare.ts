@@ -23,7 +23,7 @@ export const LOCAL_CITY_CARE: Record<string, LocalCityCare> = {
         },
     },
     Stuttgart: {
-        locationNote: 'The Stuttgart directory also includes surrounding-area listings such as Asperg, Rutesheim, Ludwigsburg, Esslingen and Reutlingen. Check the full address before comparing travel time; a listing grouped under Stuttgart is not necessarily inside the city.',
+        locationNote: 'The Stuttgart directory includes practices in nearby towns such as Ludwigsburg and Reutlingen. Check the full address before travelling. Rutesheim and Esslingen am Neckar have their own city pages.',
         emergencyGuide: '/guides/emergency-vets-stuttgart',
         sources: [
             {

@@ -4484,9 +4484,9 @@
   {
     "id": "Stuttgart-141",
     "practice_name": "Kleintierpraxis am Wasserturm, JCS Tierarzt Rutesheim GmbH",
-    "city": "Stuttgart",
+    "city": "Rutesheim",
     "district": "Unknown",
-    "address": "Drescherstraße 53",
+    "address": "Drescherstraße 53, 71277 Rutesheim",
     "coordinates": {
       "lat": 48.8103808,
       "lng": 8.927621
@@ -4498,16 +4498,21 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
+      "last_scanned": "2026-12-14",
       "english_signals": [
         "Confirmed via Google Review: \"...was very helpful and informative and speaks outstanding English.\"",
         "Confirmed via Google Review: \"was very helpful and informative and speaks outstanding English.\""
       ],
       "emergency_services": "",
       "directory_review": {
-        "attested_on": "2026-12-05",
-        "source_note": "Pet owners reported English-speaking care in Google reviews."
-      }
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/rutesheim/vetspert",
+        "source_note": "Petla lists English, and a pet owner also reported care in English. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/rutesheim/vetspert",
+        "https://tierarzt-rutesheim.de/"
+      ]
     },
     "community_status": "Community Sourced"
   },
@@ -11726,5 +11731,875 @@
       "emergency_services": ""
     },
     "community_status": "Verified"
+  },
+  {
+    "id": "hilden-schroeder",
+    "practice_name": "Tierarztpraxis Dr. Kristin Schröder",
+    "city": "Hilden",
+    "district": "Kalstert",
+    "address": "Kalstert 64, 40724 Hilden",
+    "coordinates": {
+      "lat": 51.1708403,
+      "lng": 6.96253
+    },
+    "contact": {
+      "phone": "+49 2103 254804",
+      "website": "https://www.tierarzt-akupunktur.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.1708403%2C6.96253"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Dr. Kristin Schröder. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/kristin-schroeder-2",
+        "source_note": "Jameda lists English for Dr. Kristin Schröder. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/kristin-schroeder-2",
+        "https://www.tierarzt-akupunktur.de/kontakt/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wittlich-tietz",
+    "practice_name": "Tierarztpraxis Michael Tietz",
+    "city": "Wittlich",
+    "district": "Wengerohr",
+    "address": "Arnold-Janssen-Straße 15, 54516 Wittlich",
+    "coordinates": {
+      "lat": 49.9797631,
+      "lng": 6.9266191
+    },
+    "contact": {
+      "phone": "+49 6571 96146",
+      "website": "https://www.tierarzt-tietz.de/lage",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.9797631%2C6.9266191"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/michael-tietz-praktischer-tierarzt",
+        "source_note": "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/michael-tietz-praktischer-tierarzt",
+        "https://www.tierarzt-tietz.de/lage"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "soegel-hofer",
+    "practice_name": "Kleintier-Gesundheitszentrum Sögel",
+    "city": "Sögel",
+    "district": "Unknown",
+    "address": "Am Markt 19, 49751 Sögel",
+    "coordinates": {
+      "lat": 52.8393515,
+      "lng": 7.5202652
+    },
+    "contact": {
+      "phone": "+49 5952 9681134",
+      "website": "https://www.kleintier-gesundheitszentrum.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.8393515%2C7.5202652"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Jameda lists English for Nina Hofer. Ask for her when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.jameda.de/profil/nina-hofer",
+        "source_note": "Jameda lists English for Nina Hofer. Ask for her when booking."
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/nina-hofer",
+        "https://www.kleintier-gesundheitszentrum.de/kontakt",
+        "https://www.kleintier-gesundheitszentrum.de/praxis"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bocholt-tolhuysen",
+    "practice_name": "Kleintierpraxis Dr. Iris Tolhuysen",
+    "city": "Bocholt",
+    "district": "Unknown",
+    "address": "Meckenemstraße 24, 46395 Bocholt",
+    "coordinates": {
+      "lat": 51.8357274,
+      "lng": 6.6100949
+    },
+    "contact": {
+      "phone": "+49 2871 7206",
+      "website": "https://www.kleintierpraxis-tolhuysen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.8357274%2C6.6100949"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/bocholt/iris-tolhuysen",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/bocholt/iris-tolhuysen",
+        "https://www.kleintierpraxis-tolhuysen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "rheinbach-blaues-tor",
+    "practice_name": "Kleintierpraxis am Blauen Tor",
+    "city": "Rheinbach",
+    "district": "Wormersdorf",
+    "address": "Wormersdorfer Straße 46-48, 53359 Rheinbach",
+    "coordinates": {
+      "lat": 50.6057903,
+      "lng": 6.9893388
+    },
+    "contact": {
+      "phone": "+49 2225 7097618",
+      "website": "https://www.ktpamblauentor.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.6057903%2C6.9893388"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/rheinbach/kleintierpraxis-am-blauen-tor",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/rheinbach/kleintierpraxis-am-blauen-tor",
+        "https://www.ktpamblauentor.com/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "rheinstetten-aydin",
+    "practice_name": "Kleintierpraxis Rheinstetten",
+    "city": "Rheinstetten",
+    "district": "Forchheim",
+    "address": "Leichtsandstraße 1, 76287 Rheinstetten",
+    "coordinates": {
+      "lat": 48.982643,
+      "lng": 8.3251074
+    },
+    "contact": {
+      "phone": "+49 721 558117",
+      "website": "https://kleintierpraxis-rheinstetten.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.982643%2C8.3251074"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice welcomes enquiries in English. Ask for an English-speaking vet when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://kleintierpraxis-rheinstetten.de/",
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-rheinstetten"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "sinzheim-weinberg",
+    "practice_name": "Kleintierpraxis am Weinberg",
+    "city": "Sinzheim",
+    "district": "Unknown",
+    "address": "Rieslingweg 1, 76547 Sinzheim",
+    "coordinates": {
+      "lat": 48.7566699,
+      "lng": 8.1806895
+    },
+    "contact": {
+      "phone": "+49 7221 9952825",
+      "website": "https://tierarzt-sinzheim.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.7566699%2C8.1806895"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/kleintierpraxis-weinberg",
+        "source_note": "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-weinberg",
+        "https://tierarzt-sinzheim.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kronshagen-kleintierpraxis",
+    "practice_name": "Kleintierpraxis Kronshagen",
+    "city": "Kronshagen",
+    "district": "Unknown",
+    "address": "Kieler Straße 85, 24119 Kronshagen",
+    "coordinates": {
+      "lat": 54.3316363,
+      "lng": 10.0812458
+    },
+    "contact": {
+      "phone": "+49 431 582899",
+      "website": "https://kleintierpraxis-kronshagen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.3316363%2C10.0812458"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://www.spatz.vet/de/tierarzt/kleintierpraxis-kronshagen",
+        "source_note": "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-kronshagen",
+        "https://kleintierpraxis-kronshagen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "renningen-rankbach",
+    "practice_name": "Kleintierpraxis am Rankbach",
+    "city": "Renningen",
+    "district": "Malmsheim",
+    "address": "Voithstraße 11-13, 71272 Renningen",
+    "coordinates": {
+      "lat": 48.7809827,
+      "lng": 8.8988818
+    },
+    "contact": {
+      "phone": "+49 7159 8054910",
+      "website": "https://tierarzt-renningen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.7809827%2C8.8988818"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/renningen/am-rankbach",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/renningen/am-rankbach",
+        "https://tierarzt-renningen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "freudenstadt-koenig",
+    "practice_name": "Tierarztpraxis Barbara Koenig",
+    "city": "Freudenstadt",
+    "district": "Nordstadt",
+    "address": "Fuhrmannstraße 13, 72250 Freudenstadt",
+    "coordinates": {
+      "lat": 48.4741683,
+      "lng": 8.4084467
+    },
+    "contact": {
+      "phone": "+49 7441 9508181",
+      "website": "https://www.tierarzt-freudenstadt.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.4741683%2C8.4084467"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice lists English among its languages. Ask for an English-speaking vet when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarzt-freudenstadt.de/",
+        "https://petla.app/tierarzt-finden/freudenstadt/tierarztpraxis-barbara-koenig"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "rietberg-ruch",
+    "practice_name": "Tierarztpraxis Dr. Peter Ruch",
+    "city": "Rietberg",
+    "district": "Neuenkirchen",
+    "address": "Kastanienweg 12, 33397 Rietberg",
+    "coordinates": {
+      "lat": 51.8311334,
+      "lng": 8.4538713
+    },
+    "contact": {
+      "phone": "+49 5244 928200",
+      "website": "https://www.tierarztpraxis-dr-ruch.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.8311334%2C8.4538713"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice says its staff speak English. Call to arrange a visit."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.tierarztpraxis-dr-ruch.de/pid_10016",
+        "https://www.tierarztpraxis-dr-ruch.de/",
+        "https://petla.app/tierarzt-finden/rietberg-neuenkirchen/peter-ruch-tierarzt"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "daaden-schmitz",
+    "practice_name": "Tierarztpraxis Tina Schmitz",
+    "city": "Daaden",
+    "district": "Unknown",
+    "address": "Mittelstraße 19-23, 57567 Daaden",
+    "coordinates": {
+      "lat": 50.7380189,
+      "lng": 7.9694566
+    },
+    "contact": {
+      "phone": "+49 2743 7529265",
+      "website": "https://www.tierarztpraxis-schmitz.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.7380189%2C7.9694566"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/daaden/tierarztpraxis-tina-schmitz",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/daaden/tierarztpraxis-tina-schmitz",
+        "https://www.tierarztpraxis-schmitz.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wachtberg-pfahl-kreis",
+    "practice_name": "Tierarztpraxis Am Wachtberg",
+    "city": "Wachtberg",
+    "district": "Villip",
+    "address": "Gimmersdorfer Straße 75, 53343 Wachtberg",
+    "coordinates": {
+      "lat": 50.6367399,
+      "lng": 7.104474
+    },
+    "contact": {
+      "phone": "+49 228 326731",
+      "website": "https://tierarztpraxis-am-wachtberg.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.6367399%2C7.104474"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for Gabriele Pfahl-Kreis’s practice. Use the practice address at Gimmersdorfer Straße 75 and ask for English when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/wachtberg/tierarztpraxis-gabriele-pfahl-kreis",
+        "source_note": "Petla lists English for Gabriele Pfahl-Kreis’s practice. Use the practice address at Gimmersdorfer Straße 75 and ask for English when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/wachtberg/tierarztpraxis-gabriele-pfahl-kreis",
+        "https://tierarztpraxis-am-wachtberg.de/kontakt",
+        "https://tierarztpraxis-am-wachtberg.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "cremlingen-kleintierpraxis",
+    "practice_name": "Kleintierpraxis Cremlingen",
+    "city": "Cremlingen",
+    "district": "Unknown",
+    "address": "Im Moorbusche 100, 38162 Cremlingen",
+    "coordinates": {
+      "lat": 52.2539201,
+      "lng": 10.6554948
+    },
+    "contact": {
+      "phone": "+49 5306 5722841",
+      "website": "https://www.kleintierpraxis-cremlingen.de/kontakt.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.2539201%2C10.6554948"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Use the current address at Im Moorbusche 100 and ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/cremlingen/kleintierpraxis-cremlingen",
+        "source_note": "Petla lists English for this practice. Use the current address at Im Moorbusche 100 and ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/cremlingen/kleintierpraxis-cremlingen",
+        "https://www.kleintierpraxis-cremlingen.de/kontakt.html",
+        "https://www.kleintierpraxis-cremlingen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "parchim-merker",
+    "practice_name": "Tierarztpraxis Merker",
+    "city": "Parchim",
+    "district": "Unknown",
+    "address": "Ziegendorfer Chaussee 9, 19370 Parchim",
+    "coordinates": {
+      "lat": 53.4269613,
+      "lng": 11.8342873
+    },
+    "contact": {
+      "phone": "+49 3871 6869440",
+      "website": "https://www.tierdoktors.de/kontakt.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.4269613%2C11.8342873"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/parchim/tierarztpraxis-merker",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/parchim/tierarztpraxis-merker",
+        "https://www.tierdoktors.de/kontakt.html"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "rheinfelden-siyanovich",
+    "practice_name": "Kleintierpraxis Rheinfelden Siyanovich",
+    "city": "Rheinfelden (Baden)",
+    "district": "Unknown",
+    "address": "Jahnstraße 2, 79618 Rheinfelden (Baden)",
+    "coordinates": {
+      "lat": 47.5646664,
+      "lng": 7.791232
+    },
+    "contact": {
+      "phone": "+49 7623 7418118",
+      "website": "https://tierarzt-rheinfelden.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=47.5646664%2C7.791232"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/rheinfelden-baden/rheinfelden-prakt-siyanovich",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/rheinfelden-baden/rheinfelden-prakt-siyanovich",
+        "https://tierarzt-rheinfelden.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "ochsenfurt-schiller",
+    "practice_name": "Tierarztpraxis Astrid Schiller",
+    "city": "Ochsenfurt",
+    "district": "Unknown",
+    "address": "Traubenweg 20b, 97199 Ochsenfurt",
+    "coordinates": {
+      "lat": 49.6711791,
+      "lng": 10.0708258
+    },
+    "contact": {
+      "phone": "+49 9331 7271",
+      "website": "https://tierarztpraxis-schiller.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.6711791%2C10.0708258"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/ochsenfurt/tierarztpraxis-astrid-schiller",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/ochsenfurt/tierarztpraxis-astrid-schiller",
+        "https://tierarztpraxis-schiller.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bad-salzuflen-gieselmann",
+    "practice_name": "Tierarztpraxis Dr. Andreas Gieselmann",
+    "city": "Bad Salzuflen",
+    "district": "Unknown",
+    "address": "Adlerweg 3, 32108 Bad Salzuflen",
+    "coordinates": {
+      "lat": 52.0671344,
+      "lng": 8.7734932
+    },
+    "contact": {
+      "phone": "+49 5222 94840",
+      "website": "https://www.tierarzt-gieselmann.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.0671344%2C8.7734932"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/bad-salzuflen/andreas-gieselmann",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/bad-salzuflen/andreas-gieselmann",
+        "https://www.tierarzt-gieselmann.de/",
+        "https://www.tierarzt-gieselmann.de/Impressum"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "esslingen-zell",
+    "practice_name": "Tierarztpraxis Zell am Neckar",
+    "city": "Esslingen am Neckar",
+    "district": "Zell",
+    "address": "Hauptstraße 42, 73730 Esslingen am Neckar",
+    "coordinates": {
+      "lat": 48.7255614,
+      "lng": 9.3534082
+    },
+    "contact": {
+      "phone": "+49 711 366670",
+      "website": "https://tierarzt-zell-neckar.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.7255614%2C9.3534082"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice offers consultations in English. Request one when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://tierarzt-zell-neckar.de/",
+        "https://petla.app/tierarzt-finden/esslingen-am-neckar/zell-am-neckar"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "reuth-bungartz",
+    "practice_name": "Tierarztpraxis Dr. Bungartz",
+    "city": "Reuth",
+    "district": "Unknown",
+    "address": "Neuensteiner Weg 9, 54597 Reuth",
+    "coordinates": {
+      "lat": 50.2971812,
+      "lng": 6.4821421
+    },
+    "contact": {
+      "phone": "+49 6552 980210",
+      "website": "https://tierarztpraxis-bungartz.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.2971812%2C6.4821421"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/reuth/bungartz-reuth",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/reuth/bungartz-reuth",
+        "https://tierarztpraxis-bungartz.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bad-camberg-hornung-ilieff",
+    "practice_name": "Tierärztliche Gemeinschaftspraxis Dres. Hornung & Ilieff",
+    "city": "Bad Camberg",
+    "district": "Unknown",
+    "address": "Carl-Zeiss-Straße 1a, 65520 Bad Camberg",
+    "coordinates": {
+      "lat": 50.2963496,
+      "lng": 8.2486351
+    },
+    "contact": {
+      "phone": "+49 6434 1337",
+      "website": "https://www.tierarzt-bad-camberg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.2963496%2C8.2486351"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/bad-camberg/tieraerztliche-gemeinschaftspraxis-hornung",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/bad-camberg/tieraerztliche-gemeinschaftspraxis-hornung",
+        "https://www.tierarzt-bad-camberg.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "gaeufelden-strauch",
+    "practice_name": "Praxis für Kleintiere und Tierphysiotherapie Elma Strauch",
+    "city": "Gäufelden",
+    "district": "Tailfingen",
+    "address": "Hauptstraße 41, 71126 Gäufelden",
+    "coordinates": {
+      "lat": 48.5513777,
+      "lng": 8.8752613
+    },
+    "contact": {
+      "phone": "+49 7032 202675",
+      "website": "https://www.tiertherapie-tailfingen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.5513777%2C8.8752613"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice, which focuses on physiotherapy. Ask about your pet’s needs and request English when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/gaeufelden-tailfingen/elma-strauch",
+        "source_note": "Petla lists English for this practice, which focuses on physiotherapy. Ask about your pet’s needs and request English when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/gaeufelden-tailfingen/elma-strauch",
+        "https://www.tiertherapie-tailfingen.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "quickborn-klickvet",
+    "practice_name": "KlickVet Kleintierpraxis",
+    "city": "Quickborn",
+    "district": "Unknown",
+    "address": "Harksheider Weg 74, 25451 Quickborn",
+    "coordinates": {
+      "lat": 53.7281543,
+      "lng": 9.9105236
+    },
+    "contact": {
+      "phone": "+49 4106 2266",
+      "website": "https://klick-vet.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.7281543%2C9.9105236"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/quickborn/klickvet",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/quickborn/klickvet",
+        "https://klick-vet.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "luebeck-dreilingsberg",
+    "practice_name": "Tierarztpraxis am Dreilingsberg",
+    "city": "Lübeck",
+    "district": "Travemünde",
+    "address": "Am Dreilingsberg 19, 23570 Lübeck",
+    "coordinates": {
+      "lat": 53.9633771,
+      "lng": 10.8571194
+    },
+    "contact": {
+      "phone": "+49 4502 2311",
+      "website": "https://xn--tierarzt-travemnde-06b.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.9633771%2C10.8571194"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "The practice welcomes English-speaking clients. Ask for an appointment in English when booking."
+      ],
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://xn--tierarzt-travemnde-06b.de/veterinary-assistance-for-english-speaking-clients/",
+        "https://xn--tierarzt-travemnde-06b.de/",
+        "https://petla.app/tierarzt-finden/travemuende/am-dreilingsberg"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "ronnenberg-roegener",
+    "practice_name": "Kleintierpraxis Florian Rögener",
+    "city": "Ronnenberg",
+    "district": "Empelde",
+    "address": "Am Rathaus 9, 30952 Ronnenberg",
+    "coordinates": {
+      "lat": 52.3419125,
+      "lng": 9.6643808
+    },
+    "contact": {
+      "phone": "+49 511 47559140",
+      "website": "https://www.tierarzt-empelde.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.3419125%2C9.6643808"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/ronnenberg/kleintierpraxis-florian-roegener",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/ronnenberg/kleintierpraxis-florian-roegener",
+        "https://www.tierarzt-empelde.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "werl-kaiser-lindenstruth",
+    "practice_name": "Tierärztliche Praxis für Kleintiere Kaiser und Lindenstruth",
+    "city": "Werl",
+    "district": "Unknown",
+    "address": "Waltringer Weg 8, 59457 Werl",
+    "coordinates": {
+      "lat": 51.5461139,
+      "lng": 7.9166769
+    },
+    "contact": {
+      "phone": "+49 2922 3240",
+      "website": "https://www.vet-werl.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.5461139%2C7.9166769"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-14",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-14",
+        "source_url": "https://petla.app/tierarzt-finden/werl/tieraerztliche-fuer-kleintiere-t-kaiser-h-lindenstruth",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/werl/tieraerztliche-fuer-kleintiere-t-kaiser-h-lindenstruth",
+        "https://www.vet-werl.de/"
+      ],
+      "emergency_services": ""
+    },
+    "community_status": "Community Sourced"
   }
 ]

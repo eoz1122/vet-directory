@@ -30,7 +30,7 @@ describe('CityVets search and trust contract', () => {
         ['munich', 'Munich', 6, 0, 17],
         ['cologne', 'Cologne', 2, 0, 4],
         ['frankfurt', 'Frankfurt', 5, 2, 15],
-        ['stuttgart', 'Stuttgart', 3, 0, 10],
+        ['stuttgart', 'Stuttgart', 3, 0, 9],
         ['leipzig', 'Leipzig', 4, 0, 5],
     ])(
         'shows a scannable evidence and booking guide for %s',
@@ -295,6 +295,12 @@ describe('CityVets search and trust contract', () => {
         expect(screen.getByRole('link', {
             name: 'Emergency vet help in Düsseldorf',
         }).getAttribute('href')).toBe('/guides/emergency-vets-duesseldorf');
+    });
+
+    it('distinguishes the standalone Rutesheim and Esslingen directories from the Stuttgart area results', () => {
+        renderCity('/vets/stuttgart');
+        expect(screen.getByText(/Rutesheim and Esslingen am Neckar have their own city pages/)).toBeTruthy();
+        expect(screen.queryByText(/Kleintierpraxis am Wasserturm/)).toBeNull();
     });
 
     it('links Stuttgart readers to emergency and public transport guides', () => {
