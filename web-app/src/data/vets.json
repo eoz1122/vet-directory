@@ -17901,5 +17901,939 @@
     },
     "community_status": "Community Sourced",
     "home_visits_only": true
+  },
+  {
+    "id": "stolberg-breiniger-denkmal",
+    "practice_name": "Tierarztpraxis am Breiniger Denkmal",
+    "city": "Stolberg (Rheinland)",
+    "district": "Breinig",
+    "address": "Wilhelm-Pitz-Straße 10, 52223 Stolberg (Rheinland)",
+    "coordinates": {
+      "lat": 50.7313114,
+      "lng": 6.2189212
+    },
+    "contact": {
+      "phone": "+4924023377",
+      "website": "https://tierarztpraxis-breinig.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.7313114%2C6.2189212"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Örtliche lists English. Ask when booking. The practice is closed from 23 December 2026 through 3 January 2027."
+      ],
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarzt-Stolberg-Tierarztpraxis-am-Breiniger-Denkmal-Stolberg-Rheinland-Wilhelm-Pitz-Str",
+        "https://tierarztpraxis-breinig.de/kontakt/",
+        "https://www.ortsdienst.de/nordrhein-westfalen/landkreis-aachen/stolberg-rheinland/branchenbuch-tierarzt/tierarzt-stolberg-tierarztpraxis-am-breiniger-denkmal-bid370826/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarzt-Stolberg-Tierarztpraxis-am-Breiniger-Denkmal-Stolberg-Rheinland-Wilhelm-Pitz-Str",
+        "source_note": "Das Örtliche lists English. Ask when booking. The practice is closed from 23 December 2026 through 3 January 2027."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wurmlingen-harberg",
+    "practice_name": "Kleintierpraxis Dr. Andrea Harberg",
+    "city": "Wurmlingen",
+    "district": "Unknown",
+    "address": "Eisenbahnstraße 114, 78573 Wurmlingen",
+    "coordinates": {
+      "lat": 48.0138529,
+      "lng": 8.772957
+    },
+    "contact": {
+      "phone": "+4974613693",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.0138529%2C8.772957"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English for Dr. Andrea Harberg. Ask for an English appointment at Eisenbahnstraße 114."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-andrea-harberg-kleintierpraxis-eisenbahnstrasse-wurmlingen",
+        "https://www.wurmlingen.de/de/gemeinde/gesundheit-wellness/aerzte/harberg-andrea.php",
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-andrea-harberg"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-andrea-harberg-kleintierpraxis-eisenbahnstrasse-wurmlingen",
+        "source_note": "Tierarzt-Liste lists English for Dr. Andrea Harberg. Ask for an English appointment at Eisenbahnstraße 114."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "melle-sauerbrey",
+    "practice_name": "Tierarztpraxis Sauerbrey",
+    "city": "Melle",
+    "district": "Unknown",
+    "address": "Birkenstraße 7, 49328 Melle",
+    "coordinates": {
+      "lat": 52.1957395,
+      "lng": 8.4510578
+    },
+    "contact": {
+      "phone": "+4952269825660",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.1957395%2C8.4510578"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "A pet owner on Spatz describes a consultation in English. Call to request English when booking."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/tierarztpraxis-sauerbrey",
+        "https://deutschlands-experten.de/tierarzt/melle/tierarztpraxis-sauerbrey-melle/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.spatz.vet/de/tierarzt/tierarztpraxis-sauerbrey",
+        "source_note": "A pet owner on Spatz describes a consultation in English. Call to request English when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "salzweg-liebler",
+    "practice_name": "Tierarztpraxis Dr. Liebler",
+    "city": "Salzweg",
+    "district": "Unknown",
+    "address": "Am Hollerweiher 11, 94121 Salzweg",
+    "coordinates": {
+      "lat": 48.6157336,
+      "lng": 13.4871348
+    },
+    "contact": {
+      "phone": "+4985147555",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.6157336%2C13.4871348"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English for Dr. Liebler. Call to check opening times and request English."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/bayern/landkreis-passau/salzweg/branchenbuch-tierarzt/dr-med-vet-evelyn-liebler-tieraerztin-bid289310/",
+        "https://www.salzweg.de/leben/arbeit-und-wirtschaft/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/bayern/landkreis-passau/salzweg/branchenbuch-tierarzt/dr-med-vet-evelyn-liebler-tieraerztin-bid289310/",
+        "source_note": "Ortsdienst lists English for Dr. Liebler. Call to check opening times and request English."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "melle-petermann",
+    "practice_name": "Tierärztliche Akupunkturpraxis Dr. Uwe Petermann",
+    "city": "Melle",
+    "district": "Unknown",
+    "address": "Schmale Straße 20, 49326 Melle",
+    "coordinates": {
+      "lat": 52.1383941,
+      "lng": 8.394111
+    },
+    "contact": {
+      "phone": "+49542893003",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.1383941%2C8.394111"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Acupuncture for dogs and horses only. Tierarzt-Liste lists English. Call to arrange an appointment."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-uwe-petermann-schmale-str-melle",
+        "https://www.akupunktur.de/petermann",
+        "https://gervas.org/tierarzt-finden/name/uwe-petermann/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-uwe-petermann-schmale-str-melle",
+        "source_note": "Acupuncture for dogs and horses only. Tierarzt-Liste lists English. Call to arrange an appointment."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Acupuncture for dogs and horses only"
+  },
+  {
+    "id": "waiblingen-filu",
+    "practice_name": "filu Tierarzt Waiblingen",
+    "city": "Waiblingen",
+    "district": "Unknown",
+    "address": "Fronackerstraße 14, 71332 Waiblingen",
+    "coordinates": {
+      "lat": 48.83079,
+      "lng": 9.31255
+    },
+    "contact": {
+      "phone": "+4971519039777",
+      "website": "https://www.filu.vet/standorte/waiblingen",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.83079%2C9.31255"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "The Waiblingen team speaks German and English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://www.filu.vet/en/standorte/waiblingen",
+        "https://www.filu.vet/standorte/waiblingen"
+      ],
+      "emergency_services": "",
+      "evidence_type": "official_website"
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "berg-plochmann",
+    "practice_name": "Kleintierpraxis Dr. Alexia Plochmann",
+    "city": "Berg",
+    "district": "Aufhausen",
+    "address": "Oberlandstraße 26, 82335 Berg",
+    "coordinates": {
+      "lat": 47.9485152,
+      "lng": 11.3670902
+    },
+    "contact": {
+      "phone": "+4981519799665",
+      "website": "https://www.tierarzt-berg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=47.9485152%2C11.3670902"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "The practice offers English. Ask for an English appointment when booking."
+      ],
+      "source_urls": [
+        "https://www.tierarzt-berg.de/",
+        "https://www.tierarzt-berg.de/impressum.html",
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-med-vet-alexia-plochmann"
+      ],
+      "emergency_services": "",
+      "evidence_type": "official_website"
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "dreieich-schneider",
+    "practice_name": "Tierärzte-Team Dreieich",
+    "city": "Dreieich",
+    "district": "Unknown",
+    "address": "Eisenbahnstraße 206, 63303 Dreieich",
+    "coordinates": {
+      "lat": 50.0188849,
+      "lng": 8.6731268
+    },
+    "contact": {
+      "phone": "+49610365406",
+      "website": "https://www.tierarzt-dreieich.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.0188849%2C8.6731268"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "The practice lists English for Annette Schneider. Ask for her when booking."
+      ],
+      "source_urls": [
+        "https://www.tierarzt-dreieich.de/team/",
+        "https://www.tierarzt-dreieich.de/kontakt/",
+        "https://tierarzt-liste.de/tierarztpraxis/annette-schneider-tierarztpraxis-eisenbahnstrasse-dreieich"
+      ],
+      "emergency_services": "",
+      "evidence_type": "official_website"
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "bad-zwischenahn-brugmans",
+    "practice_name": "Tierarztpraxis Bad Zwischenahn",
+    "city": "Bad Zwischenahn",
+    "district": "Unknown",
+    "address": "Diekweg 4, 26160 Bad Zwischenahn",
+    "coordinates": {
+      "lat": 53.1815434,
+      "lng": 7.9962322
+    },
+    "contact": {
+      "phone": "+4944032381",
+      "website": "https://www.tierarztpraxisbadzwischenahn.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.1815434%2C7.9962322"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Ask for an English appointment with the small-animal team."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-frederick-brugmans-diekweg-bad-zwischenahn",
+        "https://www.tierarztpraxisbadzwischenahn.de/kontakt/",
+        "https://www.tierarztpraxisbadzwischenahn.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-frederick-brugmans-diekweg-bad-zwischenahn",
+        "source_note": "Tierarzt-Liste lists English. Ask for an English appointment with the small-animal team."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bautzen-heilmann",
+    "practice_name": "Tierarztpraxis Heilmann",
+    "city": "Bautzen",
+    "district": "Unknown",
+    "address": "Nimschützer Straße 7, 02625 Bautzen",
+    "coordinates": {
+      "lat": 51.2005974,
+      "lng": 14.46112
+    },
+    "contact": {
+      "phone": "+49359122249",
+      "website": "https://www.tierarztpraxis-heilmann-bautzen.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.2005974%2C14.46112"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this practice. Ask for an English appointment when booking."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dipl-med-vet-roberto-heilmann-prakt-tierarzt-tierarztpraxis-nimschuetzer-strasse-bautzen",
+        "https://www.tierarztpraxis-heilmann-bautzen.de/kontakt",
+        "https://www.tierarztpraxis-heilmann-bautzen.de/en-gb"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dipl-med-vet-roberto-heilmann-prakt-tierarzt-tierarztpraxis-nimschuetzer-strasse-bautzen",
+        "source_note": "Tierarzt-Liste lists English for this practice. Ask for an English appointment when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bitburg-vetmed",
+    "practice_name": "Vet. Med. Praxis Bitburg",
+    "city": "Bitburg",
+    "district": "Unknown",
+    "address": "Rautenberg 1b, 54634 Bitburg",
+    "coordinates": {
+      "lat": 49.9734782,
+      "lng": 6.5204765
+    },
+    "contact": {
+      "phone": "+49656112012",
+      "website": "https://bitburgvet.de/index.php/de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.9734782%2C6.5204765"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Call to request English and use the current address at Rautenberg 1b."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/robert-frideres-prakt-tierarzt-mozartstrasse-bitburg",
+        "https://bitburgvet.de/index.php/de/",
+        "https://bitburgvet.de/index.php/de/unsere-praxis",
+        "https://www.spatz.vet/de/tierarzt/vet-med-praxis-bitburg"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/robert-frideres-prakt-tierarzt-mozartstrasse-bitburg",
+        "source_note": "Tierarzt-Liste lists English. Call to request English and use the current address at Rautenberg 1b."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bochum-alkahf",
+    "practice_name": "Tierarztpraxis M. Alkahf",
+    "city": "Bochum",
+    "district": "Unknown",
+    "address": "Schürbankstraße 23, 44805 Bochum",
+    "coordinates": {
+      "lat": 51.5218637,
+      "lng": 7.2838182
+    },
+    "contact": {
+      "phone": "+492344144970",
+      "website": "https://www.tierarztpraxis-dr-alkahf.de/kontakt.php",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.5218637%2C7.2838182"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Call for an English appointment. The practice does not accept bookings by email."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-med-vet-mahmoud-alkahf-tierarztpraxis-schuerbankstrasse-bochum",
+        "https://www.tierarztpraxis-dr-alkahf.de/kontakt.php",
+        "https://www.tierarztpraxis-dr-alkahf.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-med-vet-mahmoud-alkahf-tierarztpraxis-schuerbankstrasse-bochum",
+        "source_note": "Tierarzt-Liste lists English. Call for an English appointment. The practice does not accept bookings by email."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "burg-gezeiten",
+    "practice_name": "Gezeiten Tierärzte",
+    "city": "Burg (Dithmarschen)",
+    "district": "Unknown",
+    "address": "Buchholzer Straße 90, 25712 Burg (Dithmarschen)",
+    "coordinates": {
+      "lat": 53.9939277,
+      "lng": 9.2511799
+    },
+    "contact": {
+      "phone": "+4948252330",
+      "website": "https://www.gezeiten-tieraerzte.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.9939277%2C9.2511799"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Spatz lists English. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/gezeiten-tieraerzte",
+        "https://www.gezeiten-tieraerzte.de/kontakt",
+        "https://www.gezeiten-tieraerzte.de/terminbuchung"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.spatz.vet/de/tierarzt/gezeiten-tieraerzte",
+        "source_note": "Spatz lists English. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "eggenstein-oppermann",
+    "practice_name": "Kleintierpraxis Eggenstein",
+    "city": "Eggenstein-Leopoldshafen",
+    "district": "Unknown",
+    "address": "Hauptstraße 146, 76344 Eggenstein-Leopoldshafen",
+    "coordinates": {
+      "lat": 49.0712541,
+      "lng": 8.3936907
+    },
+    "contact": {
+      "phone": "+49721782341",
+      "website": "https://www.kleintierpraxis-eggenstein.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.0712541%2C8.3936907"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Jameda lists English for Dr. Heiner A. Oppermann. Ask for him when booking."
+      ],
+      "source_urls": [
+        "https://www.jameda.de/profil/heiner-albert-oppermann",
+        "https://www.kleintierpraxis-eggenstein.de/kontakt",
+        "https://www.kleintierpraxis-eggenstein.de/team/tieraerzte/heiner-oppermann"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.jameda.de/profil/heiner-albert-oppermann",
+        "source_note": "Jameda lists English for Dr. Heiner A. Oppermann. Ask for him when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "emsdetten-greshake",
+    "practice_name": "Tiermedizinisches Zentrum Emsdetten",
+    "city": "Emsdetten",
+    "district": "Unknown",
+    "address": "Grevener Damm 184, 48282 Emsdetten",
+    "coordinates": {
+      "lat": 52.1582369,
+      "lng": 7.5513139
+    },
+    "contact": {
+      "phone": "+49257298008",
+      "website": "https://www.tiermed-zentrum.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.1582369%2C7.5513139"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Ask about an English appointment and whether you need a referral."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-michael-greshake-gvp-zertifiziert-grevener-damm-emsdetten",
+        "https://www.tiermed-zentrum.de/",
+        "https://www.tiermed-zentrum.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-michael-greshake-gvp-zertifiziert-grevener-damm-emsdetten",
+        "source_note": "Tierarzt-Liste lists English. Ask about an English appointment and whether you need a referral."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "falkensee-roediger",
+    "practice_name": "Tierarztpraxis Rödiger, Veterinärmedizinisches Zentrum Falkensee",
+    "city": "Falkensee",
+    "district": "Unknown",
+    "address": "Spandauer Straße 122, 14612 Falkensee",
+    "coordinates": {
+      "lat": 52.56006,
+      "lng": 13.12943
+    },
+    "contact": {
+      "phone": "+493322209868",
+      "website": "https://vetzentrum-falkensee.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.56006%2C13.12943"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Request an English appointment at the Falkensee branch."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tierarztpraxis-roediger-gmbh-das-veterinaermedizinische-zentrum-falkensee-koppelweg-oranienburg",
+        "https://vetzentrum-falkensee.de/kontakt",
+        "https://vetzentrum-falkensee.de/en"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tierarztpraxis-roediger-gmbh-das-veterinaermedizinische-zentrum-falkensee-koppelweg-oranienburg",
+        "source_note": "Tierarzt-Liste lists English. Request an English appointment at the Falkensee branch."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "greifswald-quandt-bracke",
+    "practice_name": "Gemeinschaftspraxis Quandt & Bracke",
+    "city": "Greifswald",
+    "district": "Unknown",
+    "address": "An den Wurthen 26, 17489 Greifswald",
+    "coordinates": {
+      "lat": 54.0971455,
+      "lng": 13.3971116
+    },
+    "contact": {
+      "phone": "+493834504672",
+      "website": "https://www.tieraerzte-quandtundbracke.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.0971455%2C13.3971116"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Call to request English and check access via Marienstraße and Hafenstraße during roadworks."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tap-quandt-u-bracke-an-den-wurthen-26-greifswald",
+        "https://www.tieraerzte-quandtundbracke.de/kontakt",
+        "https://www.tieraerzte-quandtundbracke.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tap-quandt-u-bracke-an-den-wurthen-26-greifswald",
+        "source_note": "Tierarzt-Liste lists English. Call to request English and check access via Marienstraße and Hafenstraße during roadworks."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "grimma-hoffmann",
+    "practice_name": "Tierarztpraxis Dr. Barbara Hoffmann",
+    "city": "Grimma",
+    "district": "Zschoppach",
+    "address": "Dresdner Straße 3b, 04668 Grimma",
+    "coordinates": {
+      "lat": 51.2048602,
+      "lng": 12.8921289
+    },
+    "contact": {
+      "phone": "+493438641371",
+      "website": "https://www.tierarztpraxis-zschoppach.de/kontakt--anfahrt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.2048602%2C12.8921289"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Marktplatz Mittelstand lists English. Request an English appointment at the Zschoppach practice."
+      ],
+      "source_urls": [
+        "https://www.marktplatz-mittelstand.de/grimma/dr-barbara-hoffmann-tierarztpraxis-aYCq0Y.html",
+        "https://www.tierarztpraxis-zschoppach.de/kontakt--anfahrt",
+        "https://www.tierarztpraxis-zschoppach.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.marktplatz-mittelstand.de/grimma/dr-barbara-hoffmann-tierarztpraxis-aYCq0Y.html",
+        "source_note": "Marktplatz Mittelstand lists English. Request an English appointment at the Zschoppach practice."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "hallbergmoos-tzkh",
+    "practice_name": "Tierärztliches Zentrum für Kleintiere Hallbergmoos",
+    "city": "Hallbergmoos",
+    "district": "Unknown",
+    "address": "Freisinger Straße 43, 85399 Hallbergmoos",
+    "coordinates": {
+      "lat": 48.3162796,
+      "lng": 11.7439554
+    },
+    "contact": {
+      "phone": "+498119987050",
+      "website": "https://tzkh.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.3162796%2C11.7439554"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tieraerztliches-zentrum-fuer-kleintiere-hallbergmoos",
+        "https://tzkh.de/kontakt/",
+        "https://tzkh.de/unser-team/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tieraerztliches-zentrum-fuer-kleintiere-hallbergmoos",
+        "source_note": "Tierarzt-Liste lists English. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "herne-bartholome",
+    "practice_name": "Tierarztpraxis Monika Bartholomé",
+    "city": "Herne",
+    "district": "Holthausen",
+    "address": "Mont-Cenis-Straße 576a, 44627 Herne",
+    "coordinates": {
+      "lat": 51.5405615,
+      "lng": 7.2889291
+    },
+    "contact": {
+      "phone": "+49232363077",
+      "website": "https://www.tiecam.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.5405615%2C7.2889291"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Ask for an appointment in English with Monika Bartholomé."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tieraerztliches-centrum-fuer-traditionelle-chinesische-mediz",
+        "https://www.tiecam.de/kontakt/",
+        "https://www.tiecam.de/",
+        "https://www.bartholome-tierarzt.de/anfahrt-zur-praxis.html",
+        "https://www.bartholome-tierarzt.de/kontakt.html"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tieraerztliches-centrum-fuer-traditionelle-chinesische-mediz",
+        "source_note": "Tierarzt-Liste lists English. Ask for an appointment in English with Monika Bartholomé."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "herrieden-eichelberger",
+    "practice_name": "Tierarztpraxis Dr. Jochen Eichelberger",
+    "city": "Herrieden",
+    "district": "Unknown",
+    "address": "Fritz-Baumgärtner-Straße 39, 91567 Herrieden",
+    "coordinates": {
+      "lat": 49.2393161,
+      "lng": 10.5061347
+    },
+    "contact": {
+      "phone": "+4998255562",
+      "website": "https://www.dr-eichelberger.de/anfahrt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.2393161%2C10.5061347"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Book ahead and request English. The entrance is on Hohenberger Straße."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-jochen-eichelberger-tierarzt-fritz-baumgaertner-strasse-herrieden",
+        "https://www.dr-eichelberger.de/anfahrt",
+        "https://www.dr-eichelberger.de/en/",
+        "https://www.herrieden.de/wirtschaft-handel/unternehmensverzeichnis/136/tierarztpraxis-dr-jochen-eichelberger"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-jochen-eichelberger-tierarzt-fritz-baumgaertner-strasse-herrieden",
+        "source_note": "Tierarzt-Liste lists English. Book ahead and request English. The entrance is on Hohenberger Straße."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kleinmachnow-uhlenhorst",
+    "practice_name": "Kleintierpraxis am Uhlenhorst",
+    "city": "Kleinmachnow",
+    "district": "Unknown",
+    "address": "Uhlenhorst 8, 14532 Kleinmachnow",
+    "coordinates": {
+      "lat": 52.4163395,
+      "lng": 13.2267167
+    },
+    "contact": {
+      "phone": "+493320370884",
+      "website": "https://www.kleintierpraxis-uhlenhorst.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.4163395%2C13.2267167"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Ask which vet can see your pet in English when booking."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-volker-lammerschmidt-uhlenhorst-kleinmachnow",
+        "https://www.kleintierpraxis-uhlenhorst.de/kontakt/",
+        "https://www.kleintierpraxis-uhlenhorst.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-volker-lammerschmidt-uhlenhorst-kleinmachnow",
+        "source_note": "Tierarzt-Liste lists English. Ask which vet can see your pet in English when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kleve-anicura",
+    "practice_name": "AniCura Tierärztliches Gesundheitszentrum Kleve",
+    "city": "Kleve",
+    "district": "Unknown",
+    "address": "Landwehr 8, 47533 Kleve",
+    "coordinates": {
+      "lat": 51.8008839,
+      "lng": 6.1340654
+    },
+    "contact": {
+      "phone": "+49282172400",
+      "website": "https://www.anicura.de/standorte/tierarztliche-klinik-fur-kleintiere-am-forstgarten/unser-team/tierarzte/dr.-heinrich-camp",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.8008839%2C6.1340654"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this clinic. Ask for an English appointment at the Kleve branch."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-heinrich-camp-landwehr-kleve",
+        "https://www.anicura.de/standorte/tierarztliche-klinik-fur-kleintiere-am-forstgarten/unser-team/tierarzte/dr.-heinrich-camp"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-heinrich-camp-landwehr-kleve",
+        "source_note": "Tierarzt-Liste lists English for this clinic. Ask for an English appointment at the Kleve branch."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "neufahrn-lentrodt",
+    "practice_name": "Tierarztpraxis Dr. Susanne Lentrodt",
+    "city": "Neufahrn bei Freising",
+    "district": "Unknown",
+    "address": "Bahnhofstraße 38, 85375 Neufahrn bei Freising",
+    "coordinates": {
+      "lat": 48.31787,
+      "lng": 11.6621988
+    },
+    "contact": {
+      "phone": "+498165908017",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.31787%2C11.6621988"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Call to request an English appointment with Dr. Susanne Lentrodt."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-susanne-lentrodt-tieraerztin-bahnhofstrasse-neufahrn-bei-freising",
+        "https://www.spatz.vet/de/tierarzt/tierarztpraxis-dr-susanne-lentrodt"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-susanne-lentrodt-tieraerztin-bahnhofstrasse-neufahrn-bei-freising",
+        "source_note": "Tierarzt-Liste lists English. Call to request an English appointment with Dr. Susanne Lentrodt."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "springe-bennigsen",
+    "practice_name": "Tierarztpraxis Bennigsen, Dr. Katrin Schwabe",
+    "city": "Springe",
+    "district": "Bennigsen",
+    "address": "Lüderser Straße 2, 31832 Springe",
+    "coordinates": {
+      "lat": 52.23915,
+      "lng": 9.6725
+    },
+    "contact": {
+      "phone": "+4950455764895",
+      "website": "https://www.tierarztpraxis-bennigsen.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.23915%2C9.6725"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Marktplatz Mittelstand lists English. Call ahead for an English appointment in Bennigsen."
+      ],
+      "source_urls": [
+        "https://www.marktplatz-mittelstand.de/springe/tierarztpraxis-bennigsen-dr-katrin-schwabe-aYCgoB.html",
+        "https://www.tierarztpraxis-bennigsen.de/kontakt",
+        "https://www.tierarztpraxis-bennigsen.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.marktplatz-mittelstand.de/springe/tierarztpraxis-bennigsen-dr-katrin-schwabe-aYCgoB.html",
+        "source_note": "Marktplatz Mittelstand lists English. Call ahead for an English appointment in Bennigsen."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "starnberg-kleintierzentrum",
+    "practice_name": "Kleintierzentrum Starnberg",
+    "city": "Starnberg",
+    "district": "Percha",
+    "address": "Kreuzstraße 22, 82319 Starnberg",
+    "coordinates": {
+      "lat": 48.0006223,
+      "lng": 11.3645551
+    },
+    "contact": {
+      "phone": "+4981517391501",
+      "website": "https://kleintierzentrum-starnberg.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.0006223%2C11.3645551"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Ask for an English appointment at the Starnberg centre."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/dr-ingo-blanke-kreuzstr-starnberg",
+        "https://kleintierzentrum-starnberg.de/kontakt/",
+        "https://kleintierzentrum-starnberg.de/team/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/dr-ingo-blanke-kreuzstr-starnberg",
+        "source_note": "Tierarzt-Liste lists English. Ask for an English appointment at the Starnberg centre."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "sittensen-moffatt",
+    "practice_name": "Tierärztliche Praxis Moffatt, Seehafer & Schwartau",
+    "city": "Sittensen",
+    "district": "Unknown",
+    "address": "Nütteler Weg 15, 27419 Sittensen",
+    "coordinates": {
+      "lat": 53.2992234,
+      "lng": 9.5032616
+    },
+    "contact": {
+      "phone": "+494282591850",
+      "website": "https://www.pferdechiro.com/kontakt-1",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.2992234%2C9.5032616"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Small-animal orthopaedics and rehabilitation. Tierarzt-Liste lists English. Ask about your pet’s condition and request English when booking."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tieraerztliche-praxis-dres-moffatt-seehafer-schwartau",
+        "https://www.pferdechiro.com/kontakt-1",
+        "https://www.pferdechiro.com/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tieraerztliche-praxis-dres-moffatt-seehafer-schwartau",
+        "source_note": "Small-animal orthopaedics and rehabilitation. Tierarzt-Liste lists English. Ask about your pet’s condition and request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Small-animal orthopaedics and rehabilitation"
   }
 ]

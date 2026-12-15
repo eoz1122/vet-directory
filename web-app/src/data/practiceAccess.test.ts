@@ -9,6 +9,39 @@ const active = filterDisplayableVets(records as Vet[]);
 const byId = new Map(active.map(vet => [vet.id, vet]));
 
 describe('practice access and language sources', () => {
+    it.each([
+        ['waiblingen-filu', 'www.filu.vet'],
+        ['berg-plochmann', 'www.tierarzt-berg.de'],
+        ['dreieich-schneider', 'www.tierarzt-dreieich.de'],
+    ])('links to the practice language statement for %s', (id, host) => {
+        const vet = byId.get(id)!;
+        expect(vet).toBeDefined();
+        expect(directoryEvidence(vet)).toBe('official_website');
+        expect(new URL(vet.verification.source_urls![0]).hostname).toBe(host);
+    });
+
+    it.each([
+        ['bitburg-vetmed', 'Rautenberg 1b, 54634 Bitburg', 49.9734782, 6.5204765],
+        ['herne-bartholome', 'Mont-Cenis-Straße 576a, 44627 Herne', 51.5405615, 7.2889291],
+        ['herrieden-eichelberger', 'Fritz-Baumgärtner-Straße 39, 91567 Herrieden', 49.2393161, 10.5061347],
+        ['bad-zwischenahn-brugmans', 'Diekweg 4, 26160 Bad Zwischenahn', 53.1815434, 7.9962322],
+        ['greifswald-quandt-bracke', 'An den Wurthen 26, 17489 Greifswald', 54.0971455, 13.3971116],
+    ] as const)('uses the checked premises when sources disagree for %s', (id, address, lat, lng) => {
+        const vet = byId.get(id)!;
+        expect(vet?.address).toBe(address);
+        expect(vet.coordinates).toEqual({ lat, lng });
+        expect(new URL(vet.contact.google_maps!).searchParams.get('query')).toBe(`${lat},${lng}`);
+        expect(directoryEvidence(vet)).toBe('directory_research');
+    });
+
+    it('keeps the two Melle locations and their booking options distinct', () => {
+        const general = byId.get('melle-sauerbrey')!;
+        const specialist = byId.get('melle-petermann')!;
+        expect(general?.contact).toMatchObject({ phone: '+4952269825660', website: null });
+        expect(specialist?.contact.phone).toBe('+49542893003');
+        expect(groupMapPractices([general, specialist])).toHaveLength(2);
+    });
+
     it('links to the Buxtehude site on the host covered by its TLS certificate', () => {
         const vet = byId.get('buxtehude-madeisky');
         expect(vet?.contact.website).toBe('https://kleintierpraxis-madeisky.de/');
@@ -50,6 +83,8 @@ describe('practice access and language sources', () => {
         ['salzatal-boehme', /reptiles/i],
         ['dueren-durka', /cats only/i],
         ['karlsruhe-britsch', /birds/i],
+        ['melle-petermann', /acupuncture/i],
+        ['sittensen-moffatt', /orthopaedics/i],
     ] as const)('shows the restriction for %s on cards and in map details', (id, service) => {
         const vet = byId.get(id);
         expect(vet?.practice_focus).toMatch(service);

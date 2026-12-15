@@ -4,6 +4,18 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-15T23:29:30+01:00 - Add 27 practices across 26 new municipalities
+
+Append 27 practices and their matching API IDs to `3e63dae`. Melle has two distinct practices. The directory now contains 583 public practices in 341 municipalities, including 578 mapped locations and five unchanged home-visit services. Preserve the 21 existing holds. The sitemap gains 26 city pages. No district pages change.
+
+Use the language statements from [filu Waiblingen](https://www.filu.vet/en/standorte/waiblingen), [Berg](https://www.tierarzt-berg.de/) and [Dreieich](https://www.tierarzt-dreieich.de/team/). The other 24 entries use Directory research with a booking prompt. Show the service limits for Dr. Petermann in Melle (acupuncture for dogs and horses) and the orthopaedics and rehabilitation practice in Sittensen. Five practices have phone contact without an established practice website. No calls were placed.
+
+Location sources include 11 practice sites or linked maps, [Herrieden’s municipal directory](https://www.herrieden.de/wirtschaft-handel/unternehmensverzeichnis/136/tierarztpraxis-dr-jochen-eichelberger), three Spatz points and 12 points from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Photon under the ODbL (seven veterinary points and five building or address points). These identify premises and may differ from patient entrances.
+
+In Grimma use the [Zschoppach practice](https://www.tierarztpraxis-zschoppach.de/) at the village exit towards Leisnig. Its [named Google Maps listing](https://www.google.com/maps/place/Dr.+Barbara+Hoffmann+Tierarztpraxis/@51.2048602,12.8921289,17z/data=!3m1!4b1!4m6!3m5!1s0x47a70ea0389db0e1:0xd6cb062108caf949!8m2!3d51.2048602!4d12.8921289!16s%2Fg%2F1tqpy85v) matches [Spatz](https://www.spatz.vet/de/tierarzt/dr-barbara-hoffmann-tierarztpraxis) and the practice phone and website. The language directory puts its marker about 400 m farther north. In Bitburg use [Rautenberg 1b](https://bitburgvet.de/index.php/de/unsere-praxis) in place of the older language listing’s street. Use [Herne’s directions](https://www.bartholome-tierarzt.de/anfahrt-zur-praxis.html), [Diekweg 4 in Bad Zwischenahn](https://www.openstreetmap.org/way/772372653) and [Herrieden’s specified entrance street](https://www.dr-eichelberger.de/anfahrt). Flag [Greifswald access during roadworks](https://www.tieraerzte-quandtundbracke.de/) and [Stolberg’s holiday closure](https://tierarztpraxis-breinig.de/kontakt/) in the booking notes.
+
+For rollback restore the prior frontend and API together from `3e63dae` with release ID `b55df7396d1544b1ac186753553b593c`, preserving newer submissions. No database or infrastructure change is required.
+
 ## 2026-12-15T02:05:28+01:00 - Add 58 premises and one home-visit service
 
 The release adds 59 records and the same 59 API IDs to `9511c62`. With the separate Asperg correction below it yields 556 practices in 315 municipalities. Of those, 551 have a practice location and five offer home visits without a public pin. Retain all prior public IDs. Keep 21 existing listings withheld and exclude the eight unresolved research leads. The sitemap adds 43 city pages and Aachen-Brand, with each of the two Brand practices listed once.
