@@ -10,6 +10,18 @@ const active = filterDisplayableVets(vets as Vet[]);
 const byId = new Map(active.map(vet => [vet.id, vet]));
 
 describe('reviewed owner contact and location corrections', () => {
+    it('keeps the existing Alleencenter record in Asperg with the practice map destination', () => {
+        const matches = active.filter(vet => vet.contact.phone?.replace(/\D/g, '').replace(/^49/, '0') === '071412993299');
+        expect(matches.map(vet => vet.id)).toEqual(['Stuttgart-140']);
+        expect(matches[0]).toMatchObject({
+            practice_name: 'Tierarztpraxis Alleencenter',
+            city: 'Asperg',
+            address: 'Südliche Alleenstraße 6, 71679 Asperg',
+            coordinates: { lat: 48.9041876, lng: 9.1470556 },
+            contact: { google_maps: 'https://www.google.com/maps/search/?api=1&query=48.9041876%2C9.1470556' },
+        });
+    });
+
     it.each([
         ['Internal-Potsdam-1', 'Am Wildpark 1', '03315057560', 52.3934163, 13.0108485],
         ['Internal-Regensburg-1', 'Hofer Straße 11', '09414629690', 49.0602388, 12.1320139],

@@ -4,6 +4,22 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-15T02:05:28+01:00 - Add 58 premises and one home-visit service
+
+The release adds 59 records and the same 59 API IDs to `9511c62`. With the separate Asperg correction below it yields 556 practices in 315 municipalities. Of those, 551 have a practice location and five offer home visits without a public pin. Retain all prior public IDs. Keep 21 existing listings withheld and exclude the eight unresolved research leads. The sitemap adds 43 city pages and Aachen-Brand, with each of the two Brand practices listed once.
+
+Use [Dr. Hofmann’s own practice profile](https://www.anicura.de/standorte/gerresheim/unser-team/dr-med-vet-stefan-hofmann/) for the Düsseldorf language record. Use Directory research for the remaining 58, with a booking prompt. Bonn’s English client page provides contact information and Petla explicitly lists English. Keep the seven specialist service limits visible on both cards and map details. Use call links without a practice website for Bad Iburg, Rehburg-Loccum and Gladenbach. Gladenbach is city-only with no street, coordinates, distance or directions. Use [Madeisky’s working host](https://kleintierpraxis-madeisky.de/) in Buxtehude because the www certificate failed in both browsers. No calls were placed.
+
+The new points use 23 practice locations or linked maps, 13 veterinary points and 17 address points from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Photon under the ODbL, four Spatz locations, and one point derived from the [Bavarian parcel map](https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=by_alkis_parzellarkarte_farbe&STYLES=&CRS=EPSG:4326&BBOX=48.51865530,11.50348670,48.52039730,11.50616670&WIDTH=720&HEIGHT=720&FORMAT=image/png), © Bayerische Vermessungsverwaltung, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The latter approximates the part of the building labelled 16 on Posthofstraße. Use the premises at [Karolingerring 30a](https://www.openstreetmap.org/node/12833406236), [An der Tuchbleiche 38](https://www.openstreetmap.org/way/410942237) and [Gewerbepark 1](https://www.openstreetmap.org/node/2289526576) in preference to inconsistent website points. Kassel uses the [new Lilienthalstraße address](https://www.anicura.de/standorte/anicura-kassel/informationen/umzug-2025/). These locations identify premises and may differ from patient entrances.
+
+For rollback restore the prior frontend and API together from `9511c62` with release ID `f01769903f9a49b297325a77edb053b3`, preserving newer submissions. No database or infrastructure change is required.
+
+## 2026-12-15T01:35:40+01:00 - Correct the municipality and destination for Tierarztpraxis Alleencenter
+
+Use the name Tierarztpraxis Alleencenter from the [current practice website](https://www.tierarztpraxis-asperg.de/team-praxis/) because the [current operator](https://www.tierarztpraxis-asperg.de/impressum/) differs from the older partnership on file. Keep the existing Stuttgart-140 ID and the practice phone. The [practice](https://www.tierarztpraxis-asperg.de/) lists Südliche Alleenstraße 6, 71679 Asperg. Its [Google Maps link](https://maps.app.goo.gl/ogEDmsYvu8qg7xMb6) identifies the practice at 48.9041876, 9.1470556. Use the place coordinates, independent of the map camera centre. [Ortsdienst](https://www.ortsdienst.de/baden-wuerttemberg/ludwigsburg/asperg/branchenbuch-tierarzt/tierarzt-asperg-tierarztpraxis-alleencenter-bid404841/) lists English, so retain Directory research and ask owners to request English when booking.
+
+The Asperg route adds a municipality while the practice count remains unchanged. The prior version can be restored by reversing this patch against 9511c62 and rebuilding. There is no API or database migration.
+
 ## 2026-12-15T00:55:35+01:00 - Prepare 69 practices in 67 new municipalities
 
 The candidate adds 69 in-person practices and corresponding API IDs. It produces 497 public listings across 272 municipalities and 67 new sitemap entries. Preserve all prior records, the 21 holds and the four unpinned home-visit practices. The Asperg correction and the other 22 prospects are separate.

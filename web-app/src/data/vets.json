@@ -4455,29 +4455,35 @@
   },
   {
     "id": "Stuttgart-140",
-    "practice_name": "Dr. med. vet. Erika Christiansen, Ingrid Kucher, Lehel Kooš GbR",
-    "city": "Stuttgart",
+    "practice_name": "Tierarztpraxis Alleencenter",
+    "city": "Asperg",
     "district": "Unknown",
-    "address": "Südliche Alleenstraße 6",
+    "address": "Südliche Alleenstraße 6, 71679 Asperg",
     "coordinates": {
-      "lat": 48.9042302,
-      "lng": 9.1471244
+      "lat": 48.9041876,
+      "lng": 9.1470556
     },
     "contact": {
       "phone": "07141 2993299",
-      "website": "https://tierarztpraxis-asperg.de/",
-      "google_maps": null
+      "website": "https://www.tierarztpraxis-asperg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.9041876%2C9.1470556"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
+      "last_scanned": "2026-12-15",
       "english_signals": [
-        "Verified English Support"
+        "Ortsdienst lists English for Tierarztpraxis Alleencenter. Ask for an English-speaking vet when booking."
       ],
       "emergency_services": "",
       "directory_review": {
-        "attested_on": "2026-12-05"
-      }
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/baden-wuerttemberg/ludwigsburg/asperg/branchenbuch-tierarzt/tierarzt-asperg-tierarztpraxis-alleencenter-bid404841/",
+        "source_note": "Ortsdienst lists English for Tierarztpraxis Alleencenter. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.ortsdienst.de/baden-wuerttemberg/ludwigsburg/asperg/branchenbuch-tierarzt/tierarzt-asperg-tierarztpraxis-alleencenter-bid404841/",
+        "https://www.tierarztpraxis-asperg.de/"
+      ]
     },
     "community_status": "Community Sourced"
   },
@@ -15877,5 +15883,2023 @@
       }
     },
     "community_status": "Community Sourced"
+  },
+  {
+    "id": "altendiez-ehrenberg",
+    "practice_name": "Kleintierpraxis Dr. Andrea Ehrenberg",
+    "city": "Altendiez",
+    "district": "Unknown",
+    "address": "Bökelmannstraße 1, 65624 Altendiez",
+    "coordinates": {
+      "lat": 50.3719241,
+      "lng": 7.9897052
+    },
+    "contact": {
+      "phone": "+4964329367717",
+      "website": "https://kleintierpraxis-ehrenberg.de/kontakt-impressum/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.3719241%2C7.9897052"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Jameda lists English for Dr. Andrea Ehrenberg. Ask for her at the Altendiez practice."
+      ],
+      "source_urls": [
+        "https://www.jameda.de/profil/andrea-ehrenberg-2",
+        "https://kleintierpraxis-ehrenberg.de/kontakt-impressum/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.jameda.de/profil/andrea-ehrenberg-2",
+        "source_note": "Jameda lists English for Dr. Andrea Ehrenberg. Ask for her at the Altendiez practice."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "au-hallertau-gebhard",
+    "practice_name": "Tierarztpraxis Dr. Sabine Gebhard",
+    "city": "Au in der Hallertau",
+    "district": "Unknown",
+    "address": "Eschenring 1, 84072 Au in der Hallertau",
+    "coordinates": {
+      "lat": 48.5650549,
+      "lng": 11.7399493
+    },
+    "contact": {
+      "phone": "+498752869690",
+      "website": "https://www.tierarzt-au.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.5650549%2C11.7399493"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/au-in-der-hallertau/sabine-gebhard",
+        "https://www.tierarzt-au.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/au-in-der-hallertau/sabine-gebhard",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bad-iburg-belihart-neufeld",
+    "practice_name": "Tierarztpraxis Alexandra Belihart-Neufeld",
+    "city": "Bad Iburg",
+    "district": "Unknown",
+    "address": "Kleestraße 5, 49186 Bad Iburg",
+    "coordinates": {
+      "lat": 52.155655,
+      "lng": 8.0476752
+    },
+    "contact": {
+      "phone": "+4954037939790",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.155655%2C8.0476752"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for Dr. Alexandra Belihart-Neufeld. Call to ask about an appointment in English."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/bad-iburg/alexandra-belihart-neufeld",
+        "https://www.tieraerzteverband.de/media/docs/Gesamtverszeichnisse_patella-pkd/2026_11_16_Patella-Untersucher.pdf#page=44",
+        "https://web2.cylex.de/firma-home/tierarztpraxis-belihart-neufeld---bad-iburg-13200846.html"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/bad-iburg/alexandra-belihart-neufeld",
+        "source_note": "Petla lists English for Dr. Alexandra Belihart-Neufeld. Call to ask about an appointment in English."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bad-schoenborn-alter-bach",
+    "practice_name": "Tierarztpraxis am Alten Bach",
+    "city": "Bad Schönborn",
+    "district": "Unknown",
+    "address": "Eichendorffstraße 17, 76669 Bad Schönborn",
+    "coordinates": {
+      "lat": 49.2251083,
+      "lng": 8.6495115
+    },
+    "contact": {
+      "phone": "+4972534800",
+      "website": "https://tierarzt-badschoenborn.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.2251083%2C8.6495115"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://mobil.dasoertliche.de/Themen/Tierarzt-Bad-Sch%C3%B6nborn-Tierarztpraxis-am-Alten-Bach-Bad-Sch%C3%B6nborn-Eichendorffstra%C3%9Fe",
+        "https://tierarzt-badschoenborn.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://mobil.dasoertliche.de/Themen/Tierarzt-Bad-Sch%C3%B6nborn-Tierarztpraxis-am-Alten-Bach-Bad-Sch%C3%B6nborn-Eichendorffstra%C3%9Fe",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bedburg-hau-hauck",
+    "practice_name": "Dr. Hauck und Dr. Ehrlich-Hauck",
+    "city": "Bedburg-Hau",
+    "district": "Unknown",
+    "address": "Bedburger Weide 13, 47551 Bedburg-Hau",
+    "coordinates": {
+      "lat": 51.7688817,
+      "lng": 6.188374
+    },
+    "contact": {
+      "phone": "+492821980220",
+      "website": "https://tierarzt-hauck.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.7688817%2C6.188374"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/tieraerztliche-gemeinschaftspraxis-dr-andreas-ehrlich-hauck-dr-stefan-hauck-gbr",
+        "https://tierarzt-hauck.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.spatz.vet/de/tierarzt/tieraerztliche-gemeinschaftspraxis-dr-andreas-ehrlich-hauck-dr-stefan-hauck-gbr",
+        "source_note": "Spatz lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bernau-schoenow",
+    "practice_name": "Tierarztpraxis Schönow",
+    "city": "Bernau bei Berlin",
+    "district": "Schönow",
+    "address": "Heinrich-Heine-Straße 79, 16321 Bernau bei Berlin",
+    "coordinates": {
+      "lat": 52.6758831,
+      "lng": 13.5401521
+    },
+    "contact": {
+      "phone": "+493338756203",
+      "website": "https://www.tierarztpraxis-bernau.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.6758831%2C13.5401521"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/bernau-ot-schoenow/bei-berlin-tierarztpraxis-schoenow",
+        "https://www.tierarztpraxis-bernau.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/bernau-ot-schoenow/bei-berlin-tierarztpraxis-schoenow",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "buxtehude-madeisky",
+    "practice_name": "Kleintierpraxis Inge Madeisky",
+    "city": "Buxtehude",
+    "district": "Unknown",
+    "address": "Mühlenweg 46, 21614 Buxtehude",
+    "coordinates": {
+      "lat": 53.4634719,
+      "lng": 9.6812094
+    },
+    "contact": {
+      "phone": "+49416180233",
+      "website": "https://kleintierpraxis-madeisky.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.4634719%2C9.6812094"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/buxtehude/inge-madeisky",
+        "https://kleintierpraxis-madeisky.de/",
+        "https://kleintierpraxis-madeisky.de/html/impressum.php"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/buxtehude/inge-madeisky",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "egelsbach-anicura",
+    "practice_name": "AniCura Tierklinik Egelsbach",
+    "city": "Egelsbach",
+    "district": "Unknown",
+    "address": "Boschring 8, 63329 Egelsbach",
+    "coordinates": {
+      "lat": 49.9615118,
+      "lng": 8.669092
+    },
+    "contact": {
+      "phone": "+49610324583",
+      "website": "https://www.anicura.de/standorte/egelsbach/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.9615118%2C8.669092"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/egelsbach/tierklinik-egelsbach",
+        "https://www.anicura.de/standorte/egelsbach/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/egelsbach/tierklinik-egelsbach",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "eisenach-mengs-zachen",
+    "practice_name": "Tierarztpraxis Mengs und Zachen",
+    "city": "Eisenach",
+    "district": "Unknown",
+    "address": "Bleichrasen 2b, 99817 Eisenach",
+    "coordinates": {
+      "lat": 50.9781003,
+      "lng": 10.3120811
+    },
+    "contact": {
+      "phone": "+493691840881",
+      "website": "https://tierarzt-eisenach.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.9781003%2C10.3120811"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/thueringen/eisenach/branchenbuch-tierarzt/tierarzt-eisenach-tierarztpraxis-mengs-und-zachen-bid522511/",
+        "https://tierarzt-eisenach.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/thueringen/eisenach/branchenbuch-tierarzt/tierarzt-eisenach-tierarztpraxis-mengs-und-zachen-bid522511/",
+        "source_note": "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "erkelenz-karo",
+    "practice_name": "Tierarztpraxis im Karo",
+    "city": "Erkelenz",
+    "district": "Unknown",
+    "address": "Karolingerring 30a, 41812 Erkelenz",
+    "coordinates": {
+      "lat": 51.0899656,
+      "lng": 6.3205809
+    },
+    "contact": {
+      "phone": "+4924319553955",
+      "website": "https://tierarztpraxis-karo.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.0899656%2C6.3205809"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://mobil.dasoertliche.de/Themen/Tierarzt-Erkelenz-Tierarztpraxis-im-Karo-Erkelenz-Karolingerring",
+        "https://tierarztpraxis-karo.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://mobil.dasoertliche.de/Themen/Tierarzt-Erkelenz-Tierarztpraxis-im-Karo-Erkelenz-Karolingerring",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "guetersloh-kruppke",
+    "practice_name": "Kleintierpraxis Stefanie Kruppke",
+    "city": "Gütersloh",
+    "district": "Unknown",
+    "address": "Neuenkirchener Straße 335, 33334 Gütersloh",
+    "coordinates": {
+      "lat": 51.8751134,
+      "lng": 8.4031059
+    },
+    "contact": {
+      "phone": "+49524194410",
+      "website": "https://www.kleintierpraxis-kruppke.de/kontakt-anfahrt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.8751134%2C8.4031059"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English. Ask for an English appointment at the Gütersloh branch."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/nordrhein-westfalen/guetersloh/guetersloh/branchenbuch-tierarzt/tieraerztliche-praxis-fuer-kleintiere-kruppke-stefanie-bid292700/",
+        "https://www.kleintierpraxis-kruppke.de/kontakt-anfahrt",
+        "https://www.spatz.vet/de/tierarzt/tieraerztliche-praxis-kleintiere-stefanie-kruppke"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/nordrhein-westfalen/guetersloh/guetersloh/branchenbuch-tierarzt/tieraerztliche-praxis-fuer-kleintiere-kruppke-stefanie-bid292700/",
+        "source_note": "Ortsdienst lists English. Ask for an English appointment at the Gütersloh branch."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "hermeskeil-stoyanov",
+    "practice_name": "Tierarztpraxis Stoyanov",
+    "city": "Hermeskeil",
+    "district": "Unknown",
+    "address": "Römerstraße 7, 54411 Hermeskeil",
+    "coordinates": {
+      "lat": 49.6769255,
+      "lng": 6.9516079
+    },
+    "contact": {
+      "phone": "+4965039228886",
+      "website": "https://www.tierarzt-stoyanov.de/de/hermeskeil",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.6769255%2C6.9516079"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English. Request a small-animal appointment at the Hermeskeil practice."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/rheinland-pfalz/bernkastel-wittlich/deuselbach/branchenbuch-tierarzt/tierarzt-hermeskeil-stoyanov-tierarztpraxis-hermeskeil-bid489864/",
+        "https://www.tierarzt-stoyanov.de/de/hermeskeil"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/rheinland-pfalz/bernkastel-wittlich/deuselbach/branchenbuch-tierarzt/tierarzt-hermeskeil-stoyanov-tierarztpraxis-hermeskeil-bid489864/",
+        "source_note": "Ortsdienst lists English. Request a small-animal appointment at the Hermeskeil practice."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "hildesheim-mateika",
+    "practice_name": "Kleintierpraxis Dr. Silke Mateika",
+    "city": "Hildesheim",
+    "district": "Unknown",
+    "address": "Sedanstraße 26, 31134 Hildesheim",
+    "coordinates": {
+      "lat": 52.144926,
+      "lng": 9.960579
+    },
+    "contact": {
+      "phone": "+49512132433",
+      "website": "https://www.kleintierpraxis-mateika.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.144926%2C9.960579"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "A pet owner on Spatz reports speaking English with the team. Ask for English when booking."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-s-mateika",
+        "https://www.kleintierpraxis-mateika.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-s-mateika",
+        "source_note": "A pet owner on Spatz reports speaking English with the team. Ask for English when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "holzkirchen-vetcare",
+    "practice_name": "VetCare Holzkirchen",
+    "city": "Holzkirchen",
+    "district": "Unknown",
+    "address": "Bahnhofplatz 9, 83607 Holzkirchen",
+    "coordinates": {
+      "lat": 47.8848957,
+      "lng": 11.6961125
+    },
+    "contact": {
+      "phone": "+4980242127",
+      "website": "https://www.vetcare-holzkirchen.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=47.8848957%2C11.6961125"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/bayern/miesbach/holzkirchen/branchenbuch-tierarzt/vetcare-holzkirchen-kleintierpraxis-bid430192/",
+        "https://www.vetcare-holzkirchen.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/bayern/miesbach/holzkirchen/branchenbuch-tierarzt/vetcare-holzkirchen-kleintierpraxis-bid430192/",
+        "source_note": "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kassel-anicura",
+    "practice_name": "AniCura Tiergesundheitszentrum Kassel",
+    "city": "Kassel",
+    "district": "Unknown",
+    "address": "Lilienthalstraße 33, 34123 Kassel",
+    "coordinates": {
+      "lat": 51.29737,
+      "lng": 9.5263436
+    },
+    "contact": {
+      "phone": "+49561526363",
+      "website": "https://www.anicura.de/standorte/anicura-kassel/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.29737%2C9.5263436"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English. Ask for an English appointment at the current Lilienthalstraße address."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/kassel/anicura-kassel-tiergesundheitszentrum",
+        "https://www.anicura.de/standorte/anicura-kassel/kontakt/",
+        "https://www.anicura.de/standorte/anicura-kassel/informationen/umzug-2025/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/kassel/anicura-kassel-tiergesundheitszentrum",
+        "source_note": "Petla lists English. Ask for an English appointment at the current Lilienthalstraße address."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "lachendorf-suedheide",
+    "practice_name": "Tierärzte Südheide",
+    "city": "Lachendorf",
+    "district": "Unknown",
+    "address": "Kuhlenkamp 1, 29331 Lachendorf",
+    "coordinates": {
+      "lat": 52.6312309,
+      "lng": 10.2266928
+    },
+    "contact": {
+      "phone": "+4951453479966",
+      "website": "https://www.tieraerzte-suedheide.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.6312309%2C10.2266928"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English. Ask for a small-animal appointment in English in Lachendorf."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/niedersachsen/celle/lachendorf/branchenbuch-tierarzt/tieraerzte-suedheide-dres-harke-und-harke-tierarzt-praxis-bid466798/",
+        "https://www.tieraerzte-suedheide.de/kontakt"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/niedersachsen/celle/lachendorf/branchenbuch-tierarzt/tieraerzte-suedheide-dres-harke-und-harke-tierarzt-praxis-bid466798/",
+        "source_note": "Ortsdienst lists English. Ask for a small-animal appointment in English in Lachendorf."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "lampertheim-huettenfeld",
+    "practice_name": "Kleintierpraxis Hüttenfeld",
+    "city": "Lampertheim",
+    "district": "Hüttenfeld",
+    "address": "An der Tuchbleiche 38, 68623 Lampertheim",
+    "coordinates": {
+      "lat": 49.6022649,
+      "lng": 8.5835004
+    },
+    "contact": {
+      "phone": "+496256859090",
+      "website": "https://kleintierpraxis-huettenfeld.de/one-page/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.6022649%2C8.5835004"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://mobil.dasoertliche.de/Themen/Tierarzt-Lampertheim-Kleintierpraxis-H%C3%BCttenfeld-Lampertheim-H%C3%BCttenfeld-An-Der-Tuchbleiche",
+        "https://kleintierpraxis-huettenfeld.de/one-page/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://mobil.dasoertliche.de/Themen/Tierarzt-Lampertheim-Kleintierpraxis-H%C3%BCttenfeld-Lampertheim-H%C3%BCttenfeld-An-Der-Tuchbleiche",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "mayen-anicura",
+    "practice_name": "AniCura Kleintierzentrum Mayen",
+    "city": "Mayen",
+    "district": "Unknown",
+    "address": "Römerstraße 75, 56727 Mayen",
+    "coordinates": {
+      "lat": 50.334494,
+      "lng": 7.2338066
+    },
+    "contact": {
+      "phone": "+4926514517",
+      "website": "https://www.anicura.de/standorte/kleintierzentrum-mayen/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.334494%2C7.2338066"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/mayen/anicura-kleintierzentrum-mayen",
+        "https://www.anicura.de/standorte/kleintierzentrum-mayen/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/mayen/anicura-kleintierzentrum-mayen",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "muehlhausen-rosenhof",
+    "practice_name": "Tierarztpraxis Rosenhof",
+    "city": "Mühlhausen/Thüringen",
+    "district": "Unknown",
+    "address": "Rosenhof 5, 99974 Mühlhausen/Thüringen",
+    "coordinates": {
+      "lat": 51.2170196,
+      "lng": 10.4617709
+    },
+    "contact": {
+      "phone": "+4936018869901",
+      "website": "https://tierarzt-muehlhausen.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.2170196%2C10.4617709"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/muehlhausen/tierarztpraxis-rosenhof",
+        "https://tierarzt-muehlhausen.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/muehlhausen/tierarztpraxis-rosenhof",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "naundorf-moebius",
+    "practice_name": "Kleintierpraxis Dr. Heike Möbius",
+    "city": "Naundorf",
+    "district": "Hof",
+    "address": "Salbitzer Straße 13a, 04769 Naundorf (Hof)",
+    "coordinates": {
+      "lat": 51.2408833,
+      "lng": 13.1820372
+    },
+    "contact": {
+      "phone": "+493526885350",
+      "website": "https://kleintierpraxis-dr-moebius.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.2408833%2C13.1820372"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English. Request an appointment in English at the Hof practice in Naundorf."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/naundorf/heike-moebius",
+        "https://kleintierpraxis-dr-moebius.de/",
+        "https://www.naundorf-sachsen.de/verzeichnis/visitenkarte.php?mandat=149879"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/naundorf/heike-moebius",
+        "source_note": "Petla lists English. Request an appointment in English at the Hof practice in Naundorf."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "neuruppin-hoftieraerzte",
+    "practice_name": "Die Hoftierärzte",
+    "city": "Neuruppin",
+    "district": "Unknown",
+    "address": "Junckerstraße 2, 16816 Neuruppin",
+    "coordinates": {
+      "lat": 52.920772,
+      "lng": 12.7989717
+    },
+    "contact": {
+      "phone": "+493391398020",
+      "website": "https://die-hoftieraerzte.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.920772%2C12.7989717"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English. Ask for an English appointment at the Neuruppin branch."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/brandenburg/ostprignitz-ruppin/neuruppin/branchenbuch-tierarzt/die-hoftieraerzte-bid504469/",
+        "https://die-hoftieraerzte.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/brandenburg/ostprignitz-ruppin/neuruppin/branchenbuch-tierarzt/die-hoftieraerzte-bid504469/",
+        "source_note": "Ortsdienst lists English. Ask for an English appointment at the Neuruppin branch."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "nidderau-nidderwiesen",
+    "practice_name": "Tierarztpraxis an den Nidderwiesen",
+    "city": "Nidderau",
+    "district": "Heldenbergen",
+    "address": "Am Steinweg 18-20, 61130 Nidderau",
+    "coordinates": {
+      "lat": 50.2270874,
+      "lng": 8.8756173
+    },
+    "contact": {
+      "phone": "+49618727300",
+      "website": "https://www.tierarztpraxis-nidderwiesen.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.2270874%2C8.8756173"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/hessen/main-kinzig-kreis/nidderau/branchenbuch-tierarzt/tierarzt-nidderau-tierarztpraxis-an-den-nidderwiesen-bid466784/",
+        "https://www.tierarztpraxis-nidderwiesen.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/hessen/main-kinzig-kreis/nidderau/branchenbuch-tierarzt/tierarzt-nidderau-tierarztpraxis-an-den-nidderwiesen-bid466784/",
+        "source_note": "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "pfaffenhofen-soffner",
+    "practice_name": "Tierarztpraxis Dr. Patrick Soffner",
+    "city": "Pfaffenhofen an der Ilm",
+    "district": "Unknown",
+    "address": "Posthofstraße 16, 85276 Pfaffenhofen an der Ilm",
+    "coordinates": {
+      "lat": 48.5195505,
+      "lng": 11.5044396
+    },
+    "contact": {
+      "phone": "+498441760521",
+      "website": "https://pafvet.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.5195505%2C11.5044396"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarzt-Pfaffenhofen-Dr-med-vet-Patrick-Soffner-Pfaffenhofen-Pfaffenhofen-a-d-Ilm-Posthofstr",
+        "https://pafvet.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarzt-Pfaffenhofen-Dr-med-vet-Patrick-Soffner-Pfaffenhofen-Pfaffenhofen-a-d-Ilm-Posthofstr",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "pforzheim-obere-hard",
+    "practice_name": "Tiergesundheitszentrum Obere Hard",
+    "city": "Pforzheim",
+    "district": "Huchenfeld",
+    "address": "Oberer Hardweg 16, 75181 Pforzheim",
+    "coordinates": {
+      "lat": 48.8621658,
+      "lng": 8.6991187
+    },
+    "contact": {
+      "phone": "+49723121096",
+      "website": "https://www.tierarztpraxis-kirsch.de/impressum.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.8621658%2C8.6991187"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/pforzheim-huchenfeld/obere-hard",
+        "https://www.tierarztpraxis-kirsch.de/impressum.html"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/pforzheim-huchenfeld/obere-hard",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "plau-merker",
+    "practice_name": "Kleintierpraxis Merker",
+    "city": "Plau am See",
+    "district": "Unknown",
+    "address": "Ziegeleiweg 1, 19395 Plau am See",
+    "coordinates": {
+      "lat": 53.4538403,
+      "lng": 12.2687989
+    },
+    "contact": {
+      "phone": "+4938735819991",
+      "website": "https://www.tierdoktors.de/praxis_plau.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.4538403%2C12.2687989"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English. Ask for an English appointment at the Plau am See branch."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/plau-am-see/am-see-merker",
+        "https://www.tierdoktors.de/praxis_plau.html"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/plau-am-see/am-see-merker",
+        "source_note": "Petla lists English. Ask for an English appointment at the Plau am See branch."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "rehburg-loccum-grothe",
+    "practice_name": "Tierärztliche Praxis Loccum, Dr. Jens Grothe",
+    "city": "Rehburg-Loccum",
+    "district": "Loccum",
+    "address": "Steinweg 15, 31547 Rehburg-Loccum",
+    "coordinates": {
+      "lat": 52.4542881,
+      "lng": 9.1497442
+    },
+    "contact": {
+      "phone": "+4957667395",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.4542881%2C9.1497442"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English. Ask about the care you need and request an English appointment."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/niedersachsen/nienburg-weser/rehburg-loccum/branchenbuch-tierarzt/jens-grothe-tieraerztliche-praxis-loccum-bid478887/",
+        "https://www.rehburg-loccum.de/strukturierte-daten/firmen/dr-jens-grothe/",
+        "https://www.spatz.vet/de/tierarzt/tieraerztliche-praxis-loccum-jens-grothe"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/niedersachsen/nienburg-weser/rehburg-loccum/branchenbuch-tierarzt/jens-grothe-tieraerztliche-praxis-loccum-bid478887/",
+        "source_note": "Ortsdienst lists English. Ask about the care you need and request an English appointment."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "roethenbach-kramp",
+    "practice_name": "Tierarztpraxis Kramp",
+    "city": "Röthenbach an der Pegnitz",
+    "district": "Unknown",
+    "address": "Rückersdorfer Straße 17, 90552 Röthenbach an der Pegnitz",
+    "coordinates": {
+      "lat": 49.4835044,
+      "lng": 11.240167
+    },
+    "contact": {
+      "phone": "+4991118079279",
+      "website": "https://tierarztpraxis-kramp.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.4835044%2C11.240167"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/roethenbach/tierarztpraxis-kramp",
+        "https://tierarztpraxis-kramp.de/kontakt"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/roethenbach/tierarztpraxis-kramp",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "saarlouis-weber",
+    "practice_name": "Tierarztpraxis Dr. Markus Weber",
+    "city": "Saarlouis",
+    "district": "Neuforweiler",
+    "address": "St.-Avolder-Straße 49, 66740 Saarlouis",
+    "coordinates": {
+      "lat": 49.28669,
+      "lng": 6.73148
+    },
+    "contact": {
+      "phone": "+496831461470",
+      "website": "https://www.tierarzt-weber.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.28669%2C6.73148"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Jameda lists English for Dr. Markus Weber. Ask for him when booking in Neuforweiler."
+      ],
+      "source_urls": [
+        "https://www.jameda.de/profil/markus-weber-5",
+        "https://www.tierarzt-weber.de/kontakt"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.jameda.de/profil/markus-weber-5",
+        "source_note": "Jameda lists English for Dr. Markus Weber. Ask for him when booking in Neuforweiler."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "schelklingen-kay",
+    "practice_name": "Tierarztpraxis Kay",
+    "city": "Schelklingen",
+    "district": "Unknown",
+    "address": "Blaubeurer Straße 87, 89601 Schelklingen",
+    "coordinates": {
+      "lat": 48.3798532,
+      "lng": 9.7456861
+    },
+    "contact": {
+      "phone": "+497394245585",
+      "website": "https://tierarztpraxis-kay.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.3798532%2C9.7456861"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/schelklingen/kay-schelklingen",
+        "https://tierarztpraxis-kay.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/schelklingen/kay-schelklingen",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "schloss-holte-holter-wald",
+    "practice_name": "Tierärztliches Zentrum am Holter Wald",
+    "city": "Schloß Holte-Stukenbrock",
+    "district": "Unknown",
+    "address": "Holter Straße 289, 33758 Schloß Holte-Stukenbrock",
+    "coordinates": {
+      "lat": 51.9007301,
+      "lng": 8.6103396
+    },
+    "contact": {
+      "phone": "+495207921870",
+      "website": "https://tierarzt-schlossholte.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.9007301%2C8.6103396"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://mobil.dasoertliche.de/Themen/Tierarzt-Schlo%C3%9F-Holte-Stukenbrock-Tier%C3%A4rztliches-Zentrum-am-Holter-Wald-Schlo%C3%9F-Holte-Stukenbrock-Holter-Stra%C3%9Fe",
+        "https://tierarzt-schlossholte.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://mobil.dasoertliche.de/Themen/Tierarzt-Schlo%C3%9F-Holte-Stukenbrock-Tier%C3%A4rztliches-Zentrum-am-Holter-Wald-Schlo%C3%9F-Holte-Stukenbrock-Holter-Stra%C3%9Fe",
+        "source_note": "Das Örtliche lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "st-leon-rot-fay",
+    "practice_name": "Tierarztpraxis Stefanie Fay",
+    "city": "St. Leon-Rot",
+    "district": "Rot",
+    "address": "Hauptstraße 198, 68789 St. Leon-Rot",
+    "coordinates": {
+      "lat": 49.2667807,
+      "lng": 8.6207003
+    },
+    "contact": {
+      "phone": "+4962273982225",
+      "website": "https://www.tierarztpraxis-fay.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.2667807%2C8.6207003"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.ortsdienst.de/sachsen/erzgebirgskreis/branchenbuch-tierarzt/tierarztpraxis-stefanie-fay-bid309414/",
+        "https://www.tierarztpraxis-fay.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.ortsdienst.de/sachsen/erzgebirgskreis/branchenbuch-tierarzt/tierarztpraxis-stefanie-fay-bid309414/",
+        "source_note": "Ortsdienst lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "suedheide-heidjer-vets",
+    "practice_name": "Heidjer Vets Hermannsburg",
+    "city": "Südheide",
+    "district": "Hermannsburg",
+    "address": "Lotharstraße 60a, 29320 Südheide",
+    "coordinates": {
+      "lat": 52.8276644,
+      "lng": 10.1052044
+    },
+    "contact": {
+      "phone": "+49505294274",
+      "website": "https://www.tierarztpraxis-hermannsburg.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.8276644%2C10.1052044"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Örtliche lists English. Ask for an English appointment in Hermannsburg."
+      ],
+      "source_urls": [
+        "https://www.dasoertliche.de/Themen/Tierarzt-Hermannsburg-Heidjer-Vets-Hermannsburg-Hermannsburg-Lotharstr",
+        "https://www.tierarztpraxis-hermannsburg.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.dasoertliche.de/Themen/Tierarzt-Hermannsburg-Heidjer-Vets-Hermannsburg-Hermannsburg-Lotharstr",
+        "source_note": "Das Örtliche lists English. Ask for an English appointment in Hermannsburg."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "viechtach-bartels",
+    "practice_name": "Tierarztpraxis Dr. Bartels",
+    "city": "Viechtach",
+    "district": "Schlatzendorf",
+    "address": "Schlatzendorf 19, 94234 Viechtach",
+    "coordinates": {
+      "lat": 49.0706977,
+      "lng": 12.8948822
+    },
+    "contact": {
+      "phone": "+4999423107",
+      "website": "https://www.tieraerzte-viechtach.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.0706977%2C12.8948822"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/viechtach/bartels",
+        "https://www.tieraerzte-viechtach.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/viechtach/bartels",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "warendorf-bockholt-goldberg",
+    "practice_name": "Tierarztpraxis Dr. Bockholt und Dr. Goldberg",
+    "city": "Warendorf",
+    "district": "Unknown",
+    "address": "Südstraße 14, 48231 Warendorf",
+    "coordinates": {
+      "lat": 51.9515422,
+      "lng": 7.976912
+    },
+    "contact": {
+      "phone": "+4925812855",
+      "website": "https://bockholt-goldberg.de/warendorf/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.9515422%2C7.976912"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "A pet owner on Spatz reports speaking English with the team. Ask for English at the Warendorf branch."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/dr-med-vet-stefan-bockholt-tierarzt",
+        "https://bockholt-goldberg.de/warendorf/",
+        "https://www.tieraerztekammer-wl.de/fuer-tierhalter/praxis-klinikfinder?cHash=f0635df03e9431783f60e051b6734e77&no_cache=1&tx_h7mpraxis_pi1%5Bkreisstelle%5D=23&tx_h7mpraxis_pi1%5Bpraxis%5D=376"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.spatz.vet/de/tierarzt/dr-med-vet-stefan-bockholt-tierarzt",
+        "source_note": "A pet owner on Spatz reports speaking English with the team. Ask for English at the Warendorf branch."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wendlingen-steinstrasse",
+    "practice_name": "Kleintierpraxis in der Steinstraße",
+    "city": "Wendlingen am Neckar",
+    "district": "Unknown",
+    "address": "Steinstraße 4, 73240 Wendlingen am Neckar",
+    "coordinates": {
+      "lat": 48.6768294,
+      "lng": 9.3814392
+    },
+    "contact": {
+      "phone": "+4970247788",
+      "website": "https://www.tieraerzte-kirchheim.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.6768294%2C9.3814392"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "A pet owner on Spatz reports a consultation in English. Ask for the Wendlingen branch."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-steinstrasse",
+        "https://www.tieraerzte-kirchheim.de/",
+        "https://www.tieraerzte-kirchheim.de/team-wendlingen/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.spatz.vet/de/tierarzt/kleintierpraxis-steinstrasse",
+        "source_note": "A pet owner on Spatz reports a consultation in English. Ask for the Wendlingen branch."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wildau-medivet",
+    "practice_name": "Medivet Wildau",
+    "city": "Wildau",
+    "district": "Unknown",
+    "address": "Gewerbepark 1, 15745 Wildau",
+    "coordinates": {
+      "lat": 52.3166661,
+      "lng": 13.6008885
+    },
+    "contact": {
+      "phone": "+4933755255750",
+      "website": "https://www.medivetgroup.com/de-de/tierarzt/wildau/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.3166661%2C13.6008885"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/wildau/medivet-tierarztpraxis-wildau",
+        "https://www.medivetgroup.com/de-de/tierarzt/wildau/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/wildau/medivet-tierarztpraxis-wildau",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "aachen-anicura",
+    "practice_name": "AniCura Aachen Tierärztliche Klinik für Kleintiere",
+    "city": "Aachen",
+    "district": "Brand",
+    "address": "Trierer Str. 652-658, 52078 Aachen",
+    "coordinates": {
+      "lat": 50.7529388,
+      "lng": 6.1560549
+    },
+    "contact": {
+      "phone": "+49241928660",
+      "website": "https://www.anicura.de/standorte/anicura-tierarztliche-klinik-fur-kleintiere-aachen/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.7529388%2C6.1560549"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/aachen/anicura-aachen-tieraerztliche-klinik",
+        "https://www.anicura.de/standorte/anicura-tierarztliche-klinik-fur-kleintiere-aachen/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/aachen/anicura-aachen-tieraerztliche-klinik",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bonn-marquart",
+    "practice_name": "Kleintierpraxis Dr. Frederik Marquart",
+    "city": "Bonn",
+    "district": "Beuel",
+    "address": "Hans-Böckler-Straße 8, 53225 Bonn",
+    "coordinates": {
+      "lat": 50.7406996,
+      "lng": 7.1214364
+    },
+    "contact": {
+      "phone": "+49228462467",
+      "website": "https://www.kleintierpraxis-marquart.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.7406996%2C7.1214364"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/bonn-beuel/frederik-marquart",
+        "https://www.kleintierpraxis-marquart.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/bonn-beuel/frederik-marquart",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bonn-waldmann",
+    "practice_name": "Tierarztpraxis Dr. Ansgar Waldmann",
+    "city": "Bonn",
+    "district": "Unknown",
+    "address": "Eduard-Otto-Straße 34, 53129 Bonn",
+    "coordinates": {
+      "lat": 50.7167154,
+      "lng": 7.1095075
+    },
+    "contact": {
+      "phone": "+49228211587",
+      "website": "https://www.tierarzt-bonn.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.7167154%2C7.1095075"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English and the practice has an English client page. Ask for a consultation in English."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/bonn/ansgar-waldmann",
+        "https://www.tierarzt-bonn.de/",
+        "https://www.tierarzt-bonn.de/for-english-clients/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/bonn/ansgar-waldmann",
+        "source_note": "Petla lists English and the practice has an English client page. Ask for a consultation in English."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "darmstadt-fischer",
+    "practice_name": "Kleintierpraxis Thomas Fischer",
+    "city": "Darmstadt",
+    "district": "Arheilgen",
+    "address": "Emil-Voltz-Straße 42a, 64291 Darmstadt",
+    "coordinates": {
+      "lat": 49.9064856,
+      "lng": 8.6596873
+    },
+    "contact": {
+      "phone": "+49615137882",
+      "website": "https://kleintierpraxis-fischer.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.9064856%2C8.6596873"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/darmstadt/kleintierpraxis-thomas-fischer",
+        "https://kleintierpraxis-fischer.com/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/darmstadt/kleintierpraxis-thomas-fischer",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "darmstadt-suedbahnhof",
+    "practice_name": "Tierarztpraxis am Südbahnhof",
+    "city": "Darmstadt",
+    "district": "Unknown",
+    "address": "Moltkestraße 50, 64295 Darmstadt",
+    "coordinates": {
+      "lat": 49.8557269,
+      "lng": 8.6375749
+    },
+    "contact": {
+      "phone": "+496151662951",
+      "website": "https://www.tierarztpraxis-darmstadt.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.8557269%2C8.6375749"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/darmstadt/am-suedbahnhof",
+        "https://www.tierarztpraxis-darmstadt.com/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/darmstadt/am-suedbahnhof",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "darmstadt-siedlung-tann",
+    "practice_name": "Tierärztliche Praxis Siedlung Tann",
+    "city": "Darmstadt",
+    "district": "Unknown",
+    "address": "Otto-Hesse-Straße 10, 64293 Darmstadt",
+    "coordinates": {
+      "lat": 49.8674125,
+      "lng": 8.6029653
+    },
+    "contact": {
+      "phone": "+496151824416",
+      "website": "https://www.tierarztpraxissiedlungtann.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.8674125%2C8.6029653"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/darmstadt/siedlung-tann",
+        "https://www.tierarztpraxissiedlungtann.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/darmstadt/siedlung-tann",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "dresden-schuricht",
+    "practice_name": "Tierarztpraxis Dr. Kai-Uwe Schuricht",
+    "city": "Dresden",
+    "district": "Klotzsche",
+    "address": "Königsbrücker Landstraße 75, 01109 Dresden",
+    "coordinates": {
+      "lat": 51.1150411,
+      "lng": 13.7851893
+    },
+    "contact": {
+      "phone": "+493518896688",
+      "website": "https://tierarztpraxis-schuricht.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.1150411%2C13.7851893"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Telefonbuch lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://adresse.dastelefonbuch.de/Dresden/1-Tier%C3%A4rzte-Dr-Kai-Uwe-Schuricht-Dresden-K%C3%B6nigsbr%C3%BCcker-Landstr.html",
+        "https://tierarztpraxis-schuricht.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://adresse.dastelefonbuch.de/Dresden/1-Tier%C3%A4rzte-Dr-Kai-Uwe-Schuricht-Dresden-K%C3%B6nigsbr%C3%BCcker-Landstr.html",
+        "source_note": "Das Telefonbuch lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "duesseldorf-fidelios",
+    "practice_name": "AniCura Gerresheim Fidelios",
+    "city": "Düsseldorf",
+    "district": "Gerresheim",
+    "address": "Gräulinger Straße 80, 40625 Düsseldorf",
+    "coordinates": {
+      "lat": 51.2418764,
+      "lng": 6.8589699
+    },
+    "contact": {
+      "phone": "+492119948549",
+      "website": "https://www.anicura.de/standorte/gerresheim/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.2418764%2C6.8589699"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "The clinic lists English for Dr. Stefan Hofmann. Ask for him when booking."
+      ],
+      "source_urls": [
+        "https://www.anicura.de/standorte/gerresheim/unser-team/dr-med-vet-stefan-hofmann/",
+        "https://www.anicura.de/standorte/gerresheim/kontakt/"
+      ],
+      "emergency_services": "",
+      "evidence_type": "official_website"
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "erfurt-tierklinik",
+    "practice_name": "Tierärztliche Klinik Erfurt",
+    "city": "Erfurt",
+    "district": "Ilversgehofen",
+    "address": "Mittelhäuser Straße 97, 99089 Erfurt",
+    "coordinates": {
+      "lat": 51.0020453,
+      "lng": 11.0232836
+    },
+    "contact": {
+      "phone": "+493612625210",
+      "website": "https://www.tierklinik-erfurt.de/kontakt",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.0020453%2C11.0232836"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Telefonbuch lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://adresse.dastelefonbuch.de/Erfurt/1-Tier%C3%A4rzte-IVC-Evidensia-GmbH-Erfurt-Mittelh%C3%A4user-Str.html",
+        "https://www.tierklinik-erfurt.de/kontakt"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://adresse.dastelefonbuch.de/Erfurt/1-Tier%C3%A4rzte-IVC-Evidensia-GmbH-Erfurt-Mittelh%C3%A4user-Str.html",
+        "source_note": "Das Telefonbuch lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "essen-baltes",
+    "practice_name": "Tierarztpraxis Dr. Annette Baltes",
+    "city": "Essen",
+    "district": "Bochold",
+    "address": "Jahnstraße 61, 45355 Essen",
+    "coordinates": {
+      "lat": 51.4741956,
+      "lng": 6.965576
+    },
+    "contact": {
+      "phone": "+49201675663",
+      "website": "https://tierarzt-essen.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.4741956%2C6.965576"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/essen/tierarzt-essen",
+        "https://tierarzt-essen.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/essen/tierarzt-essen",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "freiburg-schumaiko",
+    "practice_name": "Tierarztpraxis Eugen Schumaiko",
+    "city": "Freiburg im Breisgau",
+    "district": "Lehen",
+    "address": "Ziegelhofstraße 220B, 79110 Freiburg im Breisgau",
+    "coordinates": {
+      "lat": 48.0266224,
+      "lng": 7.7938493
+    },
+    "contact": {
+      "phone": "+4976177887",
+      "website": "https://tierarzt.top",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.0266224%2C7.7938493"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/freiburg-im-breisgau/im-breisgau-tierarztpraxis-eugen-schumaiko",
+        "https://tierarzt.top"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/freiburg-im-breisgau/im-breisgau-tierarztpraxis-eugen-schumaiko",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kiel-heckers",
+    "practice_name": "Kleintier- und Exotenpraxis Dr. Kim Oliver Heckers",
+    "city": "Kiel",
+    "district": "Hassee",
+    "address": "Rendsburger Landstraße 180, 24113 Kiel",
+    "coordinates": {
+      "lat": 54.3012717,
+      "lng": 10.0954552
+    },
+    "contact": {
+      "phone": "+49431688811",
+      "website": "https://www.exotentierarzt-kiel.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.3012717%2C10.0954552"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English. Ask which vet treats your species and can consult in English."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/kiel/praxis-kleintiere-voegel-kiel",
+        "https://www.exotentierarzt-kiel.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/kiel/praxis-kleintiere-voegel-kiel",
+        "source_note": "Petla lists English. Ask which vet treats your species and can consult in English."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "kiel-kleintierzentrum",
+    "practice_name": "Kleintierzentrum Kiel",
+    "city": "Kiel",
+    "district": "Elmschenhagen",
+    "address": "Preetzer Chaussee 122, 24146 Kiel",
+    "coordinates": {
+      "lat": 54.2962761,
+      "lng": 10.1725814
+    },
+    "contact": {
+      "phone": "+49431668866",
+      "website": "https://kielvet.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.2962761%2C10.1725814"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/kiel/tierarzt-schlueter-kiel-kleintierzentrum-kiel-kielvet",
+        "https://kielvet.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/kiel/tierarzt-schlueter-kiel-kleintierzentrum-kiel-kielvet",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "mannheim-wallstadt",
+    "practice_name": "Tierarztpraxis Wallstadt, Warda Monshed-Naser",
+    "city": "Mannheim",
+    "district": "Wallstadt",
+    "address": "Buchener Str. 28, 68259 Mannheim",
+    "coordinates": {
+      "lat": 49.4960519,
+      "lng": 8.5456839
+    },
+    "contact": {
+      "phone": "+4962131974890",
+      "website": "https://www.tierarztpraxis-wallstadt.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.4960519%2C8.5456839"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/mannheim/tierarztpraxis-wallstadt",
+        "https://www.tierarztpraxis-wallstadt.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/mannheim/tierarztpraxis-wallstadt",
+        "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "passau-rentsch",
+    "practice_name": "Kleintierpraxis Dr. Sabine Rentsch",
+    "city": "Passau",
+    "district": "Kohlbruck",
+    "address": "Messestraße 1 A, 94036 Passau",
+    "coordinates": {
+      "lat": 48.554716,
+      "lng": 13.4105251
+    },
+    "contact": {
+      "phone": "+498517562754",
+      "website": "https://www.kleintierpraxis-rentsch.de/Praxis-Leistungen",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.554716%2C13.4105251"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Das Telefonbuch lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://adresse.dastelefonbuch.de/Passau/1-Tier%C3%A4rzte-Tierarztpraxis-Dr-Sabine-Rentsch-Passau-Messestr.html",
+        "https://www.kleintierpraxis-rentsch.de/Praxis-Leistungen"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://adresse.dastelefonbuch.de/Passau/1-Tier%C3%A4rzte-Tierarztpraxis-Dr-Sabine-Rentsch-Passau-Messestr.html",
+        "source_note": "Das Telefonbuch lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "achern-buerkle",
+    "practice_name": "Tierarztpraxis Dr. Bürkle",
+    "city": "Achern",
+    "district": "Unknown",
+    "address": "Eisenbahnstraße 32, 77855 Achern",
+    "coordinates": {
+      "lat": 48.6320553,
+      "lng": 8.0670099
+    },
+    "contact": {
+      "phone": "+4978416656873",
+      "website": "https://dr-buerkle.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.6320553%2C8.0670099"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Birds and reptiles. Petla lists English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/achern/buerkle",
+        "https://dr-buerkle.de/",
+        "https://dr-buerkle.de/leistungen/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/achern/buerkle",
+        "source_note": "Birds and reptiles. Petla lists English. Request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Birds and reptiles"
+  },
+  {
+    "id": "bosau-tack",
+    "practice_name": "MedicalVet.Life, Dr. Desiree Tack",
+    "city": "Bosau",
+    "district": "Unknown",
+    "address": "Holstenweg 15, 23715 Bosau",
+    "coordinates": {
+      "lat": 54.0788819,
+      "lng": 10.4971655
+    },
+    "contact": {
+      "phone": "+491715650687",
+      "website": "https://medicalvetlife.de/angebot/dogs-medicalvet-life/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.0788819%2C10.4971655"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Chiropractic care for dogs by appointment. Tierarzt-Liste lists English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tierarztpraxis-medicalvet-life-dr-desiree-susanna-tack-holstenweg-bosau",
+        "https://medicalvetlife.de/angebot/dogs-medicalvet-life/",
+        "https://medicalvetlife.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tierarztpraxis-medicalvet-life-dr-desiree-susanna-tack-holstenweg-bosau",
+        "source_note": "Chiropractic care for dogs by appointment. Tierarzt-Liste lists English. Request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Chiropractic care for dogs by appointment"
+  },
+  {
+    "id": "marburg-sportvet",
+    "practice_name": "SportVet Sandra Götzfried",
+    "city": "Marburg",
+    "district": "Ockershausen",
+    "address": "In der Gemoll 38, 35037 Marburg",
+    "coordinates": {
+      "lat": 50.7996529,
+      "lng": 8.7355164
+    },
+    "contact": {
+      "phone": "+4964214939536",
+      "website": "https://sportvet.de/contact-us/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.7996529%2C8.7355164"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Rehabilitation and sports medicine for dogs. Petla lists English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/marburg/sandra-goetzfried",
+        "https://sportvet.de/contact-us/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/marburg/sandra-goetzfried",
+        "source_note": "Rehabilitation and sports medicine for dogs. Petla lists English. Request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Rehabilitation and sports medicine for dogs"
+  },
+  {
+    "id": "rennau-tappenbeck",
+    "practice_name": "Tierärztliche Praxis für Chiropraktik Karen Tappenbeck",
+    "city": "Rennau",
+    "district": "Rottorf",
+    "address": "Hasenwinkelstraße 15, 38368 Rennau (Rottorf)",
+    "coordinates": {
+      "lat": 52.2967136,
+      "lng": 10.942453
+    },
+    "contact": {
+      "phone": "+4953569690997",
+      "website": "https://www.tierchiropraktik-helmstedt.de/kontakt-1/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.2967136%2C10.942453"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Chiropractic care for small animals. Petla lists English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/rennau/karen-tappenbeck",
+        "https://www.tierchiropraktik-helmstedt.de/kontakt-1/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/rennau/karen-tappenbeck",
+        "source_note": "Chiropractic care for small animals. Petla lists English. Request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Chiropractic care for small animals"
+  },
+  {
+    "id": "salzatal-boehme",
+    "practice_name": "Tierarztpraxis Dr. Julia Böhme",
+    "city": "Salzatal",
+    "district": "Neuragoczy",
+    "address": "Im Park 3a, 06198 Salzatal (Neuragoczy)",
+    "coordinates": {
+      "lat": 51.53163,
+      "lng": 11.87329
+    },
+    "contact": {
+      "phone": "+4934568013013",
+      "website": "https://tierarzt-boehme.doctor/startseite/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=51.53163%2C11.87329"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Birds and reptiles. Petla lists English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/salzatal/tierarztpraxis-voegel-salzatal",
+        "https://tierarzt-boehme.doctor/startseite/kontakt/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/salzatal/tierarztpraxis-voegel-salzatal",
+        "source_note": "Birds and reptiles. Petla lists English. Request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Birds and reptiles"
+  },
+  {
+    "id": "dueren-durka",
+    "practice_name": "Katzenpraxis Dr. Annette Durka",
+    "city": "Düren",
+    "district": "Unknown",
+    "address": "Oststraße 5, 52351 Düren",
+    "coordinates": {
+      "lat": 50.80027,
+      "lng": 6.4907
+    },
+    "contact": {
+      "phone": "+4924219749419",
+      "website": "https://www.katzenpraxis-durka.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.80027%2C6.4907"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Cats only. Petla lists English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/dueren/annette-durka",
+        "https://www.katzenpraxis-durka.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/dueren/annette-durka",
+        "source_note": "Cats only. Petla lists English. Request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Cats only"
+  },
+  {
+    "id": "karlsruhe-britsch",
+    "practice_name": "Vogel- und Reptilienpraxis Dr. Britsch",
+    "city": "Karlsruhe",
+    "district": "Hagsfeld",
+    "address": "Am Storrenacker 1B, 76139 Karlsruhe",
+    "coordinates": {
+      "lat": 49.0196585,
+      "lng": 8.46181
+    },
+    "contact": {
+      "phone": "+497216184280",
+      "website": "https://www.vogel-und-reptilien-tierarzt.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.0196585%2C8.46181"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Birds and reptiles. Petla lists English. Request English when booking."
+      ],
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/karlsruhe/vogel-reptilienpraxis-britsch",
+        "https://www.vogel-und-reptilien-tierarzt.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://petla.app/tierarzt-finden/karlsruhe/vogel-reptilienpraxis-britsch",
+        "source_note": "Birds and reptiles. Petla lists English. Request English when booking."
+      }
+    },
+    "community_status": "Community Sourced",
+    "practice_focus": "Birds and reptiles"
+  },
+  {
+    "id": "gladenbach-heidrich",
+    "practice_name": "Tierarzt Mobil, Dr. Corinna Heidrich",
+    "city": "Gladenbach",
+    "district": "Unknown",
+    "address": "Home visits in and around Gladenbach",
+    "coordinates": null,
+    "contact": {
+      "phone": "+496462926090",
+      "website": null,
+      "google_maps": null
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-15",
+      "english_signals": [
+        "Spatz lists English for Dr. Corinna Heidrich. Call to check whether she visits your area and can consult in English."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/tierarzt-mobil",
+        "https://www.fuer-gladenbach.de/app/download/12375801/Amtsblatt%2B7%2Bvom%2B12.%2BFebruar%2B2026.pdf#page=5"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-15",
+        "source_url": "https://www.spatz.vet/de/tierarzt/tierarzt-mobil",
+        "source_note": "Spatz lists English for Dr. Corinna Heidrich. Call to check whether she visits your area and can consult in English."
+      }
+    },
+    "community_status": "Community Sourced",
+    "home_visits_only": true
   }
 ]

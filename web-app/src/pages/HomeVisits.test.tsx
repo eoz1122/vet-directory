@@ -86,18 +86,25 @@ describe('home visits without public premises', () => {
     it('lists home services with public phone links and no premises', () => {
         const services = (records as Vet[]).filter(v => v.home_visits_only);
         expect(services.map(v => v.id).sort()).toEqual([
-            'berlin-urbanvet', 'grevenbroich-graefenstedt', 'potsdam-pampa', 'sinsheim-ambrosi',
+            'berlin-urbanvet', 'gladenbach-heidrich', 'grevenbroich-graefenstedt', 'potsdam-pampa', 'sinsheim-ambrosi',
         ]);
         for (const vet of services) {
             expect(vet.coordinates).toBeNull();
             expect(vet.contact.google_maps).toBeNull();
-            expect(vet.contact.phone).toMatch(/^\+49 /);
             expect(vet.address).not.toMatch(/\d/);
-            expect(vet.verification.evidence_type).toBe('official_website');
+            if (vet.id === 'gladenbach-heidrich') {
+                expect(vet.contact.phone).toBe('+496462926090');
+                expect(vet.verification.directory_review?.source_url).toBe('https://www.spatz.vet/de/tierarzt/tierarzt-mobil');
+                expect(vet.verification.evidence_type).toBeUndefined();
+            } else {
+                expect(vet.contact.phone).toMatch(/^\+49 /);
+                expect(vet.verification.evidence_type).toBe('official_website');
+            }
         }
     });
 
     it.each([
+        ['Gladenbach', /Call .*Heidrich/],
         ['Grevenbroich', /Call .*Graefenstedt/],
         ['Sinsheim', /Call .*Ambrosi/],
     ] as const)('explains why %s has no pins and keeps the list accessible', (city, callLabel) => {

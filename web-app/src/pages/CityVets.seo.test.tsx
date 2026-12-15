@@ -30,7 +30,7 @@ describe('CityVets search and trust contract', () => {
         ['munich', 'Munich', 6, 0, 17],
         ['cologne', 'Cologne', 2, 0, 4],
         ['frankfurt', 'Frankfurt', 5, 2, 15],
-        ['stuttgart', 'Stuttgart', 3, 0, 10],
+        ['stuttgart', 'Stuttgart', 3, 0, 9],
         ['leipzig', 'Leipzig', 4, 0, 5],
     ])(
         'shows a scannable evidence and booking guide for %s',
