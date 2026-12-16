@@ -62,7 +62,11 @@ export function syncAnalytics() {
     // Keep the tag's handlers and send queue off the form document. Removing this
     // frame ends its lifetime without losing the visitor's work or reloading.
     const container = document.createElement('iframe');
-    container.hidden = true;
+    // A zero-size viewport makes automatic measurement report a full scroll.
+    container.inert = true;
+    container.tabIndex = -1;
+    container.setAttribute('aria-hidden', 'true');
+    container.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none;border:0';
     container.title = 'Optional analytics';
     container.dataset.analytics = '';
     container.referrerPolicy = 'no-referrer';

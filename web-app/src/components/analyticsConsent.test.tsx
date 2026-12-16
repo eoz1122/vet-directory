@@ -1,4 +1,5 @@
 // @vitest-environment-options {"url":"https://englishspeakinggermany.online/contact?s=private#personal"}
+import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
@@ -55,6 +56,19 @@ describe('analytics consent on the public host', () => {
         open();
         click('Accept');
         expect(document.querySelectorAll(selector)).toHaveLength(1);
+    });
+
+    it('isolates scroll measurement from an empty, fully visible document', () => {
+        localStorage.setItem('cookie-consent', 'accepted');
+        start();
+        const frame = document.querySelector<HTMLIFrameElement>(selector)!;
+        expect(frame.hidden).toBe(false);
+        expect(frame.inert).toBe(true);
+        expect(frame.tabIndex).toBe(-1);
+        expect(frame.style.visibility).toBe('hidden');
+        expect(frame.style.position).toBe('fixed');
+        expect(frame.style.height).toBe('1px');
+        expect(readFileSync('public/analytics-frame.html', 'utf8')).toContain('min-height: 200vh');
     });
 
     it('withdraws without replacing the document and clears only Analytics cookies', () => {

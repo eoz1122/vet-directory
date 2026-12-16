@@ -4,6 +4,10 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-16T10:48:31+01:00 - Avoid recording a scroll on an idle page
+
+The tag treated the zero-size analytics frame as fully scrolled, even when the visitor never moved. Give the inert, invisible frame a fixed one-pixel viewport and a document taller than that viewport. The frame stays outside normal layout and keyboard navigation. Idle-page replays with the Google tag at 390 px in WebKit and 1440 px in Chromium then produced a single opted-in page view and zero scroll events. Explicit route views continued on navigation. No automatic parent-page scroll count is claimed.
+
 ## 2026-12-16T10:35:42+01:00 - Stop optional analytics without losing the visitor's draft
 
 The static consent buttons record a choice while the app downloads. Load the Google Analytics tag only after an affirmative saved choice on the production host. Keep advertising storage denied. If storage is unavailable or saving fails, keep analytics off.
