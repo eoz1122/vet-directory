@@ -3278,3 +3278,9 @@ The release baseline is `4b369f5`. Reverting this change and rebuilding restores
 The directory now places `Frankfurt-80` in Heidelberg and `Stuttgart-144` in Reutlingen. The published practice addresses agree with the existing pin coordinates. Keep the legacy IDs as stable identifiers for existing reports. Use the complete Heidelberg address and the practice's contact page for bookings. Reutlingen has its own city route and no district entry for the city name. [Heidelberg practice contact](https://kleintierpraxis-martin.de/kontakt.html) · [AniCura Reutlingen contact](https://www.anicura.de/standorte/kleintierzentrum-reutlingen/)
 
 The baseline is `7a3345b`. The two records retain their existing English evidence and phone numbers. Revert this commit and rebuild the directory if needed. No database or service configuration changes are required.
+
+## 2026-12-16T17:16:47+01:00 List the Chemnitz specialist with a named English booking option
+
+The directory uses the Directory research label for VET Chemnitz. Doreen Meyer lists fluent English on her professional profile and appears on the practice team site. The practice takes specialist appointments and directs routine care to general practices. The booking note reflects both facts. [Language profile](https://www.xing.com/profile/Doreen_Meyer28) · [Practice team](https://www.vet-chemnitz.de/doreen-meyer/) · [Services and booking](https://www.vet-chemnitz.de/)
+
+The coordinates identify the clinic at Röhrsdorfer Allee 31 using [Mapcarta](https://mapcarta.com/de/W101842757) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [mapped building](https://www.openstreetmap.org/way/101842757) matches the [practice address](https://www.vet-chemnitz.de/kontakt/). The four phone leads remain research entries.

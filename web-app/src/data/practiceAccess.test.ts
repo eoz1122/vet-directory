@@ -9,6 +9,25 @@ const active = filterDisplayableVets(records as Vet[]);
 const byId = new Map(active.map(vet => [vet.id, vet]));
 
 describe('practice access and language sources', () => {
+    it('sets clear booking limits and one sourced map location for the Chemnitz specialist', () => {
+        const vet = byId.get('chemnitz-kleintierzentrum')!;
+        expect(vet).toMatchObject({
+            city: 'Chemnitz',
+            district: 'Röhrsdorf',
+            address: 'Röhrsdorfer Allee 31, 09247 Chemnitz',
+            practice_focus: 'Specialist care only',
+            contact: { phone: '+493722620420' },
+            coordinates: { lat: 50.867217, lng: 12.850418 },
+        });
+        expect(directoryEvidence(vet)).toBe('directory_research');
+        expect(vet.verification.directory_review?.source_url).toBe('https://www.xing.com/profile/Doreen_Meyer28');
+        expect(vet.verification.directory_review?.source_note).toMatch(/Doreen Meyer.*English.*booking/i);
+        expect(vet.verification.directory_review?.source_note).toContain('For routine care, contact a general practice.');
+        expect(vet.verification.emergency_services).toBeFalsy();
+        expect(new URL(vet.contact.google_maps!).searchParams.get('query')).toBe('50.867217,12.850418');
+        expect(groupMapPractices(active.filter(record => record.city === 'Chemnitz'))).toHaveLength(1);
+    });
+
     it.each([
         ['werder-havel-werderpark', 'Marktstraße 1b/c, 14542 Werder (Havel)', '+4933275745002', 52.3637781, 12.9361425, 'official_website'],
         ['dahlenburg-kleintierzentrum', 'Dannenberger Straße 9, 21368 Dahlenburg', '+4958511073', 53.1860942, 10.7436308, 'directory_research'],

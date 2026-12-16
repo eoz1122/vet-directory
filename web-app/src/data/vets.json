@@ -19101,5 +19101,40 @@
       }
     },
     "community_status": "Community Sourced"
+  },
+  {
+    "id": "chemnitz-kleintierzentrum",
+    "practice_name": "Fachzentrum für Kleintiermedizin am Chemnitz Center",
+    "city": "Chemnitz",
+    "district": "Röhrsdorf",
+    "address": "Röhrsdorfer Allee 31, 09247 Chemnitz",
+    "practice_focus": "Specialist care only",
+    "coordinates": {
+      "lat": 50.867217,
+      "lng": 12.850418
+    },
+    "contact": {
+      "phone": "+493722620420",
+      "website": "https://www.vet-chemnitz.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.867217%2C12.850418"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Doreen Meyer lists fluent English on her professional profile. Ask for her when booking."
+      ],
+      "source_urls": [
+        "https://www.xing.com/profile/Doreen_Meyer28",
+        "https://www.vet-chemnitz.de/doreen-meyer/",
+        "https://www.vet-chemnitz.de/"
+      ],
+      "directory_review": {
+        "attested_on": "2026-12-16",
+        "source_url": "https://www.xing.com/profile/Doreen_Meyer28",
+        "source_note": "Doreen Meyer lists fluent English on her professional profile. Ask for her when booking. For routine care, contact a general practice."
+      }
+    },
+    "community_status": "Community Sourced"
   }
 ]
