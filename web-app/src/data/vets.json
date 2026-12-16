@@ -19136,5 +19136,106 @@
       }
     },
     "community_status": "Community Sourced"
-  }
+  },
+    {
+      "id": "chemnitz-kassberg",
+      "practice_name": "Tierärztliche Gemeinschaftspraxis am Kaßberg",
+      "city": "Chemnitz",
+      "district": "Kaßberg",
+      "address": "Ahornstraße 42, 09112 Chemnitz",
+      "coordinates": {
+        "lat": 50.8271729,
+        "lng": 12.9033878
+      },
+      "contact": {
+        "phone": "+49371304973",
+        "website": "https://www.fuer-mein-tier.de/sprechzeiten/",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=50.8271729%2C12.9033878"
+      },
+      "verification": {
+        "status": "Community Sourced",
+        "last_scanned": "2026-12-17",
+        "english_signals": [
+          "In an older review, a dog owner reported that the vet spoke English. Ask for an English-speaking vet when booking routine care."
+        ],
+        "source_urls": [
+          "https://maps.app.goo.gl/M5bVrXbabhRby9cBA",
+          "https://www.fuer-mein-tier.de/tieraerztliche-allgemeinpraxis/leistungen/",
+          "https://www.fuer-mein-tier.de/kontakt/"
+        ],
+        "directory_review": {
+          "attested_on": "2026-12-17",
+          "source_url": "https://maps.app.goo.gl/M5bVrXbabhRby9cBA",
+          "source_note": "In an older review, a dog owner reported that the vet spoke English. Ask for an English-speaking vet when booking routine care."
+        }
+      },
+      "community_status": "Community Sourced"
+    },
+    {
+      "id": "lichtenau-tiergesundheitszentrum",
+      "practice_name": "Tiergesundheitszentrum Lichtenau/Sa",
+      "city": "Lichtenau",
+      "district": "Unknown",
+      "address": "Thomas-Müntzer-Straße 2, 09244 Lichtenau",
+      "coordinates": {
+        "lat": 50.907529,
+        "lng": 13.00036
+      },
+      "contact": {
+        "phone": "+4937206894099",
+        "website": "https://tiergesundheit-lichtenau.de/kontakt",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=50.907529%2C13.00036"
+      },
+      "verification": {
+        "status": "Community Sourced",
+        "last_scanned": "2026-12-17",
+        "english_signals": [
+          "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+        ],
+        "source_urls": [
+          "https://petla.app/tierarzt-finden/lichtenau/evidensia-ivc-vet-tiergesundheitszentrum",
+          "https://tiergesundheit-lichtenau.de/kontakt"
+        ],
+        "directory_review": {
+          "attested_on": "2026-12-17",
+          "source_url": "https://petla.app/tierarzt-finden/lichtenau/evidensia-ivc-vet-tiergesundheitszentrum",
+          "source_note": "Petla lists English for this practice. Ask for an English-speaking vet when booking."
+        }
+      },
+      "community_status": "Community Sourced"
+    },
+    {
+      "id": "alt-tucheband-scholz",
+      "practice_name": "Tierärztliche Gemeinschaftspraxis Scholz",
+      "city": "Alt Tucheband",
+      "district": "Hackenow",
+      "address": "Seelower Straße 11, 15328 Alt Tucheband",
+      "coordinates": {
+        "lat": 52.5281593,
+        "lng": 14.4696782
+      },
+      "contact": {
+        "phone": "+4933472314",
+        "website": "https://www.tierarztpraxis-alttucheband.de/",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=52.5281593%2C14.4696782"
+      },
+      "verification": {
+        "status": "Community Sourced",
+        "last_scanned": "2026-12-17",
+        "english_signals": [
+          "Petla lists English for this practice. Ask for an English-speaking vet on the small-animal team when booking."
+        ],
+        "source_urls": [
+          "https://petla.app/tierarzt-finden/alt-tucheband/tieraerztliche-gemeinschaftspraxis-alt-tucheband",
+          "https://www.tierarztpraxis-alttucheband.de/",
+          "https://www.amt-golzow.de/verzeichnis/visitenkarte/56378/tieraerztliche-gemeinschaftspraxis"
+        ],
+        "directory_review": {
+          "attested_on": "2026-12-17",
+          "source_url": "https://petla.app/tierarzt-finden/alt-tucheband/tieraerztliche-gemeinschaftspraxis-alt-tucheband",
+          "source_note": "Petla lists English for this practice. Ask for an English-speaking vet on the small-animal team when booking."
+        }
+      },
+      "community_status": "Community Sourced"
+    }
 ]

@@ -9,7 +9,7 @@ const active = filterDisplayableVets(records as Vet[]);
 const byId = new Map(active.map(vet => [vet.id, vet]));
 
 describe('practice access and language sources', () => {
-    it('sets clear booking limits and one sourced map location for the Chemnitz specialist', () => {
+    it('sets clear booking limits for the Chemnitz specialist', () => {
         const vet = byId.get('chemnitz-kleintierzentrum')!;
         expect(vet).toMatchObject({
             city: 'Chemnitz',
@@ -25,10 +25,31 @@ describe('practice access and language sources', () => {
         expect(vet.verification.directory_review?.source_note).toContain('For routine care, contact a general practice.');
         expect(vet.verification.emergency_services).toBeFalsy();
         expect(new URL(vet.contact.google_maps!).searchParams.get('query')).toBe('50.867217,12.850418');
-        expect(groupMapPractices(active.filter(record => record.city === 'Chemnitz'))).toHaveLength(1);
+    });
+
+    it('lists the Chemnitz general practice at a separate location from the specialist', () => {
+        const vet = byId.get('chemnitz-kassberg')!;
+        expect(vet).toMatchObject({ city: 'Chemnitz', district: 'Kaßberg' });
+        expect(vet.practice_focus).toBeUndefined();
+        expect(vet.verification.directory_review?.source_url).toBe('https://maps.app.goo.gl/M5bVrXbabhRby9cBA');
+        expect(vet.verification.directory_review?.source_note).toMatch(/older review/i);
+        expect(groupMapPractices(active.filter(record => record.city === 'Chemnitz'))).toHaveLength(2);
     });
 
     it.each([
+        ['lichtenau-tiergesundheitszentrum', 'Lichtenau', 'https://petla.app/tierarzt-finden/lichtenau/evidensia-ivc-vet-tiergesundheitszentrum'],
+        ['alt-tucheband-scholz', 'Alt Tucheband', 'https://petla.app/tierarzt-finden/alt-tucheband/tieraerztliche-gemeinschaftspraxis-alt-tucheband'],
+    ] as const)('uses the practice municipality and the booking evidence for %s', (id, city, sourceUrl) => {
+        const vet = byId.get(id)!;
+        expect(vet?.city).toBe(city);
+        expect(vet.verification.directory_review?.source_url).toBe(sourceUrl);
+        expect(vet.verification.emergency_services).toBeFalsy();
+    });
+
+    it.each([
+        ['chemnitz-kassberg', 'Ahornstraße 42, 09112 Chemnitz', '+49371304973', 50.8271729, 12.9033878, 'directory_research'],
+        ['lichtenau-tiergesundheitszentrum', 'Thomas-Müntzer-Straße 2, 09244 Lichtenau', '+4937206894099', 50.907529, 13.00036, 'directory_research'],
+        ['alt-tucheband-scholz', 'Seelower Straße 11, 15328 Alt Tucheband', '+4933472314', 52.5281593, 14.4696782, 'directory_research'],
         ['werder-havel-werderpark', 'Marktstraße 1b/c, 14542 Werder (Havel)', '+4933275745002', 52.3637781, 12.9361425, 'official_website'],
         ['dahlenburg-kleintierzentrum', 'Dannenberger Straße 9, 21368 Dahlenburg', '+4958511073', 53.1860942, 10.7436308, 'directory_research'],
         ['graefelfing-frischmann', 'Lochhamer Straße 75, 82166 Gräfelfing', '+4989853035', 48.1287777, 11.4323731, 'directory_research'],
