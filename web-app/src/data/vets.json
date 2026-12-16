@@ -2553,21 +2553,21 @@
   {
     "id": "Frankfurt-80",
     "practice_name": "Kleintierpraxis Dr. Corinne Martin",
-    "city": "Frankfurt",
+    "city": "Heidelberg",
     "district": "Unknown",
-    "address": "Häusserstraße 36",
+    "address": "Häusserstraße 36, 69115 Heidelberg",
     "coordinates": {
       "lat": 49.4000822,
       "lng": 8.6886929
     },
     "contact": {
       "phone": "06221 6730600",
-      "website": "https://www.google.com/maps/place/Kleintierpraxis+Dr.+Corinne+Martin/data=!4m7!3m6!1s0x4797c0e6b69d6f4f:0xe0ac382bdb44ec3d!8m2!3d49.4000822!4d8.6886929!16s%2Fg%2F11csqbw2dm!19sChIJT2-dtubAl0cRPexE2ys4rOA?authuser=0&hl=en&rclk=1",
+      "website": "https://kleintierpraxis-martin.de/kontakt.html",
       "google_maps": "https://www.google.com/maps/place/Kleintierpraxis+Dr.+Corinne+Martin/data=!4m7!3m6!1s0x4797c0e6b69d6f4f:0xe0ac382bdb44ec3d!8m2!3d49.4000822!4d8.6886929!16s%2Fg%2F11csqbw2dm!19sChIJT2-dtubAl0cRPexE2ys4rOA?authuser=0&hl=en&rclk=1"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
+      "last_scanned": "2026-12-16",
       "english_signals": [
         "Confirmed via Google Review: \"and nurses.\"; Confirmed via Google Review: \"English speaking vets and nurses.\"",
         "Confirmed via Google Review: \"English speaking vets and nurses.\""
@@ -4550,8 +4550,8 @@
   {
     "id": "Stuttgart-144",
     "practice_name": "AniCura Kleintierzentrum Reutlingen",
-    "city": "Stuttgart",
-    "district": "Reutlingen",
+    "city": "Reutlingen",
+    "district": "Unknown",
     "address": "August-Lämmle-Straße 51, 72766 Reutlingen",
     "coordinates": {
       "lat": 48.4862937,
@@ -4564,7 +4564,7 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
+      "last_scanned": "2026-12-16",
       "english_signals": [
         "Emergency Service; English confirmation pending"
       ],

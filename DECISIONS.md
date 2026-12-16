@@ -3272,3 +3272,9 @@ The Stuttgart, Leipzig and Cologne city snapshots discover site CSS first and pr
 On a returning visitor's first paint, the shared saved HTML previously displayed a consent prompt even after that visitor had chosen. Only the prerendered copy of the panel now carries a marker. A stored accepted or declined choice hides that copy before the body paints. New visitors and visitors with unavailable storage retain the prompt. React still owns the live settings panel and all consent updates.
 
 The release baseline is `4b369f5`. Reverting this change and rebuilding restores both prior behaviors. This is a local frontend change with no service or data migration.
+
+## 2026-12-16T12:53:21+01:00 Correct two legacy city assignments
+
+The directory now places `Frankfurt-80` in Heidelberg and `Stuttgart-144` in Reutlingen. The published practice addresses agree with the existing pin coordinates. Keep the legacy IDs as stable identifiers for existing reports. Use the complete Heidelberg address and the practice's contact page for bookings. Reutlingen has its own city route and no district entry for the city name. [Heidelberg practice contact](https://kleintierpraxis-martin.de/kontakt.html) · [AniCura Reutlingen contact](https://www.anicura.de/standorte/kleintierzentrum-reutlingen/)
+
+The baseline is `7a3345b`. The two records retain their existing English evidence and phone numbers. Revert this commit and rebuild the directory if needed. No database or service configuration changes are required.

@@ -10,6 +10,25 @@ const active = filterDisplayableVets(vets as Vet[]);
 const byId = new Map(active.map(vet => [vet.id, vet]));
 
 describe('reviewed owner contact and location corrections', () => {
+    it('places Dr. Corinne Martin in Heidelberg with the official booking contact', () => {
+        expect(byId.get('Frankfurt-80')).toMatchObject({
+            city: 'Heidelberg',
+            address: 'Häusserstraße 36, 69115 Heidelberg',
+            coordinates: { lat: 49.4000822, lng: 8.6886929 },
+            contact: { phone: '06221 6730600', website: 'https://kleintierpraxis-martin.de/kontakt.html' },
+        });
+    });
+
+    it('places the AniCura clinic in Reutlingen without duplicating the city as a district', () => {
+        expect(byId.get('Stuttgart-144')).toMatchObject({
+            city: 'Reutlingen',
+            district: 'Unknown',
+            address: 'August-Lämmle-Straße 51, 72766 Reutlingen',
+            coordinates: { lat: 48.4862937, lng: 9.2332983 },
+            contact: { phone: '+49 7121 93210' },
+        });
+    });
+
     it('keeps the existing Alleencenter record in Asperg with the practice map destination', () => {
         const matches = active.filter(vet => vet.contact.phone?.replace(/\D/g, '').replace(/^49/, '0') === '071412993299');
         expect(matches.map(vet => vet.id)).toEqual(['Stuttgart-140']);
