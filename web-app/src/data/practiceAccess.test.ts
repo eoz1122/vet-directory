@@ -10,6 +10,37 @@ const byId = new Map(active.map(vet => [vet.id, vet]));
 
 describe('practice access and language sources', () => {
     it.each([
+        ['werder-havel-werderpark', 'Marktstraße 1b/c, 14542 Werder (Havel)', '+4933275745002', 52.3637781, 12.9361425, 'official_website'],
+        ['dahlenburg-kleintierzentrum', 'Dannenberger Straße 9, 21368 Dahlenburg', '+4958511073', 53.1860942, 10.7436308, 'directory_research'],
+        ['graefelfing-frischmann', 'Lochhamer Straße 75, 82166 Gräfelfing', '+4989853035', 48.1287777, 11.4323731, 'directory_research'],
+        ['idstein-tiergesundheitszentrum', 'Walramstraße 22, 65510 Idstein', '+496126229880', 50.22565, 8.2588408, 'directory_research'],
+        ['lahr-braun', 'Johann-Sebastian-Bach-Straße 1, 77933 Lahr', '+497821920690', 48.3328176, 7.8628851, 'directory_research'],
+        ['wesseln-lavendelhof', 'Hochfeld 1, 25746 Wesseln', '+494817750502', 54.2059833, 9.0607333, 'directory_research'],
+        ['bremen-donner', 'Waller Heerstraße 88, 28219 Bremen', '+494213808868', 53.1006412, 8.7862152, 'official_website'],
+        ['ludwigshafen-koelle-zoo', 'Oderstraße 3b, 67071 Ludwigshafen am Rhein', '+496216295577', 49.4878747, 8.3527101, 'directory_research'],
+    ] as const)('keeps the checked location, booking line and language evidence for %s', (id, address, phone, lat, lng, evidence) => {
+        const vet = byId.get(id)!;
+        expect(vet).toBeDefined();
+        expect(vet.address).toBe(address);
+        expect(vet.contact.phone).toBe(phone);
+        expect(vet.coordinates).toEqual({ lat, lng });
+        expect(new URL(vet.contact.google_maps!).searchParams.get('query')).toBe(`${lat},${lng}`);
+        expect(directoryEvidence(vet)).toBe(evidence);
+        if (evidence === 'directory_research') {
+            const review = vet.verification.directory_review;
+            expect(review?.source_url).toBe(vet.verification.source_urls?.[0]);
+            expect(review?.source_note).toMatch(/English.*book/i);
+        }
+    });
+
+    it('distinguishes the named English-speaking vet and current contact channels', () => {
+        expect(byId.get('bremen-donner')?.verification.english_signals?.[0]).toContain('Nina Weber');
+        expect(byId.get('wesseln-lavendelhof')?.contact.website).toBeNull();
+        expect(byId.get('werder-havel-werderpark')?.city).toBe('Werder (Havel)');
+        expect(byId.get('idstein-tiergesundheitszentrum')?.verification.directory_review?.source_note).toMatch(/small animals/i);
+    });
+
+    it.each([
         ['waiblingen-filu', 'www.filu.vet'],
         ['berg-plochmann', 'www.tierarzt-berg.de'],
         ['dreieich-schneider', 'www.tierarzt-dreieich.de'],

@@ -229,13 +229,13 @@ describe('CityVets search and trust contract', () => {
             '/vets/teltow',
             '/vets/hoppegarten',
             '/vets/potsdam',
-            '/vets/oranienbaum-wörlitz',
+            '/vets/werder-havel',
         ]);
         expect(within(nearbyNav).getByRole('link', {
             name: /English-speaking vets in Hoppegarten, about \d+ km away/,
         })).toBeTruthy();
         expect(within(nearbyNav).getByRole('link', {
-            name: /English-speaking vets in Oranienbaum-Wörlitz, about \d+ km away/,
+            name: /English-speaking vets in Werder \(Havel\), about \d+ km away/,
         })).toBeTruthy();
     });
 

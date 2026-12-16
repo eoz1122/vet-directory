@@ -18835,5 +18835,271 @@
     },
     "community_status": "Community Sourced",
     "practice_focus": "Small-animal orthopaedics and rehabilitation"
+  },
+  {
+    "id": "werder-havel-werderpark",
+    "practice_name": "Tierärzte am Werderpark",
+    "city": "Werder (Havel)",
+    "district": "Unknown",
+    "address": "Marktstraße 1b/c, 14542 Werder (Havel)",
+    "coordinates": {
+      "lat": 52.3637781,
+      "lng": 12.9361425
+    },
+    "contact": {
+      "phone": "+4933275745002",
+      "website": "https://xn--tierrzte-am-werderpark-34b.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=52.3637781%2C12.9361425"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "The practice offers consultations in English and recommends booking ahead."
+      ],
+      "source_urls": [
+        "https://xn--tierrzte-am-werderpark-34b.de/homepage/",
+        "https://xn--tierrzte-am-werderpark-34b.de/"
+      ],
+      "emergency_services": "",
+      "evidence_type": "official_website"
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "dahlenburg-kleintierzentrum",
+    "practice_name": "Kleintierzentrum Dahlenburg",
+    "city": "Dahlenburg",
+    "district": "Unknown",
+    "address": "Dannenberger Straße 9, 21368 Dahlenburg",
+    "coordinates": {
+      "lat": 53.1860942,
+      "lng": 10.7436308
+    },
+    "contact": {
+      "phone": "+4958511073",
+      "website": "https://kleintierzentrum-dahlenburg.de/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.1860942%2C10.7436308"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Marktplatz Mittelstand lists English. Request an English appointment when booking."
+      ],
+      "source_urls": [
+        "https://www.marktplatz-mittelstand.de/dahlenburg/tierarzt-dahlenburg-kleintierzentrum-dahlenburg-aXAUB7.html",
+        "https://kleintierzentrum-dahlenburg.de/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-16",
+        "source_url": "https://www.marktplatz-mittelstand.de/dahlenburg/tierarzt-dahlenburg-kleintierzentrum-dahlenburg-aXAUB7.html",
+        "source_note": "Marktplatz Mittelstand lists English. Request an English appointment when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "graefelfing-frischmann",
+    "practice_name": "Kleintierpraxis Dr. Alexandra Frischmann",
+    "city": "Gräfelfing",
+    "district": "Unknown",
+    "address": "Lochhamer Straße 75, 82166 Gräfelfing",
+    "coordinates": {
+      "lat": 48.1287777,
+      "lng": 11.4323731
+    },
+    "contact": {
+      "phone": "+4989853035",
+      "website": "https://www.kleintierpraxis-frischmann.com/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.1287777%2C11.4323731"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Spatz lists English. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-alexandra-frischmann",
+        "https://www.kleintierpraxis-frischmann.com/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-16",
+        "source_url": "https://www.spatz.vet/de/tierarzt/kleintierpraxis-dr-alexandra-frischmann",
+        "source_note": "Spatz lists English. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "idstein-tiergesundheitszentrum",
+    "practice_name": "Tiergesundheitszentrum Idstein",
+    "city": "Idstein",
+    "district": "Unknown",
+    "address": "Walramstraße 22, 65510 Idstein",
+    "coordinates": {
+      "lat": 50.22565,
+      "lng": 8.2588408
+    },
+    "contact": {
+      "phone": "+496126229880",
+      "website": "https://tgz-idstein.de/kontakt-und-terminvereinbarung-tgz-idstein-.html",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=50.22565%2C8.2588408"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Tierarzt-Liste lists English. This number is for small animals. Request English when booking an appointment."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tiergesundheitszentrum-idstein-walramstr-22-idstein",
+        "https://tgz-idstein.de/kontakt-und-terminvereinbarung-tgz-idstein-.html"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-16",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tiergesundheitszentrum-idstein-walramstr-22-idstein",
+        "source_note": "Tierarzt-Liste lists English. This number is for small animals. Request English when booking an appointment."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "lahr-braun",
+    "practice_name": "Tiergesundheitszentrum Braun",
+    "city": "Lahr/Schwarzwald",
+    "district": "Unknown",
+    "address": "Johann-Sebastian-Bach-Straße 1, 77933 Lahr",
+    "coordinates": {
+      "lat": 48.3328176,
+      "lng": 7.8628851
+    },
+    "contact": {
+      "phone": "+497821920690",
+      "website": "https://tgz-lahr.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=48.3328176%2C7.8628851"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Tierarzt-Liste lists English. Ask for the small-animal team and request English when booking."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/tiergesundheitszentrum-braun-in-lahr-gmbh-johann-sebastian-bach-strasse-lahr-schwarzwald",
+        "https://tgz-lahr.de/kontakt/",
+        "https://tgz-lahr.de/en/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-16",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/tiergesundheitszentrum-braun-in-lahr-gmbh-johann-sebastian-bach-strasse-lahr-schwarzwald",
+        "source_note": "Tierarzt-Liste lists English. Ask for the small-animal team and request English when booking."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "wesseln-lavendelhof",
+    "practice_name": "Kleintierpraxis Lavendelhof, Agne Levandaviciene",
+    "city": "Wesseln",
+    "district": "Unknown",
+    "address": "Hochfeld 1, 25746 Wesseln",
+    "coordinates": {
+      "lat": 54.2059833,
+      "lng": 9.0607333
+    },
+    "contact": {
+      "phone": "+494817750502",
+      "website": null,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=54.2059833%2C9.0607333"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Spatz lists English. Request English when booking by phone."
+      ],
+      "source_urls": [
+        "https://www.spatz.vet/de/tierarzt/tierarztpraxis-lavendelhof",
+        "https://tierarzt-liste.de/tierarztpraxis/kleintierpraxis-lavendelhof-agne-levandaviciene-hochfeld-wesseln"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-16",
+        "source_url": "https://www.spatz.vet/de/tierarzt/tierarztpraxis-lavendelhof",
+        "source_note": "Spatz lists English. Request English when booking by phone."
+      }
+    },
+    "community_status": "Community Sourced"
+  },
+  {
+    "id": "bremen-donner",
+    "practice_name": "Kleintierpraxis Donner",
+    "city": "Bremen",
+    "district": "Unknown",
+    "address": "Waller Heerstraße 88, 28219 Bremen",
+    "coordinates": {
+      "lat": 53.1006412,
+      "lng": 8.7862152
+    },
+    "contact": {
+      "phone": "+494213808868",
+      "website": "https://www.kleintierpraxis-donner.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=53.1006412%2C8.7862152"
+    },
+    "verification": {
+      "status": "Verified",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Vet Nina Weber speaks English. Ask for her when booking."
+      ],
+      "source_urls": [
+        "https://www.kleintierpraxis-donner.de/team/",
+        "https://www.kleintierpraxis-donner.de/kontakt/"
+      ],
+      "emergency_services": "",
+      "evidence_type": "official_website"
+    },
+    "community_status": "Verified"
+  },
+  {
+    "id": "ludwigshafen-koelle-zoo",
+    "practice_name": "Tierarztpraxis im Kölle Zoo",
+    "city": "Ludwigshafen am Rhein",
+    "district": "Unknown",
+    "address": "Oderstraße 3b, 67071 Ludwigshafen am Rhein",
+    "coordinates": {
+      "lat": 49.4878747,
+      "lng": 8.3527101
+    },
+    "contact": {
+      "phone": "+496216295577",
+      "website": "https://www.tierarztpraxis-koelle-zoo-lu.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=49.4878747%2C8.3527101"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2026-12-16",
+      "english_signals": [
+        "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      ],
+      "source_urls": [
+        "https://tierarzt-liste.de/tierarztpraxis/thorsten-neunzig-oderstr-ludwigshafen",
+        "https://www.tierarztpraxis-koelle-zoo-lu.de/kontakt/",
+        "https://www.tierarztpraxis-koelle-zoo-lu.de/team-3/"
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-16",
+        "source_url": "https://tierarzt-liste.de/tierarztpraxis/thorsten-neunzig-oderstr-ludwigshafen",
+        "source_note": "Tierarzt-Liste lists English for this practice. Ask for an English-speaking vet when booking."
+      }
+    },
+    "community_status": "Community Sourced"
   }
 ]

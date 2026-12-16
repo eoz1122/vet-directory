@@ -4,6 +4,16 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-16T11:45:17+01:00 - Add eight practices across six new and two existing municipalities
+
+Append eight practices and matching API identifiers to the consent release `f2e7a36`. Werder (Havel), Dahlenburg, Gräfelfing, Idstein, Lahr/Schwarzwald and Wesseln gain city pages. Bremen and Ludwigshafen am Rhein each gain one practice. The directory now contains 591 public practices in 347 municipalities, with 586 mapped practices and five home-visit services. Preserve all 21 held listings.
+
+Use the [Werder practice's English booking instructions](https://xn--tierrzte-am-werderpark-34b.de/homepage/) and [Nina Weber's own profile in Bremen](https://www.kleintierpraxis-donner.de/team/) as practice evidence. Use Directory research and booking advice for the other six. Use the [small-animal appointment number for Idstein](https://tgz-idstein.de/kontakt-und-terminvereinbarung-tgz-idstein-.html). Wesseln is phone-only. Use Werder (Havel) for the address at Marktstraße 1b/c. That city is now the fourth nearest verified city to Berlin, about 36 km away. The ranking logic is unchanged.
+
+Idstein and Lahr use destinations from the practices' own Google Maps links. The other coordinates come from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Photon under the ODbL. [Dahlenburg](https://www.openstreetmap.org/way/234006358), [Wesseln](https://www.openstreetmap.org/node/1261278320) and [Bremen](https://www.openstreetmap.org/node/11210004123) have veterinary map features. [Werder](https://www.openstreetmap.org/node/9101415385), [Gräfelfing](https://www.openstreetmap.org/node/6511617536) and [Ludwigshafen](https://www.openstreetmap.org/node/12418998058) use address points. These identify the premises, with no assertion about the exact door.
+
+Mobile WebKit at 390 px and desktop Chromium at 1440 px each opened all eight Google Maps pins in the local build and matched the positions, pop-ups, links and both directory views. Restore the preceding frontend and API together from `f2e7a36` with release ID `994112471d184964a9363c0a326aa953` if rollback is needed, preserving new submissions.
+
 ## 2026-12-16T10:48:31+01:00 - Avoid recording a scroll on an idle page
 
 The tag treated the zero-size analytics frame as fully scrolled, even when the visitor never moved. Give the inert, invisible frame a fixed one-pixel viewport and a document taller than that viewport. The frame stays outside normal layout and keyboard navigation. Idle-page replays with the Google tag at 390 px in WebKit and 1440 px in Chromium then produced a single opted-in page view and zero scroll events. Explicit route views continued on navigation. No automatic parent-page scroll count is claimed.
