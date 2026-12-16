@@ -21,10 +21,10 @@ function NavigationHarness() {
 }
 
 describe('GoogleAnalyticsTracker', () => {
-    it('does not load the live Google tag unconditionally in local previews', () => {
+    it('never loads the Google tag from the initial HTML, even on the live host', () => {
         const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
-        expect(html).not.toContain('<script async src="https://www.googletagmanager.com');
-        expect(html).toContain("['englishspeakinggermany.online', 'www.englishspeakinggermany.online'].includes(window.location.hostname)");
+        expect(html).not.toContain('googletagmanager.com');
+        expect(html).not.toContain("gtag('config'");
     });
     it('does not send query-string personal data in page views', () => {
         render(<MemoryRouter initialEntries={['/contact?email=private@example.test&message=private']}><GoogleAnalyticsTracker /></MemoryRouter>);
@@ -43,11 +43,13 @@ describe('GoogleAnalyticsTracker', () => {
         vi.useRealTimers();
     });
 
-    it('disables the automatic page view in the initial Google tag configuration', () => {
-        const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
-
-        expect(indexHtml).toContain("'send_page_view': false");
-        expect(indexHtml).not.toContain("'send_page_view': true");
+    it('sends one page view even when a grant arrives before the route timer', () => {
+        localStorage.setItem('cookie-consent', 'declined');
+        render(<MemoryRouter><GoogleAnalyticsTracker /></MemoryRouter>);
+        localStorage.setItem('cookie-consent', 'accepted');
+        act(() => window.dispatchEvent(new Event('analytics-consent-granted')));
+        act(() => vi.runOnlyPendingTimers());
+        expect(window.gtag).toHaveBeenCalledTimes(1);
     });
 
     it('sends exactly one explicit page view for each SPA route', () => {

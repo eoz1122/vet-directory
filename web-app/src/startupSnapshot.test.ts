@@ -56,6 +56,22 @@ it('offers independent recovery when the saved-filter entry never executes', () 
 });
 
 describe('consent snapshot first paint', () => {
+    it.each(['accepted', 'declined'])('handles an early %s choice before the app loads', choice => {
+        const doc = document.implementation.createHTMLDocument();
+        const storage = { getItem: vi.fn(), setItem: vi.fn() };
+        const source = html.match(/<script data-directory-bootstrap>([\s\S]*?)<\/script>/)![1];
+        new Function('location', 'document', 'localStorage', source)(new URL('https://example.test/'), doc, storage);
+        doc.body.innerHTML = '<div data-prerender-consent><button><span>Choose</span></button></div>';
+        const button = doc.querySelector('button')!;
+        button.dataset.consentChoice = 'unknown';
+        button.click();
+        expect(storage.setItem).not.toHaveBeenCalled();
+        button.dataset.consentChoice = choice;
+        doc.querySelector('span')!.click();
+        expect(storage.setItem).toHaveBeenCalledWith('cookie-consent', choice);
+        expect(doc.documentElement.hasAttribute('data-saved-analytics-choice')).toBe(true);
+    });
+
     it.each([['declined', true], ['accepted', true], [null, false], ['unknown', false]])(
         'uses the saved choice %s only to hide the static panel',
         (choice, hidden) => {

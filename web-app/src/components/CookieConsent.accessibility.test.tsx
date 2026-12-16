@@ -15,6 +15,7 @@ describe('CookieConsent accessibility', () => {
         } finally { get.mockRestore(); set.mockRestore(); }
     });
     beforeEach(() => {
+        document.documentElement.removeAttribute('data-consent-unavailable');
         localStorage.removeItem('cookie-consent');
         window.gtag = vi.fn();
     });
@@ -24,6 +25,8 @@ describe('CookieConsent accessibility', () => {
         try {
             const saved = render(<MemoryRouter><CookieConsent /></MemoryRouter>);
             expect(screen.getByRole('region').hasAttribute('data-prerender-consent')).toBe(true);
+            expect(screen.getByRole('button', { name: 'Accept analytics' }).dataset.consentChoice).toBe('accepted');
+            expect(screen.getByRole('button', { name: 'Decline analytics' }).dataset.consentChoice).toBe('declined');
             saved.unmount();
         } finally { vi.unstubAllGlobals(); }
         localStorage.setItem('cookie-consent', 'declined');
@@ -73,9 +76,8 @@ describe('CookieConsent accessibility', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Decline analytics' }));
 
         expect(localStorage.getItem('cookie-consent')).toBe('declined');
-        expect(window.gtag).toHaveBeenLastCalledWith('consent', 'update', {
-            analytics_storage: 'denied',
-        });
+        expect(document.querySelector('script[src*="googletagmanager.com"]')).toBeNull();
+        expect(window.gtag).not.toHaveBeenCalled();
     });
 
     it('only announces a new analytics opt-in when consent changes to accepted', () => {

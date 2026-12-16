@@ -16,11 +16,15 @@ export default function GoogleAnalyticsTracker() {
 
         // Defer route navigation until metadata has updated and cancel the first StrictMode pass.
         const timer = window.setTimeout(sendPageView, 0);
-        window.addEventListener('analytics-consent-granted', sendPageView);
+        const onGrant = () => {
+            window.clearTimeout(timer);
+            sendPageView();
+        };
+        window.addEventListener('analytics-consent-granted', onGrant);
 
         return () => {
             window.clearTimeout(timer);
-            window.removeEventListener('analytics-consent-granted', sendPageView);
+            window.removeEventListener('analytics-consent-granted', onGrant);
         };
     }, [pathname]);
 

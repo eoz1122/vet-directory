@@ -4,6 +4,16 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-16T10:35:42+01:00 - Stop optional analytics without losing the visitor's draft
+
+The static consent buttons record a choice while the app downloads. Load the Google Analytics tag only after an affirmative saved choice on the production host. Keep advertising storage denied. If storage is unavailable or saving fails, keep analytics off.
+
+Ali chose immediate withdrawal without reloading. A global disable flag alone still allowed a queued form event to leave on navigation in mobile WebKit. Run the opted-in tag in a removable same-origin document at `/analytics-frame.html` with indexing disabled. Block further sends before removing it, erase analytics cookies and honour changes in other tabs. Keep explicit route views and site events. Automatic observation of the parent page's forms and history is intentionally excluded.
+
+Local checks covered the static buttons under delayed script loading, opt-in, withdrawal with an unsent message, renewed consent, cross-tab withdrawal, blocked storage and previews. WebKit at 390 px and Chromium at 1440 px used local build files, the site's content security policy and intercepted analytics requests. The existing development dependency semver was patched from 6.3.1 to 6.3.2 during verification.
+
+Keep this change local until release approval. Revert the local commit to undo it. If released, verify same-origin frame delivery and opt-in events. Restore the last verified frontend and API together for rollback, preserving submissions. The current baseline is `6b5a36e` with release ID `a875ddd2c7694dc299f5f9976ecd980d`.
+
 ## 2026-12-15T23:29:30+01:00 - Add 27 practices across 26 new municipalities
 
 Append 27 practices and their matching API IDs to `3e63dae`. Melle has two distinct practices. The directory now contains 583 public practices in 341 municipalities, including 578 mapped locations and five unchanged home-visit services. Preserve the 21 existing holds. The sitemap gains 26 city pages. No district pages change.

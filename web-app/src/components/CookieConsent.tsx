@@ -1,16 +1,6 @@
-import { useState, useEffect, useCallback, useId } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { Link } from 'react-router-dom';
-
-function readConsent() {
-    try {
-        const choice = localStorage.getItem('cookie-consent');
-        return choice === 'accepted' || choice === 'declined' ? choice : null;
-    } catch { return null; }
-}
-
-function storeConsent(value: string) {
-    try { localStorage.setItem('cookie-consent', value); return true; } catch { return false; }
-}
+import { readConsent, saveConsent, syncAnalytics } from '../utils/analyticsConsent';
 
 export default function CookieConsent() {
     const titleId = useId();
@@ -18,44 +8,30 @@ export default function CookieConsent() {
         () => readConsent() === null
     );
 
-    const enableGA = useCallback(() => {
-        if (typeof window.gtag === 'function') {
-            window.gtag('consent', 'update', {
-                'analytics_storage': 'granted'
-            });
-        }
-    }, []);
-
     useEffect(() => {
-        const consent = readConsent();
-        if (consent === 'accepted') {
-            enableGA();
-        }
-    }, [enableGA]);
-
-    useEffect(() => {
+        syncAnalytics();
+        const onStorage = (event: StorageEvent) => {
+            if (event.key !== 'cookie-consent' && event.key !== null) return;
+            syncAnalytics();
+            setIsVisible(readConsent() === null);
+        };
         const openSettings = () => setIsVisible(true);
         window.addEventListener('open-cookie-settings', openSettings);
-        return () => window.removeEventListener('open-cookie-settings', openSettings);
+        window.addEventListener('storage', onStorage);
+        window.addEventListener('pageshow', syncAnalytics);
+        return () => {
+            window.removeEventListener('open-cookie-settings', openSettings);
+            window.removeEventListener('storage', onStorage);
+            window.removeEventListener('pageshow', syncAnalytics);
+        };
     }, []);
 
-    const handleAccept = () => {
+    const choose = (choice: 'accepted' | 'declined') => {
         const wasAlreadyAccepted = readConsent() === 'accepted';
-        // If storage is blocked, keep optional analytics denied.
-        if (!storeConsent('accepted')) { setIsVisible(false); return; }
-        enableGA();
-        if (!wasAlreadyAccepted) {
+        saveConsent(choice);
+        syncAnalytics();
+        if (!wasAlreadyAccepted && readConsent() === 'accepted') {
             window.dispatchEvent(new Event('analytics-consent-granted'));
-        }
-        setIsVisible(false);
-    };
-
-    const handleDecline = () => {
-        storeConsent('declined');
-        if (typeof window.gtag === 'function') {
-            window.gtag('consent', 'update', {
-                'analytics_storage': 'denied'
-            });
         }
         setIsVisible(false);
     };
@@ -82,13 +58,15 @@ export default function CookieConsent() {
 
                 <div className="flex gap-3 w-full lg:w-auto">
                     <button
-                        onClick={handleDecline}
+                        data-consent-choice="declined"
+                        onClick={() => choose('declined')}
                         className="flex-1 lg:flex-none min-h-11 px-4 sm:px-6 py-3 text-sm font-semibold rounded-xl border border-white/20 hover:bg-white/10 transition-all active:scale-95"
                     >
                         Decline analytics
                     </button>
                     <button
-                        onClick={handleAccept}
+                        data-consent-choice="accepted"
+                        onClick={() => choose('accepted')}
                         className="flex-1 lg:flex-none min-h-11 px-5 sm:px-8 py-3 text-sm font-bold rounded-xl bg-accent-ink text-white hover:bg-white hover:text-primary transition-all shadow-lg hover:shadow-accent/20 active:scale-95"
                     >
                         Accept analytics

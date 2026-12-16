@@ -12,6 +12,20 @@
         document.documentElement.setAttribute('data-saved-analytics-choice', '');
       }
     } catch { /* Storage can be blocked. Keep the consent prompt available. */ }
+    // The static banner is usable while the route bundle is still downloading.
+    const saveEarlyChoice = event => {
+      const choice = event.target.closest?.('[data-prerender-consent] button[data-consent-choice]')?.dataset.consentChoice;
+      if (choice !== 'accepted' && choice !== 'declined') return;
+      try {
+        localStorage.setItem('cookie-consent', choice);
+      } catch {
+        // A choice we cannot save must never enable analytics.
+        document.documentElement.setAttribute('data-consent-unavailable', '');
+      }
+      document.documentElement.setAttribute('data-saved-analytics-choice', '');
+    };
+    document.addEventListener('click', saveEarlyChoice);
+    window.addEventListener('directory-ready', () => document.removeEventListener('click', saveEarlyChoice), { once: true });
     const directory = location.pathname === '/' || location.pathname.startsWith('/vets/');
     // Mark only fields the visitor edited, including a change back to All.
     if (directory) {
@@ -70,35 +84,6 @@
   <meta name="impact-site-verification" content="8e0c50a6-1a82-47ad-968d-1b37f22b6b43"
     value="8e0c50a6-1a82-47ad-968d-1b37f22b6b43">
 
-  <!-- Google Analytics -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-
-    // Default consent mode - analytics denied until explicitly granted
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',   // Disabled by default
-      'ad_storage': 'denied',         // No advertising cookies
-      'ad_user_data': 'denied',       // No user data for ads
-      'ad_personalization': 'denied',  // No personalized ads
-      'wait_for_update': 500
-    });
-
-    gtag('js', new Date());
-    gtag('config', 'G-J6ZEGYZGVV', {
-      'anonymize_ip': true,
-      'page_location': window.location.origin + window.location.pathname,
-      'page_referrer': document.referrer.split(/[?#]/)[0],
-      'send_page_view': false // React sends one explicit page view per SPA route
-    });
-    // Local previews and build-time rendering must never load the live tag.
-    if (['englishspeakinggermany.online', 'www.englishspeakinggermany.online'].includes(window.location.hostname)) {
-      const analyticsScript = document.createElement('script');
-      analyticsScript.async = true;
-      analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-J6ZEGYZGVV';
-      document.head.appendChild(analyticsScript);
-    }
-  </script>
 </head>
 
 <body>

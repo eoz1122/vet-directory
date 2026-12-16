@@ -1,3 +1,5 @@
+import { readConsent } from './analyticsConsent';
+
 export const sendGAEvent = (
     eventName: string,
     eventParams?: Record<string, unknown>
@@ -18,11 +20,7 @@ export const sendGAEvent = (
 export const hasAnalyticsConsent = () => {
     if (typeof window === 'undefined') return false;
 
-    try {
-        return window.localStorage.getItem('cookie-consent') === 'accepted';
-    } catch {
-        return false;
-    }
+    return readConsent() === 'accepted';
 };
 
 export const trackAffiliateClick = (providerName: string, location: string) => {
