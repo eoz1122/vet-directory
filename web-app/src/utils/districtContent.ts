@@ -66,7 +66,7 @@ export function generateDistrictContent(
     if (evidenceSummary) paragraphs.push(evidenceSummary);
     if (signals.length) {
         paragraphs.push(
-            `The English evidence on the ${count === 1 ? 'listing includes' : 'listings includes'} ${prose(signals.slice(0, 3))}.`,
+            `The recorded sources mention ${prose(signals.slice(0, 3))}.`,
         );
     }
 

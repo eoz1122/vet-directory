@@ -228,10 +228,10 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
                     {detailParagraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </details>
                 {count === 1 && <section aria-labelledby="district-visit-planning-heading">
-                    <h2 id="district-visit-planning-heading">Plan your visit</h2>
+                    <h2 id="district-visit-planning-heading">Prepare for your appointment</h2>
                     <p>{districtVetsAll[0].home_visits_only
                         ? 'Ask whether the service covers your address and what care it can provide at home.'
-                        : 'Check how to book, where to go and what to bring.'}</p>
+                        : 'Check how to book and which records to have ready.'}</p>
                 </section>}
                 {faqSection}
                 <NearbyCityLinks currentCity={cityDisplay} cities={nearbyCities} />

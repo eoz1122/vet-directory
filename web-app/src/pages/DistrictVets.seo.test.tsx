@@ -83,6 +83,13 @@ describe('DistrictVets search and trust contract', () => {
         expect(screen.queryByText(/awaiting directory review/i)).toBeNull();
     });
 
+    it('gives an online consultation booking advice that also works without a visit', () => {
+        renderDistrict('/vets/berlin/mitte');
+        expect(screen.getByText('Online consultations')).toBeTruthy();
+        const planning = screen.getByRole('region', { name: 'Prepare for your appointment' });
+        expect(within(planning).getByText('Check how to book and which records to have ready.')).toBeTruthy();
+    });
+
     it('keeps a single-practice district out of the index until it has more local depth', async () => {
         renderDistrict('/vets/leipzig/gohlis');
 
@@ -92,7 +99,7 @@ describe('DistrictVets search and trust contract', () => {
         });
 
         expect(getStructuredData('CollectionPage')).toBeUndefined();
-        expect(screen.getByRole('region', { name: 'Plan your visit' })).toBeTruthy();
+        expect(screen.getByRole('region', { name: 'Prepare for your appointment' })).toBeTruthy();
         const booking = screen.getByRole('complementary', { name: 'Before you book' });
         expect(within(booking).getByText(/Ask who can see your pet in English/i)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Compare practices across Leipzig' }).getAttribute('href'))
