@@ -14,6 +14,8 @@ import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
+import { trackAffiliateClick } from '../utils/analytics';
 import { generateArticleSchema } from '../utils/schema';
 
 const title = 'Your first 30 days with a dog or cat in Germany';
@@ -65,6 +67,22 @@ export default function NewPetChecklistGermany() {
                     <li>Give the practice the dates in the <em>Impfpass</em> (vaccination record), the names of any medicines and how much you have left. Ask when your pet should come in. <Link to="/blog/pet-vaccination-costs-germany">Vaccination records and boosters</Link></li>
                     <li>Ask what your pet ate before the move, including the brand and usual portion. Keep the label handy if you want to discuss a change at the first visit. <Link to="/blog/best-dog-food-germany">Dog food labels</Link> · <Link to="/blog/best-cat-food-germany">Cat food labels</Link></li>
                 </ul>
+                <div id="optional-cat-treats" className="guide-note not-prose my-4 scroll-mt-24">
+                    <p className="text-sm leading-6">
+                        <strong>Optional cat treats.</strong>{' '}
+                        <span id="rumblebox-disclosure">Affiliate link. We may earn a commission if you buy through it.</span>
+                    </p>
+                    <a
+                        href={AFFILIATE_LINKS.rumblebox.first30Days}
+                        aria-describedby="rumblebox-disclosure"
+                        onClick={() => trackAffiliateClick('RumbleBox', 'First30Days_Week1')}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-2"
+                    >
+                        Browse RumbleBox’s cat treats
+                    </a>
+                </div>
                 <h3>Before the month is out</h3>
                 <ul>
                     <li>File the registration confirmations with the vaccination record and put the next vet date in your calendar. If you have a puppy, check when the next dose is due and what to ask before booking a class. <Link to="/blog/puppy-first-year-germany">Your puppy’s first year</Link></li>

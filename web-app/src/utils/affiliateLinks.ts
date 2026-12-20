@@ -28,6 +28,9 @@ export const AFFILIATE_LINKS = {
     medpets: {
         medicationGuide: 'https://www.awin1.com/cread.php?awinmid=14419&awinaffid=2707844&clickref=pet_medication_medpets',
     },
+    rumblebox: {
+        first30Days: 'https://www.awin1.com/cread.php?awinmid=119345&awinaffid=2707844&clickref=first_30_days_rumblebox&ued=https%3A%2F%2Frumble-box.com%2Fcollections%2Fgefrietrockenete-katzensnacks',
+    },
     helden: {
         insuranceCommercialLinks: 'https://www.awin1.com/cread.php?awinmid=14361&awinaffid=2707844&clickref=pet_insurance_helden_commercial_links&ued=https%3A%2F%2Fhelden.de%2Fprodukte%2Ftierversicherung%2Fhundehaftpflicht%2F',
         puppyLiability: 'https://www.awin1.com/cread.php?awinmid=14361&awinaffid=2707844&clickref=puppy_first_year_helden_liability&ued=https%3A%2F%2Fhelden.de%2Fprodukte%2Ftierversicherung%2Fhundehaftpflicht%2F',

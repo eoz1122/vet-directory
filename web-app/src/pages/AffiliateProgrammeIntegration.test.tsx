@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { trackAffiliateClick } from '../utils/analytics';
 import DogLiabilityInsuranceGermany from './DogLiabilityInsuranceGermany';
+import NewPetChecklistGermany from './NewPetChecklistGermany';
 import PetFoodGermany from './PetFoodGermany';
 import PetGpsTrackerGermany from './PetGpsTrackerGermany';
 import PetInsuranceGermany from './PetInsuranceGermany';
@@ -47,6 +48,31 @@ function expectAwinLink(link: HTMLElement, merchantId: string, clickref: string)
 }
 
 describe('newly approved Awin programmes', () => {
+    it('places one disclosed RumbleBox deep link after the first-week food note', () => {
+        renderPage(<NewPetChecklistGermany />);
+
+        const link = screen.getByRole('link', { name: 'Browse RumbleBox’s cat treats' });
+        const foodNote = screen.getByText(/Ask what your pet ate before the move/i);
+        const nextSection = screen.getByRole('heading', { name: 'Before the month is out' });
+        const disclosure = screen.getByText('Affiliate link. We may earn a commission if you buy through it.');
+
+        expect(foodNote.compareDocumentPosition(disclosure) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(disclosure.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(link.compareDocumentPosition(nextSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(link.getAttribute('aria-describedby')).toBe(disclosure.id);
+        expectAwinLink(link, '119345', 'first_30_days_rumblebox');
+        expect(new URL(link.getAttribute('href') || '').searchParams.get('ued'))
+            .toBe('https://rumble-box.com/collections/gefrietrockenete-katzensnacks');
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.getAttribute('rel')).toContain('noopener');
+        expect(link.getAttribute('rel')).toContain('noreferrer');
+        expect(document.querySelectorAll('a[href*="awinmid=119345"]')).toHaveLength(1);
+
+        link.addEventListener('click', event => event.preventDefault());
+        link.click();
+        expect(trackAffiliateClick).toHaveBeenCalledWith('RumbleBox', 'First30Days_Week1');
+    });
+
     it('uses unique placement identifiers for Kippy and AGILA', () => {
         const placementUrls = [
             AFFILIATE_LINKS.kippy.gpsGuide,
