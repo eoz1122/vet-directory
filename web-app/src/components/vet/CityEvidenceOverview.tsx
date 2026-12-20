@@ -11,32 +11,32 @@ const evidenceDetails = [
     {
         key: 'official_website' as const,
         label: 'Official website',
-        description: 'The practice publishes English-language service on its own website.',
+        description: 'The practice lists English support on its own website.',
     },
     {
         key: 'government_source' as const,
         label: 'Government source',
-        description: 'A government veterinary resource identifies the practice as English-speaking.',
+        description: 'A government veterinary source lists English for the practice.',
     },
     {
         key: 'practice_confirmed' as const,
         label: 'Practice confirmed',
-        description: 'A practice representative has confirmed English-language service directly.',
+        description: 'Someone from the practice confirmed that they offer help in English.',
     },
     {
         key: 'community' as const,
         label: 'Community confirmed',
-        description: 'Pet owners have reported successful English communication.',
+        description: 'Pet owners said they used English with the practice.',
     },
     {
         key: 'directory_research' as const,
         label: directoryReviewLabel,
-        description: 'The directory editor personally reviewed online evidence of English-speaking care.',
+        description: 'We checked online evidence, such as a staff profile or a review that describes using English.',
     },
     {
         key: 'unspecified' as const,
         label: 'Awaiting directory review',
-        description: 'The directory has yet to record a review of English support.',
+        description: 'A review of English support is still pending.',
     },
 ];
 
@@ -47,11 +47,11 @@ const bookingSteps = [
     },
     {
         title: 'Confirm English for your appointment',
-        description: 'Ask which clinician or team member can communicate in English at the time you plan to visit.',
+        description: 'Ask who can see your pet in English at the time you want to book.',
     },
     {
         title: 'Confirm services, hours and likely fees',
-        description: 'Check that the practice provides the care you need, when it is available, and how charges or payment will be handled.',
+        description: 'Tell the practice what your pet needs. Ask about available times, the likely cost and how to pay.',
     },
 ];
 
@@ -69,7 +69,7 @@ export function CityEvidenceOverview({ city, counts }: CityEvidenceOverviewProps
                     How we verify {city} listings
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-primary/75">
-                    Evidence strength differs by practice. These totals come directly from the listings currently shown on this page.
+                    These totals show where the English information for {city} listings comes from.
                 </p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                     {evidenceDetails

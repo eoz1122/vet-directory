@@ -14,12 +14,6 @@ import { NearbyCityLinks } from '../components/vet/NearbyCityLinks';
 import { shouldIndexDistrict } from '../utils/directoryIndexPolicy';
 
 
-interface DistrictContent {
-    title: string;
-    description: string;
-    content: string;
-}
-
 function generateDistrictCollectionSchema(
     districtVets: Vet[],
     name: string,
@@ -58,170 +52,6 @@ function generateDistrictCollectionSchema(
     };
 }
 
-const DISTRICT_CONTENT: Record<string, DistrictContent> = {
-    'prenzlauer berg': {
-        title: "English-Speaking Vets in Prenzlauer Berg",
-        description: "Find verified English-speaking veterinarians in Berlin's Prenzlauer Berg. Trusted practices near Mauerpark, Kollwitzplatz, and Winsviertel.",
-        content: `Prenzlauer Berg is a haven for expat families and pet owners, known for its beautiful Altbau apartments and dog-friendly parks like Mauerpark and Volkspark Friedrichshain. Finding a vet who speaks fluent English in this neighborhood is essential for peace of mind.
-
-Our directory lists verified practices in the Helmholtzkiez, Kollwitzkiez, and Winsviertel areas. These vets are accustomed to serving Berlin's international community, ensuring you can discuss your pet's health—from vaccinations to emergencies—without any language barriers.`
-    },
-    'kreuzberg': {
-        title: "English-Speaking Vets in Kreuzberg",
-        description: "Discover top-rated English-speaking vets in Kreuzberg. Verified clinics near Görlitzer Park, Bergmannkiez, and Schlesisches Tor.",
-        content: `Kreuzberg's vibrant, diverse atmosphere makes it one of Berlin's most popular districts for international residents. Whether you're walking your dog along the Landwehr Canal or hanging out in Görlitzer Park, you need a local vet who understands your needs.
-
-We've curated a list of English-speaking veterinary practices across Kreuzberg (SO36 and SW61). From routine check-ups in the Bergmannkiez to emergency care near Schlesisches Tor, connect with trusted professionals who speak your language.`
-    },
-    'friedrichshain': {
-        title: "English-Speaking Vets in Friedrichshain",
-        description: "Locate English-speaking veterinarians in Friedrichshain. Trusted pet care near Boxhagener Platz, Volkspark, and Samariterviertel.",
-        content: `Friedrichshain is bustling with young professionals and expats. With distinct neighborhoods like the Simon-Dach-Kiez and the quieter Samariterviertel, it's a fantastic place to have a pet.
-
-Our directory features verified vets in Friedrichshain who specialize in treating dogs, cats, and small animals for the international community. Find a practice near Boxhagener Platz or Volkspark Friedrichshain where clear communication in English is the standard.`
-    },
-    'mitte': {
-        title: "English-Speaking Vets in Berlin Mitte",
-        description: "Find premium English-speaking veterinary care in Berlin Mitte. Clinics near Alexanderplatz, Torstraße, and Rosenthaler Platz.",
-        content: `As the heart of Berlin, Mitte is home to a dense population of international residents and diplomats. The standard of veterinary care here is high, with many practices offering English services to cater to the global clientele.
-
-Whether you live near Torstraße, Rosenthaler Platz, or Museum Island, finding a vet in Mitte is easy with our directory. We list practices that combine central locations with high-quality, English-speaking medical care for your pets.`
-    },
-    'neukölln': {
-        title: "English-Speaking Vets in Neukölln",
-        description: "Trusted English-speaking vets in Neukölln. Verified practices in Reuterkiez, Schillerkiez, and Rixdorf.",
-        content: `Neukölln has rapidly become one of Berlin's trendiest and most international districts. From the bustling Reuterkiez to the leafy Schillerkiez near Tempelhofer Feld, pet owners here need reliable medical support.
-
-Our Verified English-Speaking Vets in Neukölln are chosen based on community recommendations. Find a compassionate vet in northern Neukölln or Britz who can explain diagnoses and treatments clearly in English.`
-    },
-    'charlottenburg': {
-        title: "English-Speaking Vets in Charlottenburg",
-        description: "Premium English-speaking veterinary services in Charlottenburg. Clinics near Savignyplatz, Ku'damm, and Charlottenburg Palace.",
-        content: `Charlottenburg offers a mix of elegance and green spaces, making it ideal for dog owners. If you reside in this historic western district, you have access to some of Berlin's most established veterinary practices.
-
-Our list includes clinics near Savignyplatz, Kurfürstendamm, and Westend that have a long history of serving refined, international clientele. Expect top-tier medical care and fluent English communication.`
-    },
-    'schöneberg': {
-        title: "English-Speaking Vets in Schöneberg",
-        description: "Find reliable English-speaking vets in Schöneberg. Practices near Akazienkiez, Winterfeldtplatz, and Bayerischer Platz.",
-        content: `Schöneberg is a beloved district with a strong sense of community and plenty of green pockets. For English-speaking residents in the Akazienkiez or around Winterfeldtplatz, finding a local vet is a priority.
-
-We verify practices in Schöneberg that explicitly offer services in English. Connect with friendly, competent veterinarians who make you and your pet feel at home.`
-    },
-    'lindenthal': {
-        title: "English-Speaking Vets in Lindenthal, Cologne",
-        description: "Find verified English-speaking veterinarians in Cologne's Lindenthal. Trusted pet care near the University and Lindenthaler Tierpark.",
-        content: `Lindenthal is one of Cologne's most academic and green districts, making it a popular choice for international residents. With the Lindenthaler Tierpark and sprawling parks nearby, life with a pet here is wonderful.
-
-Our directory features verified English-speaking vets in Lindenthal who understand the needs of the international community. Whether you're a student, researcher, or expat family, find professional care that speaks your language.`
-    },
-    'ehrenfeld': {
-        title: "English-Speaking Vets in Ehrenfeld, Cologne",
-        description: "Discover top English-speaking vets in Cologne-Ehrenfeld. Verified practices in one of Köln's most vibrant and international districts.",
-        content: `Ehrenfeld is the creative heart of Cologne, known for its street art, cafes, and diverse population. For pet owners in this bustling district, finding a vet who can communicate clearly in English is essential.
-
-We list verified practices in Ehrenfeld and nearby Neuehrenfeld where language barriers are non-existent. Get the best care for your furry friend in one of Cologne's most welcoming neighborhoods.`
-    },
-    'list': {
-        title: "English-Speaking Vets in Hannover-List",
-        description: "Locate English-speaking veterinarians in Hannover's List district. Trusted care near the Eilenriede and Podbielskistraße.",
-        content: `The List is one of Hannover's most sought-after neighborhoods, characterized by beautiful architecture and its proximity to the Eilenriede forest. For international families living here, English-speaking veterinary care is a must.
-
-Our Hannover directory includes verified practices in the List district. Find a local vet near Podbielskistraße who can provide expert medical attention while ensuring you fully understand every step of your pet's treatment.`
-    },
-    'maxfeld': {
-        title: "English-Speaking Vets in Maxfeld, Nuremberg",
-        description: "Find verified English-speaking veterinary care in Nuremberg-Maxfeld. Trusted practices near the Stadtpark for international residents.",
-        content: `Maxfeld is a central and green district of Nuremberg, popular with expats for its balance of city life and park access. Finding a vet who speaks fluent English in this neighborhood ensures your pet gets the best care without any translation issues.
-
-Our Nuremberg directory features verified practices in Maxfeld, including major clinics with specialized emergency services. Connect with professionals who speak your language near the Stadtpark.`
-    },
-    'plagwitz': {
-        title: "English-Speaking Vets in Leipzig-Plagwitz",
-        description: "Discover English-speaking vets in Leipzig's trendy Plagwitz district. Verified pet care near the canals and Karl-Heine-Straße.",
-        content: `Plagwitz is Leipzig's international hub for creativity and innovation. For the many English-speaking residents moving to this vibrant western district, having a local, trusted veterinarian is vital.
-
-We verify practices in Plagwitz and Lindenau that offer services in English. Whether you're walking your dog along the canals or living in a converted industrial loft, find the right care for your pet nearby.`
-    },
-    'südvorstadt': {
-        title: "English-Speaking Vets in Leipzig-Südvorstadt",
-        description: "Find top-rated English-speaking veterinarians in Leipzig's Südvorstadt. Verified care near KarLi and Clara-Zetkin-Park.",
-        content: `The Südvorstadt is a favorite among Leipzig's international community, known for the lively 'KarLi' and its proximity to the Clara-Zetkin-Park. Providing high-quality medical support for pets in English is standard for the practices we list here.
-
-Find a compassionate, English-speaking vet in the heart of Leipzig's south. Our verified listings ensure that your pet's health is discussed clearly and professionally.`
-    },
-    'innere neustadt': {
-        title: "English-Speaking Vets in Dresden-Neustadt",
-        description: "Find verified English-speaking veterinarians in Dresden-Neustadt. Trusted pet care in Dresden's most vibrant district.",
-        content: `Neustadt is the cultural heart of Dresden, attracting artists, students, and expats. For the international community living in this lively district, having a local vet who speaks English is a must.
-
-Our directory connects you with verified practices in Innere Neustadt and Äußere Neustadt. Validated by the community, these vets ensure clear communication for your pet's needs.`
-    },
-    'löbtau': {
-        title: "English-Speaking Vets in Dresden-Löbtau",
-        description: "Trusted English-speaking vets in Dresden-Löbtau. Verified practices for your pet's health in western Dresden.",
-        content: `Löbtau is a popular residential area for families and young professionals. Finding a veterinarian who can communicate effectively in English is crucial for international residents here.
-
-We list verified practices in Löbtau that offer professional care and English-speaking services, ensuring you feel confident in your pet's treatment.`
-    },
-    'friedrichstadt': {
-        title: "English-Speaking Vets in Dresden-Friedrichstadt",
-        description: "Locate English-speaking veterinarians in Dresden-Friedrichstadt. Professional pet care near the Ostragehege.",
-        content: `Friedrichstadt, with its historic charm and proximity to the Ostragehege park, is a great place for pet owners. For expats in the area, access to English-speaking veterinary care provides peace of mind.
-
-Our directory lists verified vets in Friedrichstadt who are experienced in serving the international community.`
-    },
-    'blasewitz': {
-        title: "English-Speaking Vets in Dresden-Blasewitz",
-        description: "Find premium English-speaking veterinary care in Dresden-Blasewitz. Verified clinics in one of Dresden's most elegant districts.",
-        content: `Blasewitz is known for its beautiful villas and the Blue Wonder bridge. For international residents enjoying this scenic part of Dresden, finding a high-quality, English-speaking vet is essential.
-
-We verify practices in Blasewitz that meet the high standards of the community and offer services in English.`
-    },
-    'striesen': {
-        title: "English-Speaking Vets in Dresden-Striesen",
-        description: "Find trusted English-speaking vets in Dresden-Striesen. Verified care in this leafy, family-friendly district.",
-        content: `Striesen is famous for its green streets and architecture, making it a wonderful area for dog owners. For the expat families living here, an English-speaking vet is a key part of the support network.
-
-Our directory features verified veterinary practices in Striesen that welcome international clients.`
-    },
-    'coschütz': {
-        title: "English-Speaking Vets in Dresden-Coschütz",
-        description: "Find English-speaking veterinarians in Dresden-Coschütz. Verified pet care on the southern tech campus near TU Dresden.",
-        content: `Coschütz, home to major tech hubs and the TU Dresden campus, attracts international researchers and students. For those with pets, finding a local vet who can communicate in English is essential.
-
-Our directory lists verified practices in Coschütz that offer professional veterinary services in English.`
-    },
-    'langwasser': {
-        title: "English-Speaking Vets in Nuremberg-Langwasser",
-        description: "Find trusted English-speaking veterinarians in Nuremberg-Langwasser. Verified care for the local international community.",
-        content: `Langwasser offers green living spaces and modern amenities for residents in southeast Nuremberg. For international pet owners, having a vet who speaks English nearby is a top priority.
-
-We verify veterinary practices in Langwasser that provide compassionate care and clear communication in English.`
-    },
-    'oberhaching': {
-        title: "English-Speaking Vets in Oberhaching (Munich)",
-        description: "Premium English-speaking veterinary services in Oberhaching. Verified specialist care just south of Munich.",
-        content: `Oberhaching is a sought-after residential area south of Munich, known for its high quality of life. Access to top-tier, English-speaking veterinary care—including specialist clinics—is a major benefit for residents here.
-
-Our directory lists verified practices and clinics in Oberhaching that serve the international community with expertise.`
-    },
-    'neuhausen-nymphenburg': {
-        title: "English-Speaking Vets in Neuhausen-Nymphenburg",
-        description: "Find trusted English-speaking vets in Neuhausen-Nymphenburg, Munich. Verified care near Nymphenburg Palace.",
-        content: `Neuhausen-Nymphenburg is one of Munich's most beautiful districts, popular with expats for its mix of royal history and lively neighborhoods. Finding a vet who speaks English here ensures your pet gets the best care.
-
-We list verified practices in Neuhausen and Nymphenburg that offer professional services in English.`
-    },
-    'schwabing': {
-        title: "English-Speaking Vets in Schwabing, Munich",
-        description: "Locate English-speaking veterinarians in Munich-Schwabing. Trusted pet care in Munich's most famous artistic district.",
-        content: `Schwabing is synonymous with Munich's bohemian history and modern student life. For the many international residents living near the English Garden, having an English-speaking vet is essential.
-
-Our directory connects you with verified practices in Schwabing that welcome international clients.`
-    }
-};
-
 export default function DistrictVets({ data }: { data?: CityPageData }) {
     const { city, district } = useParams<{ city: string; district: string }>();
 
@@ -229,7 +59,6 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
     const cityKey = data?.cityKey ?? city?.toLowerCase() ?? '';
     const cityVetsAll = data?.cityVets ?? [];
     const districtSlug = district?.toLowerCase() || '';            // raw URL slug == canonical form
-    const districtSpace = districtSlug.replace(/-/g, ' ');         // spaced form for DISTRICT_CONTENT lookup
     // Prefer real names from the data ("Friedrichshain / Others"); fall back to titled slugs.
     const sampleVet = cityVetsAll.find(v => slugify(v.district) === districtSlug);
     const cityDisplay = sampleVet?.city || titleCaseSlug(cityKey);
@@ -248,27 +77,21 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
         (!showMobileOnly || isMobileService(vet))
     );
 
-    // Generate unique, data-driven content + FAQs (used for non-curated districts).
     const districtVetsAll = cityVetsAll.filter(v => slugify(v.district) === districtSlug);
     const generated = generateDistrictContent(districtDisplay, cityDisplay, districtVetsAll, cityVetsAll);
 
-    const vetNames = districtVetsAll.slice(0, 3).map(v => v.practice_name).join(', ');
     const count = districtVetsAll.length;
     const nearbyCities = data?.nearbyCities ?? [];
 
-    const listingContent: DistrictContent = {
+    const content = {
         title: count > 0
             ? `${count} English-Speaking ${count === 1 ? 'Vet' : 'Vets'} in ${districtDisplay}, ${cityDisplay}`
-            : `English-Speaking Vets in ${districtDisplay}, ${cityDisplay}`,
+            : `No practices listed in ${districtDisplay}, ${cityDisplay}`,
         description: count > 0
-            ? `Find ${count} English-speaking veterinary ${count === 1 ? 'practice' : 'practices'} in ${districtDisplay}, ${cityDisplay}, including ${vetNames}. See how English support was checked and contact the practice.`
-            : `No English-speaking veterinary practice is currently listed in ${districtDisplay}, ${cityDisplay}. Browse nearby districts and confirm English availability when booking.`,
-        content: generated.intro,
+            ? `See the ${count} veterinary ${count === 1 ? 'practice' : 'practices'} listed in ${districtDisplay}, ${cityDisplay}. Check English support and find contact details.`
+            : `No practices are currently listed in ${districtDisplay}, ${cityDisplay}. Browse the ${cityDisplay} directory for nearby options.`,
     };
-    const content = count > 0
-        ? listingContent
-        : DISTRICT_CONTENT[districtSpace] || listingContent;
-    const [introParagraph, ...detailParagraphs] = content.content.split(/\n\s*\n/);
+    const detailParagraphs = generated.intro.split(/\n\s*\n/);
     const canonicalUrl = `https://englishspeakinggermany.online/vets/${cityKey}/${districtSlug}`;
     const indexableDistrict = shouldIndexDistrict(count);
     const collectionLd = indexableDistrict
@@ -357,7 +180,7 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
     );
     const faqSection = generated.faqs.length > 0 && (
         <section className="mt-12">
-            <h2 className="text-2xl font-bold text-primary mb-6">Frequently Asked Questions</h2>
+            <h2 className="text-2xl font-bold text-primary mb-6">Booking and emergency questions</h2>
             <div className="space-y-4">
                 {generated.faqs.map((f, i) => (
                     <details key={i} className="group bg-white p-6 rounded-2xl border border-primary/5 shadow-sm">
@@ -402,11 +225,13 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
             >
                 <details className="local-disclosure">
                     <summary>About vet care in {districtDisplay}</summary>
-                    {[introParagraph, ...detailParagraphs].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                    {detailParagraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </details>
                 {count === 1 && <section aria-labelledby="district-visit-planning-heading">
                     <h2 id="district-visit-planning-heading">Plan your visit</h2>
-                    <p>Ask whether an English-speaking team member is available and whether the practice is accepting new patients. Confirm services, hours and how the appointment takes place.</p>
+                    <p>{districtVetsAll[0].home_visits_only
+                        ? 'Ask whether the service covers your address and what care it can provide at home.'
+                        : 'Check how to book, where to go and what to bring.'}</p>
                 </section>}
                 {faqSection}
                 <NearbyCityLinks currentCity={cityDisplay} cities={nearbyCities} />

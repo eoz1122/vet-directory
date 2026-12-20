@@ -122,17 +122,17 @@ export default function CityVets({ data }: { data?: CityPageData }) {
         vet => hasEmergencyCare(vet.verification?.emergency_services),
     );
     const listingTitle = `${cityVets.length} English-Speaking ${cityVets.length === 1 ? 'Vet' : 'Vets'} in ${capitalizedCity}`;
-    const listingDescription = `Browse ${cityVets.length} English-speaking veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} in ${capitalizedCity}. See how English support was checked, compare districts and find contact details.`;
+    const listingDescription = `See ${cityVets.length} veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} listed in ${capitalizedCity}. Check English support and find contact details.`;
 
     if (!summary) {
         return (
             <>
                 <Helmet>
-                    <title>City Not Found | The Pack</title>
+                    <title>City not found | EnglishSpeakingVets</title>
                     <meta name="robots" content="noindex" />
                 </Helmet>
-                <InformationPage title="City Not Found" lead={`We currently don't have any verified vets listed for ${capitalizedCity}.`}
-                    actions={<Link className="info-primary" to="/">Back to Directory</Link>} />
+                <InformationPage title="City not found" lead={`There are no practices listed for ${capitalizedCity}. Try a nearby city or search by postcode.`}
+                    actions={<Link className="info-primary" to="/">Search the directory</Link>} />
             </>
         );
     }
@@ -140,9 +140,8 @@ export default function CityVets({ data }: { data?: CityPageData }) {
     const cityData = {
         title: listingTitle,
         description: listingDescription,
-        content: summary.content,
-        nearestHub: summary.nearestHub,
     };
+    const [bookingNote, ...localDetails] = parseCityContent(summary.content);
 
     // JSON-LD Structured Data
     const breadcrumbLd = {
@@ -203,23 +202,23 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 "name": `Do vets in ${capitalizedCity} speak English?`,
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": `We list ${cityVets.length} veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} in ${capitalizedCity}. ${evidenceSummary} Ask which English-speaking clinician is available when booking.`
+                    "text": `${evidenceSummary} When you book in ${capitalizedCity}, ask who can see your pet in English at that appointment.`
                 }
             },
             {
                 "@type": "Question",
-                "name": `How do I find a vet in ${capitalizedCity} as an expat?`,
+                "name": `How do I find a practice in ${capitalizedCity}?`,
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": `Browse the ${capitalizedCity} directory by district. EnglishSpeakingVets identifies the listings it personally researched online and shows the source when recorded. Official Website means the practice advertises English service itself; Government Listed means a government veterinary source identifies the practice as English-speaking; Practice Confirmed means a practice representative confirmed English support directly; Community Confirmed means pet owners have reported successful English communication. Confirm staff availability when booking.`
+                    "text": `Use the ${capitalizedCity} directory to search by practice or district. Each card shows where the English information comes from and how to contact the practice.`
                 }
             },
             ...(emergencyVets.length ? [{
                 "@type": "Question",
-                "name": `Are there emergency English-speaking vets in ${capitalizedCity}?`,
+                "name": `Where can I find emergency vet care in ${capitalizedCity}?`,
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": `${emergencyVets.slice(0, 3).map(vet => vet.practice_name).join(', ')} ${emergencyVets.length === 1 ? 'lists' : 'list'} emergency or out-of-hours services in ${capitalizedCity}. Confirm current hours and English availability before travelling.`
+                    "text": `${emergencyVets.slice(0, 3).map(vet => vet.practice_name).join(', ')} ${emergencyVets.length === 1 ? 'lists' : 'list'} emergency care in ${capitalizedCity}. Follow the published arrival instructions and check when the service is available.`
                 }
             }] : [])
         ]
@@ -248,7 +247,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
             <section className="mb-10">
                 <h2 className="text-xl font-bold text-primary mb-2">Browse {capitalizedCity} by district</h2>
                 <p className="mb-4 text-sm leading-relaxed text-primary/70">
-                    District pages are available where we have at least two listed practices to compare.
+                    Open a district with two or more practices to see its listings together.
                 </p>
                 {indexableDistricts.length > 0 && (
                     <div className="flex flex-wrap gap-2">
@@ -268,7 +267,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                     <div className="mt-5 rounded-2xl border border-primary/10 bg-white/50 p-4">
                         <h3 className="text-sm font-bold text-primary">Single-practice areas</h3>
                         <p className="mt-1 text-xs leading-relaxed text-primary/65">
-                            These areas currently have one listing, so use the city filters and confirm details directly with the practice.
+                            Use the district filter above to find the practice in one of these areas.
                         </p>
                         <p className="mt-2 text-xs font-semibold text-primary/75">
                             {singlePracticeDistricts.map(([, district]) => `${district.name} (${district.count})`).join(' · ')}
@@ -310,7 +309,9 @@ export default function CityVets({ data }: { data?: CityPageData }) {
             <DirectoryMasthead directoryArea />
             <main className="local-frame">
                 <LocalDirectoryHeading title={cityData.title} city={capitalizedCity}>
-                    {districtDirectory ? 'Filter by district and check the evidence for English support.' : 'Check the evidence for English support and find practice contact details.'}
+                    {cityVets.length === 1
+                        ? 'See how English support was checked and use the contact details below to book.'
+                        : 'Find a practice near you and check where its English information comes from.'}
                 </LocalDirectoryHeading>
                 <nav className="local-jumps" aria-label={capitalizedCity + ' page sections'}>
                     {districtDirectory && <a href={'#' + cityKey + '-districts'}>Districts</a>}
@@ -327,7 +328,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                         <aside className="local-nearby-rail" aria-labelledby="nearby-city-directories-heading">{nearbyDirectory}</aside>
                     )}
                 </div>
-                <div id={cityKey + '-booking'} className="local-booking-intro">{renderBlocks(parseCityContent(cityData.content).slice(0, 1))}</div>
+                <div id={cityKey + '-booking'} className="local-booking-intro">{bookingNote && renderBlocks([bookingNote])}</div>
                 {EVIDENCE_FIRST_CITIES.has(capitalizedCity) && (
                     <CityEvidenceOverview
                         city={capitalizedCity}
@@ -339,9 +340,9 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 <LocalCityCare city={capitalizedCity} />
 
                 <section className="mt-16 max-w-3xl">
-                    <h2 className="text-2xl font-bold text-primary mb-4">More about vet care in {capitalizedCity}</h2>
+                    <h2 className="text-2xl font-bold text-primary mb-4">Practice details for {capitalizedCity}</h2>
                     <div className="prose prose-lg max-w-none text-primary/80 space-y-4">
-                        {renderBlocks(parseCityContent(cityData.content).slice(1))}
+                        {renderBlocks(localDetails)}
                     </div>
                     {CITY_CONFIG[capitalizedCity]?.guides.length > 0 && (
                         <div className="mt-8 flex flex-wrap gap-3">
@@ -361,15 +362,15 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 </section>
 
                 <section className="mt-16 bg-primary/5 p-8 rounded-2xl border border-primary/10">
-                    <h2 className="text-2xl font-bold text-primary mb-4">Know a Great Vet in {capitalizedCity}?</h2>
+                    <h2 className="text-2xl font-bold text-primary mb-4">Know a practice we should list in {capitalizedCity}?</h2>
                     <p className="text-primary/70 mb-6">
-                        Help fellow expats by recommending an English-speaking practice you trust.
+                        Tell us where you used English or where the practice says it offers English appointments.
                     </p>
                     <Link
                         to="/contact?topic=submit_vet"
                         className="inline-block px-6 py-3 bg-primary text-secondary rounded-lg font-semibold hover:bg-primary/90 transition-colors"
                     >
-                        Submit a Recommendation
+                        Suggest a practice
                     </Link>
                 </section>
             </main>

@@ -57,11 +57,11 @@ export function renderCityIndex(nav, canonical) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Browse veterinary practices by city | EnglishSpeakingVets</title>
 <link rel="canonical" href="${canonical}">
-<meta name="description" content="Browse English-speaking vets in ${count} German cities. Choose a city to see local practices, phone numbers and locations.">
+<meta name="description" content="Browse veterinary practices in ${count} German cities. Choose a city for contacts, addresses and sources for English support.">
 <style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#1b4332}
 nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.25rem}
 a{display:flex;align-items:center;min-height:44px;color:inherit}</style></head>
-<body><main><h1>Browse veterinary practices by city</h1><p>Choose a city to see its unfiltered listings.</p>
+<body><main><h1>Browse veterinary practices by city</h1><p>Choose a city to see practice contacts and how we checked English support.</p>
 ${nav.outerHTML}</main></body></html>`;
 }
 

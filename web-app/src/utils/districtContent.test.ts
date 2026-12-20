@@ -20,7 +20,7 @@ describe('generateDistrictContent', () => {
         const c = generateDistrictContent('Friedrichshain / Others', 'Berlin', vets);
         expect(c.intro).toContain('Friedrichshain / Others');
         expect(c.intro).toContain('Tierklinik A');
-        expect(c.intro.split(/\s+/).length).toBeGreaterThan(60);
+        expect(c.intro).toMatch(/^The directory lists 2 veterinary practices/);
         expect(c.intro).not.toMatch(/undefined|NaN|—/);   // no holes, no em dash
     });
 
@@ -37,9 +37,9 @@ describe('generateDistrictContent', () => {
 
     // GSC data (July 2026): real searches phrase this conversationally, e.g.
     // "is there an english-speaking vet in berlin prenzlauer berg you can recommend?"
-    it('includes a recommendation-shaped FAQ naming real practices when vets exist', () => {
+    it('names listed practices without recommending one', () => {
         const c = generateDistrictContent('Prenzlauer Berg', 'Berlin', vets);
-        const rec = c.faqs.find(f => /recommend/i.test(f.q));
+        const rec = c.faqs.find(f => /who can i contact/i.test(f.q));
         expect(rec).toBeDefined();
         expect(rec!.q).toContain('Prenzlauer Berg');
         expect(rec!.a).toContain('Tierklinik A');
@@ -48,7 +48,7 @@ describe('generateDistrictContent', () => {
 
     it('omits the recommendation FAQ when the district has no vets', () => {
         const c = generateDistrictContent('Empty District', 'Berlin', []);
-        expect(c.faqs.some(f => /recommend/i.test(f.q))).toBe(false);
+        expect(c.faqs.some(f => /who can i contact/i.test(f.q))).toBe(false);
     });
 
     it('surfaces emergency availability when present in the data', () => {
@@ -84,15 +84,16 @@ describe('generateDistrictContent', () => {
         const c = generateDistrictContent('Suburb', 'Hamburg', districtVets, cityVets);
         const er = c.faqs.find(f => /emergency vet near/i.test(f.q));
         expect(er?.a).toContain('Central ER');
-        expect(er?.a.toLowerCase()).toContain('not in suburb itself');
+        expect(er?.a).toContain('Other Hamburg listings with emergency information include Central ER');
+        expect(er?.a).not.toMatch(/nearest|not in suburb/i);
     });
 
     it('softens the English claim (no definitive "Yes") when nothing is Verified', () => {
         const unverified = [mk({ practice_name: 'Maybe Vet', community_status: 'Community Sourced', verification: { status: 'Community Sourced', last_scanned: '2025-01-01', english_signals: ['Verified English Support'] } })];
         const c = generateDistrictContent('Tinyplace', 'Smalltown', unverified, unverified);
         expect(c.faqs[0].a.startsWith('Yes')).toBe(false);
-        expect(c.faqs[0].a.toLowerCase()).toContain('community-sourced');
-        expect(c.intro.toLowerCase()).toContain('community-sourced');
+        expect(c.faqs[0].a).toContain('1 listing awaits directory review');
+        expect(c.intro.toLowerCase()).not.toContain('community-sourced');
         expect(c.intro).not.toContain('where you can discuss diagnoses');
     });
 
@@ -169,7 +170,7 @@ describe('generateDistrictContent', () => {
         );
 
         expect(c.intro).toContain(
-            'We list 2 English-speaking veterinary practices in Tegel, Berlin',
+            'The directory lists 2 veterinary practices in Tegel, Berlin',
         );
         expect(c.intro).not.toContain(
             'We list 2 community-sourced veterinary practices',

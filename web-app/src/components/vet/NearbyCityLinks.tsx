@@ -23,7 +23,7 @@ export function NearbyCityLinks({ currentCity, cities }: NearbyCityLinksProps) {
                 Nearby English-speaking vets
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-primary/70">
-                Explore verified directories near {currentCity}. Distances are approximate and based on listed practice locations.
+                Check practices in nearby cities. Distances from {currentCity} are approximate straight-line distances.
             </p>
             <nav
                 aria-label="Nearby English-speaking vets"
@@ -38,7 +38,7 @@ export function NearbyCityLinks({ currentCity, cities }: NearbyCityLinksProps) {
                     >
                         <span className="text-sm font-bold">{city.city}</span>
                         <span className="mt-1 text-xs text-primary/60">
-                            {city.distanceKm} km · {city.practiceCount} confirmed
+                            {city.distanceKm} km · {city.practiceCount} {city.practiceCount === 1 ? 'practice' : 'practices'}
                         </span>
                     </Link>
                 ))}

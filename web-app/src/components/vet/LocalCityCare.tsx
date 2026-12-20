@@ -9,8 +9,8 @@ export function LocalCityCare({ city }: { city: string }) {
         <section id="local-booking-notes" aria-labelledby="local-booking-heading" className="mt-10 scroll-mt-40 rounded-2xl border border-primary/10 bg-white p-5 sm:p-6">
             <h2 id="local-booking-heading" className="text-2xl font-bold text-primary">Local booking notes for {city}</h2>
             <p className="mt-2 text-sm leading-relaxed text-primary/75">{content.locationNote}</p>
-            <h3 className="mt-5 font-bold text-primary">Examples with official English-language information</h3>
-            <p className="mt-1 text-sm text-primary/70">These are source examples, not a ranking or a complete shortlist. Community evidence on other listings remains valid as labelled.</p>
+            <h3 className="mt-5 font-bold text-primary">What local practices publish about English</h3>
+            <p className="mt-1 text-sm text-primary/70">Open the practice’s own page for English and booking information.</p>
             <ul className={`mt-4 grid gap-4 ${content.sources.length > 1 ? 'sm:grid-cols-2' : ''}`}>
                 {content.sources.map(source => (
                     <li key={source.href} className="rounded-xl border border-primary/10 p-4">
@@ -31,7 +31,7 @@ export function LocalCityCare({ city }: { city: string }) {
                     </a>
                 </div>
             )}
-            <p className="mt-4 text-sm text-primary/75">{!content.urgentCare && 'For urgent care, call ahead and check the current duty pathway. '}English support on an emergency shift is not guaranteed by these sources.</p>
+            <p className="mt-4 text-sm text-primary/75">{!content.urgentCare && 'Check the emergency guide for current duty and arrival instructions. '}If you call, ask who can speak English on the current shift.</p>
             <Link to={content.emergencyGuide} className="inline-flex min-h-11 items-center text-sm font-bold text-accent-ink underline underline-offset-4">Emergency vet help in {city}</Link>
             <p className="mt-3 text-xs text-primary/60">English-language sources checked 9 November 2026. Confirm language availability when booking.</p>
         </section>

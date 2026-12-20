@@ -13,6 +13,8 @@ describe('SDK-free directory prerendering', () => {
         expect(page.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
         expect(page.querySelector('link[rel="canonical"]').href).toBe('https://englishspeakinggermany.online/cities');
         expect(page.querySelector('meta[name="description"]').content).toContain('2 German cities');
+        expect(page.querySelector('main > p').textContent)
+            .toBe('Choose a city to see practice contacts and how we checked English support.');
         expect(page.querySelector('nav').outerHTML).toBe(nav.outerHTML);
         expect(page.querySelector('script')).toBeNull();
         nav.replaceChildren();

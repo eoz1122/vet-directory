@@ -27,7 +27,9 @@ export function DistrictDirectory({ city, district, title, vets, total, cityTota
 
     return <main className="local-frame">
         <LocalDirectoryHeading title={title} city={city} district={district} cityPath={cityPath}>
-            Check the English-language evidence and contact the service directly to arrange care.
+            {total > 0
+                ? 'Check where the English information comes from before you contact a practice.'
+                : `Start with the ${city} directory for nearby practices.`}
         </LocalDirectoryHeading>
         <div className="local-columns">
             <section className="local-listings" aria-labelledby="district-results-heading">
@@ -42,10 +44,10 @@ export function DistrictDirectory({ city, district, title, vets, total, cityTota
             </section>
             <aside className="local-rail" aria-labelledby="district-booking-heading">
                 <h2 id="district-booking-heading">Before you book</h2>
-                <p>Ask who can consult in English and whether the service can help with your pet’s needs.</p>
+                <p>Ask who can see your pet in English and whether the practice treats your animal.</p>
                 <Link to="/quality-promise">How we check English support</Link>
-                <h3>Looking beyond {district}?</h3>
-                <p>The city directory lists {cityTotal} {cityTotal === 1 ? 'practice' : 'practices'} across {city}.</p>
+                <h3>More practices in {city}</h3>
+                <p>The city directory lists {cityTotal} {cityTotal === 1 ? 'practice' : 'practices'}.</p>
                 <Link to={cityPath}>Compare practices across {city}</Link>
                 <Link to={emergencyGuide}>Emergency care in {emergencyGuide === nationalEmergencyGuide ? 'Germany' : city}</Link>
             </aside>

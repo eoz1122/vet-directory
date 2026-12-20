@@ -22,14 +22,17 @@ const frankfurt = Array.from({ length: 8 }, (_, i) =>
 describe('generateCitySummary', () => {
     it('does not list a practice as emergency care when the stored value is No', () => {
         const vet = mk({ verification: { ...hofheim[0].verification, emergency_services: 'No' } });
-        expect(generateCitySummary('Hofheim', [vet], [vet]).content).not.toContain('For urgent care,');
+        const { content } = generateCitySummary('Hofheim', [vet], [vet]);
+        expect(content).toContain('use the emergency guide above');
+        expect(content).not.toContain('lists emergency care');
     });
     it('produces city-specific prose naming real practices and counts', () => {
         const s = generateCitySummary('Hofheim', hofheim, [...hofheim, ...frankfurt]);
         expect(s.content).toContain('Hofheim');
         expect(s.content).toContain('Tierarzt Hofheim Mitte');
         expect(s.content).toContain('2');
-        expect(s.content.split(/\s+/).length).toBeGreaterThan(120);
+        expect(s.content).toMatch(/^Before you book in Hofheim, ask whether the practice can see your pet/);
+        expect(s.content).not.toContain('A few practical notes from the data');
     });
 
     it('distinguishes verified from community-sourced honestly', () => {
@@ -65,7 +68,7 @@ describe('generateCitySummary', () => {
         });
         const s = generateCitySummary('Hofheim', [practiceConfirmed], [practiceConfirmed]);
 
-        expect(s.content).toContain('confirmed directly by the practice');
+        expect(s.content).toContain('A practice representative confirmed English support');
         expect(s.content).not.toContain('community-confirmed by pet owners');
     });
 
@@ -112,7 +115,16 @@ describe('generateCitySummary', () => {
             expect(s.content).not.toMatch(/free, five minutes/i);
             expect(s.content).not.toMatch(/existing patient makes urgent appointments far easier/i);
             expect(s.content).not.toMatch(/legal minimum surcharge/i);
-            expect(s.content).toMatch(/confirm English availability/i);
+            expect(s.content).toMatch(/who can speak English at your appointment/i);
         }
+    });
+
+    it('gives a home-visit service an address check and labels hub distances as straight-line', () => {
+        const mobile = mk({ home_visits_only: true, practice_name: 'Vet at Home' });
+        const home = generateCitySummary('Hofheim', [mobile], [...hofheim, ...frankfurt]);
+        expect(home.content).toContain('Ask whether the service covers your address');
+        expect(home.content).not.toContain('directions to Vet at Home');
+        expect(generateCitySummary('Hofheim', hofheim, [...hofheim, ...frankfurt]).content)
+            .toContain('in a straight line');
     });
 });

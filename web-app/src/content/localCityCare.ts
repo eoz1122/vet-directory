@@ -7,7 +7,7 @@ interface LocalCityCare {
 
 export const LOCAL_CITY_CARE: Record<string, LocalCityCare> = {
     Cologne: {
-        locationNote: 'Cologne is called Köln on German practice websites and transport signs. Compare the full street address as well as the district when planning your trip; the listings cover several parts of the city, not just the centre.',
+        locationNote: 'Look for Köln on German practice websites and transport signs. Check the full street address as well as the district before you travel.',
         emergencyGuide: '/guides/emergency-vets-cologne',
         sources: [
             {
@@ -23,7 +23,7 @@ export const LOCAL_CITY_CARE: Record<string, LocalCityCare> = {
         },
     },
     Stuttgart: {
-        locationNote: 'The Stuttgart directory includes practices in nearby towns such as Ludwigsburg and Reutlingen. Check the full address before travelling. Rutesheim and Esslingen am Neckar have their own city pages.',
+        locationNote: 'Check the full address before travelling. One Stuttgart listing is in Ludwigsburg. Reutlingen, Rutesheim and Esslingen am Neckar have their own city pages.',
         emergencyGuide: '/guides/emergency-vets-stuttgart',
         sources: [
             {

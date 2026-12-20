@@ -76,7 +76,7 @@ describe('CityVets search and trust contract', () => {
 
         expect(screen.getAllByText('Practice website')).toHaveLength(4);
         expect(screen.getAllByRole('link', { name: 'View source' }).some(link => link.getAttribute('href') === 'https://tierarztpraxis-leutzsch.de/pages/team.php')).toBe(true);
-        expect(screen.getByText(/4 are confirmed by their official websites/i)).toBeTruthy();
+        expect(screen.getByText(/4 practices list English on their own websites/i)).toBeTruthy();
         expect(screen.getByRole('region', {
             name: 'How we verify Leipzig listings',
         })).toBeTruthy();
@@ -93,7 +93,7 @@ describe('CityVets search and trust contract', () => {
         expect(within(local).getByText(practice, { exact: true })).toBeTruthy();
         expect(within(local).getAllByRole('link').some(link => link.getAttribute('href') === source)).toBe(true);
         expect(local.textContent).toMatch(/9 November 2026/);
-        expect(local.textContent).toMatch(/not a ranking/i);
+        expect(local.textContent).toMatch(/Open the practice’s own page for English and booking information/i);
         expect(within(local).getByRole('link', { name: `Emergency vet help in ${city}` }).getAttribute('href'))
             .toBe(`/guides/emergency-vets-${slug}`);
         expect(screen.getByRole('link', { name: 'Booking advice' }).getAttribute('href'))
@@ -105,7 +105,7 @@ describe('CityVets search and trust contract', () => {
     it('separates Cologne booking evidence from the changing emergency rota', () => {
         renderCity('/vets/cologne');
         const local = screen.getByRole('region', { name: 'Local booking notes for Cologne' });
-        expect(local.textContent).toMatch(/Cologne is called Köln/);
+        expect(local.textContent).toMatch(/Look for Köln on German practice websites and transport signs/);
         expect(local.textContent).toMatch(/Pilgrimstraße 6/);
         expect(local.textContent).toMatch(/online or by phone/);
         expect(local.textContent).toMatch(/card-only payment/);
@@ -115,7 +115,7 @@ describe('CityVets search and trust contract', () => {
         expect(rota.getAttribute('rel')).toBe('noopener noreferrer');
         expect(local.textContent).toMatch(/call the duty practice before travelling/i);
         expect(local.textContent).toMatch(/not a 24-hour service/i);
-        expect(local.textContent).toMatch(/English support on an emergency shift is not guaranteed/);
+        expect(local.textContent).toMatch(/ask who can speak English on the current shift/i);
         expect(screen.getAllByText('Practice website')).toHaveLength(2);
         expect(screen.getAllByRole('article').filter(card =>
             within(card).queryAllByText('Community evidence').length > 0,
@@ -135,13 +135,13 @@ describe('CityVets search and trust contract', () => {
             level: 1,
             name: '67 English-Speaking Vets in Berlin',
         })).toBeTruthy();
-        expect(screen.getByText(/We currently list 67 English-speaking veterinary practices in Berlin/i))
+        expect(screen.getByText(/We list 67 practices in Berlin/i))
             .toBeTruthy();
-        expect(screen.getByText(/13 are confirmed by their official websites/i)).toBeTruthy();
+        expect(screen.getByText(/13 practices list English on their own websites/i)).toBeTruthy();
         expect(screen.queryByText(/Each listing has been carefully vetted/i)).toBeNull();
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
-        ).toContain('67 English-speaking veterinary practices in Berlin');
+        ).toContain('67 veterinary practices listed in Berlin');
 
         await waitFor(() => {
             const collectionSchema = [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -176,9 +176,9 @@ describe('CityVets search and trust contract', () => {
                 .map((entry: { acceptedAnswer: { text: string } }) => entry.acceptedAnswer.text)
                 .join(' ');
 
-            expect(answers).toContain('1 is confirmed by a government veterinary source');
+            expect(answers).toContain('A government veterinary source lists English for 1 practice');
             expect(answers).toContain(
-                'Government Listed means a government veterinary source identifies the practice as English-speaking',
+                'Each card shows where the English information comes from and how to contact the practice.',
             );
         });
     });
@@ -209,14 +209,14 @@ describe('CityVets search and trust contract', () => {
                 .map((entry: { acceptedAnswer: { text: string } }) => entry.acceptedAnswer.text)
                 .join(' ');
 
-            expect(answers).toContain('5 are confirmed by their official websites');
+            expect(answers).toContain('5 practices list English on their own websites');
             expect(answers).toContain('EnglishSpeakingVets checked online evidence of English-speaking care for 25 practices.');
             expect(answers).not.toContain('community-Verified');
             expect(answers).not.toContain('Every listed vet has been confirmed');
         });
     });
 
-    it('links Berlin to its four nearest verified city directories', () => {
+    it('links Berlin to four nearby city directories with distances and practice counts', () => {
         renderCity('/vets/berlin');
 
         const nearbyNav = screen.getByRole('navigation', {
@@ -225,6 +225,7 @@ describe('CityVets search and trust contract', () => {
         const links = within(nearbyNav).getAllByRole('link');
 
         expect(links).toHaveLength(4);
+        expect(links[0].textContent).toMatch(/\d+ km · \d+ practices?/);
         expect(links.map((link) => link.getAttribute('href'))).toEqual([
             '/vets/teltow',
             '/vets/hoppegarten',

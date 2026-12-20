@@ -28,10 +28,12 @@ export function describeDirectoryEvidence(counts: ReturnType<typeof countDirecto
     const { official_website: official, government_source: government, practice_confirmed: practice,
         community, directory_research: researched, unspecified: pending } = counts;
     const statements = [];
-    if (official) statements.push(official === 1 ? '1 is confirmed by its official website.' : `${official} are confirmed by their official websites.`);
-    if (government) statements.push(`${government} ${government === 1 ? 'is' : 'are'} confirmed by a government veterinary source.`);
-    if (practice) statements.push(`${practice} ${practice === 1 ? 'is' : 'are'} confirmed directly by the practice representative.`);
-    if (community) statements.push(`${community} ${community === 1 ? 'is' : 'are'} community-confirmed by pet owners.`);
+    if (official) statements.push(official === 1 ? '1 practice lists English on its own website.' : `${official} practices list English on their own websites.`);
+    if (government) statements.push(`A government veterinary source lists English for ${government} ${government === 1 ? 'practice' : 'practices'}.`);
+    if (practice) statements.push(practice === 1
+        ? 'A practice representative confirmed English support for 1 listing.'
+        : `Practice representatives confirmed English support for ${practice} listings.`);
+    if (community) statements.push(`Pet owners reported using English at ${community} ${community === 1 ? 'practice' : 'practices'}.`);
     if (researched) statements.push(`EnglishSpeakingVets checked online evidence of English-speaking care for ${researched} ${researched === 1 ? 'practice' : 'practices'}.`);
     if (pending) statements.push(`${pending} ${pending === 1 ? 'listing awaits' : 'listings await'} directory review.`);
     return statements.join(' ');

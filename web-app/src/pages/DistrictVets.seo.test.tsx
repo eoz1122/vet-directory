@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -93,7 +93,8 @@ describe('DistrictVets search and trust contract', () => {
 
         expect(getStructuredData('CollectionPage')).toBeUndefined();
         expect(screen.getByRole('region', { name: 'Plan your visit' })).toBeTruthy();
-        expect(screen.getByText(/Ask whether an English-speaking team member is available/i)).toBeTruthy();
+        const booking = screen.getByRole('complementary', { name: 'Before you book' });
+        expect(within(booking).getByText(/Ask who can see your pet in English/i)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Compare practices across Leipzig' }).getAttribute('href'))
             .toBe('/vets/leipzig');
     });
@@ -107,5 +108,11 @@ describe('DistrictVets search and trust contract', () => {
         });
 
         expect(getStructuredData('CollectionPage')).toBeUndefined();
+        expect(screen.getByRole('heading', { level: 1, name: 'No practices listed in Plagwitz, Leipzig' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Compare practices across Leipzig' }).getAttribute('href'))
+            .toBe('/vets/leipzig');
+        expect(document.querySelector('meta[name="description"]')?.getAttribute('content'))
+            .toMatch(/No practices are currently listed in Plagwitz, Leipzig/);
+        expect(screen.queryByText(/trendy|canals|top-rated/i)).toBeNull();
     });
 });

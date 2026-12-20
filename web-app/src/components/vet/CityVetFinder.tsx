@@ -228,7 +228,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                 <div className="rounded-3xl border border-primary/10 bg-white p-8 text-center">
                     <p className="font-bold text-primary">No practices match these filters.</p>
                     <p className="mt-2 text-sm text-primary/70">
-                        Try another district or clear the filters to see every listing in {city}.
+                        Try a shorter search, choose another district or show every listing in {city}.
                     </p>
                     <button
                         type="button"

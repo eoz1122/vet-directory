@@ -124,10 +124,10 @@ describe('Home WebSite structured data', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'English-Speaking Vets in Berlin & Germany | Verified Directory',
+                'English-Speaking Vets in Berlin & Germany | EnglishSpeakingVets',
             );
             const cities = new Set(filterDisplayableVets(vetsData as Vet[]).map(vet => vet.city));
-            const description = `Find an English-speaking vet in ${cities.size} German cities, including Berlin, Hamburg, Munich and Frankfurt. Filter by location and emergency care.`;
+            const description = `Find an English-speaking vet in ${cities.size} German cities, including Berlin, Hamburg, Munich and Frankfurt. Check English support, contact details and emergency options.`;
             for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
                 const tags = document.head.querySelectorAll(selector);
                 expect(tags).toHaveLength(1);
@@ -139,8 +139,8 @@ describe('Home WebSite structured data', () => {
             level: 1,
             name: 'Find an English-Speaking Vet in Germany',
         })).toBeTruthy();
-        expect(screen.getByText(/confirm English availability when booking/i)).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'How we verify listings' }).getAttribute('href'))
+        expect(screen.getByText(/ask who can see your pet in English when you book/i)).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'How we check English support' }).getAttribute('href'))
             .toBe('/quality-promise');
 
         const cityPaths = [

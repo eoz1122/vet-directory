@@ -1,7 +1,7 @@
 import type { Vet } from '../types/vet';
 import { hasEmergencyCare } from './emergency';
 import { englishEvidenceFragments, isVetVerified } from './verifiedLabel';
-import { countDirectoryEvidence, describeDirectoryEvidence, directoryEvidence } from './directoryEvidence';
+import { countDirectoryEvidence, describeDirectoryEvidence } from './directoryEvidence';
 
 export interface DistrictFaq {
     q: string;
@@ -38,12 +38,10 @@ export function generateDistrictContent(
     const names = vets.map(v => v.practice_name).filter(Boolean);
     const counts = countDirectoryEvidence(vets);
     const evidenceSummary = describeDirectoryEvidence(counts);
-    const checkedNames = vets.filter(vet => directoryEvidence(vet) !== 'unspecified').map(vet => vet.practice_name);
     const emergencyNames = vets
         .filter(v => hasEmergencyCare(v.verification?.emergency_services))
         .map(v => v.practice_name);
-    // Emergency clinics elsewhere in the same city (so we never promise a resource
-    // that does not exist when a small district/region has no 24/7 cover).
+    // The wider city list gives alternatives without implying distance or availability.
     const nearbyEmergencyNames = cityVets
         .filter(v => hasEmergencyCare(v.verification?.emergency_services))
         .map(v => v.practice_name)
@@ -55,81 +53,57 @@ export function generateDistrictContent(
 
     const paragraphs: string[] = [];
 
-    // 1) Coverage: how many, which ones, how many verified.
     if (count) {
-        const label = checkedNames.length ? 'English-speaking' : 'community-sourced';
         const examples = prose(names.slice(0, 4));
         paragraphs.push(
-            `We list ${count} ${label} veterinary ${count === 1 ? 'practice' : 'practices'} in ${district}, ${city}, ${count > 4 ? 'including ' : ''}${examples}. ` +
-            `${evidenceSummary} Ask which English-speaking clinician will be available when you book.`,
-        );
-    }
-
-    // 2) Why these qualify: surface concrete English-language signals.
-    if (signals.length) {
-        const reasons = [
-            ...signals.slice(0, 3),
-        ];
-        paragraphs.push(
-            `${count === 1 ? 'This listing includes' : 'These listings include'} English-language signals such as ${prose(reasons)}. ` +
-            `We show those signals so you can assess the evidence, but they do not guarantee that an English-speaking staff member will be available for every appointment.`,
-        );
-    }
-
-    // 3) Emergencies: only assert what the data supports.
-    if (emergencyNames.length) {
-        paragraphs.push(
-            `${prose(emergencyNames)} also ${emergencyNames.length === 1 ? 'offers' : 'offer'} emergency or out-of-hours care in or near ${district}. ` +
-            `It is worth saving the details now, before a late-night emergency makes the search harder.`,
-        );
-    } else if (nearbyEmergencyNames.length) {
-        paragraphs.push(
-            `For after-hours emergencies, the nearest option we list is ${prose(nearbyEmergencyNames.slice(0, 2))} in ${city}. It is worth saving the number before you need it.`,
+            `The directory lists ${count} veterinary ${count === 1 ? 'practice' : 'practices'} in ${district}, ${city}.` +
+            (examples ? ` ${count === 1 ? 'The listing is for' : 'You’ll find'} ${examples}.` : ''),
         );
     } else {
+        paragraphs.push(`Browse ${city} for nearby practices and check their English sources before booking.`);
+    }
+
+    if (evidenceSummary) paragraphs.push(evidenceSummary);
+    if (signals.length) {
         paragraphs.push(
-            `We do not yet list a 24/7 emergency clinic in or near ${district}, so it is worth locating your nearest out-of-hours Tierklinik in advance.`,
+            `The English evidence on the ${count === 1 ? 'listing includes' : 'listings includes'} ${prose(signals.slice(0, 3))}.`,
         );
     }
 
-    // FAQ block (also feeds FAQPage schema). Questions are only included when the
-    // data can answer them honestly.
     const englishFaq: DistrictFaq = {
-        q: `Do vets in ${district} speak English?`,
-        a: count === 0
-            ? `We do not yet list a confirmed English-speaking vet directly in ${district}. Check nearby districts in ${city} for the closest English-friendly practice.`
-            : `We list ${count} ${checkedNames.length ? 'English-speaking' : 'community-sourced'} veterinary ${count === 1 ? 'practice' : 'practices'} in ${district}, including ${prose(names.slice(0, 3))}. ${evidenceSummary}`,
+        q: `How can I book an appointment in English in ${district}?`,
+        a: count
+            ? `${evidenceSummary} When you book in ${district}, ask who can see your pet in English at that appointment.`
+            : `Start with the ${city} directory and ask the practice who can see your pet in English.`,
     };
 
     const emergencyFaq: DistrictFaq | null = emergencyNames.length
         ? {
             q: `Is there an emergency vet near ${district}?`,
-            a: `${prose(emergencyNames)} ${emergencyNames.length === 1 ? 'provides' : 'provide'} emergency or out-of-hours veterinary care in or near ${district}.`,
+            a: `${prose(emergencyNames)} ${emergencyNames.length === 1 ? 'lists' : 'list'} emergency care in ${district}. Follow the published arrival instructions and check when the service is available.`,
         }
         : nearbyEmergencyNames.length
             ? {
                 q: `Is there an emergency vet near ${district}?`,
-                a: `Not in ${district} itself, but ${prose(nearbyEmergencyNames.slice(0, 2))} in ${city} ${nearbyEmergencyNames.slice(0, 2).length === 1 ? 'offers' : 'offer'} emergency care.`,
+                a: `Other ${city} listings with emergency information include ${prose(nearbyEmergencyNames.slice(0, 2))}. Follow the practice’s published arrival instructions and check when the service is available.`,
             }
             : null; // nothing accurate to say -> omit the question entirely
 
     const verifyFaq: DistrictFaq = {
-        q: `How do you verify English-speaking vets in ${district}?`,
-        a: count ? evidenceSummary : `There are currently no listings to review in ${district}.`,
+        q: `Where does the English information for ${district} come from?`,
+        a: count
+            ? 'Practice cards show the type of evidence and link to a source when available. Ask the practice to confirm English for the time you want to book.'
+            : `Check the evidence on individual practice cards in the ${city} directory.`,
     };
 
-    // Matches the conversational phrasing real searchers use (GSC, July 2026):
-    // "is there an english-speaking vet in <district> you can recommend?".
-    // Only included when there is at least one practice to point to, and the
-    // answer sticks to the evidence source stored for each listing.
-    const recommendFaq: DistrictFaq | null = count > 0
+    const contactFaq: DistrictFaq | null = names.length > 0
         ? {
-            q: `Is there an English-speaking vet in ${district} you can recommend?`,
-            a: `You can find ${prose((checkedNames.length ? checkedNames : names).slice(0, 3))} in the ${district} directory. Each listing shows its English-language evidence and contact details.`,
+            q: `Who can I contact in ${district}?`,
+            a: `Use the contact details above for ${prose(names.slice(0, 3))}. Tell the practice what your pet needs when you call.`,
         }
         : null;
 
-    const faqs: DistrictFaq[] = [englishFaq, ...(recommendFaq ? [recommendFaq] : []), ...(emergencyFaq ? [emergencyFaq] : []), verifyFaq];
+    const faqs: DistrictFaq[] = [englishFaq, ...(contactFaq ? [contactFaq] : []), ...(emergencyFaq ? [emergencyFaq] : []), verifyFaq];
 
     return { intro: paragraphs.join('\n\n'), faqs };
 }

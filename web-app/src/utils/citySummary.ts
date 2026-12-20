@@ -33,35 +33,42 @@ export function generateCitySummary(city: string, cityVets: Vet[], allVets: Vet[
     const withSite = cityVets.filter((v) => v.contact?.website).length;
     const emergency = cityVets.filter((v) => hasEmergencyCare(v.verification.emergency_services));
     const districts = [...new Set(cityVets.map((v) => v.district).filter((d) => d && d !== 'Unknown' && d !== city))];
-    const mobile = cityVets.filter((v) => v.home_visits_only || /mobile|home visit/i.test(v.address || '') || /mobil/i.test(v.practice_name));
-
-    const paragraphs: string[] = [];
-
-    // 1. What we actually list here
-    paragraphs.push(
-        `We currently list ${count} English-speaking veterinary ${count === 1 ? 'practice' : 'practices'} in ${city}: ${prose(names.slice(0, 3))}${count > 3 ? `, among others` : ''}. ` +
-        `${evidenceSummary} Confirm which English-speaking clinician will be available when booking.`,
-    );
-
-    // 2. Geography / practical detail, only where the data has it
-    const details: string[] = [];
-    if (districts.length >= 2) details.push(`coverage spans ${prose(districts.slice(0, 3))}`);
-    if (withSite === count) details.push(`every practice has its own website for checking hours before you call`);
-    else if (withSite > 0) details.push(`${withSite} of ${count} have a website for checking hours in advance`);
-    if (mobile.length) details.push(`${prose(mobile.map((m) => m.practice_name).slice(0, 2))} ${mobile.length === 1 ? 'offers' : 'offer'} mobile or home-visit service`);
-    if (details.length) {
-        paragraphs.push(`A few practical notes from the data: ${details.join('; ')}.`);
+    const mobile = cityVets.filter(vet => vet.home_visits_only || /mobile|home visit/i.test(vet.address || ''));
+    const paragraphs = [
+        `Before you book in ${city}, ask whether the practice can see your pet and who can speak English at your appointment.`,
+    ];
+    if (count) {
+        const coverage = count === 1
+            ? `Our ${city} listing is ${names[0]}.`
+            : `We list ${count} practices in ${city}, including ${prose(names.slice(0, 3))}.`;
+        paragraphs.push(`${coverage} ${evidenceSummary}`);
     }
 
-    // 3. Emergency picture, honest in both directions
+    const details = [];
+    if (districts.length >= 2) {
+        details.push(`Compare listings in ${prose(districts.slice(0, 3))} using the district filter above.`);
+    }
+    if (withSite && !mobile.length) {
+        const siteAdvice = count === 1
+            ? 'Use the practice website to check hours and booking details.'
+            : withSite === count
+            ? 'Use the practice websites to check hours and booking details.'
+            : `${withSite} of the ${count} listings have a website where you can look for hours and booking details.`;
+        details.push(siteAdvice);
+    }
+    if (mobile.length) {
+        details.push(
+            `${prose(mobile.map(vet => vet.practice_name).slice(0, 2))} ${mobile.length === 1 ? 'lists' : 'list'} a mobile or home-visit service. Ask whether the service covers your address.`,
+        );
+    }
+    if (details.length) paragraphs.push(details.join(' '));
+
     if (emergency.length) {
         paragraphs.push(
-            `For urgent care, ${prose(emergency.map((e) => e.practice_name).slice(0, 2))} ${emergency.length === 1 ? 'lists' : 'list'} emergency or out-of-hours information. Check the listing details, current hours and telephone instructions before travelling whenever the situation safely allows.`,
+            `${prose(emergency.map(vet => vet.practice_name).slice(0, 2))} ${emergency.length === 1 ? 'lists' : 'list'} emergency care. Follow the listing’s arrival instructions and check when that service is available.`,
         );
     } else {
-        paragraphs.push(
-            `None of our ${city} listings currently advertises round-the-clock emergency service, so locate your nearest out-of-hours Tierklinik in advance rather than during the emergency. Our pet emergency guide explains how the German Notdienst system and its fees work.`,
-        );
+        paragraphs.push('For help outside practice hours, use the emergency guide above to find the local duty service (Notdienst).');
     }
 
     // 4. Nearest bigger hub for small cities (real distance from coordinates)
@@ -86,15 +93,10 @@ export function generateCitySummary(city: string, cityVets: Vet[], allVets: Vet[
         nearestHub = best;
         if (best) {
             paragraphs.push(
-                `Need more choice? ${best.city} is roughly ${best.distanceKm} km away with ${best.count} English-speaking practices in our directory, a realistic option for planned (non-urgent) visits.`,
+                `For a planned visit, you can also check ${best.city}. Our directory lists ${best.count} practices there, about ${best.distanceKm} km away in a straight line.`,
             );
         }
     }
-
-    // 5. Practical close, anchored to the city
-    paragraphs.push(
-        `New to ${city} with a pet? Compare the evidence shown on each listing and confirm English availability, the service you need, current hours and likely fees directly with the practice. Save a suitable routine-care option and the local out-of-hours instructions before you need them.`,
-    );
 
     return { content: paragraphs.join('\n\n'), nearestHub };
 }

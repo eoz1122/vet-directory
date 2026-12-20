@@ -40,8 +40,8 @@ const GoogleMapsProvider = lazy(() => import('../components/GoogleMapsProvider')
 const vets = filterDisplayableVets(vetsData as Vet[], { preserveMissingEvidence: true });
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
 const ITEMS_PER_PAGE = 10;
-const HOME_TITLE = 'English-Speaking Vets in Berlin & Germany | Verified Directory';
-const HOME_DESCRIPTION = `Find an English-speaking vet in ${directoryCounts.cities} German cities, including Berlin, Hamburg, Munich and Frankfurt. Filter by location and emergency care.`;
+const HOME_TITLE = 'English-Speaking Vets in Berlin & Germany | EnglishSpeakingVets';
+const HOME_DESCRIPTION = `Find an English-speaking vet in ${directoryCounts.cities} German cities, including Berlin, Hamburg, Munich and Frankfurt. Check English support, contact details and emergency options.`;
 const filterableCityNames = Array.from(new Set(vets.map((vet) => vet.city)));
 const cityDirectoryNames = [...filterableCityNames]
     .sort((left, right) => left.localeCompare(right, 'en'));
@@ -270,7 +270,7 @@ const Home: React.FC = () => {
                     <header className="directory-intro">
                         <p className="directory-kicker">Veterinary directory</p>
                         <h1 id="directory-title">Find an English-Speaking Vet in Germany</h1>
-                        <p>{`Search by practice, city or postcode across ${directoryCounts.cities} German cities. Confirm English availability when booking. `}<Link to="/quality-promise">How we verify listings</Link>
+                        <p>{`Search by practice, city or postcode across ${directoryCounts.cities} German cities. Ask who can see your pet in English when you book. `}<Link to="/quality-promise">How we check English support</Link>
                         </p>
                     </header>
                         <VetFilters
@@ -336,7 +336,7 @@ const Home: React.FC = () => {
                             {sortedVets.length === 0 && (
                                 <section aria-label="Search recovery" className="rounded-2xl border border-primary/15 bg-white p-5 space-y-3">
                                     <h2 className="text-lg font-bold">No practices match these filters.</h2>
-                                    <p className="text-sm text-primary/80">Try a city, district or postal code from the directory, widen the distance, or clear all filters. Listings may not cover every area.</p>
+                                    <p className="text-sm text-primary/80">Try a shorter search, choose a nearby city or clear the filters below.</p>
                                     {userLocation && searchRadius && <button onClick={() => setSearchRadius(null)} className="min-h-11 rounded-xl border border-primary/20 px-4 text-sm font-bold">Remove distance limit</button>}
                                     <button onClick={resetFilters} className="min-h-11 rounded-xl bg-primary text-secondary px-4 text-sm font-bold">Clear all filters</button>
                                     <nav aria-label="Other city directories" className="flex flex-wrap gap-3">
@@ -389,7 +389,7 @@ const Home: React.FC = () => {
                             >
                                 <h2 id="essential-guides-heading" className="text-lg font-bold text-primary mb-2">Essential pet guides</h2>
                                 <p className="text-xs text-primary/80 mb-4 leading-relaxed">
-                                    Practical next steps for urgent care, costs, paperwork, and everyday life with a pet in Germany.
+                                    Find out whom to call after hours, what a vet visit can cost and which paperwork you may need.
                                 </p>
                                 <nav className="space-y-2" aria-label="Essential pet guides">
                                     {essentialGuideLinks.map(item => (
@@ -406,7 +406,7 @@ const Home: React.FC = () => {
                                 </nav>
                                 <div className="pt-2">
                                     <Link to="/contact?topic=submit_vet" className="block w-full text-center py-3 bg-accent-ink text-white rounded-xl font-bold text-sm hover:translate-y-[-2px] hover:shadow-lg transition-all active:scale-95">
-                                        ⊕ Add to the Directory
+                                        Suggest a practice
                                     </Link>
                                 </div>
                             </section>
@@ -422,7 +422,7 @@ const Home: React.FC = () => {
                     <MapsErrorBoundary fallback={<MapUnavailable />} onError={handleMapsError}>
                     {onlyHomeVisits ? (
                         <p role="status" className="p-6 text-primary">
-                            Home visits have no public map location. {compactMapOnly ? 'Switch to List to contact the vet.' : 'Use the list to contact the vet.'}
+                            Home visits have no public map location. {compactMapOnly ? 'Switch to List to see how to book.' : 'Use the list to see how to book.'}
                         </p>
                     ) : prerendering ? (
                         <div data-prerender-map className="h-full min-h-80 flex items-center justify-center p-8 text-center text-sm text-primary/80">

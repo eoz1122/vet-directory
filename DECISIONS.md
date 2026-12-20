@@ -3291,3 +3291,9 @@ The coordinates identify the clinic at Röhrsdorfer Allee 31 using [Mapcarta](ht
 Kaßberg adds a routine-care option in Chemnitz alongside the existing specialist. An older dog-owner review reports that the vet spoke English. The booking note asks owners to request an English appointment. Lichtenau and Alt Tucheband use current Petla evidence and their own municipalities. Clinic and municipal contacts support the published addresses and phone numbers. [Kaßberg review](https://maps.app.goo.gl/M5bVrXbabhRby9cBA) · [Lichtenau language profile](https://petla.app/tierarzt-finden/lichtenau/evidensia-ivc-vet-tiergesundheitszentrum) · [Alt Tucheband language profile](https://petla.app/tierarzt-finden/alt-tucheband/tieraerztliche-gemeinschaftspraxis-alt-tucheband)
 
 Kaßberg uses the position of its named Google Maps place. Lichtenau uses the matching veterinary point from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Alt Tucheband uses the position on the municipal practice record. The production baseline is 2ea78cf. A revert and rebuild restore the earlier directory. [Lichtenau map record](https://www.openstreetmap.org/node/12850494701) · [Municipal practice record](https://www.amt-golzow.de/verzeichnis/visitenkarte/56378/tieraerztliche-gemeinschaftspraxis)
+
+## 2026-12-20T22:51:50+01:00 Apply the guide editorial standard to the directory
+
+Lead with what the reader can do. Keep city and district copy grounded in public listings, name the source of English support and use the clinic’s own arrival instructions for emergencies. An empty district points to the wider city directory. Suggested practices still enter the existing review process.
+
+This copy pass keeps listing records, map coordinates, filter settings and indexing rules in place. The approved production baseline is `d36e5a4`. Reverting the copy commit and rebuilding restores the previous wording.
