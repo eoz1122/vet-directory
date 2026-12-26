@@ -52,4 +52,23 @@ describe('EnglishSpeakingVetBerlin', () => {
         expect(articleSchema.datePublished).toBe('2026-11-09');
         expect(articleSchema.dateModified).toBe('2026-12-05');
     });
+
+    it('places the responsive map illustration after the opening advice and before the contents', () => {
+        render(
+            <HelmetProvider>
+                <MemoryRouter>
+                    <EnglishSpeakingVetBerlin />
+                </MemoryRouter>
+            </HelmetProvider>,
+        );
+
+        const intro = screen.getByText(/^Use the Berlin listings to find English-speaking care/);
+        const cover = screen.getByRole('img', { name: 'A spaniel peeks over a folded street map with a coral paw pin.' });
+        const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
+
+        expect(intro.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('vet-finding-berlin-map-480.webp 480w');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
 });

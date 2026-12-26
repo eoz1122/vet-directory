@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
@@ -91,6 +92,11 @@ export default function EnglishSpeakingVetBerlin() {
                 <p className="guide-note mb-8 text-xl text-primary/80">
                     Use the Berlin listings to find English-speaking care. When you book, ask which clinician is available and whether the practice can take a new patient.
                 </p>
+
+                <ArticleCover
+                    image="vet-finding-berlin-map"
+                    alt="A spaniel peeks over a folded street map with a coral paw pin."
+                />
 
                 <TableOfContents items={TABLE_OF_CONTENTS} />
 
