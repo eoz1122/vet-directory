@@ -11,6 +11,7 @@
 */
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -99,15 +100,8 @@ export default function FirstVetVisitGermany() {
                                 The <Link to="/guides/pet-emergency-germany" className={externalLinkClass}>Pet emergency guide</Link> helps you find whom to call.
                             </p>
                         </div>
-                        <img
-                            className="my-6 block h-auto w-full rounded-lg"
-                            src="/images/vet-booking-calendar-768.webp"
-                            srcSet="/images/vet-booking-calendar-480.webp 480w, /images/vet-booking-calendar-768.webp 768w, /images/vet-booking-calendar-1024.webp 1024w"
-                            sizes="(min-width: 900px) 40rem, calc(100vw - 2rem)"
-                            width={768}
-                            height={432}
-                            loading="lazy"
-                            decoding="async"
+                        <ArticleCover
+                            image="vet-booking-calendar"
                             alt="A tabby cat rests a paw on a calendar marked with a speech bubble."
                         />
                         <TableOfContents items={TABLE_OF_CONTENTS} />
