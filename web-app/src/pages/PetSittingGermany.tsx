@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -47,6 +48,10 @@ export default function PetSittingGermany() {
                     { id: 'costs', label: 'Ask for the full price' },
                     { id: 'legal', label: 'Check liability and booking terms' },
                 ]} />
+                <ArticleCover
+                    image="pet-sitting-calico-house-key"
+                    alt="A calico cat beside a brass house key with a coral paw-shaped fob."
+                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="meeting">“Can you walk me through a normal day?”</h2>
                     <p>Start with your pet’s usual morning, then let the sitter describe theirs. If your dog needs a lunchtime walk, what happens on a day the sitter works away from home? If your cat hides from visitors, how will the sitter check that they’ve seen her and that she’s eaten?</p>

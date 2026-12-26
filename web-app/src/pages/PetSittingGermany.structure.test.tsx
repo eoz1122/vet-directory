@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -7,7 +7,6 @@ import PetSittingGermany from './PetSittingGermany';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
-vi.mock('../components/TableOfContents', () => ({ default: () => <nav /> }));
 vi.mock('../components/RelatedPosts', () => ({ default: () => null }));
 
 describe('PetSittingGermany guide structure', () => {
@@ -21,8 +20,14 @@ describe('PetSittingGermany guide structure', () => {
         );
 
         expect(screen.getByRole('heading', { level: 1, name: /what should I ask a pet sitter before booking/i })).toBeTruthy();
+        const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
+        const cover = screen.getByRole('img', { name: 'A calico cat beside a brass house key with a coral paw-shaped fob.' });
         const meet = screen.getByRole('heading', { name: /walk me through a normal day/i });
         const handover = screen.getByRole('list', { name: 'Sitter handover checklist' });
+        expect(within(contents).getByRole('link', { name: 'Copy the handover checklist' }).getAttribute('href')).toBe('#checklist');
+        expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(meet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('pet-sitting-calico-house-key-480.webp 480w');
         expect(meet.compareDocumentPosition(handover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(handover.textContent).toMatch(/medication/i);
         expect(handover.textContent).toMatch(/backup contact/i);
