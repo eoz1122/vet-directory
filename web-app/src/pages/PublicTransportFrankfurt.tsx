@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -51,6 +52,10 @@ export default function PublicTransportFrankfurt() {
             <ArticleHeader eyebrow="Frankfurt transport" title={title} review="Sources checked 4 December 2026"
                 lead="Your dog travels free on Frankfurt’s regular RMV trains, trams and buses. Buy a ticket for yourself and keep your dog on a leash. A dog that could endanger other passengers must wear a muzzle." />
             <TableOfContents items={sections} />
+            <ArticleCover
+                image="frankfurt-dog-transport-pug-ticket-machine"
+                alt="A black pug beside a ticket machine."
+            />
             <div className="prose">
                 <h2 id="ticket-rules">Which ticket do I need?</h2>
                 <p>Buy the RMV ticket that covers your trip. There is no separate dog fare, whether you are taking the tram to your vet or the S-Bahn across town. If you book an on-demand shuttle, check its animal policy before reserving. <a href="https://www.rmv.de/c/de/tickets/regeln/tarifinformationen/befoerderung-von-sachen-und-tieren">RMV’s rules for animals</a> · <a href="https://www.rmv.de/c/de/tickets/regeln/befoerderungsbedingungen-tarifbestimmungen/on-demand-verkehre-befoerderung-und-tarif">On-demand service conditions</a></p>

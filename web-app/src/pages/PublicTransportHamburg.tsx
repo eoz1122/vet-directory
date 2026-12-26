@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -47,6 +48,10 @@ export default function PublicTransportHamburg() {
             <ArticleHeader eyebrow="Hamburg transport" title={title} review="Sources checked 4 December 2026"
                 lead="Your dog travels free on Hamburg’s HVV buses, trains and harbour ferries. You need your own ticket. Keep your dog on a leash and check the breed restrictions before you board." />
             <TableOfContents items={sections} />
+            <ArticleCover
+                image="hamburg-dog-transport-spaniel-ferry"
+                alt="A golden spaniel beside a harbour ferry."
+            />
             <div className="prose">
                 <h2 id="ticket-rules">Which ticket should I buy?</h2>
                 <p>Buy the HVV ticket you need for your journey. If you already have a valid Deutschlandticket, you can board local HVV services with your dog. For a trip beyond the HVV area, check the dog fare for the next part of your journey. <a href="https://www.hvv.de/de/deutschlandticket-faq">HVV’s ticket FAQ (in German)</a></p>

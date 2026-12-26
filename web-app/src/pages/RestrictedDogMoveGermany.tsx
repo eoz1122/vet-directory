@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -196,6 +197,11 @@ export default function RestrictedDogMoveGermany() {
                                     Resolve the federal breed question first. Then check the destination state, every transit country, the operating carrier, and the separate animal-health route. Approval at one gate does not approve the others.
                                 </p>
                             </div>
+
+                            <ArticleCover
+                                image="restricted-dog-move-brindle-moving-box"
+                                alt="A brindle dog beside a sealed moving box."
+                            />
 
                             <h2 id="federal-gate" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 1. Check Germany's federal breed gate before booking

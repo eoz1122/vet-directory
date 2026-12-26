@@ -14,6 +14,7 @@ import { Helmet } from 'react-helmet-async';
 
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import vetsData from '../data/vets.json';
 import { countDirectoryEvidence, describeDirectoryEvidence } from '../utils/directoryEvidence';
@@ -115,6 +116,11 @@ export default function EnglishSpeakingVetHamburg() {
                             </div>
                         </div>
                     </section>
+
+                    <ArticleCover
+                        image="hamburg-vet-poodle-stethoscope"
+                        alt="A silver poodle beside a teal stethoscope."
+                    />
 
                     <section id="directory" className="scroll-mt-24">
                         <h2>Use the Hamburg directory as your shortlist</h2>

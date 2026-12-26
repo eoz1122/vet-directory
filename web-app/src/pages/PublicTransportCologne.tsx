@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -144,6 +145,11 @@ export default function PublicTransportCologne() {
                             <p className="mt-6">
                                 Free travel does not mean unconditional travel. The NRW transport conditions require safe, considerate handling and allow operational decisions by transport staff. This guide separates those official conditions from optional comfort advice.
                             </p>
+
+                            <ArticleCover
+                                image="cologne-dog-transport-saluki-basket-muzzle"
+                                alt="A fawn dog beside a blue basket muzzle."
+                            />
 
                             <h2 id="free-travel" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 1. Dogs Travel Free

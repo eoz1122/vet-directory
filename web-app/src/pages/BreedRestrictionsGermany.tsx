@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -289,6 +290,11 @@ export default function BreedRestrictionsGermany() {
                                     ))}
                                 </div>
                             </div>
+
+                            <ArticleCover
+                                image="germany-breed-rules-staffie-rulebook"
+                                alt="A tan dog beside a teal rulebook."
+                            />
 
                             <h2 id="two-rule-layers" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 2. Federal import rules and state keeping rules are separate

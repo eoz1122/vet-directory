@@ -4,13 +4,21 @@ import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 
 import BestDogParksBerlin from './BestDogParksBerlin';
+import BreedRestrictionsGermany from './BreedRestrictionsGermany';
 import CatFoodGermany from './CatFoodGermany';
 import CatRegistrationGermany from './CatRegistrationGermany';
+import EnglishSpeakingVetHamburg from './EnglishSpeakingVetHamburg';
 import GermanDogEtiquette from './GermanDogEtiquette';
 import NeuteringCostsGermany from './NeuteringCostsGermany';
 import PetFoodGermany from './PetFoodGermany';
 import PetMedicationGermany from './PetMedicationGermany';
+import PublicTransportCologne from './PublicTransportCologne';
+import PublicTransportFrankfurt from './PublicTransportFrankfurt';
+import PublicTransportHamburg from './PublicTransportHamburg';
 import PublicTransportMunich from './PublicTransportMunich';
+import PublicTransportStuttgart from './PublicTransportStuttgart';
+import RestrictedDogLawsByCountry from './RestrictedDogLawsByCountry';
+import RestrictedDogMoveGermany from './RestrictedDogMoveGermany';
 
 const contents = 'nav[aria-label="Table of Contents"]';
 
@@ -78,6 +86,70 @@ it.each([
         after: '#ticket-rules',
         image: 'munich-dog-transport-dachshund-tram',
         alt: 'A dachshund beside a blue-and-cream tram.',
+    },
+    {
+        name: 'hamburg vet finder',
+        Page: EnglishSpeakingVetHamburg,
+        before: '#quick-answer',
+        after: '#directory',
+        image: 'hamburg-vet-poodle-stethoscope',
+        alt: 'A silver poodle beside a teal stethoscope.',
+    },
+    {
+        name: 'hamburg dog transport',
+        Page: PublicTransportHamburg,
+        before: contents,
+        after: '#ticket-rules',
+        image: 'hamburg-dog-transport-spaniel-ferry',
+        alt: 'A golden spaniel beside a harbour ferry.',
+    },
+    {
+        name: 'frankfurt dog transport',
+        Page: PublicTransportFrankfurt,
+        before: contents,
+        after: '#ticket-rules',
+        image: 'frankfurt-dog-transport-pug-ticket-machine',
+        alt: 'A black pug beside a ticket machine.',
+    },
+    {
+        name: 'stuttgart dog transport',
+        Page: PublicTransportStuttgart,
+        before: contents,
+        after: '#ticket-rules',
+        image: 'stuttgart-dog-transport-collie-rack-train',
+        alt: 'A border collie beside a yellow rack railway car.',
+    },
+    {
+        name: 'cologne dog transport',
+        Page: PublicTransportCologne,
+        before: '.guide-note',
+        after: '#free-travel',
+        image: 'cologne-dog-transport-saluki-basket-muzzle',
+        alt: 'A fawn dog beside a blue basket muzzle.',
+    },
+    {
+        name: 'germany breed restrictions',
+        Page: BreedRestrictionsGermany,
+        before: '.guide-urgent.not-prose',
+        after: '#two-rule-layers',
+        image: 'germany-breed-rules-staffie-rulebook',
+        alt: 'A tan dog beside a teal rulebook.',
+    },
+    {
+        name: 'moving with a restricted dog',
+        Page: RestrictedDogMoveGermany,
+        before: '.guide-urgent.not-prose',
+        after: '#federal-gate',
+        image: 'restricted-dog-move-brindle-moving-box',
+        alt: 'A brindle dog beside a sealed moving box.',
+    },
+    {
+        name: 'restricted dog laws by country',
+        Page: RestrictedDogLawsByCountry,
+        before: '#quick-answer',
+        after: '#start-with-destination',
+        image: 'restricted-dog-laws-bull-terrier-globe',
+        alt: 'A white bull terrier beside a desk globe.',
     },
 ])('renders the $name cover after the opening guidance', ({ Page, before, after, image, alt }) => {
     render(

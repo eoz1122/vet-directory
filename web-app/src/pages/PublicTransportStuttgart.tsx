@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -54,6 +55,10 @@ export default function PublicTransportStuttgart() {
             <ArticleHeader eyebrow="Stuttgart transport" title={title} review="Sources checked 4 December 2026"
                 lead="On a single VVS journey in Stuttgart, buy a child fare for your dog. A small dog in a carrier travels free. If you have a Deutschlandticket or a VVS monthly pass, one dog travels with you for free within the area your pass covers." />
             <TableOfContents items={sections} />
+            <ArticleCover
+                image="stuttgart-dog-transport-collie-rack-train"
+                alt="A border collie beside a yellow rack railway car."
+            />
             <div className="prose">
                 <h2 id="ticket-rules">Which ticket do I buy for one journey?</h2>
                 <p>If your dog needs a ticket, look for <strong>EinzelTicket Kind</strong>, the child’s single ticket, for the zones you will cross. One section of a child’s four-trip ticket also covers one journey. VVS allows a small dog in a carrier to travel free. <a href="https://www.vvs.de/tickets-und-abos/mitnahmeregelung">VVS rules for travelling with a dog</a></p>

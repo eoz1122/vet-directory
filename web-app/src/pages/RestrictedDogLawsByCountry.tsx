@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import ArticleHeader from '../components/ArticleHeader';
 import { generateArticleSchema } from '../utils/schema';
@@ -227,6 +228,11 @@ export default function RestrictedDogLawsByCountry() {
                                     ))}
                                 </div>
                             </section>
+
+                            <ArticleCover
+                                image="restricted-dog-laws-bull-terrier-globe"
+                                alt="A white bull terrier beside a desk globe."
+                            />
 
                             <section id="start-with-destination">
                                 <h2 className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
