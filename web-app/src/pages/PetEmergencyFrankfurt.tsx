@@ -11,6 +11,7 @@
 */
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import { generateArticleSchema } from '../utils/schema';
@@ -105,6 +106,11 @@ export default function PetEmergencyFrankfurt() {
                                 </div>
                             </div>
                         </div>
+
+                        <ArticleCover
+                            image="frankfurt-emergency-tabby-clipboard"
+                            alt="A ginger tabby beside a veterinary clipboard."
+                        />
 
                         <div className="guide-entry my-12 not-prose">
                             <h4 className="text-red-600 font-bold mb-3 uppercase tracking-widest text-xs">💰 Emergency Costs</h4>

@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -277,6 +278,11 @@ export default function EmergencyVetBerlinGuide() {
                                     </div>
                                 ))}
                             </div>
+
+                            <ArticleCover
+                                image="berlin-emergency-dachshund-call"
+                                alt="A dachshund beside a phone with a coral call icon."
+                            />
 
                             <h2 id="costs" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">💶 5. What Emergency Vet Care Costs in Berlin</h2>
                             <p>German veterinary fees are regulated by the <em>Gebührenordnung für Tierärztinnen und Tierärzte</em> (GOT). Emergency treatment uses specific statutory fee rules rather than a fixed package price.</p>

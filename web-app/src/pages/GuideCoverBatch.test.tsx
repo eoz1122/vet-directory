@@ -7,9 +7,17 @@ import BestDogParksBerlin from './BestDogParksBerlin';
 import BreedRestrictionsGermany from './BreedRestrictionsGermany';
 import CatFoodGermany from './CatFoodGermany';
 import CatRegistrationGermany from './CatRegistrationGermany';
+import EmergencyVetBerlinGuide from './EmergencyVetBerlinGuide';
+import EmergencyVetCologneGuide from './EmergencyVetCologneGuide';
+import EmergencyVetDuesseldorfGuide from './EmergencyVetDuesseldorfGuide';
+import EmergencyVetHamburgGuide from './EmergencyVetHamburgGuide';
+import EmergencyVetLeipzigGuide from './EmergencyVetLeipzigGuide';
+import EmergencyVetStuttgartGuide from './EmergencyVetStuttgartGuide';
 import EnglishSpeakingVetHamburg from './EnglishSpeakingVetHamburg';
 import GermanDogEtiquette from './GermanDogEtiquette';
 import NeuteringCostsGermany from './NeuteringCostsGermany';
+import PetEmergencyFrankfurt from './PetEmergencyFrankfurt';
+import PetEmergencyMunich from './PetEmergencyMunich';
 import PetFoodGermany from './PetFoodGermany';
 import PetMedicationGermany from './PetMedicationGermany';
 import PublicTransportCologne from './PublicTransportCologne';
@@ -21,6 +29,8 @@ import RestrictedDogLawsByCountry from './RestrictedDogLawsByCountry';
 import RestrictedDogMoveGermany from './RestrictedDogMoveGermany';
 
 const contents = 'nav[aria-label="Table of Contents"]';
+
+const urgentActions = 'a[href^="tel:"], a[href*="google.com/maps"], a[href*="maps.app.goo.gl"]';
 
 it.each([
     {
@@ -82,7 +92,7 @@ it.each([
     {
         name: 'Munich dog transport',
         Page: PublicTransportMunich,
-        before: '.guide-note',
+        before: 'p.guide-note.text-xl',
         after: '#ticket-rules',
         image: 'munich-dog-transport-dachshund-tram',
         alt: 'A dachshund beside a blue-and-cream tram.',
@@ -122,7 +132,7 @@ it.each([
     {
         name: 'cologne dog transport',
         Page: PublicTransportCologne,
-        before: '.guide-note',
+        before: 'p.guide-note.text-xl',
         after: '#free-travel',
         image: 'cologne-dog-transport-saluki-basket-muzzle',
         alt: 'A fawn dog beside a blue basket muzzle.',
@@ -151,6 +161,70 @@ it.each([
         image: 'restricted-dog-laws-bull-terrier-globe',
         alt: 'A white bull terrier beside a desk globe.',
     },
+    {
+        name: 'berlin emergency vet',
+        Page: EmergencyVetBerlinGuide,
+        before: urgentActions,
+        after: '#costs',
+        image: 'berlin-emergency-dachshund-call',
+        alt: 'A dachshund beside a phone with a coral call icon.',
+    },
+    {
+        name: 'hamburg emergency vet',
+        Page: EmergencyVetHamburgGuide,
+        before: urgentActions,
+        after: '#costs',
+        image: 'hamburg-emergency-tuxedo-clock',
+        alt: 'A tuxedo cat beside a cream desk clock.',
+    },
+    {
+        name: 'munich emergency vet',
+        Page: PetEmergencyMunich,
+        before: urgentActions,
+        after: '.guide-entry.my-10.not-prose',
+        image: 'munich-emergency-schnauzer-map',
+        alt: 'A grey schnauzer beside a folded map with a coral paw pin.',
+    },
+    {
+        name: 'frankfurt emergency vet',
+        Page: PetEmergencyFrankfurt,
+        before: urgentActions,
+        after: '.guide-entry.my-12.not-prose',
+        image: 'frankfurt-emergency-tabby-clipboard',
+        alt: 'A ginger tabby beside a veterinary clipboard.',
+    },
+    {
+        name: 'cologne emergency vet',
+        Page: EmergencyVetCologneGuide,
+        before: urgentActions,
+        after: '#fees',
+        image: 'cologne-emergency-whippet-care-case',
+        alt: 'A brown whippet beside a cream veterinary care case.',
+    },
+    {
+        name: 'stuttgart emergency vet',
+        Page: EmergencyVetStuttgartGuide,
+        before: urgentActions,
+        after: '#fees',
+        image: 'stuttgart-emergency-collie-signpost',
+        alt: 'A sable collie beside a two-way signpost.',
+    },
+    {
+        name: 'duesseldorf emergency vet',
+        Page: EmergencyVetDuesseldorfGuide,
+        before: urgentActions,
+        after: '#fees',
+        image: 'duesseldorf-emergency-siamese-car-key',
+        alt: 'A Siamese cat beside a car key with a coral button.',
+    },
+    {
+        name: 'leipzig emergency vet',
+        Page: EmergencyVetLeipzigGuide,
+        before: urgentActions,
+        after: '#fees',
+        image: 'leipzig-emergency-budgerigar-carrier',
+        alt: 'A green budgerigar beside a teal travel carrier.',
+    },
 ])('renders the $name cover after the opening guidance', ({ Page, before, after, image, alt }) => {
     render(
         <HelmetProvider>
@@ -161,12 +235,14 @@ it.each([
     );
 
     const article = screen.getByRole('article');
-    const lead = article.querySelector(before);
+    const guidance = article.querySelectorAll(before);
     const nextSection = article.querySelector(after);
-    if (!lead || !nextSection) throw new Error('Expected the guide sections around the cover');
+    if (guidance.length === 0 || !nextSection) throw new Error('Expected the guide sections around the cover');
 
     const cover = within(article).getByRole('img', { name: alt, exact: true });
-    expect(lead.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const element of guidance) {
+        expect(element.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
     expect(cover.compareDocumentPosition(nextSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.getAttribute('srcset')).toBe(
         [480, 768, 1024].map((width) => `/images/${image}-${width}.webp ${width}w`).join(', '),

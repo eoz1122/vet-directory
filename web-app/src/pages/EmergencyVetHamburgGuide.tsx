@@ -11,6 +11,7 @@
 */
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -242,6 +243,11 @@ export default function EmergencyVetHamburgGuide() {
                                     ))}
                                 </div>
                             </div>
+
+                            <ArticleCover
+                                image="hamburg-emergency-tuxedo-clock"
+                                alt="A tuxedo cat beside a cream desk clock."
+                            />
 
                             <h2 id="costs" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 💶 5. Official Emergency Fees

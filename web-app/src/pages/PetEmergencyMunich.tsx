@@ -11,6 +11,7 @@
 */
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import { generateArticleSchema } from '../utils/schema';
@@ -181,6 +182,11 @@ export default function PetEmergencyMunich() {
                                 </section>
                             ))}
                         </div>
+
+                        <ArticleCover
+                            image="munich-emergency-schnauzer-map"
+                            alt="A grey schnauzer beside a folded map with a coral paw pin."
+                        />
 
                         <div className="guide-entry my-10 not-prose">
                             <h2 className="text-2xl font-bold text-primary mb-4">LMU emergency fees</h2>
