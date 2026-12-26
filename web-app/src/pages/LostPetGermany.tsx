@@ -8,6 +8,7 @@
 }
 */
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -74,6 +75,11 @@ export default function LostPetGermany() {
                 <p><strong>For a cat, ask people to open doors.</strong> A neighbour may have closed a cellar, shed or garage without seeing the cat slip inside. Give them a photo and ask them to look behind boxes and under shelves while you wait nearby.</p>
                 <p><strong>For a dog, ask for sightings.</strong> If someone sees your dog, ask for a pin on a map, the time and the direction of travel. Ask them to keep their distance. Chasing a frightened dog can send them further away.</p>
                 <p>Ask nearby veterinary practices and the shelter if they will display the registry’s poster. For a public post, share the registry notice. Keep your home address and the full chip number private.</p>
+
+                <ArticleCover
+                    image="lost-pet-dachshund-poster"
+                    alt="A dachshund beside a pinned missing-pet poster."
+                />
 
                 <h2 id="german-messages">German messages you can copy</h2>
                 <p>Replace the words in brackets. The first two messages work for neighbours. The third is a question you can read aloud when you call a shelter.</p>
