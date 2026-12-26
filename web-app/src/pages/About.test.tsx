@@ -35,6 +35,14 @@ describe('factual About page', () => {
         expect(screen.getByRole('link', { name: 'team page' }).getAttribute('href')).toBe(vet.verification.source_urls?.[0]);
         expect(screen.getByText(/could I book a visit with an English-speaking vet/i)).toBeTruthy();
     });
+    it('credits the directory creator and links to the interactive case study', () => {
+        show();
+        const section = screen.getByRole('region', { name: 'Behind the directory' });
+        expect(section.textContent).toContain('EnglishSpeakingVets was built by Ali Emre Ozen');
+        const link = screen.getByRole('link', { name: 'explore an interactive example' });
+        expect(section.contains(link)).toBe(true);
+        expect(link.getAttribute('href')).toBe('https://aliemreozen.cc/english-speaking-germany.html');
+    });
     it('does not download unnecessary story or team photography', () => {
         const { container } = show();
         expect(container.querySelectorAll('main img')).toHaveLength(0);

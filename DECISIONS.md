@@ -3297,3 +3297,9 @@ Kaßberg uses the position of its named Google Maps place. Lichtenau uses the ma
 Lead with what the reader can do. Keep city and district copy grounded in public listings, name the source of English support and use the clinic’s own arrival instructions for emergencies. An empty district points to the wider city directory. Suggested practices still enter the existing review process.
 
 This copy pass keeps listing records, map coordinates, filter settings and indexing rules in place. The approved production baseline is `d36e5a4`. Reverting the copy commit and rebuilding restores the previous wording.
+
+## 2026-12-26T14:12:58+01:00 Credit the directory creator on the About page
+
+The About page credits Ali Emre Ozen and links to the interactive portfolio example showing how practice listings are organised and verified. Keep the link in the About page body, using the existing section navigation. The directory data, funding links and booking flow stay unchanged.
+
+The release baseline is 91f35b0. Revert this commit and rebuild through the normal deployment process to restore the previous About page.

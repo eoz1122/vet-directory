@@ -63,6 +63,14 @@ export default function About() {
                 </p>
             </InformationSection>
 
+            <InformationSection id="behind-the-directory" title="Behind the directory">
+                <p className="leading-relaxed text-primary/80">
+                    EnglishSpeakingVets was built by Ali Emre Ozen to make finding English-speaking veterinary care in Germany easier.
+                    If you're interested in how the directory was built, you can{' '}
+                    <a href="https://aliemreozen.cc/english-speaking-germany.html" className="font-semibold text-accent-ink underline underline-offset-4">explore an interactive example</a>{' '}
+                    showing how practice listings are organised and verified.
+                </p>
+            </InformationSection>
             <InformationSection id="corrections" title={'Spotted something wrong?'}>
                 <p className="leading-relaxed text-primary/80">
                     An old phone number or an incorrect address makes a directory less useful.
