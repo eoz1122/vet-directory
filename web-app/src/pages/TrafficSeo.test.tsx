@@ -359,6 +359,25 @@ describe('traffic-focused search metadata', () => {
         expect(document.querySelector('.guide-urgent')?.textContent).toMatch(/go straight in.*do not wait/i);
     });
 
+    it('keeps the emergency call script and help links ahead of the responsive cover', () => {
+        renderPage(<PetEmergencyGermany />);
+
+        const findHelp = screen.getByRole('link', { name: 'Find emergency help near you' });
+        const regionalGuides = screen.getByRole('navigation', { name: 'Regional emergency guides' });
+        const warningSigns = screen.getByRole('heading', { name: 'Warning signs in the official veterinary guide' });
+        const callScript = screen.getByText(/My pet has an emergency\. Can we come to you now\?/);
+        const cover = screen.getByRole('img', { name: 'A greyhound rests a paw on a phone showing a call symbol.' });
+        const fees = screen.getByRole('heading', { name: 'What does an emergency visit cost?' });
+
+        for (const urgentContent of [findHelp, regionalGuides, warningSigns, callScript]) {
+            expect(urgentContent.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        }
+        expect(cover.compareDocumentPosition(fees) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('emergency-vet-greyhound-phone-480.webp 480w');
+        expect(cover.getAttribute('loading')).toBe('lazy');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
+
     it('separates emergency fee periods from opening hours and explains the fixed charge', () => {
         renderPage(<PetEmergencyGermany />);
         const text = document.body.textContent || '';

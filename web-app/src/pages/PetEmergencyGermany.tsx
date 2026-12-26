@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -208,6 +209,11 @@ export default function PetEmergencyGermany() {
                                     Does anyone speak English?
                                 </p>
                             </div>
+
+                            <ArticleCover
+                                image="emergency-vet-greyhound-phone"
+                                alt="A greyhound rests a paw on a phone showing a call symbol."
+                            />
 
                             <h2 id="fees" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 What does an emergency visit cost?
