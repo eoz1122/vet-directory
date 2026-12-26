@@ -8,10 +8,19 @@ import BreedRestrictionsGermany from './BreedRestrictionsGermany';
 import CatFoodGermany from './CatFoodGermany';
 import CatRegistrationGermany from './CatRegistrationGermany';
 import EmergencyVetBerlinGuide from './EmergencyVetBerlinGuide';
+import EmergencyVetBonnGuide from './EmergencyVetBonnGuide';
+import EmergencyVetBremenGuide from './EmergencyVetBremenGuide';
 import EmergencyVetCologneGuide from './EmergencyVetCologneGuide';
+import EmergencyVetDresdenGuide from './EmergencyVetDresdenGuide';
 import EmergencyVetDuesseldorfGuide from './EmergencyVetDuesseldorfGuide';
 import EmergencyVetHamburgGuide from './EmergencyVetHamburgGuide';
+import EmergencyVetHannoverGuide from './EmergencyVetHannoverGuide';
+import EmergencyVetKarlsruheGuide from './EmergencyVetKarlsruheGuide';
 import EmergencyVetLeipzigGuide from './EmergencyVetLeipzigGuide';
+import EmergencyVetMainzGuide from './EmergencyVetMainzGuide';
+import EmergencyVetMuensterGuide from './EmergencyVetMuensterGuide';
+import EmergencyVetNurembergGuide from './EmergencyVetNurembergGuide';
+import EmergencyVetRuhrGuide from './EmergencyVetRuhrGuide';
 import EmergencyVetStuttgartGuide from './EmergencyVetStuttgartGuide';
 import EnglishSpeakingVetHamburg from './EnglishSpeakingVetHamburg';
 import GermanDogEtiquette from './GermanDogEtiquette';
@@ -27,10 +36,13 @@ import PublicTransportMunich from './PublicTransportMunich';
 import PublicTransportStuttgart from './PublicTransportStuttgart';
 import RestrictedDogLawsByCountry from './RestrictedDogLawsByCountry';
 import RestrictedDogMoveGermany from './RestrictedDogMoveGermany';
+import VetAccessReport from './VetAccessReport';
 
 const contents = 'nav[aria-label="Table of Contents"]';
 
 const urgentActions = 'a[href^="tel:"], a[href*="google.com/maps"], a[href*="maps.app.goo.gl"]';
+
+const rotaAndEmergencyActions = `${urgentActions}, .guide-emphasis a[href]`;
 
 it.each([
     {
@@ -224,6 +236,86 @@ it.each([
         after: '#fees',
         image: 'leipzig-emergency-budgerigar-carrier',
         alt: 'A green budgerigar beside a teal travel carrier.',
+    },
+    {
+        name: 'ruhr emergency vet',
+        Page: EmergencyVetRuhrGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'ruhr-emergency-grey-cat-torch',
+        alt: 'A grey cat beside a torch with a soft amber beam.',
+    },
+    {
+        name: 'hannover emergency vet',
+        Page: EmergencyVetHannoverGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'hannover-emergency-bearded-dragon-door',
+        alt: 'A bearded dragon beside a teal doorway.',
+    },
+    {
+        name: 'bremen emergency vet',
+        Page: EmergencyVetBremenGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'bremen-emergency-setter-compass',
+        alt: 'A black-and-white setter beside a brass compass.',
+    },
+    {
+        name: 'dresden emergency vet',
+        Page: EmergencyVetDresdenGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'dresden-emergency-tortoiseshell-magnifier',
+        alt: 'A tortoiseshell cat beside a magnifying glass with a paw in the lens.',
+    },
+    {
+        name: 'nuremberg emergency vet',
+        Page: EmergencyVetNurembergGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'nuremberg-emergency-labrador-hourglass',
+        alt: 'A black Labrador beside an hourglass.',
+    },
+    {
+        name: 'karlsruhe emergency vet',
+        Page: EmergencyVetKarlsruheGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'karlsruhe-emergency-silver-tabby-telephone',
+        alt: 'A silver tabby beside a teal rotary telephone.',
+    },
+    {
+        name: 'bonn emergency vet',
+        Page: EmergencyVetBonnGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'bonn-emergency-rabbit-calendar',
+        alt: 'A lop-eared rabbit beside a desk calendar with one marked square.',
+    },
+    {
+        name: 'muenster emergency vet',
+        Page: EmergencyVetMuensterGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'muenster-emergency-spaniel-rota-leaflet',
+        alt: 'A black-and-tan spaniel beside a folded rota leaflet.',
+    },
+    {
+        name: 'mainz emergency vet',
+        Page: EmergencyVetMainzGuide,
+        before: rotaAndEmergencyActions,
+        after: '#fees',
+        image: 'mainz-emergency-golden-terrier-car',
+        alt: 'A golden terrier beside a small teal car.',
+    },
+    {
+        name: 'vet access report',
+        Page: VetAccessReport,
+        before: '.guide-caution, .guide-entry.text-center',
+        after: '#coverage',
+        image: 'vet-access-report-mixed-breed-germany-map',
+        alt: 'A sandy dog beside an illustrated outline of Germany.',
     },
 ])('renders the $name cover after the opening guidance', ({ Page, before, after, image, alt }) => {
     render(

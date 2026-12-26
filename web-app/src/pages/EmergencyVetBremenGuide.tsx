@@ -13,6 +13,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 
 import GuideDisclaimer from '../components/GuideDisclaimer';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -312,6 +313,11 @@ export default function EmergencyVetBremenGuide() {
                                     </div>
                                 ))}
                             </div>
+
+                            <ArticleCover
+                                image="bremen-emergency-setter-compass"
+                                alt="A black-and-white setter beside a brass compass."
+                            />
 
                             <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Official emergency fees

@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import vetsData from '../data/vets.json';
@@ -117,6 +118,11 @@ export default function VetAccessReport() {
                         </div>
                     ))}
                 </div>
+
+                <ArticleCover
+                    image="vet-access-report-mixed-breed-germany-map"
+                    alt="A sandy dog beside an illustrated outline of Germany."
+                />
 
                 <h2 id="coverage" className="text-2xl font-bold text-primary mt-14 mb-4">What the map shows</h2>
                 <ul className="space-y-3 text-primary/80 leading-relaxed list-disc pl-5">

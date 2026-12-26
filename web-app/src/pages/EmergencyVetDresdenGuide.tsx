@@ -13,6 +13,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 
 import GuideDisclaimer from '../components/GuideDisclaimer';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -269,6 +270,11 @@ export default function EmergencyVetDresdenGuide() {
                                     </div>
                                 ))}
                             </div>
+
+                            <ArticleCover
+                                image="dresden-emergency-tortoiseshell-magnifier"
+                                alt="A tortoiseshell cat beside a magnifying glass with a paw in the lens."
+                            />
 
                             <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Official emergency fees
