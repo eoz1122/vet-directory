@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
@@ -46,6 +47,10 @@ export default function EUPetPassport() {
                     review="EU travel rules and German passport guidance checked 6 December 2026"
                 />
                 <p className="guide-note">Driving from Berlin to Prague? Take the checked certificate and its accompanying paperwork. If it covers your travel dates, crossing that border alone does not mean another certificate or vet appointment. <a href={onwardRules}>European Commission guidance on onward travel</a></p>
+                <ArticleCover
+                    image="pet-passport-terrier"
+                    alt="A terrier peeks out of a teal carrier with a pet passport in its pocket."
+                />
                 <TableOfContents items={[
                     { id: 'why-need-one', label: 'Find the dates on your certificate' },
                     { id: 'what-is-it', label: 'Decide when to get a passport' },
