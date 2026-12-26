@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import AffiliateCallout from '../components/AffiliateCallout';
 import NewsletterSignup from '../components/NewsletterSignup';
@@ -245,6 +246,11 @@ export default function PetFoodGermany() {
                                     </li>
                                 ))}
                             </ol>
+
+                            <ArticleCover
+                                image="dog-food-labrador-kibble-bag"
+                                alt="A brown dog beside a cream bag of dog food."
+                            />
 
                             <span id="labels" aria-hidden="true" className="block scroll-mt-24" />
                             <h2 id="label" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">

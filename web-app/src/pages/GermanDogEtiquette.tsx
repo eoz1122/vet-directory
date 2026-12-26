@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -162,6 +163,11 @@ export default function GermanDogEtiquette() {
                                 dogs in training, assistance dogs, nervous dogs, injured dogs and owners who simply
                                 do not want an interaction.
                             </p>
+
+                            <ArticleCover
+                                image="dog-etiquette-sheltie-lead"
+                                alt="A tricolour Sheltie beside a coiled blue lead."
+                            />
 
                             <h2 id="law-map" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 2. Which Dog Rules Apply?

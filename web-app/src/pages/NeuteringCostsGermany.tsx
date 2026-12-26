@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -57,6 +58,10 @@ export default function NeuteringCostsGermany() {
                 { id: 'mandatory', label: 'Local cat rules' }, { id: 'kastration-vs', label: 'German terms' },
                 { id: 'budgeting', label: 'Comparing quotes' }, { id: 'faq', label: 'Costs and insurance' },
             ]} />
+            <ArticleCover
+                image="neutering-costs-cat-recovery-cone"
+                alt="A grey-and-cream cat wearing a sage recovery cone."
+            />
             <div className="prose">
                 <h2 id="prices">Which surgery fee applies?</h2>
                 <p>Germany’s veterinary fee schedule (<em>Gebührenordnung für Tierärztinnen und Tierärzte</em>, or GOT) gives each procedure an item number. For routine care, vets generally charge between one and three times the basic fee for a service, taking account of factors such as time and difficulty. For a female animal, ask which of the two operations your vet proposes. <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html">Official GOT procedure list</a> · <a href="https://www.gesetze-im-internet.de/got_2022/BJNR140100022.html">How the rates and additional charges work, sections 1, 2 and 7</a></p>

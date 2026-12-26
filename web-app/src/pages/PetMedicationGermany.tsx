@@ -15,6 +15,7 @@ import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -51,6 +52,10 @@ export default function PetMedicationGermany() {
                     { id: 'chronic', label: 'Arrange a refill' },
                     { id: 'emergency', label: 'Get help after hours' },
                 ]} />
+                <ArticleCover
+                    image="pet-medication-beagle-carton"
+                    alt="A tricolour beagle beside a teal medicine carton with a coral paw seal."
+                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="vet-dispensed">What should I ask before I leave the vet?</h2>
                     <p>Your treating vet can dispense medicine for your pet from the practice dispensary. Ask whether they have the prescribed quantity in stock and what it costs. If you take it home today, go over the written instructions together so you know how much to give, when and for how long. <a href="https://www.gesetze-im-internet.de/tamg/__44.html">German rules on dispensing at the practice (§ 44 TAMG)</a></p>

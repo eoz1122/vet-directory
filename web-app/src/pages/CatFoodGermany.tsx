@@ -14,6 +14,7 @@ import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import AffiliateCallout from '../components/AffiliateCallout';
 import NewsletterSignup from '../components/NewsletterSignup';
@@ -226,6 +227,11 @@ export default function CatFoodGermany() {
                                     ))}
                                 </div>
                             </section>
+
+                            <ArticleCover
+                                image="cat-food-siamese-tin"
+                                alt="A Siamese cat beside an open tin of cat food."
+                            />
 
                             <h2 id="label" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 1. Start With the German Label

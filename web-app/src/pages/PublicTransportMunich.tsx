@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -113,6 +114,11 @@ export default function PublicTransportMunich() {
                             <p className="guide-note text-xl">
                                 The main Munich rule is simple: your first dog is included with your own valid ticket. Extra dogs, safety requirements and travel outside the MVV fare area need more attention.
                             </p>
+
+                            <ArticleCover
+                                image="munich-dog-transport-dachshund-tram"
+                                alt="A dachshund beside a blue-and-cream tram."
+                            />
 
                             <h2 id="ticket-rules" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 Does Your Dog Need an MVV Ticket?
