@@ -124,6 +124,12 @@ describe('traffic-focused search metadata', () => {
             level: 2,
             name: 'Where to search for apartments in Berlin',
         })).toBeTruthy();
+        const cover = screen.getByRole('img', { name: 'A tuxedo cat on a teal apartment windowsill with a coral heart in the glass.' });
+        const writtenConsent = screen.getByRole('heading', { name: 'Put consent in writing' });
+        const searchSteps = screen.getByRole('heading', { name: 'How to find a pet-friendly apartment in Berlin' });
+        expect(writtenConsent.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(searchSteps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('pet-friendly-apartment-tuxedo-window-480.webp 480w');
         expect(screen.getByRole('link', {
             name: 'Search Berlin state-owned apartment listings',
         }).getAttribute('href')).toBe('https://www.inberlinwohnen.de/');
@@ -876,7 +882,14 @@ describe('traffic-focused search metadata', () => {
         })).toBeTruthy();
         expect(screen.getByRole('link', {name: 'Check the registration rule where you live'}).getAttribute('href'))
             .toBe('/blog/cat-registration-germany#city-rules');
-        expect(screen.getByText(/scan your cat/i)).toBeTruthy();
+        const scanFirst = screen.getByText(/scan your cat/i);
+        const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
+        const cover = screen.getByRole('img', { name: 'A ginger tabby sitting beside a teal microchip reader.' });
+        const appointment = screen.getByRole('heading', { name: 'What should I ask at the appointment?' });
+        expect(scanFirst.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(appointment) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('cat-microchipping-ginger-tabby-reader-480.webp 480w');
         expect(document.body.textContent).not.toContain('German Kennel Club');
         expect(screen.getByRole('link', { name: 'Federal cat-protection law' }).getAttribute('href'))
             .toBe('https://www.gesetze-im-internet.de/tierschg/__13b.html');
@@ -1213,6 +1226,12 @@ describe('traffic-focused search metadata', () => {
             level: 1,
             name: 'Tick Season in Germany: Protect Dogs & Cats (2026)',
         })).toBeTruthy();
+        const introduction = screen.getByText(/^This guide follows German and European veterinary parasite guidance/i);
+        const cover = screen.getByRole('img', { name: 'A fawn whippet beside a coral tick-removal hook.' });
+        const firstSection = screen.getByRole('heading', { name: /When and Where Ticks Are Active/i });
+        expect(introduction.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(firstSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('tick-season-whippet-hook-480.webp 480w');
 
         const articleText = document.body.textContent || '';
         expect(articleText).toMatch(/no single nationwide tick season/i);

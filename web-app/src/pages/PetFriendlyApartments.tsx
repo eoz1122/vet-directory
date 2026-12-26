@@ -11,6 +11,7 @@
 */
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import ArticleHeader from '../components/ArticleHeader';
@@ -222,6 +223,11 @@ export default function PetFriendlyApartments() {
                                     </p>
                                 </section>
                             </div>
+
+                            <ArticleCover
+                                image="pet-friendly-apartment-tuxedo-window"
+                                alt="A tuxedo cat on a teal apartment windowsill with a coral heart in the glass."
+                            />
 
                             <h2 id="berlin-search" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 How to find a pet-friendly apartment in Berlin

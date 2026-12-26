@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -52,6 +53,10 @@ export default function PuppyFirstYearGermany() {
                 { id: 'budget', label: 'Your first-year budget' }, { id: 'hundeschule', label: 'Puppy classes' },
                 { id: 'faq', label: 'Records, estimates and dog tax' },
             ]} />
+            <ArticleCover
+                image="puppy-first-year-spaniel-growth-chart"
+                alt="A chocolate-and-cream spaniel puppy beside a growth chart marked with a coral paw print."
+            />
             <div className="prose">
                 <h2 id="first-week">What to do in the first week</h2>
                 <ul>

@@ -12,6 +12,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -52,6 +53,10 @@ const CatMicrochippingGermany: React.FC = () => {
                     { id: 'registration-databases', label: 'Connect the chip to your phone number' },
                     { id: 'eu-passport', label: 'If you’re travelling' },
                 ]} />
+                <ArticleCover
+                    image="cat-microchipping-ginger-tabby-reader"
+                    alt="A ginger tabby sitting beside a teal microchip reader."
+                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="what-it-involves">What should I ask at the appointment?</h2>
                     <p><span lang="de">„Können Sie bitte den Chip auslesen?“</span> means “Could you read the chip, please?” The scanner displays an identification number. A chip cannot show where your cat is.</p>

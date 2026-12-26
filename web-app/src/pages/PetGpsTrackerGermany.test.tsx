@@ -23,6 +23,22 @@ it('explains scanning versus locating before the contents and keeps missing-pet 
     expect(screen.getByRole('article').textContent).not.toMatch(/expat pets get lost more|statistically when/i);
 });
 
+it('keeps missing-pet help and tracker explanations ahead of the responsive cover', () => {
+    const guide = openGuide();
+    const help = guide.getByRole('link', { name: /report a missing dog or cat/i });
+    const tracking = guide.getByText(/Apple designed it to find belongings/i);
+    const cover = guide.getByRole('img', { name: 'A Shiba Inu beside a pet tracker with a coral location pin.' });
+    const pricing = guide.getByRole('heading', { name: 'What do I pay for the device and the plan?' });
+
+    for (const guidance of [help, tracking]) {
+        expect(guidance.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    expect(cover.compareDocumentPosition(pricing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.getAttribute('srcset')).toContain('pet-gps-shiba-tracker-480.webp 480w');
+    expect(cover.getAttribute('loading')).toBe('lazy');
+    expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+});
+
 it('pairs the headline subscription rates with prepaid terms and direct manufacturer sources', () => {
     const guide = openGuide();
     const table = guide.getByRole('table');

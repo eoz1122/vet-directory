@@ -6,6 +6,20 @@ import DogTaxGermany from './DogTaxGermany';
 
 afterEach(cleanup);
 
+it('keeps the city shortcuts above the responsive cover and the Berlin section below it', () => {
+    render(<HelmetProvider><MemoryRouter><DogTaxGermany /></MemoryRouter></HelmetProvider>);
+    const guide = within(screen.getByRole('article'));
+    const contents = guide.getByRole('navigation', { name: 'Table of Contents' });
+    const cover = guide.getByRole('img', { name: 'A black-and-tan miniature pinscher beside a brass dog tag with a paw print.' });
+    const berlin = guide.getByRole('region', { name: 'Berlin' });
+
+    expect(within(contents).getByRole('link', { name: 'Berlin' }).getAttribute('href')).toBe('#berlin');
+    expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.compareDocumentPosition(berlin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.getAttribute('srcset')).toContain('dog-tax-pinscher-tag-480.webp 480w');
+    expect(cover.getAttribute('loading')).toBe('lazy');
+});
+
 it('pairs each official registration route with its deadline and standard annual tax', () => {
     render(<HelmetProvider><MemoryRouter><DogTaxGermany /></MemoryRouter></HelmetProvider>);
     const guide = within(screen.getByRole('article'));

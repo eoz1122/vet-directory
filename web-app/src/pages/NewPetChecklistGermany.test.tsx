@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it } from 'vitest';
@@ -9,6 +9,19 @@ afterEach(cleanup);
 function openGuide() {
     render(<HelmetProvider><MemoryRouter><NewPetChecklistGermany /></MemoryRouter></HelmetProvider>);
 }
+
+it('keeps the first-month checklist shortcut above the responsive cover', () => {
+    openGuide();
+    const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
+    const cover = screen.getByRole('img', { name: 'A cream-and-caramel dog resting its paws on a mat with a coral paw print.' });
+    const checklist = screen.getByRole('heading', { name: 'What to do in the first month' });
+
+    expect(within(contents).getByRole('link', { name: 'Your first-month checklist' }).getAttribute('href')).toBe('#checklist');
+    expect(within(contents).getByRole('link', { name: 'Which paperwork applies?' }).getAttribute('href')).toBe('#dog-vs-cat');
+    expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.compareDocumentPosition(checklist) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.getAttribute('srcset')).toContain('new-pet-checklist-dog-welcome-mat-480.webp 480w');
+});
 
 it('ties deadlines and possible fines to the correct municipal procedure', () => {
     openGuide();

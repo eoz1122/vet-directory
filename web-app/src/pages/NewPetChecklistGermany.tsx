@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -53,6 +54,10 @@ export default function NewPetChecklistGermany() {
                 { id: 'mistakes', label: 'Dog tax deadlines and travel dates' },
                 { id: 'faq', label: 'Questions after the handover' },
             ]} />
+            <ArticleCover
+                image="new-pet-checklist-dog-welcome-mat"
+                alt="A cream-and-caramel dog resting its paws on a mat with a coral paw print."
+            />
             <div className="prose">
                 <h2 id="checklist">What to do in the first month</h2>
                 <h3>The day your pet comes home</h3>

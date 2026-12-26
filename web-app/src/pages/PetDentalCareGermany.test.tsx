@@ -63,6 +63,23 @@ describe('PetDentalCareGermany', () => {
         expect(checklist.compareDocumentPosition(screen.getAllByRole('table')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
+    it('keeps the booking questions and exam explanation ahead of the responsive cover', () => {
+        renderGuide();
+
+        const questions = screen.getByRole('list', { name: 'Questions to ask your vet' });
+        const examination = screen.getByRole('link', { name: 'WSAVA dental guidelines' });
+        const cover = screen.getByRole('img', { name: 'A blue-grey cat rests beside a sage-green toothbrush.' });
+        const fees = screen.getByRole('heading', { name: 'The official GOT dental fees' });
+
+        for (const guidance of [questions, examination]) {
+            expect(guidance.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        }
+        expect(cover.compareDocumentPosition(fees) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('pet-dental-cat-toothbrush-480.webp 480w');
+        expect(cover.getAttribute('loading')).toBe('lazy');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
+
     it('quotes the verified GOT Stomatologie fees', async () => {
         renderGuide();
         await waitFor(() => expect(getSchema('Article')).toBeTruthy());

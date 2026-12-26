@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -135,6 +136,11 @@ export default function TickSeasonGermanyPets() {
                             <p className="mt-6">
                                 This guide follows German and European veterinary parasite guidance. It does not rank products or replace advice from a veterinarian who knows your pet&apos;s species, weight, health, travel, and lifestyle.
                             </p>
+
+                            <ArticleCover
+                                image="tick-season-whippet-hook"
+                                alt="A fawn whippet beside a coral tick-removal hook."
+                            />
 
                             <h2 id="when" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 1. When and Where Ticks Are Active

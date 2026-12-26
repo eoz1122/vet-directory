@@ -8,6 +8,20 @@ function openGuide() {
     render(<HelmetProvider><MemoryRouter><PuppyFirstYearGermany /></MemoryRouter></HelmetProvider>);
 }
 
+it('keeps the first-week and vaccination shortcuts above the responsive cover', () => {
+    openGuide();
+    const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
+    const cover = screen.getByRole('img', { name: 'A chocolate-and-cream spaniel puppy beside a growth chart marked with a coral paw print.' });
+    const checklist = screen.getByRole('heading', { name: 'What to do in the first week' });
+
+    expect(within(contents).getByRole('link', { name: 'The first week' }).getAttribute('href')).toBe('#first-week');
+    expect(within(contents).getByRole('link', { name: 'Vaccinations by age' }).getAttribute('href')).toBe('#timeline');
+    expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.compareDocumentPosition(checklist) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.getAttribute('srcset')).toContain('puppy-first-year-spaniel-growth-chart-480.webp 480w');
+    expect(cover.getAttribute('loading')).toBe('lazy');
+});
+
 it('shows which core vaccines are due at each scheduled age, including the visit after year one', () => {
     openGuide();
     const table = within(screen.getByRole('table', { name: /core vaccination/i }));

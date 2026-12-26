@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import AffiliateBanner from '../components/AffiliateBanner';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
@@ -245,6 +246,11 @@ export default function MovingWithPetChecklist() {
                                     </section>
                                 ))}
                             </div>
+
+                            <ArticleCover
+                                image="moving-with-pet-collie-suitcase"
+                                alt="A sable collie sits beside a teal suitcase with a coral luggage tag."
+                            />
 
                             <h2 id="identity-rabies" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 2. Microchip and rabies timing

@@ -41,6 +41,23 @@ describe('PublicTransportBerlin guide structure', () => {
             'https://www.bvg.de/en/subscriptions-and-tickets/all-tickets/single-tickets/single-ticket');
     });
 
+    it('keeps the Berlin fare table and pass guidance ahead of the responsive cover', () => {
+        render(<HelmetProvider><MemoryRouter><PublicTransportBerlin /></MemoryRouter></HelmetProvider>);
+
+        const fares = screen.getByRole('table', { name: /Berlin single-trip fares for a dog/i });
+        const passGuidance = screen.getByText(/buy a reduced ticket for each additional dog/i);
+        const cover = screen.getByRole('img', { name: 'A Dalmatian peeks over a paper rail ticket.' });
+        const beyondBerlin = screen.getByRole('heading', { name: /How far does the Deutschlandticket cover my dog/i });
+
+        for (const ticketInformation of [fares, passGuidance]) {
+            expect(ticketInformation.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        }
+        expect(cover.compareDocumentPosition(beyondBerlin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('berlin-dog-transport-ticket-480.webp 480w');
+        expect(cover.getAttribute('loading')).toBe('lazy');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
+
     it('adds a disclosed Hund unterwegs travel-supplies option', () => {
         render(
             <HelmetProvider>

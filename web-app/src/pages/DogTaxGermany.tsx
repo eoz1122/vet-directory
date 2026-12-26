@@ -14,6 +14,7 @@ import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -47,6 +48,10 @@ export default function DogTaxGermany() {
                         { id: 'cologne', label: 'Cologne' }, { id: 'how-to', label: 'Other towns and missed deadlines' },
                     ]} />
                 </div>
+                <ArticleCover
+                    image="dog-tax-pinscher-tag"
+                    alt="A black-and-tan miniature pinscher beside a brass dog tag with a paw print."
+                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <section aria-labelledby="berlin">
                         <h2 id="berlin">Berlin</h2>

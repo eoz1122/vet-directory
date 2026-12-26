@@ -11,6 +11,24 @@ vi.mock('../components/TableOfContents', () => ({ default: () => <nav aria-label
 vi.mock('../components/RelatedPosts', () => ({ default: () => null }));
 
 describe('Moving guide planning workflow', () => {
+    it('keeps the move plan and entry routes ahead of the responsive cover', () => {
+        render(<HelmetProvider><MemoryRouter><MovingWithPetChecklist /></MemoryRouter></HelmetProvider>);
+
+        const plan = screen.getByRole('region', { name: 'Plan your move in the right order' });
+        const official = screen.getByRole('link', { name: 'Official EU pet travel rules' });
+        const lastRoute = screen.getByRole('heading', { name: 'Other non-EU country or territory' });
+        const cover = screen.getByRole('img', { name: 'A sable collie sits beside a teal suitcase with a coral luggage tag.' });
+        const timing = screen.getByRole('heading', { name: '2. Microchip and rabies timing' });
+
+        for (const guidance of [plan, official, lastRoute]) {
+            expect(guidance.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        }
+        expect(cover.compareDocumentPosition(timing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('moving-with-pet-collie-suitcase-480.webp 480w');
+        expect(cover.getAttribute('loading')).toBe('lazy');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
+
     it('gives owners a sequenced plan and separates arrival tasks from entry clearance', () => {
         render(<HelmetProvider><MemoryRouter><MovingWithPetChecklist /></MemoryRouter></HelmetProvider>);
         const plan = screen.getByRole('region', { name: 'Plan your move in the right order' });

@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -50,6 +51,10 @@ export default function VaccinationCostsGermany() {
                 { id: 'cat-schedule', label: 'Kittens and adult cats' }, { id: 'rabies', label: 'Rabies and travel' },
                 { id: 'costs', label: 'What the visit costs' }, { id: 'faq', label: 'Missed doses and boosters' },
             ]} />
+            <ArticleCover
+                image="pet-vaccination-kitten-record"
+                alt="A grey kitten leaning on an open vaccination record with a coral vaccine sticker."
+            />
             <div className="prose">
                 <h2 id="who-decides">What to look for in the vaccination record</h2>
                 <p>The <em>Impfpass</em> records the vaccines your pet has received. Germany’s Standing Committee on Veterinary Vaccination (StIKo Vet) identifies core protection for each species. Your vet uses the dates and products in the record, your pet’s health and its contact with other animals to decide what is due. <a href={guideline}>StIKo Vet small-animal guideline, sixth edition, January 2025 (German PDF)</a></p>

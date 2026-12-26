@@ -10,6 +10,19 @@ function guide(Page: typeof VaccinationCostsGermany, slug: string) {
     return within(container.querySelector('article')!);
 }
 
+it('keeps vaccination schedule shortcuts above the responsive cover', () => {
+    const article = guide(VaccinationCostsGermany, 'pet-vaccination-costs-germany');
+    const contents = article.getByRole('navigation', { name: 'Table of Contents' });
+    const cover = article.getByRole('img', { name: 'A grey kitten leaning on an open vaccination record with a coral vaccine sticker.' });
+    const firstSection = article.getByRole('heading', { name: 'What to look for in the vaccination record' });
+
+    expect(within(contents).getByRole('link', { name: 'Puppies and adult dogs' }).getAttribute('href')).toBe('#dog-schedule');
+    expect(within(contents).getByRole('link', { name: 'Kittens and adult cats' }).getAttribute('href')).toBe('#cat-schedule');
+    expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.compareDocumentPosition(firstSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.getAttribute('srcset')).toContain('pet-vaccination-kitten-record-480.webp 480w');
+});
+
 it('distinguishes the 16-week puppy visit from kitten and later puppy visits', () => {
     const article = guide(VaccinationCostsGermany, 'pet-vaccination-costs-germany');
     const puppy = within(article.getByRole('table', { name: /puppy/i }));

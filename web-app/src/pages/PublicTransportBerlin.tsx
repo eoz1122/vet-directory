@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -59,6 +60,11 @@ export default function PublicTransportBerlin() {
                 </table></div>
                 <p>The AB and ABC singles allow changes for up to 120 minutes in one direction. A short trip covers up to three stops on the U-Bahn or S-Bahn. You can change trains within those three stops without breaking your journey. On a bus or tram, you can ride up to six stops without changing. <a href="https://www.bvg.de/en/subscriptions-and-tickets/all-tickets/single-tickets/single-ticket">BVG single-ticket fares</a> · <a href="https://www.bvg.de/en/subscriptions-and-tickets/all-tickets/single-tickets/short-trip-ticket">Short-trip conditions</a> · <a href="https://www.bvg.de/en/subscriptions-and-tickets/tariff-zones-and-information">Berlin fare zones</a></p>
                 <p><strong>Already have a pass?</strong> Berlin 24-hour tickets (including the small-group ticket), 7-day tickets and monthly tickets include one dog in their fare area. A group shares its one-dog allowance. Buy a reduced ticket for each additional dog outside a carrier. With an ordinary single or four-trip ticket, you pay for the first dog outside a carrier too. <a href="https://www.bvg.de/en/tourists/tickets">Which BVG tickets include a dog</a></p>
+
+                <ArticleCover
+                    image="berlin-dog-transport-ticket"
+                    alt="A Dalmatian peeks over a paper rail ticket."
+                />
 
                 <h2 id="deutschland-ticket">How far does the Deutschlandticket cover my dog?</h2>
                 <p>You can take one dog free within the VBB area (Berlin and Brandenburg) on services covered by your Deutschlandticket. If you continue into another transport association, check its dog fare before boarding. The allowance can change along the route. <a href="https://www.bvg.de/en/deutschland-ticket/faq">BVG Deutschlandticket FAQ</a></p>

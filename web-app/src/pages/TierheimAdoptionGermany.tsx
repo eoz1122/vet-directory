@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -72,6 +73,11 @@ export default function TierheimAdoptionGermany() {
                     </tbody>
                 </table></div>
                 <p>For an older animal or one with special care needs, ask the shelter for its individual quote. Ask for the vaccination dates, chip number and details of any surgery. Those records will help your vet estimate what comes next. <Link to="/blog/vet-costs-germany">Vet visit costs</Link> · <Link to="/blog/neutering-cost-germany">Neutering estimates</Link></p>
+
+                <ArticleCover
+                    image="tierheim-adoption-cat-door"
+                    alt="A tortoiseshell cat sits beside a half-open sage-green door."
+                />
 
                 <h2 id="process">What happens when we meet?</h2>
                 <p>Describe an ordinary weekday in your household. How long would a dog be alone? Would a cat share space with another pet? Ask what the staff have observed that would help you decide. Hannover says dogs sometimes need several visits to get acquainted. <a href={hannover}>Hannover’s steps for meeting a dog</a></p>

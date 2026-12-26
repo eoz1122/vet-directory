@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
 import AffiliateCallout from '../components/AffiliateCallout';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
@@ -158,6 +159,11 @@ export default function DogLiabilityInsuranceGermany() {
                             <p>
                                 Even where a state does not require a policy for every dog, the owner can still face civil liability. A legal duty to insure and legal responsibility for damage are different questions.
                             </p>
+
+                            <ArticleCover
+                                image="dog-liability-dalmatian-vase"
+                                alt="A Dalmatian sitting beside a broken terracotta vase."
+                            />
 
                             <h2 id="liability" className="mt-16 mb-6 scroll-mt-24 text-3xl font-bold text-primary">
                                 Why a dog owner can be liable
