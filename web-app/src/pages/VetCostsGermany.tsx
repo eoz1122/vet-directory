@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
@@ -215,6 +216,11 @@ export default function VetCostsGermany() {
                                 <p className="mt-4 text-sm leading-relaxed text-primary/75"><strong>Examination only, not a complete visit price.</strong> Tests, treatment, medicines and other items are additional when needed. Emergency billing follows the separate rules below.</p>
                                 <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-accent-ink underline underline-offset-4">Check GOT examination item 16</a>
                             </section>
+
+                            <ArticleCover
+                                image="vet-costs-cat-invoice"
+                                alt="A black-and-white cat rests a paw on an itemised vet bill."
+                            />
 
                             <section id="quick-answer" className="mb-10 not-prose" aria-labelledby="quick-answer-heading">
                                 <h2 id="quick-answer-heading" className="text-3xl font-bold text-primary mt-10 mb-6 scroll-mt-24">

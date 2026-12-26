@@ -58,6 +58,18 @@ describe('VetCostsGermany conversion structure', () => {
             .toBe('/blog/neutering-cost-germany');
     });
 
+    it('shows the responsive vet bill cover after the examination prices', () => {
+        renderPage();
+        const priceTable = screen.getByRole('table', { name: 'Examination only, including 19% VAT' });
+        const cover = screen.getByRole('img', { name: 'A black-and-white cat rests a paw on an itemised vet bill.' });
+        const quickAnswer = screen.getByRole('heading', { name: /Quick answer: what changes the final bill/i });
+
+        expect(priceTable.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(quickAnswer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('vet-costs-cat-invoice-480.webp 480w');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
+
     it('puts practical cost guides near the top of the page', () => {
         renderPage();
 
