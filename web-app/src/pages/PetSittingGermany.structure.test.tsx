@@ -25,7 +25,7 @@ describe('PetSittingGermany guide structure', () => {
         const meet = screen.getByRole('heading', { name: /walk me through a normal day/i });
         const handover = screen.getByRole('list', { name: 'Sitter handover checklist' });
         expect(within(contents).getByRole('link', { name: 'Copy the handover checklist' }).getAttribute('href')).toBe('#checklist');
-        expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(meet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('pet-sitting-calico-house-key-480.webp 480w');
         expect(meet.compareDocumentPosition(handover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

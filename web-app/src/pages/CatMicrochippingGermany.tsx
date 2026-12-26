@@ -48,15 +48,16 @@ const CatMicrochippingGermany: React.FC = () => {
                 <h1>Cat Microchipping in Germany: What to Ask the Vet</h1>
                 <p className="text-sm text-primary/70">Reviewed 6 December 2026</p>
                 <p className="guide-note" id="why-now">If you don’t know whether your cat already has a chip, ask the vet to scan your cat first. Bring any adoption papers, vaccination booklet or passport so you can compare the number on the scanner with the number on paper.</p>
+                <ArticleCover
+                    image="cat-microchipping-ginger-tabby-reader"
+                    alt="A ginger tabby sitting beside a teal microchip reader."
+                />
+
                 <TableOfContents items={[
                     { id: 'what-it-involves', label: 'At the vet' },
                     { id: 'registration-databases', label: 'Connect the chip to your phone number' },
                     { id: 'eu-passport', label: 'If you’re travelling' },
                 ]} />
-                <ArticleCover
-                    image="cat-microchipping-ginger-tabby-reader"
-                    alt="A ginger tabby sitting beside a teal microchip reader."
-                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="what-it-involves">What should I ask at the appointment?</h2>
                     <p><span lang="de">„Können Sie bitte den Chip auslesen?“</span> means “Could you read the chip, please?” The scanner displays an identification number. A chip cannot show where your cat is.</p>

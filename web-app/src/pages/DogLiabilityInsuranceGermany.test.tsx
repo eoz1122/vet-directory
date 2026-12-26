@@ -70,14 +70,14 @@ describe('Dog liability insurance guide', () => {
         expect(articleText).not.toMatch(/best insurer|cheapest insurer|guaranteed approval/i);
     });
 
-    it('puts the quick answer before the responsive cover and the liability section after it', () => {
+    it('puts the opening explanation before the responsive cover and the liability section after it', () => {
         renderPage();
 
-        const quickAnswer = screen.getByText(/A legal duty to insure and legal responsibility for damage are different questions/i);
+        const introduction = screen.getByText(/It protects against eligible third-party claims/i);
         const cover = screen.getByRole('img', { name: 'A Dalmatian sitting beside a broken terracotta vase.' });
         const liability = screen.getByRole('heading', { name: 'Why a dog owner can be liable' });
 
-        expect(quickAnswer.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(introduction.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(liability) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('dog-liability-dalmatian-vase-480.webp 480w');
     });

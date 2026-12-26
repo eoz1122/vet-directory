@@ -108,8 +108,6 @@ export default function PublicTransportMunich() {
                             Official rules reviewed 23 July 2026
                         </p>
 
-                        <TableOfContents items={tableOfContents} />
-
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
                                 The main Munich rule is simple: your first dog is included with your own valid ticket. Extra dogs, safety requirements and travel outside the MVV fare area need more attention.
@@ -119,6 +117,8 @@ export default function PublicTransportMunich() {
                                 image="munich-dog-transport-dachshund-tram"
                                 alt="A dachshund beside a blue-and-cream tram."
                             />
+
+                            <TableOfContents className="not-prose" items={tableOfContents} />
 
                             <h2 id="ticket-rules" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 Does Your Dog Need an MVV Ticket?

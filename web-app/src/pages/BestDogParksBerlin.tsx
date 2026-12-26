@@ -43,11 +43,12 @@ export default function BestDogParksBerlin() {
                 <h1>{title}</h1>
                 <p className="text-sm text-primary/70">Checked against city, district and park maps on 6 December 2026.</p>
                 <p id="rules" className="guide-note">Keep the lead on in Berlin’s public parks until you reach a marked dog run. If you want a fence, look for the Bernauer Straße dog run on the Mauerpark map. For a swim, head to the dog beach on Grunewaldsee’s northwest shore. <a href="https://www.berlin.de/ba-pankow/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/parkanlagen/artikel.1116799.php">Mauerpark rules and map</a> · <a href="#lakes">Lake access and shore maps</a></p>
-                <TableOfContents items={sections} />
                 <ArticleCover
                     image="berlin-dog-parks-terrier-disc"
                     alt="A black-and-tan terrier running towards a coral flying disc."
                 />
+
+                <TableOfContents items={sections} />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="parks">Find a dog run by neighbourhood</h2>
                     <p>Look for <em lang="de">Hundeauslaufgebiet</em> or <em lang="de">Hundeauslauf</em> on the map and at the entrance. <em lang="de">Leinenpflicht</em> means the lead stays on. If your dog needs an enclosure, check the gate and fence before unclipping. Other dogs can enter a shared run. <a href="https://www.berlin.de/umwelt/themen/landschaft-stadtgruen-forsten/artikel.140528.php">Berlin’s rules for parks and forests</a></p>

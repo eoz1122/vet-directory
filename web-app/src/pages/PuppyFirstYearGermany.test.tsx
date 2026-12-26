@@ -8,7 +8,7 @@ function openGuide() {
     render(<HelmetProvider><MemoryRouter><PuppyFirstYearGermany /></MemoryRouter></HelmetProvider>);
 }
 
-it('keeps the first-week and vaccination shortcuts above the responsive cover', () => {
+it('puts the responsive cover above the first-week and vaccination shortcuts', () => {
     openGuide();
     const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
     const cover = screen.getByRole('img', { name: 'A chocolate-and-cream spaniel puppy beside a growth chart marked with a coral paw print.' });
@@ -16,7 +16,7 @@ it('keeps the first-week and vaccination shortcuts above the responsive cover', 
 
     expect(within(contents).getByRole('link', { name: 'The first week' }).getAttribute('href')).toBe('#first-week');
     expect(within(contents).getByRole('link', { name: 'Vaccinations by age' }).getAttribute('href')).toBe('#timeline');
-    expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.compareDocumentPosition(checklist) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.getAttribute('srcset')).toContain('puppy-first-year-spaniel-growth-chart-480.webp 480w');
     expect(cover.getAttribute('loading')).toBe('lazy');

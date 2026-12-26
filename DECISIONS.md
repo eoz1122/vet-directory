@@ -4,6 +4,12 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-27T00:37:00+01:00 - Place standard guide covers before the contents
+
+Keep the opening answer or warning first. Put the existing cover above “On this page” in the same order visually and in the document. Emergency guide pages and the vet-access report retain their existing layouts, with emergency actions and report figures before the artwork. The catalogue article test checks these rules for new and existing articles.
+
+This is a local preview. The baseline is `c0a03d2`. Revert the layout commit to restore the prior order.
+
 ## 2026-12-16T11:45:17+01:00 - Add eight practices across six new and two existing municipalities
 
 Append eight practices and matching API identifiers to the consent release `f2e7a36`. Werder (Havel), Dahlenburg, Gräfelfing, Idstein, Lahr/Schwarzwald and Wesseln gain city pages. Bremen and Ludwigshafen am Rhein each gain one practice. The directory now contains 591 public practices in 347 municipalities, with 586 mapped practices and five home-visit services. Preserve all 21 held listings.

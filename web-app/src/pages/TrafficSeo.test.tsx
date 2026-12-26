@@ -125,9 +125,9 @@ describe('traffic-focused search metadata', () => {
             name: 'Where to search for apartments in Berlin',
         })).toBeTruthy();
         const cover = screen.getByRole('img', { name: 'A tuxedo cat on a teal apartment windowsill with a coral heart in the glass.' });
-        const writtenConsent = screen.getByRole('heading', { name: 'Put consent in writing' });
+        const openingAdvice = screen.getByText(/Build a complete application, read the lease/i);
         const searchSteps = screen.getByRole('heading', { name: 'How to find a pet-friendly apartment in Berlin' });
-        expect(writtenConsent.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(openingAdvice.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(searchSteps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('pet-friendly-apartment-tuxedo-window-480.webp 480w');
         expect(screen.getByRole('link', {
@@ -887,7 +887,7 @@ describe('traffic-focused search metadata', () => {
         const cover = screen.getByRole('img', { name: 'A ginger tabby sitting beside a teal microchip reader.' });
         const appointment = screen.getByRole('heading', { name: 'What should I ask at the appointment?' });
         expect(scanFirst.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(appointment) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('cat-microchipping-ginger-tabby-reader-480.webp 480w');
         expect(document.body.textContent).not.toContain('German Kennel Club');
@@ -1347,14 +1347,14 @@ describe('traffic-focused search metadata', () => {
         expect(guideLink.textContent).not.toMatch(/peak hour tips/i);
     });
 
-    it('keeps the insurance quick answers ahead of the responsive cover', () => {
+    it('keeps the insurance summary ahead of the responsive cover', () => {
         renderPage(<PetInsuranceGermany />);
 
-        const lastQuickAnswer = screen.getByRole('heading', { name: 'Check household liability' });
+        const summary = screen.getByText(/There is no universal best policy/i, { selector: 'p.text-xl' });
         const cover = screen.getByRole('img', { name: 'A ginger cat sits beneath a sage-green umbrella.' });
         const liability = screen.getByRole('heading', { name: 'Dog liability insurance in Germany', exact: true });
 
-        expect(lastQuickAnswer.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(summary.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(liability) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('pet-insurance-cat-umbrella-480.webp 480w');
         expect(cover.getAttribute('loading')).toBe('lazy');

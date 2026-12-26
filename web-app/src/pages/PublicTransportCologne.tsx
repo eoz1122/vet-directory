@@ -136,8 +136,6 @@ export default function PublicTransportCologne() {
                             Published May 5, 2026 · Reviewed July 23, 2026
                         </p>
 
-                        <TableOfContents items={TABLE_OF_CONTENTS} />
-
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
                                 Dogs travel free on KVB and throughout the VRS. You need a valid ticket for yourself, but there is no separate dog ticket for Cologne buses, trams, or Stadtbahn services.
@@ -150,6 +148,8 @@ export default function PublicTransportCologne() {
                                 image="cologne-dog-transport-saluki-basket-muzzle"
                                 alt="A fawn dog beside a blue basket muzzle."
                             />
+
+                            <TableOfContents className="not-prose" items={TABLE_OF_CONTENTS} />
 
                             <h2 id="free-travel" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 1. Dogs Travel Free

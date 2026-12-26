@@ -49,6 +49,11 @@ export default function TierheimAdoptionGermany() {
             </Helmet>
             <ArticleHeader eyebrow="Shelter adoption" title={title} review="Sources checked 5 December 2026"
                 lead="Found a dog or cat you’d like to meet? Start with the animal’s profile. In Munich, call to book an adoption appointment. In Hannover, send the questionnaire first. Ask what to bring and what the fee is for that animal before you travel." />
+            <ArticleCover
+                image="tierheim-adoption-cat-door"
+                alt="A tortoiseshell cat sits beside a half-open sage-green door."
+            />
+
             <TableOfContents items={[
                 { id: 'why-tierheim', label: 'Arrange a visit' },
                 { id: 'schutzgebuehr', label: 'Check the adoption fee' },
@@ -73,11 +78,6 @@ export default function TierheimAdoptionGermany() {
                     </tbody>
                 </table></div>
                 <p>For an older animal or one with special care needs, ask the shelter for its individual quote. Ask for the vaccination dates, chip number and details of any surgery. Those records will help your vet estimate what comes next. <Link to="/blog/vet-costs-germany">Vet visit costs</Link> · <Link to="/blog/neutering-cost-germany">Neutering estimates</Link></p>
-
-                <ArticleCover
-                    image="tierheim-adoption-cat-door"
-                    alt="A tortoiseshell cat sits beside a half-open sage-green door."
-                />
 
                 <h2 id="process">What happens when we meet?</h2>
                 <p>Describe an ordinary weekday in your household. How long would a dog be alone? Would a cat share space with another pet? Ask what the staff have observed that would help you decide. Hannover says dogs sometimes need several visits to get acquainted. <a href={hannover}>Hannover’s steps for meeting a dog</a></p>

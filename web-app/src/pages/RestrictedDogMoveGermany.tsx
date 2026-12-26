@@ -188,8 +188,6 @@ export default function RestrictedDogMoveGermany() {
                             If your dog is a Pit Bull Terrier, American Staffordshire Terrier, Staffordshire Bull Terrier, Bull Terrier, or a cross, moving one of the four federally named breeds permanently to Germany is generally prohibited. Normal pet paperwork, airline acceptance, or a temperament test does not override the federal rule. Limited statutory exceptions exist, but the four-week visitor exception is not a permanent relocation route.
                         </p>
 
-                        <TableOfContents items={tableOfContents} />
-
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <div className="guide-urgent my-8 not-prose">
                                 <h2 className="font-bold text-red-950 text-xl mb-2">Do not book non-refundable transport yet</h2>
@@ -202,6 +200,8 @@ export default function RestrictedDogMoveGermany() {
                                 image="restricted-dog-move-brindle-moving-box"
                                 alt="A brindle dog beside a sealed moving box."
                             />
+
+                            <TableOfContents className="not-prose" items={tableOfContents} />
 
                             <h2 id="federal-gate" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 1. Check Germany's federal breed gate before booking

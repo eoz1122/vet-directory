@@ -53,15 +53,16 @@ export default function NeuteringCostsGermany() {
             </Helmet>
             <ArticleHeader eyebrow="Vet costs" title={title} review="Sources checked 4 December 2026"
                 lead="If a practice quotes €56.48 for spaying a female cat, ask what that figure covers. It is the basic fee for removing the ovaries alone. Before booking, ask for a written estimate that includes the examination, anaesthesia, pain relief, materials and VAT." />
+            <ArticleCover
+                image="neutering-costs-cat-recovery-cone"
+                alt="A grey-and-cream cat wearing a sage recovery cone."
+            />
+
             <TableOfContents items={[
                 { id: 'prices', label: 'Surgery fees' }, { id: 'whats-included', label: 'A cat spay estimate' },
                 { id: 'mandatory', label: 'Local cat rules' }, { id: 'kastration-vs', label: 'German terms' },
                 { id: 'budgeting', label: 'Comparing quotes' }, { id: 'faq', label: 'Costs and insurance' },
             ]} />
-            <ArticleCover
-                image="neutering-costs-cat-recovery-cone"
-                alt="A grey-and-cream cat wearing a sage recovery cone."
-            />
             <div className="prose">
                 <h2 id="prices">Which surgery fee applies?</h2>
                 <p>Germany’s veterinary fee schedule (<em>Gebührenordnung für Tierärztinnen und Tierärzte</em>, or GOT) gives each procedure an item number. For routine care, vets generally charge between one and three times the basic fee for a service, taking account of factors such as time and difficulty. For a female animal, ask which of the two operations your vet proposes. <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html">Official GOT procedure list</a> · <a href="https://www.gesetze-im-internet.de/got_2022/BJNR140100022.html">How the rates and additional charges work, sections 1, 2 and 7</a></p>

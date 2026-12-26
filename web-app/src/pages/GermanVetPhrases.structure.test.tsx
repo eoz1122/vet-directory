@@ -31,7 +31,7 @@ describe('GermanVetPhrases guide structure', () => {
         expect(call.nextElementSibling).toBe(translation);
         expect(translation.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(urgentCare.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(appointments) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('german-vet-phrases-schnauzer-speech-480.webp 480w');
         const phrases = article.querySelectorAll('dt[lang="de"]');

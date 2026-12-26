@@ -198,12 +198,17 @@ export default function MovingWithPetChecklist() {
                             <p className="mt-4 text-sm text-primary/70">Use the route-specific requirements below; this sequence is not an entry clearance.</p>
                         </section>
 
-                        <TableOfContents items={tableOfContents} />
-
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
                                 The correct checklist depends on where the journey starts. An EU passport route, a listed non-EU route and a rabies-titration route are not interchangeable.
                             </p>
+
+                            <ArticleCover
+                                image="moving-with-pet-collie-suitcase"
+                                alt="A sable collie sits beside a teal suitcase with a coral luggage tag."
+                            />
+
+                            <TableOfContents className="not-prose" items={tableOfContents} />
 
                             <div className="guide-entry my-6 not-prose">
                                 <p className="font-bold text-primary mb-3">Current official guidance</p>
@@ -246,11 +251,6 @@ export default function MovingWithPetChecklist() {
                                     </section>
                                 ))}
                             </div>
-
-                            <ArticleCover
-                                image="moving-with-pet-collie-suitcase"
-                                alt="A sable collie sits beside a teal suitcase with a coral luggage tag."
-                            />
 
                             <h2 id="identity-rabies" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 2. Microchip and rabies timing

@@ -127,8 +127,6 @@ export default function TickSeasonGermanyPets() {
                             Published May 26, 2026 · Reviewed July 23, 2026
                         </p>
 
-                        <TableOfContents items={TABLE_OF_CONTENTS} />
-
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
                                 Germany has no single nationwide tick season. Risk varies with weather, region, habitat, travel, and the individual animal, so prevention should be based on real exposure rather than a fixed calendar.
@@ -141,6 +139,8 @@ export default function TickSeasonGermanyPets() {
                                 image="tick-season-whippet-hook"
                                 alt="A fawn whippet beside a coral tick-removal hook."
                             />
+
+                            <TableOfContents className="not-prose" items={TABLE_OF_CONTENTS} />
 
                             <h2 id="when" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 1. When and Where Ticks Are Active

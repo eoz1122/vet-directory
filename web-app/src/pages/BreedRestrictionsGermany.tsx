@@ -215,6 +215,18 @@ export default function BreedRestrictionsGermany() {
                             Yes, for import. Federal law generally prohibits bringing Pit Bull Terriers, American Staffordshire Terriers, Staffordshire Bull Terriers, Bull Terriers, and their crosses into Germany. Keeping a dog already in Germany is governed separately by state and local rules, and limited federal exceptions exist.
                         </p>
 
+                        <div className="guide-urgent my-6 not-prose">
+                            <p className="font-bold text-red-900 mb-2">Do not travel on an assumption</p>
+                            <p className="text-sm text-red-900/80">
+                                A state permit, a positive Wesenstest, or lawful ownership abroad does not automatically make a federally restricted import legal. Confirm the individual case with German Customs and the authority at the destination before travel.
+                            </p>
+                        </div>
+
+                        <ArticleCover
+                            image="germany-breed-rules-staffie-rulebook"
+                            alt="A tan dog beside a teal rulebook."
+                        />
+
                         <TableOfContents items={tableOfContents} />
 
                         <nav
@@ -267,13 +279,6 @@ export default function BreedRestrictionsGermany() {
                         </section>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <div className="guide-urgent my-6 not-prose">
-                                <p className="font-bold text-red-900 mb-2">Do not travel on an assumption</p>
-                                <p className="text-sm text-red-900/80">
-                                    A state permit, a positive Wesenstest, or lawful ownership abroad does not automatically make a federally restricted import legal. Confirm the individual case with German Customs and the authority at the destination before travel.
-                                </p>
-                            </div>
-
                             <div className="guide-entry my-6 not-prose">
                                 <p className="font-bold text-primary mb-3">Official federal sources</p>
                                 <div className="grid sm:grid-cols-2 gap-3">
@@ -290,11 +295,6 @@ export default function BreedRestrictionsGermany() {
                                     ))}
                                 </div>
                             </div>
-
-                            <ArticleCover
-                                image="germany-breed-rules-staffie-rulebook"
-                                alt="A tan dog beside a teal rulebook."
-                            />
 
                             <h2 id="two-rule-layers" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 2. Federal import rules and state keeping rules are separate

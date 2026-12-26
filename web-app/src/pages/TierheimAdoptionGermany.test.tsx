@@ -21,17 +21,19 @@ it('keeps fees attached to their shelter and animal category', () => {
     expect(hannover.textContent).toMatch(/€180.*under one year/i);
 });
 
-it('keeps the shelter appointment links and fee examples ahead of the responsive cover', () => {
+it('puts the shelter appointment advice before the responsive cover and practical details after it', () => {
     openGuide();
 
+    const opening = screen.getByText(/In Munich, call to book an adoption appointment/i);
     const munich = screen.getByRole('link', { name: 'Munich adoption appointments' });
     const hannover = screen.getByRole('link', { name: 'Hannover adoption appointments' });
     const fees = screen.getByRole('table', { name: /adoption fees/i });
     const cover = screen.getByRole('img', { name: 'A tortoiseshell cat sits beside a half-open sage-green door.' });
     const meeting = screen.getByRole('heading', { name: 'What happens when we meet?' });
 
+    expect(opening.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     for (const visitInformation of [munich, hannover, fees]) {
-        expect(visitInformation.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(visitInformation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
     expect(cover.compareDocumentPosition(meeting) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.getAttribute('srcset')).toContain('tierheim-adoption-cat-door-480.webp 480w');

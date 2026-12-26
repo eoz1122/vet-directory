@@ -44,11 +44,12 @@ export default function CatRegistrationGermany() {
                 <p className="text-sm text-primary/70">Reviewed 6 December 2026</p>
                 <p id="no-tax" className="guide-note">No. You do not list your cat when you register your address at the Bürgeramt. And the <em lang="de">Hundesteuer</em> is a dog tax. The question for cat owners is whether your town requires a separate registration before you let your cat roam outdoors.</p>
                 <p>If your cat is missing now, start with the <Link to="/blog/lost-dog-cat-germany">missing-pet checklist and German messages for neighbours</Link>.</p>
-                <TableOfContents items={sections} />
                 <ArticleCover
                     image="cat-registration-charcoal-cat-form"
                     alt="A charcoal longhaired cat holding a registration form with a coral check mark."
                 />
+
+                <TableOfContents items={sections} />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="city-rules">Which rule applies in my town?</h2>
                     <p id="mandatory-rules">Search your town’s official website for <em lang="de">Katzenschutzverordnung</em>. Check the area it covers, what counts as unsupervised outdoor access (<em lang="de">unkontrollierter Freigang</em>), and which register it accepts. Berlin, for example, treats a balcony enclosed by a secure cat net as controlled access.</p>

@@ -184,6 +184,11 @@ export default function PetDentalCareGermany() {
                             </ol>
                             <p>One question you can use at the practice is <span lang="de">„Rufen Sie mich bitte an, bevor Sie einen Zahn ziehen?“</span> (Could you call me before you remove a tooth?) Leave a number you can answer during the procedure.</p>
                         </div>
+                        <ArticleCover
+                            image="pet-dental-cat-toothbrush"
+                            alt="A blue-grey cat rests beside a sage-green toothbrush."
+                        />
+
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
@@ -193,11 +198,6 @@ export default function PetDentalCareGermany() {
                             <p>
                                 During an awake exam your vet may see tartar, inflamed gums or a broken tooth. Dental X-rays can show changes around the roots and in the jawbone that are hidden when you lift your pet’s lip. That’s why the plan and the estimate can change after the vet has examined the mouth under anaesthesia. <a href="https://wsava.org/global-guidelines/dental-guidelines/">WSAVA dental guidelines</a>
                             </p>
-
-                            <ArticleCover
-                                image="pet-dental-cat-toothbrush"
-                                alt="A blue-grey cat rests beside a sage-green toothbrush."
-                            />
 
                             <h2 id="got-fees" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 The official GOT dental fees

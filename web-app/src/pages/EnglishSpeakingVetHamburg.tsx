@@ -93,8 +93,6 @@ export default function EnglishSpeakingVetHamburg() {
                     Use the Hamburg listings to find English-speaking care. When you book, ask which clinician is available and whether the practice can take a new patient.
                 </p>
 
-                <TableOfContents items={TABLE_OF_CONTENTS} />
-
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <section id="quick-answer" className="scroll-mt-24">
                         <h2>Quick answer</h2>
@@ -121,6 +119,8 @@ export default function EnglishSpeakingVetHamburg() {
                         image="hamburg-vet-poodle-stethoscope"
                         alt="A silver poodle beside a teal stethoscope."
                     />
+
+                    <TableOfContents className="not-prose" items={TABLE_OF_CONTENTS} />
 
                     <section id="directory" className="scroll-mt-24">
                         <h2>Use the Hamburg directory as your shortlist</h2>

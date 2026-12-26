@@ -183,6 +183,11 @@ export default function CatFoodGermany() {
 
                             <NewsletterSignup />
 
+                            <ArticleCover
+                                image="cat-food-siamese-tin"
+                                alt="A Siamese cat beside an open tin of cat food."
+                            />
+
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 
                             <nav
@@ -227,11 +232,6 @@ export default function CatFoodGermany() {
                                     ))}
                                 </div>
                             </section>
-
-                            <ArticleCover
-                                image="cat-food-siamese-tin"
-                                alt="A Siamese cat beside an open tin of cat food."
-                            />
 
                             <h2 id="label" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 1. Start With the German Label

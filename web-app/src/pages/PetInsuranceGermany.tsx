@@ -152,6 +152,11 @@ export default function PetInsuranceGermany() {
                                 <strong>Is pet insurance worth it in Germany?</strong> There is no universal best policy. Dog liability and health cover solve different risks: liability can be required by state rules, while health or OP cover is optional and only reimburses eligible treatment under its GOT limits, deductibles, exclusions, and waiting periods.
                             </p>
 
+                            <ArticleCover
+                                image="pet-insurance-cat-umbrella"
+                                alt="A ginger cat sits beneath a sage-green umbrella."
+                            />
+
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 
                             <p className="guide-note text-xl mb-8">
@@ -192,11 +197,6 @@ export default function PetInsuranceGermany() {
                                     </p>
                                 </section>
                             </div>
-
-                            <ArticleCover
-                                image="pet-insurance-cat-umbrella"
-                                alt="A ginger cat sits beneath a sage-green umbrella."
-                            />
 
                             <h2 id="liability" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Dog liability insurance in Germany

@@ -41,6 +41,11 @@ export default function PetSittingGermany() {
                 <ArticleHeader eyebrow="Pet sitting in Germany" title={title}
                     lead="Meet the sitter where your pet will spend the day. If they’ll come to you, show them the door your cat tries to slip through or how your dog’s harness fastens. If your pet will stay with them, ask to see where they’ll eat and sleep and who else will be there."
                     review="German liability rules and Pawshake booking terms checked 7 December 2026" />
+                <ArticleCover
+                    image="pet-sitting-calico-house-key"
+                    alt="A calico cat beside a brass house key with a coral paw-shaped fob."
+                />
+
                 <TableOfContents items={[
                     { id: 'meeting', label: 'Questions for the first meeting' },
                     { id: 'checklist', label: 'Copy the handover checklist' },
@@ -48,10 +53,6 @@ export default function PetSittingGermany() {
                     { id: 'costs', label: 'Ask for the full price' },
                     { id: 'legal', label: 'Check liability and booking terms' },
                 ]} />
-                <ArticleCover
-                    image="pet-sitting-calico-house-key"
-                    alt="A calico cat beside a brass house key with a coral paw-shaped fob."
-                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="meeting">“Can you walk me through a normal day?”</h2>
                     <p>Start with your pet’s usual morning, then let the sitter describe theirs. If your dog needs a lunchtime walk, what happens on a day the sitter works away from home? If your cat hides from visitors, how will the sitter check that they’ve seen her and that she’s eaten?</p>

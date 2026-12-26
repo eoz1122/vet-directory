@@ -42,16 +42,17 @@ export default function DogTaxGermany() {
                     lead="If you’ve moved with your dog or just brought one home, start with the city where you keep the dog. In Berlin, enter your dog in the city register immediately. Hamburg also uses a dog register and gives most owners two weeks. In Munich and Frankfurt, go to the city tax office within two weeks. Cologne gives you four weeks. For a puppy, check the age rule under your city below."
                     review="City registration rules and annual rates checked 6 December 2026" />
                 <div id="costs">
+                    <ArticleCover
+                        image="dog-tax-pinscher-tag"
+                        alt="A black-and-tan miniature pinscher beside a brass dog tag with a paw print."
+                    />
+
                     <TableOfContents items={[
                         { id: 'berlin', label: 'Berlin' }, { id: 'hamburg', label: 'Hamburg' },
                         { id: 'munich', label: 'Munich' }, { id: 'frankfurt', label: 'Frankfurt' },
                         { id: 'cologne', label: 'Cologne' }, { id: 'how-to', label: 'Other towns and missed deadlines' },
                     ]} />
                 </div>
-                <ArticleCover
-                    image="dog-tax-pinscher-tag"
-                    alt="A black-and-tan miniature pinscher beside a brass dog tag with a paw print."
-                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <section aria-labelledby="berlin">
                         <h2 id="berlin">Berlin</h2>

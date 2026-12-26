@@ -136,12 +136,17 @@ export default function DogLiabilityInsuranceGermany() {
                             Published and content reviewed 24 July 2026 · Affiliate links updated 10 September 2026
                         </p>
 
-                        <TableOfContents items={TABLE_OF_CONTENTS} />
-
                         <div className="prose prose-lg max-w-none text-primary/80">
                             <p className="guide-note mb-8 text-xl">
                                 Dog-owner liability insurance is called <strong>Hundehalterhaftpflicht</strong>, <strong>Hundehaftpflicht</strong> or <strong>Tierhalterhaftpflicht</strong>. It protects against eligible third-party claims caused by the insured dog. It does not pay your own dog&apos;s veterinary bill.
                             </p>
+
+                            <ArticleCover
+                                image="dog-liability-dalmatian-vase"
+                                alt="A Dalmatian sitting beside a broken terracotta vase."
+                            />
+
+                            <TableOfContents className="not-prose" items={TABLE_OF_CONTENTS} />
 
                             <aside className="guide-entry not-prose my-8">
                                 <p className="mb-2 font-bold text-primary">Scope of this guide</p>
@@ -159,11 +164,6 @@ export default function DogLiabilityInsuranceGermany() {
                             <p>
                                 Even where a state does not require a policy for every dog, the owner can still face civil liability. A legal duty to insure and legal responsibility for damage are different questions.
                             </p>
-
-                            <ArticleCover
-                                image="dog-liability-dalmatian-vase"
-                                alt="A Dalmatian sitting beside a broken terracotta vase."
-                            />
 
                             <h2 id="liability" className="mt-16 mb-6 scroll-mt-24 text-3xl font-bold text-primary">
                                 Why a dog owner can be liable

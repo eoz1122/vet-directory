@@ -6,7 +6,7 @@ import DogTaxGermany from './DogTaxGermany';
 
 afterEach(cleanup);
 
-it('keeps the city shortcuts above the responsive cover and the Berlin section below it', () => {
+it('puts the responsive cover above the city shortcuts and the Berlin section', () => {
     render(<HelmetProvider><MemoryRouter><DogTaxGermany /></MemoryRouter></HelmetProvider>);
     const guide = within(screen.getByRole('article'));
     const contents = guide.getByRole('navigation', { name: 'Table of Contents' });
@@ -14,7 +14,7 @@ it('keeps the city shortcuts above the responsive cover and the Berlin section b
     const berlin = guide.getByRole('region', { name: 'Berlin' });
 
     expect(within(contents).getByRole('link', { name: 'Berlin' }).getAttribute('href')).toBe('#berlin');
-    expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.compareDocumentPosition(berlin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.getAttribute('srcset')).toContain('dog-tax-pinscher-tag-480.webp 480w');
     expect(cover.getAttribute('loading')).toBe('lazy');

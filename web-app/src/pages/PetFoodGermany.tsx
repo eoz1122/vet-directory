@@ -193,6 +193,11 @@ export default function PetFoodGermany() {
 
                             <NewsletterSignup source="dog_food_guide" />
 
+                            <ArticleCover
+                                image="dog-food-labrador-kibble-bag"
+                                alt="A brown dog beside a cream bag of dog food."
+                            />
+
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 
                             <nav
@@ -246,11 +251,6 @@ export default function PetFoodGermany() {
                                     </li>
                                 ))}
                             </ol>
-
-                            <ArticleCover
-                                image="dog-food-labrador-kibble-bag"
-                                alt="A brown dog beside a cream bag of dog food."
-                            />
 
                             <span id="labels" aria-hidden="true" className="block scroll-mt-24" />
                             <h2 id="label" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">

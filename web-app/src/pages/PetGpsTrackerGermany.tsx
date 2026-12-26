@@ -65,6 +65,11 @@ export default function PetGpsTrackerGermany() {
                     review="German prices, plans and coverage checked 6 December 2026"
                 />
                 <p className="guide-note">Is your pet missing now? <Link to="/blog/lost-dog-cat-germany">Report a missing dog or cat in Germany</Link>. The checklist includes both registries’ phone numbers.</p>
+                <ArticleCover
+                    image="pet-gps-shiba-tracker"
+                    alt="A Shiba Inu beside a pet tracker with a coral location pin."
+                />
+
                 <TableOfContents items={[
                     { id: 'why', label: 'What the chip does' },
                     { id: 'how-they-work', label: 'Will the tracker work on my walk?' },
@@ -80,11 +85,6 @@ export default function PetGpsTrackerGermany() {
                     <p>Tractive and Kippy use satellites to find the collar and a mobile network to send its position to your phone. In a patch of forest without a usable mobile signal, the last pin could be the place your dog left ten minutes ago. Check the timestamp. Try the tracker on a familiar walk with your dog on the lead before relying on it there.</p>
                     <p>With Tractive Basic, you choose one country at activation. If your walks cross a border, check the destination and the Premium plan. Kippy lists European coverage for DOG and CAT, subject to a compatible local network. Having reception on your own phone does not guarantee the collar has it. <a href={tractiveDog}>Tractive’s country coverage checker</a> · <a href={kippyCat}>Kippy’s coverage notes</a></p>
                     <p>An AirTag sends a Bluetooth signal. A nearby Apple device on the Find My network can relay an approximate location. On an empty trail, you could go a long time without an update. Apple designed it to find belongings, such as a bag or keys. <a href={apple}>How Apple’s Find My network works</a></p>
-
-                    <ArticleCover
-                        image="pet-gps-shiba-tracker"
-                        alt="A Shiba Inu beside a pet tracker with a coral location pin."
-                    />
 
                     <h2 id="comparison">What do I pay for the device and the plan?</h2>
                     <p>These are the manufacturers’ regular German device prices, before temporary offers. The plan costs extra. For example, a €69 Tractive tracker plus a year of Basic service starting at €84 comes to €153 at those prices.</p>

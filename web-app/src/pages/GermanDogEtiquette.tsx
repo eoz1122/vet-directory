@@ -135,10 +135,6 @@ export default function GermanDogEtiquette() {
                         </h1>
                         <p className="text-sm text-primary/60 mb-10">Last verified: 24 July 2026</p>
 
-                        <div className="guide-entry mb-10 hidden md:block">
-                            <TableOfContents items={TABLE_OF_CONTENTS} />
-                        </div>
-
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
                                 Dog etiquette becomes much easier when you separate courtesy from law.
@@ -168,6 +164,8 @@ export default function GermanDogEtiquette() {
                                 image="dog-etiquette-sheltie-lead"
                                 alt="A tricolour Sheltie beside a coiled blue lead."
                             />
+
+                            <TableOfContents className="not-prose" items={TABLE_OF_CONTENTS} />
 
                             <h2 id="law-map" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 2. Which Dog Rules Apply?

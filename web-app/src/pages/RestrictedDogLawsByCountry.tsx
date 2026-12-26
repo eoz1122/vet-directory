@@ -212,6 +212,11 @@ export default function RestrictedDogLawsByCountry() {
                             </div>
                         </nav>
 
+                        <ArticleCover
+                            image="restricted-dog-laws-bull-terrier-globe"
+                            alt="A white bull terrier beside a desk globe."
+                        />
+
                         <TableOfContents items={tableOfContents} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
@@ -228,11 +233,6 @@ export default function RestrictedDogLawsByCountry() {
                                     ))}
                                 </div>
                             </section>
-
-                            <ArticleCover
-                                image="restricted-dog-laws-bull-terrier-globe"
-                                alt="A white bull terrier beside a desk globe."
-                            />
 
                             <section id="start-with-destination">
                                 <h2 className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">

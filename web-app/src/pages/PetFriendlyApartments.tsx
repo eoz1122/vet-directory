@@ -183,6 +183,11 @@ export default function PetFriendlyApartments() {
                             review="Reviewed periodically. Last checked September 15, 2026"
                         />
 
+                        <ArticleCover
+                            image="pet-friendly-apartment-tuxedo-window"
+                            alt="A tuxedo cat on a teal apartment windowsill with a coral heart in the glass."
+                        />
+
                         <TableOfContents items={TABLE_OF_CONTENTS} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
@@ -223,11 +228,6 @@ export default function PetFriendlyApartments() {
                                     </p>
                                 </section>
                             </div>
-
-                            <ArticleCover
-                                image="pet-friendly-apartment-tuxedo-window"
-                                alt="A tuxedo cat on a teal apartment windowsill with a coral heart in the glass."
-                            />
 
                             <h2 id="berlin-search" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 How to find a pet-friendly apartment in Berlin

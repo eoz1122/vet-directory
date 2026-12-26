@@ -10,7 +10,7 @@ function openGuide() {
     render(<HelmetProvider><MemoryRouter><NewPetChecklistGermany /></MemoryRouter></HelmetProvider>);
 }
 
-it('keeps the first-month checklist shortcut above the responsive cover', () => {
+it('puts the responsive cover above the first-month checklist shortcut', () => {
     openGuide();
     const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
     const cover = screen.getByRole('img', { name: 'A cream-and-caramel dog resting its paws on a mat with a coral paw print.' });
@@ -18,7 +18,7 @@ it('keeps the first-month checklist shortcut above the responsive cover', () => 
 
     expect(within(contents).getByRole('link', { name: 'Your first-month checklist' }).getAttribute('href')).toBe('#checklist');
     expect(within(contents).getByRole('link', { name: 'Which paperwork applies?' }).getAttribute('href')).toBe('#dog-vs-cat');
-    expect(contents.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.compareDocumentPosition(checklist) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cover.getAttribute('srcset')).toContain('new-pet-checklist-dog-welcome-mat-480.webp 480w');
 });

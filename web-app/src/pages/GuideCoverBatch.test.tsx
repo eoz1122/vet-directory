@@ -38,8 +38,6 @@ import RestrictedDogLawsByCountry from './RestrictedDogLawsByCountry';
 import RestrictedDogMoveGermany from './RestrictedDogMoveGermany';
 import VetAccessReport from './VetAccessReport';
 
-const contents = 'nav[aria-label="Table of Contents"]';
-
 const urgentActions = 'a[href^="tel:"], a[href*="google.com/maps"], a[href*="maps.app.goo.gl"]';
 
 const rotaAndEmergencyActions = `${urgentActions}, .guide-emphasis a[href]`;
@@ -48,7 +46,7 @@ it.each([
     {
         name: 'cat registration',
         Page: CatRegistrationGermany,
-        before: contents,
+        before: '#no-tax',
         after: '#city-rules',
         image: 'cat-registration-charcoal-cat-form',
         alt: 'A charcoal longhaired cat holding a registration form with a coral check mark.',
@@ -56,7 +54,7 @@ it.each([
     {
         name: 'pet medication',
         Page: PetMedicationGermany,
-        before: contents,
+        before: '#introduction',
         after: '#vet-dispensed',
         image: 'pet-medication-beagle-carton',
         alt: 'A tricolour beagle beside a teal medicine carton with a coral paw seal.',
@@ -64,7 +62,7 @@ it.each([
     {
         name: 'neutering costs',
         Page: NeuteringCostsGermany,
-        before: contents,
+        before: 'header .cost-lead',
         after: '#prices',
         image: 'neutering-costs-cat-recovery-cone',
         alt: 'A grey-and-cream cat wearing a sage recovery cone.',
@@ -72,7 +70,7 @@ it.each([
     {
         name: 'cat food',
         Page: CatFoodGermany,
-        before: '#quick-answer',
+        before: 'p.guide-note.text-xl',
         after: '#label',
         image: 'cat-food-siamese-tin',
         alt: 'A Siamese cat beside an open tin of cat food.',
@@ -80,7 +78,7 @@ it.each([
     {
         name: 'dog food',
         Page: PetFoodGermany,
-        before: '#how-to-choose',
+        before: 'p.guide-note.text-xl',
         after: '#label',
         image: 'dog-food-labrador-kibble-bag',
         alt: 'A brown dog beside a cream bag of dog food.',
@@ -96,7 +94,7 @@ it.each([
     {
         name: 'Berlin dog parks',
         Page: BestDogParksBerlin,
-        before: contents,
+        before: '#rules',
         after: '#parks',
         image: 'berlin-dog-parks-terrier-disc',
         alt: 'A black-and-tan terrier running towards a coral flying disc.',
@@ -120,7 +118,7 @@ it.each([
     {
         name: 'hamburg dog transport',
         Page: PublicTransportHamburg,
-        before: contents,
+        before: 'header .cost-lead',
         after: '#ticket-rules',
         image: 'hamburg-dog-transport-spaniel-ferry',
         alt: 'A golden spaniel beside a harbour ferry.',
@@ -128,7 +126,7 @@ it.each([
     {
         name: 'frankfurt dog transport',
         Page: PublicTransportFrankfurt,
-        before: contents,
+        before: 'header .cost-lead',
         after: '#ticket-rules',
         image: 'frankfurt-dog-transport-pug-ticket-machine',
         alt: 'A black pug beside a ticket machine.',
@@ -136,7 +134,7 @@ it.each([
     {
         name: 'stuttgart dog transport',
         Page: PublicTransportStuttgart,
-        before: contents,
+        before: 'header .cost-lead',
         after: '#ticket-rules',
         image: 'stuttgart-dog-transport-collie-rack-train',
         alt: 'A border collie beside a yellow rack railway car.',
@@ -168,7 +166,7 @@ it.each([
     {
         name: 'restricted dog laws by country',
         Page: RestrictedDogLawsByCountry,
-        before: '#quick-answer',
+        before: 'p.guide-note',
         after: '#start-with-destination',
         image: 'restricted-dog-laws-bull-terrier-globe',
         alt: 'A white bull terrier beside a desk globe.',

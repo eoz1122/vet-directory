@@ -46,15 +46,16 @@ export default function VaccinationCostsGermany() {
             </Helmet>
             <ArticleHeader eyebrow="Health and prevention" title={title} review="Sources checked 4 December 2026"
                 lead="Bring your pet’s vaccination record to the appointment. For a puppy or kitten starting on time, the German guideline lists visits at 8, 12 and 16 weeks, then at 15 months. If you have a trip booked, give the vet the destination and dates when you call. Rabies protection has its own timetable." />
+            <ArticleCover
+                image="pet-vaccination-kitten-record"
+                alt="A grey kitten leaning on an open vaccination record with a coral vaccine sticker."
+            />
+
             <TableOfContents items={[
                 { id: 'who-decides', label: 'Reading the record' }, { id: 'dog-schedule', label: 'Puppies and adult dogs' },
                 { id: 'cat-schedule', label: 'Kittens and adult cats' }, { id: 'rabies', label: 'Rabies and travel' },
                 { id: 'costs', label: 'What the visit costs' }, { id: 'faq', label: 'Missed doses and boosters' },
             ]} />
-            <ArticleCover
-                image="pet-vaccination-kitten-record"
-                alt="A grey kitten leaning on an open vaccination record with a coral vaccine sticker."
-            />
             <div className="prose">
                 <h2 id="who-decides">What to look for in the vaccination record</h2>
                 <p>The <em>Impfpass</em> records the vaccines your pet has received. Germany’s Standing Committee on Veterinary Vaccination (StIKo Vet) identifies core protection for each species. Your vet uses the dates and products in the record, your pet’s health and its contact with other animals to decide what is due. <a href={guideline}>StIKo Vet small-animal guideline, sixth edition, January 2025 (German PDF)</a></p>

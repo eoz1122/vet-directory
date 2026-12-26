@@ -48,15 +48,16 @@ export default function PuppyFirstYearGermany() {
             </Helmet>
             <ArticleHeader eyebrow="New puppy" title={title} review="Sources checked 5 December 2026"
                 lead="Ask for the vaccination record and chip number when you collect your puppy. Call a vet with the dates of the doses already given. That tells you which visits to book and which costs still belong in your first-year budget." />
+            <ArticleCover
+                image="puppy-first-year-spaniel-growth-chart"
+                alt="A chocolate-and-cream spaniel puppy beside a growth chart marked with a coral paw print."
+            />
+
             <TableOfContents items={[
                 { id: 'first-week', label: 'The first week' }, { id: 'timeline', label: 'Vaccinations by age' },
                 { id: 'budget', label: 'Your first-year budget' }, { id: 'hundeschule', label: 'Puppy classes' },
                 { id: 'faq', label: 'Records, estimates and dog tax' },
             ]} />
-            <ArticleCover
-                image="puppy-first-year-spaniel-growth-chart"
-                alt="A chocolate-and-cream spaniel puppy beside a growth chart marked with a coral paw print."
-            />
             <div className="prose">
                 <h2 id="first-week">What to do in the first week</h2>
                 <ul>

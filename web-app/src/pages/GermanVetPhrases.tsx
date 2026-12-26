@@ -56,16 +56,17 @@ export default function GermanVetPhrases() {
                     </>}
                     review="German and English phrases checked 8 December 2026" />
                 <p className="guide-note">If it’s urgent, open with <strong lang="de">„Ich glaube, es ist ein Notfall.“</strong> (I think it’s an emergency.) Describe what’s happening. <Link to="/guides/pet-emergency-germany">Find emergency veterinary care</Link>.</p>
+                <ArticleCover
+                    image="german-vet-phrases-schnauzer-speech"
+                    alt="A salt-and-pepper schnauzer beside a speech bubble with a coral paw print."
+                />
+
                 <TableOfContents items={[
                     { id: 'making-appointments', label: 'Ask for English or an appointment' },
                     { id: 'symptoms', label: 'Describe what changed' },
                     { id: 'anatomy', label: 'Show where it hurts' },
                     { id: 'questions', label: 'Check the vet’s instructions' },
                 ]} />
-                <ArticleCover
-                    image="german-vet-phrases-schnauzer-speech"
-                    alt="A salt-and-pepper schnauzer beside a speech bubble with a coral paw print."
-                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="making-appointments">What if I need to speak English?</h2>
                     <p>You can ask whoever answers the phone. For a routine appointment, say what you’d like to book.</p>

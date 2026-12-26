@@ -27,7 +27,7 @@ describe('missing-pet guide', () => {
         expect(article.querySelectorAll('#german-messages ~ p[lang="de"]').length).toBeGreaterThanOrEqual(2);
     });
 
-    it('keeps reporting actions and the local search advice ahead of the responsive cover', async () => {
+    it('keeps immediate reporting actions before the responsive cover and local search advice after it', async () => {
         const article = await renderArticle(guide);
         const checklist = article.querySelector('ol')!;
         const localSearch = article.querySelector('#local-search')!;
@@ -36,7 +36,7 @@ describe('missing-pet guide', () => {
 
         expect(cover).toBeTruthy();
         expect(checklist.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(localSearch.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(localSearch) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(messages) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('lost-pet-dachshund-poster-480.webp 480w');
         expect(cover.getAttribute('loading')).toBe('lazy');
