@@ -1328,6 +1328,20 @@ describe('traffic-focused search metadata', () => {
         expect(guideLink.textContent).not.toMatch(/peak hour tips/i);
     });
 
+    it('keeps the insurance quick answers ahead of the responsive cover', () => {
+        renderPage(<PetInsuranceGermany />);
+
+        const lastQuickAnswer = screen.getByRole('heading', { name: 'Check household liability' });
+        const cover = screen.getByRole('img', { name: 'A ginger cat sits beneath a sage-green umbrella.' });
+        const liability = screen.getByRole('heading', { name: 'Dog liability insurance in Germany', exact: true });
+
+        expect(lastQuickAnswer.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(liability) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('pet-insurance-cat-umbrella-480.webp 480w');
+        expect(cover.getAttribute('loading')).toBe('lazy');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
+
     it('publishes a sourced dog and cat insurance comparison without invented prices or rankings', async () => {
         renderPage(<PetInsuranceGermany />);
 

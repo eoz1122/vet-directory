@@ -11,6 +11,7 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
@@ -191,6 +192,11 @@ export default function PetInsuranceGermany() {
                                     </p>
                                 </section>
                             </div>
+
+                            <ArticleCover
+                                image="pet-insurance-cat-umbrella"
+                                alt="A ginger cat sits beneath a sage-green umbrella."
+                            />
 
                             <h2 id="liability" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Dog liability insurance in Germany
