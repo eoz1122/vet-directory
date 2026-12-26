@@ -99,6 +99,17 @@ export default function FirstVetVisitGermany() {
                                 The <Link to="/guides/pet-emergency-germany" className={externalLinkClass}>Pet emergency guide</Link> helps you find whom to call.
                             </p>
                         </div>
+                        <img
+                            className="my-6 block h-auto w-full rounded-lg"
+                            src="/images/vet-booking-calendar-768.webp"
+                            srcSet="/images/vet-booking-calendar-480.webp 480w, /images/vet-booking-calendar-768.webp 768w, /images/vet-booking-calendar-1024.webp 1024w"
+                            sizes="(min-width: 900px) 40rem, calc(100vw - 2rem)"
+                            width={768}
+                            height={432}
+                            loading="lazy"
+                            decoding="async"
+                            alt="A tabby cat rests a paw on a calendar marked with a speech bubble."
+                        />
                         <TableOfContents items={TABLE_OF_CONTENTS} />
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <h2 id="choose" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">

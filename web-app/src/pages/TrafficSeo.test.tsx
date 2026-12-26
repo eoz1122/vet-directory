@@ -1600,6 +1600,19 @@ describe('traffic-focused search metadata', () => {
         expect(schema.dateModified).toBe('2026-12-06');
     });
 
+    it('shows a responsive booking illustration after the opening instructions', () => {
+        renderPage(<FirstVetVisitGermany />);
+
+        const cover = screen.getByRole('img', { name: 'A tabby cat rests a paw on a calendar marked with a speech bubble.' });
+        const emergencyLink = screen.getByRole('link', { name: 'Pet emergency guide' });
+        const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
+
+        expect(emergencyLink.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(contents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.getAttribute('srcset')).toContain('vet-booking-calendar-480.webp 480w');
+        expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
+    });
+
     it('keeps the first-visit discovery card aligned with the verified appointment guide', () => {
         renderPage(<Blog />);
 
