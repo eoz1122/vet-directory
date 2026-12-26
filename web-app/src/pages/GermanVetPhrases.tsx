@@ -11,6 +11,7 @@
 */
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
@@ -61,6 +62,10 @@ export default function GermanVetPhrases() {
                     { id: 'anatomy', label: 'Show where it hurts' },
                     { id: 'questions', label: 'Check the vet’s instructions' },
                 ]} />
+                <ArticleCover
+                    image="german-vet-phrases-schnauzer-speech"
+                    alt="A salt-and-pepper schnauzer beside a speech bubble with a coral paw print."
+                />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="making-appointments">What if I need to speak English?</h2>
                     <p>You can ask whoever answers the phone. For a routine appointment, say what you’d like to book.</p>
