@@ -24,6 +24,23 @@ function renderCity(path: string) {
 
 describe('CityVets search and trust contract', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); });
+
+    it('shows the canonical Düsseldorf emergency clinic and its arrival instructions in the 24-hour filter', () => {
+        renderCity('/vets/d%C3%BCsseldorf?emergency=1');
+
+        expect(screen.getByText('1 practice shown')).toBeTruthy();
+        const results = within(screen.getByRole('region', { name: 'Düsseldorf vet results' }));
+        const card = results.getByRole('heading', { name: 'AniCura Tierklinik Düsseldorf' }).closest('article')!;
+        expect(results.getAllByRole('article')).toHaveLength(1);
+        expect(within(card).getByText(/come directly to the clinic/i)).toBeTruthy();
+        expect(within(card).getByRole('link', { name: 'Clinic emergency instructions' }).getAttribute('href'))
+            .toBe('https://tierklinikduesseldorf.de/kontakt/');
+        expect(within(card).getByRole('link', { name: /for routine appointments/i }).getAttribute('href'))
+            .toBe('tel:+49211626868');
+        expect(within(card).getByRole('link', { name: /on Google Maps/i }).getAttribute('href'))
+            .toBe('https://www.google.com/maps/dir/?api=1&destination=51.2534945,6.8028648');
+    });
+
     it.each([
         ['berlin', 'Berlin', 13, 0, 54],
         ['hamburg', 'Hamburg', 5, 0, 25],

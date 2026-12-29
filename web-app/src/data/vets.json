@@ -6559,26 +6559,31 @@
   },
   {
     "id": "Duesseldorf-TKD",
-    "practice_name": "Tierärztliche Klinik für Kleintiere",
+    "practice_name": "AniCura Tierklinik Düsseldorf",
     "city": "Düsseldorf",
     "district": "Mörsenbroich",
     "address": "Münsterstraße 359, 40470 Düsseldorf",
     "coordinates": {
-      "lat": 51.2534474,
-      "lng": 6.8028133
+      "lat": 51.2534945,
+      "lng": 6.8028648
     },
     "contact": {
-      "phone": "+49 211 626868",
-      "website": "https://tkd.de",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tier%C3%A4rztliche%20Klinik%20f%C3%BCr%20Kleintiere%20M%C3%BCnsterstra%C3%9Fe%20359%2C%2040470%20D%C3%BCsseldorf"
+      "phone": "+49211626868",
+      "website": "https://tierklinikduesseldorf.de/kontakt/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=51.2534945,6.8028648",
+      "routine_phone_only": true
+    },
+    "emergency_arrival": {
+      "instructions": "For an emergency, come directly to the clinic. The service phone is staffed during consultation hours.",
+      "source_url": "https://tierklinikduesseldorf.de/kontakt/"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2026-06-24",
+      "last_scanned": "2026-12-29",
       "english_signals": [
         "Recommended on lifeinduesseldorf.com's curated list of English-speaking vets in Düsseldorf (expat community source)"
       ],
-      "emergency_services": "",
+      "emergency_services": "24/7 emergency clinic",
       "directory_review": {
         "attested_on": "2026-12-05",
         "source_note": "Life in Düsseldorf includes this practice in its guide to English-speaking vets."
