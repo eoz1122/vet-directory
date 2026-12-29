@@ -1,7 +1,10 @@
+import { trackForegroundEngagement } from './analyticsEngagement';
+
 const measurement = 'G-J6ZEGYZGVV';
 const disabled = `ga-disable-${measurement}` as const;
 const host = 'englishspeakinggermany.online';
 const key = 'cookie-consent';
+let foreground: ReturnType<typeof trackForegroundEngagement> | undefined;
 
 type Choice = 'accepted' | 'declined';
 
@@ -40,6 +43,8 @@ export function syncAnalytics() {
     const frame = document.querySelector<HTMLIFrameElement>('iframe[data-analytics]');
     const granted = readConsent() === 'accepted';
     if (!granted) {
+        foreground?.stop();
+        foreground = undefined;
         if (frame) {
             const tagWindow = frame.contentWindow;
             if (tagWindow && frame.contentDocument?.head) {
@@ -59,6 +64,7 @@ export function syncAnalytics() {
     }
     if (window.__ESV_PRERENDER__ || window !== window.top || ![host, 'www.' + host].includes(location.hostname)) return;
     if (frame) return;
+    foreground?.stop();
     // Keep the tag's handlers and send queue off the form document. Removing this
     // frame ends its lifetime without losing the visitor's work or reloading.
     const container = document.createElement('iframe');
@@ -72,11 +78,20 @@ export function syncAnalytics() {
     container.referrerPolicy = 'no-referrer';
     container.src = '/analytics-frame.html';
     const queue: IArguments[] = [];
-    window.gtag = function () {
+    // The inert iframe never receives focus. Measure the visible page and forward
+    // its engagement through the same consent-scoped queue as other events.
+    const engagement = trackForegroundEngagement(
+        () => container.isConnected && readConsent() === 'accepted',
+        (event) => forward('event', 'user_engagement', event),
+    );
+    const forward: NonNullable<Window['gtag']> = function (command, action) {
+        if (command === 'event' && action === 'page_view') engagement.pageViewed();
         // The Google tag consumes the original arguments object.
         // eslint-disable-next-line prefer-rest-params
         queue.push(arguments);
     };
+    foreground = engagement;
+    window.gtag = forward;
     window.gtag('consent', 'default', {
         analytics_storage: 'granted', ad_storage: 'denied',
         ad_user_data: 'denied', ad_personalization: 'denied',

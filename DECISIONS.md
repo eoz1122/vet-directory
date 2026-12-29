@@ -4,6 +4,16 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-29T12:46:20+01:00 - Measure GA4 engagement on the focused page
+
+The hidden analytics iframe introduced on 16 December sends page views but never receives focus. GA4 showed zero average engagement time over 20 sessions after the change. A twelve-second visit reproduced the missing timing in Chromium and WebKit.
+
+Start the foreground clock after a consented page view. Send a measured `engagement_time_msec` through the existing iframe when focus or visibility ends, the page is left, or an explicit page view changes the route. Attribute the interval to the outgoing page and omit query strings and fragments. On withdrawal discard any unsent time and remove the listeners with the iframe. Keep ordinary page views, cookie handling and the existing consent choices.
+
+Both browsers cancelled the final request in the isolated QA run when leaving the document. Report the first five focused seconds while the document is open, then report every fifteen focused seconds until the active interval ends. This preserves time already sent during a single-page visit if the last request is cancelled.
+
+Test using the browser bundle and an isolated GA4 QA property with synthetic page views. The local baseline is `016d703`. Reverting the engagement commit restores the previous timing behaviour. Deployment and production GA4 settings are outside this change.
+
 ## 2026-12-27T00:37:00+01:00 - Place standard guide covers before the contents
 
 Keep the opening answer or warning first. Put the existing cover above “On this page” in the same order visually and in the document. Emergency guide pages and the vet-access report retain their existing layouts, with emergency actions and report figures before the artwork. The catalogue article test checks these rules for new and existing articles.

@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import CookieConsent from './CookieConsent';
 import { sendGAEvent } from '../utils/analytics';
+import { syncAnalytics } from '../utils/analyticsConsent';
 
 const selector = 'iframe[data-analytics]';
 const analytics = () => document.querySelector<HTMLIFrameElement>(selector)?.contentWindow;
@@ -21,6 +22,28 @@ const disabled = 'ga-disable-G-J6ZEGYZGVV';
 const open = () => act(() => window.dispatchEvent(new Event('open-cookie-settings')));
 const click = (choice: string) => fireEvent.click(screen.getByRole('button', { name: choice + ' analytics' }));
 const start = () => render(<StrictMode><MemoryRouter><input aria-label="Draft" defaultValue="Keep" /><CookieConsent /></MemoryRouter></StrictMode>);
+const eventCalls = (tagWindow = analytics()!) => tagWindow.dataLayer!.map(entry => Array.from(entry))
+    .filter(([command]) => command === 'event');
+
+function engagementClock() {
+    let ms = 0;
+    let visible = true;
+    let focused = true;
+    vi.spyOn(performance, 'now').mockImplementation(() => ms);
+    vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visible ? 'visible' : 'hidden');
+    vi.spyOn(document, 'hasFocus').mockImplementation(() => focused);
+    return {
+        advance: (delta: number) => { ms += delta; },
+        visibility: (next: boolean) => {
+            visible = next;
+            fireEvent(document, new Event('visibilitychange'));
+        },
+        focus: (next: boolean) => {
+            focused = next;
+            fireEvent(window, new Event(next ? 'focus' : 'blur'));
+        },
+    };
+}
 
 describe('analytics consent on the public host', () => {
     beforeEach(() => {
@@ -29,10 +52,131 @@ describe('analytics consent on the public host', () => {
     });
     afterEach(() => {
         document.documentElement.removeAttribute('data-consent-unavailable');
-        document.querySelectorAll(selector).forEach(tag => tag.remove());
+        localStorage.clear();
+        syncAnalytics();
+        vi.useRealTimers();
         vi.restoreAllMocks();
         Reflect.deleteProperty(window, disabled);
         document.cookie = 'other=; Max-Age=0; Path=/';
+        window.history.replaceState({}, '', '/contact?s=private#personal');
+    });
+
+    it('reports focused time once and skips time in a hidden or unfocused tab', () => {
+        const clock = engagementClock();
+        localStorage.setItem('cookie-consent', 'accepted');
+        start();
+        finishLoading();
+
+        clock.advance(400);
+        sendGAEvent('page_view');
+        clock.advance(2200);
+        clock.visibility(false);
+        clock.focus(false);
+        clock.advance(6000);
+        clock.visibility(true);
+        clock.advance(3000);
+        clock.focus(true);
+        clock.advance(1250);
+        fireEvent(window, new Event('pagehide'));
+        fireEvent(window, new Event('pagehide'));
+        fireEvent(window, new Event('pageshow'));
+        clock.advance(900);
+        clock.focus(false);
+
+        const location = 'https://englishspeakinggermany.online/contact';
+        expect(eventCalls().filter(([, name]) => name === 'user_engagement')).toEqual(
+            [2200, 1250, 900].map(engagement_time_msec => ['event', 'user_engagement', expect.objectContaining({
+                engagement_time_msec, page_location: location,
+            })]),
+        );
+    });
+
+    it('flushes the outgoing route before the new page view and keeps private URL details out', () => {
+        const clock = engagementClock();
+        localStorage.setItem('cookie-consent', 'accepted');
+        start();
+        finishLoading();
+        sendGAEvent('page_view');
+        clock.advance(4000);
+        window.history.replaceState({}, '', '/blog?mail=secret#excerpt');
+        sendGAEvent('page_view');
+        clock.advance(2000);
+        clock.focus(false);
+        const events = eventCalls();
+
+        expect(events.map(([, name]) => name)).toEqual([
+            'page_view', 'user_engagement', 'page_view', 'user_engagement',
+        ]);
+        expect(events[1][2]).toMatchObject({
+            engagement_time_msec: 4000, page_location: 'https://englishspeakinggermany.online/contact',
+        });
+        expect(events[3][2]).toMatchObject({
+            engagement_time_msec: 2000, page_location: 'https://englishspeakinggermany.online/blog',
+        });
+        expect(JSON.stringify(events)).not.toMatch(/private|personal|secret|excerpt/);
+    });
+
+    it('discards unsent engagement on withdrawal and starts a fresh interval after renewed consent', () => {
+        const clock = engagementClock();
+        start();
+        clock.advance(4000);
+        click('Accept');
+        finishLoading();
+        const oldTag = analytics()!;
+        sendGAEvent('page_view');
+        clock.advance(5000);
+        open();
+        click('Decline');
+        clock.advance(8000);
+        fireEvent(window, new Event('pagehide'));
+        expect(eventCalls(oldTag).map(([, name]) => name)).toEqual(['page_view']);
+
+        open();
+        click('Accept');
+        finishLoading();
+        sendGAEvent('page_view');
+        clock.advance(1500);
+        clock.focus(false);
+        expect(eventCalls().filter(([, name]) => name === 'user_engagement')).toEqual([
+            ['event', 'user_engagement', expect.objectContaining({ engagement_time_msec: 1500 })],
+        ]);
+    });
+
+    it('sends time during a focused single-page visit and cancels future checkpoints on withdrawal', () => {
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        const clock = engagementClock();
+        const advance = (ms: number) => {
+            clock.advance(ms);
+            vi.advanceTimersByTime(ms);
+        };
+        localStorage.setItem('cookie-consent', 'accepted');
+        start();
+        finishLoading();
+        const tag = analytics()!;
+        const durations = () => eventCalls(tag)
+            .filter(([, name]) => name === 'user_engagement')
+            .map(([, , parameters]) => parameters.engagement_time_msec);
+        sendGAEvent('page_view');
+
+        advance(4999);
+        expect(durations()).toEqual([]);
+        advance(1);
+        expect(durations()).toEqual([5000]);
+        advance(14999);
+        expect(durations()).toEqual([5000]);
+        advance(1);
+        expect(durations()).toEqual([5000, 15000]);
+        advance(1375);
+        clock.focus(false);
+        advance(30000);
+        expect(durations()).toEqual([5000, 15000, 1375]);
+
+        clock.focus(true);
+        advance(4999);
+        open();
+        click('Decline');
+        advance(20000);
+        expect(durations()).toEqual([5000, 15000, 1375]);
     });
 
     it('keeps the tag absent through decline and loads once on an explicit opt-in', () => {
