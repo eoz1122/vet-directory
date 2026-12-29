@@ -169,18 +169,6 @@
     "current_status": "Active in Frankfurt"
   },
   {
-    "practice_name": "Tierklinik Trillig (Obertshausen)",
-    "id": "Frankfurt-62",
-    "address": "Birkenwaldstr. 42, 63179 Obertshausen",
-    "phone": "",
-    "google_maps_url": null,
-    "website": "https://www.tierklinik-trillig.de",
-    "verification_signals": [
-      "Verified English Support"
-    ],
-    "current_status": "Active in Frankfurt"
-  },
-  {
     "practice_name": "Kleintierpraxis Frankfurt (Dr. Moudrianakis)",
     "id": "Frankfurt-63",
     "address": "Leerbachstraße 122, 60322 Frankfurt am Main",
@@ -215,19 +203,6 @@
       "Verified English Support"
     ],
     "current_status": "Active in Frankfurt"
-  },
-  {
-    "practice_name": "Veterinary Medical Center Europe",
-    "id": "Frankfurt-69",
-    "address": "Frankfurt am Main",
-    "phone": "06371 94641900",
-    "google_maps_url": "https://www.google.com/maps/place/Veterinary+Medical+Center+Europe/data=!4m7!3m6!1s0x4796732974646ce7:0xb433a9c9a364d97e!8m2!3d49.4295152!4d7.6861462!16s%2Fg%2F11c208rp4z!19sChIJ52xkdClzlkcRftlko8mpM7Q?authuser=0&hl=en&rclk=1",
-    "website": "https://mrc-europe.army.mil/Public-Health-Command-Europe/-Programs-Services/-Veterinary-Services-Treatment-Facilities/Veterinary-Medical-Center-Europe/",
-    "verification_signals": [
-      "Confirmed via Google Review: \"Great service, friendly helpful\"",
-      " Confirmed via Google Review: \"English speaking lady\""
-    ],
-    "current_status": "Relocated to Landstuhl"
   },
   {
     "practice_name": "Tierarztpraxis Andres De Lima",
@@ -266,18 +241,6 @@
       " Confirmed via Google Review: \"speak English and take VAT forms, and are very kind and caring.\""
     ],
     "current_status": "Relocated to Bitburg"
-  },
-  {
-    "practice_name": "Small veterinary practice Dr. Barth",
-    "id": "Frankfurt-77",
-    "address": "Am Wiesenhof 57, 60529 Frankfurt am Main",
-    "phone": "06301 5552",
-    "google_maps_url": "https://www.google.com/maps/place/Small+veterinary+practice+Dr.+Barth/data=!4m7!3m6!1s0x47960da805af349d:0x79125332be378b61!8m2!3d49.475439!4d7.7142676!16s%2Fg%2F1tjppfm9!19sChIJnTSvBagNlkcRYYs3vjJTEnk?authuser=0&hl=en&rclk=1",
-    "website": "https://tierarztportal.com/kaiserslautern/10614-barth-gisela-fachtieraerztin",
-    "verification_signals": [
-      "Verified English Support"
-    ],
-    "current_status": "Relocated to Kaiserslautern"
   },
   {
     "practice_name": "Dr. med. vet. Tilman Michelberger",
@@ -344,30 +307,6 @@
     "current_status": "Relocated to Zell"
   },
   {
-    "practice_name": "Kleintierpraxis Maifeld Kathrin Bau",
-    "id": "Frankfurt-86",
-    "address": "August-Horch-Straße 19, 56751 Polch",
-    "phone": "02654 8827188",
-    "google_maps_url": "https://www.google.com/maps/place/Kleintierpraxis+Maifeld+Kathrin+Bau/data=!4m7!3m6!1s0x47be5d16781dc7a3:0x545e312e0646a5ba!8m2!3d50.3055921!4d7.3255195!16s%2Fg%2F11crzjh8j1!19sChIJo8cdeBZdvkcRuqVGBi4xXlQ?authuser=0&hl=en&rclk=1",
-    "website": "http://www.tierarzt-maifeld.de/",
-    "verification_signals": [
-      "Confirmed via Google Review: \"English speaking vet\""
-    ],
-    "current_status": "Relocated to Polch"
-  },
-  {
-    "practice_name": "Tierarztpraxis Susann Gaudlitz - Bad Vilbel",
-    "id": "Frankfurt-87",
-    "address": "Wilhelmstraße 22, 61118 Bad Vilbel",
-    "phone": "06101 47619",
-    "google_maps_url": "https://www.google.com/maps/place/Tierarztpraxis+Susann+Gaudlitz+-+Bad+Vilbel/data=!4m7!3m6!1s0x47bd0580e4a30683:0x922d48dd7ba516e6!8m2!3d50.186915!4d8.7401454!16s%2Fg%2F1tf1myqh!19sChIJgwaj5IAFvUcR5hale91ILZI?authuser=0&hl=en&rclk=1",
-    "website": "http://www.tierarztpraxis-badvilbel.de/",
-    "verification_signals": [
-      "Confirmed via Google Review: \"English\""
-    ],
-    "current_status": "Relocated to Bad Vilbel"
-  },
-  {
     "practice_name": "AniCura Tierklinik Frankfurt",
     "id": "Frankfurt-91",
     "address": "Juliusstraße 12, 60487 Frankfurt am Main",
@@ -419,19 +358,6 @@
     "current_status": "Active in Frankfurt"
   },
   {
-    "practice_name": "Deutsche Gesellschaft für Mauersegler e. V.",
-    "id": "Frankfurt-95",
-    "address": "Buchenstraße 9, 65933 Frankfurt am Main",
-    "phone": "069 35351504",
-    "google_maps_url": "https://www.google.com/maps/place/Deutsche+Gesellschaft+f%C3%BCr+Mauersegler+e.+V./data=!4m7!3m6!1s0x47bd0a347b3e7cc5:0x5533513386014cf1!8m2!3d50.0957969!4d8.6060175!16s%2Fg%2F113dqjv90!19sChIJxXw-ezQKvUcR8UwBhjNRM1U?authuser=0&hl=en&rclk=1",
-    "website": "http://www.mauersegler.com/",
-    "verification_signals": [
-      "Confirmed via Google Review: \"which really helped.\"",
-      " Confirmed via Google Review: \"English which really helped.\""
-    ],
-    "current_status": "Active in Frankfurt"
-  },
-  {
     "practice_name": "Kleintierpraxis Sachsenhausen",
     "id": "Frankfurt-96",
     "address": "Waidmannstraße 2, 60596 Frankfurt am Main",
@@ -440,18 +366,6 @@
     "website": "http://kleintierpraxis-sachsenhausen.de/",
     "verification_signals": [
       "Confirmed via Google Review: \"English , would recommend!!\""
-    ],
-    "current_status": "Active in Frankfurt"
-  },
-  {
-    "practice_name": "Dr.med.vet. Kirsten König Tierärztin",
-    "id": "Frankfurt-98",
-    "address": "Riedstraße 60, 65439 Flörsheim am Main",
-    "phone": "06145 52910",
-    "google_maps_url": "https://www.google.com/maps/place/Dr.med.vet.+Kirsten+K%C3%B6nig+Tier%C3%A4rztin/data=!4m7!3m6!1s0x47bd9f365dba930d:0xee970111de3e2dee!8m2!3d50.0188307!4d8.4366653!16s%2Fg%2F1tdy85k0!19sChIJDZO6XTafvUcR7i0-3hEBl-4?authuser=0&hl=en&rclk=1",
-    "website": "http://www.kleintierpraxis-koenig.de/",
-    "verification_signals": [
-      "Confirmed via Google Review: \"and appointments are always fast and easy.\""
     ],
     "current_status": "Active in Frankfurt"
   }

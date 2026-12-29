@@ -72,7 +72,8 @@ describe('getNearbyCities', () => {
             filterDisplayableVets(vetsData as Vet[]),
         );
 
-        expect(nearbyByCity.size).toBe(127);
+        expect(nearbyByCity.size).toBe(128);
+        expect(nearbyByCity.has('Bad Vilbel')).toBe(true);
         expect(nearbyByCity.has('Werder (Havel)')).toBe(true);
         expect(nearbyByCity.has('Wesseln')).toBe(false);
         expect(nearbyByCity.has('Berg')).toBe(true);

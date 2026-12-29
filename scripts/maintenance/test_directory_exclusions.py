@@ -9,9 +9,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = Path("web-app/src/data/vets.json")
 MANIFEST = Path("api/valid_vet_ids.json")
-RETIRED_IDS = {"Frankfurt-127", "Frankfurt-129", "Hamburg-101", "Munich-Tiermed-Tierschutz"}
+RETIRED_IDS = {"Frankfurt-95", "Frankfurt-127", "Frankfurt-129", "Hamburg-101", "Munich-Tiermed-Tierschutz"}
 NAMES = {"Flynn Family Medicine", "Tierhotel Rhein-Main", "Tiermedizinische GmbH - Tierschutz München",
-         "ProPferd Hamburg Pferdeosteopathie & mobiler Reitunterricht"}
+         "ProPferd Hamburg Pferdeosteopathie & mobiler Reitunterricht", "Deutsche Gesellschaft für Mauersegler e. V."}
 
 
 def test_removed_businesses_are_absent_from_catalogue_and_confirmation_ids():
@@ -37,6 +37,9 @@ def test_import_excludes_old_identities_before_matching_or_allocating_ids(tmp_pa
         {"name": "Renamed horse business", "website": "https://propferdhamburg.com/leistungen-preise/"},
         {"name": "Tiermedizinische GmbH - Tierschutz München"},
         {"name": "Shelter department", "google_maps": "https://www.google.com/maps/search/?query_place_id=ChIJiUEGp7AKnkcROHd4xpuiGaE"},
+        {"name": "Mauerseglerklinik Frankfurt"},
+        {"name": "Renamed wildlife rescue", "website": "https://apus-apus.com/"},
+        {"name": "Rescue centre", "google_maps": "https://www.google.com/maps/search/?query_place_id=ChIJxXw-ezQKvUcR8UwBhjNRM1U"},
         {"name": "Frankfurt neighbourhood vet"},
         {"name": "Another Frankfurt vet"},
     ]
@@ -142,6 +145,7 @@ def test_temporary_holds_stay_out_of_public_data_and_imports():
     assert len(held_ids) == len(held)
     assert held_ids.isdisjoint(public_ids | valid_ids)
     assert "Frankfurt-55" in held_ids
+    assert "Frankfurt-69" in held_ids
     assert not any(is_excluded_record(row) for row in public)
     for row in held:
         assert is_excluded_record({"id": row["id"]})

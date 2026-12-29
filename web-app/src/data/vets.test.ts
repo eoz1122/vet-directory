@@ -642,6 +642,37 @@ describe('community leads awaiting a traceable visitor account', () => {
 });
 
 describe('upgrade-only Frankfurt evidence audit', () => {
+    it.each([
+        ['Frankfurt-62', 'Obertshausen', 'Birkenwaldstr. 42, 63179 Obertshausen', 50.0760104, 8.875295],
+        ['Frankfurt-77', 'Kaiserslautern', 'Jahnstraße 80, 67659 Kaiserslautern', 49.475439, 7.7142676],
+        ['Frankfurt-86', 'Polch', 'August-Horch-Straße 19, 56751 Polch', 50.3055921, 7.3255195],
+        ['Frankfurt-87', 'Bad Vilbel', 'Wilhelmstraße 22, 61118 Bad Vilbel', 50.186915, 8.7401455],
+        ['Frankfurt-98', 'Flörsheim am Main', 'Riedstraße 60, 65439 Flörsheim am Main', 50.0188307, 8.4366653],
+    ])('lists %s in its actual city, %s', (id, city, address, lat, lng) => {
+        const practice = vetsData.find(vet => vet.id === id);
+
+        expect(practice).toMatchObject({ city, address });
+        expect(practice?.coordinates?.lat).toBeCloseTo(lat, 6);
+        expect(practice?.coordinates?.lng).toBeCloseTo(lng, 6);
+    });
+
+    it('matches the Firlé map marker to the practice Maps link', () => {
+        const practice = vetsData.find(vet => vet.id === 'Frankfurt-54');
+
+        expect(practice?.address).toBe('Hamburger Allee 14, 60486 Frankfurt am Main');
+        expect(practice?.contact.google_maps).toContain('!3d50.1149422!4d8.649158!');
+        expect(practice?.coordinates).toEqual({ lat: 50.1149422, lng: 8.649158 });
+    });
+
+    it('keeps the existing Felmo home-visit service visible without an office pin', () => {
+        expect(vetsData.find(vet => vet.id === 'Frankfurt-68')).toMatchObject({
+            city: 'Frankfurt',
+            home_visits_only: true,
+            coordinates: null,
+            contact: { google_maps: null },
+        });
+    });
+
     it.each(expectedFrankfurtOfficialUpgrades)(
         'uses current first-party English evidence for $id',
         ({ id, address, phone, website, sourceUrls }) => {

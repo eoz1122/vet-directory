@@ -2129,8 +2129,8 @@
     "district": "Gallus/City West",
     "address": "Hamburger Allee 14, 60486 Frankfurt am Main",
     "coordinates": {
-      "lat": 50.1277397,
-      "lng": 8.6862685
+      "lat": 50.1149422,
+      "lng": 8.649158
     },
     "contact": {
       "phone": "+49 69 46090400",
@@ -2262,8 +2262,8 @@
   {
     "id": "Frankfurt-62",
     "practice_name": "Tierklinik Trillig (Obertshausen)",
-    "city": "Frankfurt",
-    "district": "Obertshausen",
+    "city": "Obertshausen",
+    "district": "Unknown",
     "address": "Birkenwaldstr. 42, 63179 Obertshausen",
     "coordinates": {
       "lat": 50.07601040000001,
@@ -2439,16 +2439,13 @@
     "id": "Frankfurt-68",
     "practice_name": "Felmo Mobiler Tierarzt (Frankfurt)",
     "city": "Frankfurt",
-    "district": "Frankfurt",
-    "address": "Königsberger Str. 2, 60487 Frankfurt am Main (Mobile Service)",
-    "coordinates": {
-      "lat": 50.1290747,
-      "lng": 8.628140799999999
-    },
+    "district": "Unknown",
+    "address": "Home visits in Frankfurt",
+    "coordinates": null,
     "contact": {
       "phone": "+49 69 96759124",
-      "website": "https://felmo.de/tierarzt/frankfurt",
-      "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+Frankfurt/data=!4m7!3m6!1s0x47bd0f1033e794c9:0xa6c205570edc16e6!8m2!3d50.129075!4d8.628141!16s%2Fg%2F11r3v_j65g!19sChIJyZTnMxAPvUcR5hbcDlcFwqY?authuser=0&hl=en&rclk=1"
+      "website": "https://felmo.de/tierarzt/frankfurt-am-main",
+      "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
@@ -2461,51 +2458,22 @@
         "attested_on": "2026-12-05"
       }
     },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Frankfurt-69",
-    "practice_name": "Veterinary Medical Center Europe",
-    "city": "Frankfurt",
-    "district": "Unknown",
-    "address": "2928, Vogelweh",
-    "coordinates": {
-      "lat": 50.1109221,
-      "lng": 8.6821267
-    },
-    "contact": {
-      "phone": "06371 94641900",
-      "website": "https://www.google.com/maps/place/Veterinary+Medical+Center+Europe/data=!4m7!3m6!1s0x4796732974646ce7:0xb433a9c9a364d97e!8m2!3d49.4295152!4d7.6861462!16s%2Fg%2F11c208rp4z!19sChIJ52xkdClzlkcRftlko8mpM7Q?authuser=0&hl=en&rclk=1",
-      "google_maps": "https://www.google.com/maps/place/Veterinary+Medical+Center+Europe/data=!4m7!3m6!1s0x4796732974646ce7:0xb433a9c9a364d97e!8m2!3d49.4295152!4d7.6861462!16s%2Fg%2F11c208rp4z!19sChIJ52xkdClzlkcRftlko8mpM7Q?authuser=0&hl=en&rclk=1"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Confirmed via Google Review: \"Great service, friendly helpful\"; Confirmed via Google Review: \"English speaking lady\"",
-        "Confirmed via Google Review: \"English speaking lady\""
-      ],
-      "emergency_services": "",
-      "directory_review": {
-        "attested_on": "2026-12-05",
-        "source_note": "Pet owners reported English-speaking care in Google reviews."
-      }
-    },
-    "community_status": "Community Sourced"
+    "community_status": "Community Sourced",
+    "home_visits_only": true
   },
   {
     "id": "Frankfurt-77",
     "practice_name": "Small veterinary practice Dr. Barth",
-    "city": "Frankfurt",
+    "city": "Kaiserslautern",
     "district": "Unknown",
-    "address": "Jahnstraße 80",
+    "address": "Jahnstraße 80, 67659 Kaiserslautern",
     "coordinates": {
-      "lat": 49.8600795,
-      "lng": 8.6598085
+      "lat": 49.475439,
+      "lng": 7.7142676
     },
     "contact": {
       "phone": "06301 5552",
-      "website": "https://www.google.com/maps/place/Small+veterinary+practice+Dr.+Barth/data=!4m7!3m6!1s0x47960da805af349d:0x79125332be378b61!8m2!3d49.475439!4d7.7142676!16s%2Fg%2F1tjppfm9!19sChIJnTSvBagNlkcRYYs3vjJTEnk?authuser=0&hl=en&rclk=1",
+      "website": null,
       "google_maps": "https://www.google.com/maps/place/Small+veterinary+practice+Dr.+Barth/data=!4m7!3m6!1s0x47960da805af349d:0x79125332be378b61!8m2!3d49.475439!4d7.7142676!16s%2Fg%2F1tjppfm9!19sChIJnTSvBagNlkcRYYs3vjJTEnk?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -2616,16 +2584,16 @@
   {
     "id": "Frankfurt-86",
     "practice_name": "Kleintierpraxis Maifeld Kathrin Bau",
-    "city": "Frankfurt",
+    "city": "Polch",
     "district": "Unknown",
-    "address": "August-Horch-Straße 19",
+    "address": "August-Horch-Straße 19, 56751 Polch",
     "coordinates": {
       "lat": 50.3055921,
       "lng": 7.3255195
     },
     "contact": {
       "phone": "02654 8827188",
-      "website": "https://www.google.com/maps/place/Kleintierpraxis+Maifeld+Kathrin+Bau/data=!4m7!3m6!1s0x47be5d16781dc7a3:0x545e312e0646a5ba!8m2!3d50.3055921!4d7.3255195!16s%2Fg%2F11crzjh8j1!19sChIJo8cdeBZdvkcRuqVGBi4xXlQ?authuser=0&hl=en&rclk=1",
+      "website": null,
       "google_maps": "https://www.google.com/maps/place/Kleintierpraxis+Maifeld+Kathrin+Bau/data=!4m7!3m6!1s0x47be5d16781dc7a3:0x545e312e0646a5ba!8m2!3d50.3055921!4d7.3255195!16s%2Fg%2F11crzjh8j1!19sChIJo8cdeBZdvkcRuqVGBi4xXlQ?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -2645,7 +2613,7 @@
   {
     "id": "Frankfurt-87",
     "practice_name": "Tierarztpraxis Susann Gaudlitz - Bad Vilbel",
-    "city": "Frankfurt",
+    "city": "Bad Vilbel",
     "district": "Unknown",
     "address": "Wilhelmstraße 22, 61118 Bad Vilbel",
     "coordinates": {
@@ -2692,36 +2660,6 @@
       "english_signals": [
         "Confirmed via Google Review: \"and not only.\"; Confirmed via Google Review: \"English and not only.\"",
         "Confirmed via Google Review: \"English and not only.\""
-      ],
-      "emergency_services": "",
-      "directory_review": {
-        "attested_on": "2026-12-05",
-        "source_note": "Pet owners reported English-speaking care in Google reviews."
-      }
-    },
-    "community_status": "Community Sourced"
-  },
-  {
-    "id": "Frankfurt-95",
-    "practice_name": "Deutsche Gesellschaft für Mauersegler e. V.",
-    "city": "Frankfurt",
-    "district": "Fechenheim",
-    "address": "Buchenstraße 9",
-    "coordinates": {
-      "lat": 50.0957969,
-      "lng": 8.6060175
-    },
-    "contact": {
-      "phone": "069 35351504",
-      "website": "https://www.google.com/maps/place/Deutsche+Gesellschaft+f%C3%BCr+Mauersegler+e.+V./data=!4m7!3m6!1s0x47bd0a347b3e7cc5:0x5533513386014cf1!8m2!3d50.0957969!4d8.6060175!16s%2Fg%2F113dqjv90!19sChIJxXw-ezQKvUcR8UwBhjNRM1U?authuser=0&hl=en&rclk=1",
-      "google_maps": "https://www.google.com/maps/place/Deutsche+Gesellschaft+f%C3%BCr+Mauersegler+e.+V./data=!4m7!3m6!1s0x47bd0a347b3e7cc5:0x5533513386014cf1!8m2!3d50.0957969!4d8.6060175!16s%2Fg%2F113dqjv90!19sChIJxXw-ezQKvUcR8UwBhjNRM1U?authuser=0&hl=en&rclk=1"
-    },
-    "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
-      "english_signals": [
-        "Confirmed via Google Review: \"which really helped.\"; Confirmed via Google Review: \"English which really helped.\"",
-        "Confirmed via Google Review: \"English which really helped.\""
       ],
       "emergency_services": "",
       "directory_review": {
@@ -2791,16 +2729,16 @@
   {
     "id": "Frankfurt-98",
     "practice_name": "Dr.med.vet. Kirsten König Tierärztin",
-    "city": "Frankfurt",
+    "city": "Flörsheim am Main",
     "district": "Unknown",
-    "address": "Riedstraße 60",
+    "address": "Riedstraße 60, 65439 Flörsheim am Main",
     "coordinates": {
       "lat": 50.0188307,
       "lng": 8.4366653
     },
     "contact": {
       "phone": "06145 52910",
-      "website": "https://www.google.com/maps/place/Dr.med.vet.+Kirsten+K%C3%B6nig+Tier%C3%A4rztin/data=!4m7!3m6!1s0x47bd9f365dba930d:0xee970111de3e2dee!8m2!3d50.0188307!4d8.4366653!16s%2Fg%2F1tdy85k0!19sChIJDZO6XTafvUcR7i0-3hEBl-4?authuser=0&hl=en&rclk=1",
+      "website": "https://www.kleintierpraxis-koenig.de/impressum-kontakt/",
       "google_maps": "https://www.google.com/maps/place/Dr.med.vet.+Kirsten+K%C3%B6nig+Tier%C3%A4rztin/data=!4m7!3m6!1s0x47bd9f365dba930d:0xee970111de3e2dee!8m2!3d50.0188307!4d8.4366653!16s%2Fg%2F1tdy85k0!19sChIJDZO6XTafvUcR7i0-3hEBl-4?authuser=0&hl=en&rclk=1"
     },
     "verification": {

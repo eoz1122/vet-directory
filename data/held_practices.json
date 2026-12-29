@@ -535,5 +535,35 @@
       }
     },
     "community_status": "Community Sourced"
+  },
+  {
+    "id": "Frankfurt-69",
+    "practice_name": "Veterinary Medical Center Europe",
+    "city": "Kaiserslautern",
+    "district": "Unknown",
+    "address": "5th Avenue, Building 2928, Pulaski Barracks, 67661 Kaiserslautern",
+    "coordinates": {
+      "lat": 49.4295152,
+      "lng": 7.6861462
+    },
+    "contact": {
+      "phone": "06371 94641900",
+      "website": "https://mrc-europe.army.mil/Public-Health-Command-Europe/Veterinary-Treatment-Facilities/Veterinary-Medical-Center-Europe/",
+      "google_maps": "https://www.google.com/maps/place/Veterinary+Medical+Center+Europe/data=!4m7!3m6!1s0x4796732974646ce7:0xb433a9c9a364d97e!8m2!3d49.4295152!4d7.6861462!16s%2Fg%2F11c208rp4z!19sChIJ52xkdClzlkcRftlko8mpM7Q?authuser=0&hl=en&rclk=1"
+    },
+    "verification": {
+      "status": "Community Sourced",
+      "last_scanned": "2025-12-27",
+      "english_signals": [
+        "Confirmed via Google Review: \"Great service, friendly helpful\"; Confirmed via Google Review: \"English speaking lady\"",
+        "Confirmed via Google Review: \"English speaking lady\""
+      ],
+      "emergency_services": "",
+      "directory_review": {
+        "attested_on": "2026-12-05",
+        "source_note": "Pet owners reported English-speaking care in Google reviews."
+      }
+    },
+    "community_status": "Community Sourced"
   }
 ]

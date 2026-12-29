@@ -86,7 +86,8 @@ describe('home visits without public premises', () => {
     it('lists home services with public phone links and no premises', () => {
         const services = (records as Vet[]).filter(v => v.home_visits_only);
         expect(services.map(v => v.id).sort()).toEqual([
-            'berlin-urbanvet', 'gladenbach-heidrich', 'grevenbroich-graefenstedt', 'potsdam-pampa', 'sinsheim-ambrosi',
+            'Frankfurt-68', 'berlin-urbanvet', 'gladenbach-heidrich', 'grevenbroich-graefenstedt',
+            'potsdam-pampa', 'sinsheim-ambrosi',
         ]);
         for (const vet of services) {
             expect(vet.coordinates).toBeNull();
@@ -96,6 +97,11 @@ describe('home visits without public premises', () => {
                 expect(vet.contact.phone).toBe('+496462926090');
                 expect(vet.verification.directory_review?.source_url).toBe('https://www.spatz.vet/de/tierarzt/tierarzt-mobil');
                 expect(vet.verification.evidence_type).toBeUndefined();
+            } else if (vet.id === 'Frankfurt-68') {
+                expect(vet.contact.phone).toBe('+49 69 96759124');
+                expect(vet.contact.website).toBe('https://felmo.de/tierarzt/frankfurt-am-main');
+                expect(vet.verification.evidence_type).toBeUndefined();
+                expect(vet.verification.directory_review?.attested_on).toBe('2026-12-05');
             } else {
                 expect(vet.contact.phone).toMatch(/^\+49 /);
                 expect(vet.verification.evidence_type).toBe('official_website');
@@ -104,6 +110,7 @@ describe('home visits without public premises', () => {
     });
 
     it.each([
+        ['Frankfurt', /Call .*Felmo/],
         ['Gladenbach', /Call .*Heidrich/],
         ['Grevenbroich', /Call .*Graefenstedt/],
         ['Sinsheim', /Call .*Ambrosi/],

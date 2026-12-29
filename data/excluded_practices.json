@@ -31,5 +31,17 @@
     "google_place_id": "ChIJiUEGp7AKnkcROHd4xpuiGaE",
     "reason": "Shelter veterinary service closed to privately owned pets",
     "source_url": "https://tiermed-muenchen.de/"
+  },
+  {
+    "id": "Frankfurt-95",
+    "name": "Deutsche Gesellschaft für Mauersegler e. V.",
+    "aliases": [
+      "Mauerseglerklinik Frankfurt",
+      "Mauerseglerklinik"
+    ],
+    "website_host": "apus-apus.com",
+    "google_place_id": "ChIJxXw-ezQKvUcR8UwBhjNRM1U",
+    "reason": "Wildlife rescue and rehabilitation for common swifts",
+    "source_url": "https://apus-apus.com/"
   }
 ]
