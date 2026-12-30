@@ -1,9 +1,11 @@
 import type { Vet } from '../types/vet';
-import { matchDirectoryLocation, type LocationPoint } from './directoryFilters';
+import { matchDirectoryLocation, type LocationPoint, type readDirectoryFilters } from './directoryFilters';
 
 export type MapBounds = { north: number; south: number; east: number; west: number };
 export type MapSearchTarget = { key: string; center: LocationPoint; zoom: number; bounds?: MapBounds };
-type SearchCriteria = { city: string; where: string; location: LocationPoint | null; radius: number | null };
+type DirectoryFilters = ReturnType<typeof readDirectoryFilters>;
+type SearchCriteria = Pick<DirectoryFilters, 'city' | 'where' | 'location' | 'radius'>
+    & Partial<Pick<DirectoryFilters, 'search' | 'evidence' | 'verified' | 'mobile' | 'emergency'>>;
 export const GERMANY_CAMERA = { center: { lat: 51.1657, lng: 10.4515 }, zoom: 6 };
 // Google reserves 50 px at the top for map types and on the right for camera controls.
 // A 48 px marker extends above its anchor and 24 px to either side. Leave an 8 px gap.
@@ -34,10 +36,15 @@ function radiusBounds(point: LocationPoint, radius: number): MapBounds {
     };
 }
 
-/** Derive the geographic request from applied filters, not transient result UI. */
-export function getMapSearchTarget(criteria: SearchCriteria, vets: readonly Vet[]): MapSearchTarget {
-    const { city, where, location, radius } = criteria;
-    const key = JSON.stringify([city, where, location?.lat, location?.lng, radius]);
+/** Frame every matching pin. Pagination, selection and unsubmitted edits leave the camera alone. */
+export function getMapSearchTarget(criteria: SearchCriteria, vets: readonly Vet[], matches: readonly Vet[] = []): MapSearchTarget {
+    const { city, where, location, radius, search = '', evidence = '', verified = false, mobile = false, emergency = false } = criteria;
+    const key = JSON.stringify([city, where, location?.lat, location?.lng, radius, search, evidence, verified, mobile, emergency]);
+    if (search || evidence || verified || mobile || emergency) {
+        const points = matches.filter(hasPracticeLocation).map(vet => vet.coordinates);
+        if (points.length) return framePins(key, points);
+    }
+    // With no matching pins, keep the selected geography as the fallback for Reset.
     if (isFinitePoint(location)) {
         return { key, center: location, zoom: 12,
             ...(radius && Number.isFinite(radius) && radius > 0 && radius <= 50 ? { bounds: radiusBounds(location, radius) } : {}),
@@ -46,6 +53,10 @@ export function getMapSearchTarget(criteria: SearchCriteria, vets: readonly Vet[
     const points = city !== 'All' || where ? vets.filter(hasPracticeLocation).filter(vet =>
         (city === 'All' || vet.city === city) && matchDirectoryLocation(vet, where)
     ).map(vet => vet.coordinates) : [];
+    return framePins(key, points);
+}
+
+function framePins(key: string, points: LocationPoint[]): MapSearchTarget {
     if (!points.length) return { key, ...GERMANY_CAMERA };
     const north = Math.max(...points.map(point => point.lat));
     const south = Math.min(...points.map(point => point.lat));

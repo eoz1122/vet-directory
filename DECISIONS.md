@@ -4,6 +4,14 @@ This document records the major architectural choices, conventions, and security
 
 As per the Global AI Directives, every entry here prevents logic drift and serves as the source of truth for AI agents and human developers. Every entry MUST include an ISO 8601 timestamp in its heading.
 
+## 2026-12-30T23:53:47+01:00 - Keep directory searches and map framing in sync
+
+Opening a Hannover pin zoomed to that clinic. A new search changed the displayed practices but left the camera at the previous pin, because the camera request tracked only geography.
+
+Home supplies the same full set of matching pins to the markers and the camera before pagination. The camera key now includes the applied practice search, evidence, verification, home visit and emergency filters. A refinement with pins fits those results. Clearing a refinement or getting no matches uses the selected city, location or radius. Reset uses the same target. User movement, closing a popup, editing a location draft and changing pages do not trigger a new camera request.
+
+Regression tests exercise the search after a pin selection, nationwide search, Reset and clearing with a radius. Reverting the map change restores the prior framing without changing data, listing eligibility, or city URLs.
+
 ## 2026-12-29T12:46:20+01:00 - Measure GA4 engagement on the focused page
 
 The hidden analytics iframe introduced on 16 December sends page views but never receives focus. GA4 showed zero average engagement time over 20 sessions after the change. A twelve-second visit reproduced the missing timing in Chromium and WebKit.

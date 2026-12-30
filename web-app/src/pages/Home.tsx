@@ -181,7 +181,8 @@ const Home: React.FC = () => {
     );
     const selectedVet = sortedVets.find(vet => vet.id === selection?.id) ?? null;
     const onlyHomeVisits = sortedVets.length > 0 && sortedVets.every(vet => vet.home_visits_only);
-    const mapSearchTarget = getMapSearchTarget({ city: selectedCity, where: locationText, location: userLocation, radius: searchRadius }, vets);
+    const mapVets = sortedVets.filter(hasPracticeLocation);
+    const mapSearchTarget = getMapSearchTarget(filters, vets, mapVets);
     const handleMarkerSelect = (vet: Vet | null) => {
         const index = vet ? sortedVets.findIndex(candidate => candidate.id === vet.id) : -1;
         if (index < 0) { setSelection(null); return; }
@@ -434,7 +435,7 @@ const Home: React.FC = () => {
                         <MapUnavailable />
                     ) : (
                         <Suspense fallback={<MapLoadingState />}>
-                            <AppMap vets={sortedVets.filter(hasPracticeLocation)} selectedCity={selectedCity} searchTarget={mapSearchTarget} selectedVet={selectedVet} selectionRevision={selection?.revision ?? 0} onSelectVet={handleMarkerSelect} />
+                            <AppMap vets={mapVets} selectedCity={selectedCity} searchTarget={mapSearchTarget} selectedVet={selectedVet} selectionRevision={selection?.revision ?? 0} onSelectVet={handleMarkerSelect} />
                         </Suspense>
                     )}
                     </MapsErrorBoundary>

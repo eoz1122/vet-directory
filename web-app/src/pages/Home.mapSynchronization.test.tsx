@@ -5,6 +5,11 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Vet } from '../types/vet';
 import Home from './Home';
+import { MapCameraController } from '../components/map/MapCameraController';
+import { DirectoryMapToolbar } from '../components/map/DirectoryMapToolbar';
+import type { MapSearchTarget } from '../utils/mapCamera';
+
+const map = vi.hoisted(() => ({ moveCamera: vi.fn(), panTo: vi.fn(), setZoom: vi.fn(), fitBounds: vi.fn() }));
 
 vi.mock('../data/vets.json', () => ({ default: Array.from({ length: 14 }, (_, i) => ({
     id: `vet-${i + 1}`, practice_name: `Clinic ${i + 1}`, city: i < 12 ? 'Berlin' : 'Hamburg', district: 'Centre', address: `Example ${i + 1}`,
@@ -12,9 +17,11 @@ vi.mock('../data/vets.json', () => ({ default: Array.from({ length: 14 }, (_, i)
 })) }));
 vi.mock('../hooks/useGoogleMapsActivation', () => ({ useGoogleMapsActivation: () => ({ mapsEnabled: true, placesEnabled: false, desktopMapVisible: true, enableMaps: vi.fn() }) }));
 vi.mock('../components/GoogleMapsProvider', () => ({ default: ({ children }: { children: ReactNode }) => <>{children}</> }));
-vi.mock('@vis.gl/react-google-maps', () => ({ useMapsLibrary: () => null }));
+vi.mock('@vis.gl/react-google-maps', () => ({ useMapsLibrary: () => null, useMap: () => map }));
 vi.mock('../components/Footer', () => ({ default: () => null }));
-vi.mock('../components/Map', () => ({ default: ({ vets, selectedVet, onSelectVet }: { vets: Vet[]; selectedVet: Vet | null; onSelectVet: (vet: Vet | null) => void }) => <div>
+vi.mock('../components/Map', () => ({ default: ({ vets, searchTarget, selectedVet, onSelectVet }: { vets: Vet[]; searchTarget: MapSearchTarget; selectedVet: Vet | null; onSelectVet: (vet: Vet | null) => void }) => <div>
+    <MapCameraController target={searchTarget} selectedVet={selectedVet} selectionRevision={1} />
+    <DirectoryMapToolbar target={searchTarget} title="Map" />
     <output aria-label="Selected marker">{selectedVet?.id ?? 'none'}</output>
     {vets.map(vet => <button key={vet.id} onClick={() => onSelectVet(vet)}>Select marker {vet.id}</button>)}
 </div> }));
@@ -23,7 +30,7 @@ function Query() { return <output aria-label="Query">{useLocation().search}</out
 function show(url = '/?city=Berlin&utm_source=test') { return render(<HelmetProvider><MemoryRouter initialEntries={[url]}><Query /><Home /></MemoryRouter></HelmetProvider>); }
 
 describe('directory map/list handoff', () => {
-    beforeEach(() => { window.scrollTo = vi.fn(); HTMLElement.prototype.scrollTo = vi.fn(); HTMLElement.prototype.scrollIntoView = vi.fn(); });
+    beforeEach(() => { vi.clearAllMocks(); window.scrollTo = vi.fn(); HTMLElement.prototype.scrollTo = vi.fn(); HTMLElement.prototype.scrollIntoView = vi.fn(); });
     it('reveals new results after explicit pagination without an inner scroll reset', async () => {
         show();
         fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
@@ -44,6 +51,34 @@ describe('directory map/list handoff', () => {
         await waitFor(() => expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled());
         expect(screen.getByRole('article', { name: 'Clinic 12' }).getAttribute('data-selected')).toBe('true');
     });
+    it('reframes after a pin selection when searching within the same city and resets to matching pins', async () => {
+        show();
+        const field = screen.getByRole('textbox', { name: 'Practice or place' });
+        fireEvent.click(await screen.findByRole('button', { name: 'Select marker vet-2' }));
+        expect(map.setZoom).toHaveBeenCalledWith(15);
+        fireEvent.change(field, { target: { value: 'Clinic 9' } });
+        const ninth = { center: { lat: 52.508, lng: 13.4 }, zoom: 12 };
+        expect(map.moveCamera).toHaveBeenLastCalledWith(ninth);
+        fireEvent.click(screen.getByRole('button', { name: 'Reset map zoom' }));
+        expect(map.moveCamera).toHaveBeenCalledTimes(2);
+        expect(map.moveCamera).toHaveBeenLastCalledWith(ninth);
+        fireEvent.click(screen.getByRole('button', { name: 'Select marker vet-9' }));
+        fireEvent.change(field, { target: { value: 'Clinic 11' } });
+        expect(map.moveCamera).toHaveBeenLastCalledWith({ center: { lat: 52.51, lng: 13.4 }, zoom: 12 });
+        fireEvent.change(field, { target: { value: 'Example 1' } });
+        expect(map.fitBounds).toHaveBeenLastCalledWith({ south: 52.5, north: 52.511, west: 13.4, east: 13.4 }, expect.anything());
+        fireEvent.change(field, { target: { value: '' } });
+        expect(map.fitBounds).toHaveBeenCalledTimes(3);
+        fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
+        expect(map.fitBounds).toHaveBeenCalledTimes(3);
+    });
+
+    it('centres a nationwide practice search without requiring a selected city', async () => {
+        show('/?s=Clinic+14');
+        await screen.findByRole('button', { name: 'Select marker vet-14' });
+        expect(map.moveCamera).toHaveBeenLastCalledWith({ center: { lat: 52.513, lng: 13.4 }, zoom: 12 });
+    });
+
     it('never leaves an info window selected after filtering away its practice', async () => {
         show();
         fireEvent.click(await screen.findByRole('button', { name: 'Select marker vet-2' }));

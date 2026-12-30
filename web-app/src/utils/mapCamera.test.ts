@@ -27,6 +27,27 @@ describe('applied map search target', () => {
         expect(target.bounds!.west).toBeLessThan(point.lng);
         expect(getMapSearchTarget({ ...criteria, location: point, radius: null }, vets).bounds).toBeUndefined();
     });
+    it('uses the filtered pins for each refinement, even when the location remains unchanged', () => {
+        const city = { ...criteria, city: 'Cologne' };
+        const before = getMapSearchTarget(city, vets);
+        for (const filter of [{ emergency: true }, { evidence: 'official_website' }, { mobile: true }, { verified: true }, { search: 'West' }]) {
+            const next = getMapSearchTarget({ ...city, ...filter }, vets, [vets[0]]);
+            expect(next.key).not.toBe(before.key);
+            expect(next.center).toEqual(vets[0].coordinates);
+            expect(next.bounds).toBeUndefined();
+        }
+    });
+    it('uses the selected area when empty and restores the radius when a name is cleared', () => {
+        const area = { ...criteria, location: { lat: 50.96, lng: 6.95 }, radius: 25 };
+        const narrowed = getMapSearchTarget({ ...area, search: 'East' }, vets, [vets[1]]);
+        expect(narrowed.center).toEqual(vets[1].coordinates);
+        const cleared = getMapSearchTarget(area, vets, vets);
+        expect(cleared.bounds).toEqual(getMapSearchTarget(area, vets).bounds);
+        expect(cleared.key).not.toBe(narrowed.key);
+        const empty = getMapSearchTarget({ ...area, search: 'Missing' }, vets, []);
+        expect(empty.bounds).toEqual(cleared.bounds);
+        expect(empty.key).not.toBe(cleared.key);
+    });
     it('supports any catalog city, including single-coordinate cities', () => {
         expect(getMapSearchTarget({ ...criteria, city: 'Bonn' }, vets).center).toEqual({ lat: 50.73, lng: 7.1 });
         expect(getMapSearchTarget({ ...criteria, city: 'Missing' }, vets).zoom).toBe(6);
