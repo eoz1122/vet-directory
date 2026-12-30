@@ -542,7 +542,8 @@ const expectedCurrentOfficialRefreshes = [
     },
     {
         id: 'Internal-4',
-        scanDate: '2026-12-13',
+        scanDate: '2026-12-31',
+        evidenceType: 'official_website',
         website: 'https://www.tierklinik-ismaning.de/',
         sourceUrl: 'https://www.tierklinik-ismaning.de/',
     },
@@ -942,12 +943,14 @@ describe('new filu locations with first-party English evidence', () => {
 describe('current official refresh queue', () => {
     it.each(expectedCurrentOfficialRefreshes)(
         'keeps $id backed by a current clinic-owned source without overstating English availability',
-        ({ id, website, sourceUrl, scanDate }) => {
+        ({ id, website, sourceUrl, scanDate, ...expected }) => {
             const practice = vetsData.find((vet) => vet.id === id);
 
             expect(practice).toBeDefined();
             expect(practice?.contact.website).toBe(website);
-            expect(practice?.verification.evidence_type).toBe('community');
+            expect(practice?.verification.evidence_type).toBe(
+                'evidenceType' in expected ? expected.evidenceType : 'community',
+            );
             expect(practice?.verification.source_urls).toContain(sourceUrl);
             expect(practice?.verification.last_scanned).toBe(scanDate);
             expect(practice?.verification.english_signals).toContain(

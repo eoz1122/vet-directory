@@ -2110,17 +2110,18 @@
       "google_maps": null
     },
     "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "status": "Verified",
+      "last_scanned": "2026-12-31",
       "english_signals": [
-        "Verified English Support"
+        "Dr. Márcia Cavalcanti speaks English and Portuguese. You can book by phone or email."
       ],
       "emergency_services": "",
-      "directory_review": {
-        "attested_on": "2026-12-05"
-      }
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.kleintierpraxis-vetpetcare.de/en/"
+      ]
     },
-    "community_status": "Community Sourced"
+    "community_status": "Verified"
   },
   {
     "id": "Frankfurt-54",
@@ -2276,14 +2277,20 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "last_scanned": "2026-12-31",
       "english_signals": [
-        "Verified English Support"
+        "The clinic’s VetStage profile lists English among staff languages. Ask for an English-speaking vet when booking."
       ],
       "emergency_services": "",
       "directory_review": {
-        "attested_on": "2026-12-05"
-      }
+        "attested_on": "2026-12-05",
+        "source_url": "https://www.vetstage.de/arbeitgeber/tierklinik-dr-trillig-obertshausen",
+        "source_note": "The clinic’s VetStage profile lists English among staff languages. Ask for an English-speaking vet when booking."
+      },
+      "source_urls": [
+        "https://www.vetstage.de/arbeitgeber/tierklinik-dr-trillig-obertshausen",
+        "https://www.tierklinik-trillig.de/service/downloads/"
+      ]
     },
     "community_status": "Community Sourced"
   },
@@ -2393,18 +2400,18 @@
       "google_maps": null
     },
     "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "status": "Verified",
+      "last_scanned": "2026-12-31",
       "english_signals": [
-        "Verified English Support; Jameda Verified"
+        "Dr. Fach’s practice communicates in German and English. You can book online or by phone."
       ],
       "emergency_services": "",
-      "directory_review": {
-        "attested_on": "2026-12-05",
-        "source_note": "Our listing research included Jameda."
-      }
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://www.kleintierpraxis-oberursel.de/praxis"
+      ]
     },
-    "community_status": "Community Sourced"
+    "community_status": "Verified"
   },
   {
     "id": "Frankfurt-67",
@@ -2423,15 +2430,20 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "last_scanned": "2026-12-31",
       "english_signals": [
-        "Verified English Support; Jameda Verified"
+        "Jameda lists English for Dr. Katja Feuerbacher. Ask for her when booking at the Zauberberg practice."
       ],
       "emergency_services": "",
       "directory_review": {
         "attested_on": "2026-12-05",
-        "source_note": "Our listing research included Jameda."
-      }
+        "source_note": "Jameda lists English for Dr. Katja Feuerbacher. Ask for her when booking at the Zauberberg practice.",
+        "source_url": "https://www.jameda.de/profil/katja-feuerbacher"
+      },
+      "source_urls": [
+        "https://www.jameda.de/profil/katja-feuerbacher",
+        "https://www.kleintierpraxis-kelkheim.de/"
+      ]
     },
     "community_status": "Community Sourced"
   },
@@ -4263,17 +4275,18 @@
       "google_maps": ""
     },
     "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2025-01-26",
+      "status": "Verified",
+      "last_scanned": "2026-12-31",
       "english_signals": [
-        "No language barrier; Most staff speaks English"
+        "Most staff at Dr. Karbe’s practice speak English. Book ahead for a visit to Leinburg-Diepersdorf."
       ],
       "emergency_services": "No",
-      "directory_review": {
-        "attested_on": "2026-12-05"
-      }
+      "evidence_type": "official_website",
+      "source_urls": [
+        "https://zoodocs.de/en/about.html"
+      ]
     },
-    "community_status": "Community Sourced"
+    "community_status": "Verified"
   },
   {
     "id": "Nuremberg-New-6",
@@ -5651,24 +5664,23 @@
       "source_url": "https://tierklinik-ismaning.de/24-7-notfallversorgung-und-op-bereitschaft/"
     },
     "verification": {
-      "status": "Community Sourced",
-      "last_scanned": "2026-12-13",
+      "status": "Verified",
+      "last_scanned": "2026-12-31",
       "english_signals": [
+        "The clinic lists English among its team’s languages. For a planned visit, ask who will be on duty.",
         "Large 24/7 Clinic",
         "Known to serve expat community in North Munich",
         "Current official Tierklinik Ismaning site confirms the active clinic and current clinic information",
         "Confirm English availability before booking"
       ],
-      "evidence_type": "community",
+      "evidence_type": "official_website",
       "source_urls": [
+        "https://tierklinik-ismaning.de/ueber-die-tierklinik-ismaning/unser-team-2/",
         "https://www.tierklinik-ismaning.de/"
       ],
-      "emergency_services": "24/7",
-      "directory_review": {
-        "attested_on": "2026-12-05"
-      }
+      "emergency_services": "24/7"
     },
-    "community_status": "Community Sourced"
+    "community_status": "Verified"
   },
   {
     "id": "Internal-Hamburg-1",
@@ -6134,14 +6146,19 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-01-01",
+      "last_scanned": "2026-12-31",
       "english_signals": [
-        "Known for high-level referrals",
-        "International expertise"
+        "Petla lists English at AniCura Am Sandpfad. Ask which vet can see your pet in English when booking."
       ],
       "directory_review": {
-        "attested_on": "2026-12-05"
-      }
+        "attested_on": "2026-12-05",
+        "source_url": "https://petla.app/tierarzt-finden/wiesloch/anicura-fachtierarztpraxis-sandpfad",
+        "source_note": "Petla lists English at AniCura Am Sandpfad. Ask which vet can see your pet in English when booking."
+      },
+      "source_urls": [
+        "https://petla.app/tierarzt-finden/wiesloch/anicura-fachtierarztpraxis-sandpfad",
+        "https://www.anicura.de/standorte/wiesloch/"
+      ]
     },
     "community_status": "Community Sourced"
   },

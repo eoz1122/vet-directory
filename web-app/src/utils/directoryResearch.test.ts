@@ -32,3 +32,34 @@ describe('EnglishSpeakingVets research', () => {
         expect(active.find(vet => vet.id === 'dortmund-lawrence-mayfeld')?.verification.directory_review?.source_url).toMatch(/^https:\/\/www.reddit.com\/r\/Dortmund\//);
     });
 });
+
+describe('practice-specific English sources for single-practice cities', () => {
+    it.each([
+        ['Frankfurt-53', 'https://www.kleintierpraxis-vetpetcare.de/en/', /Cavalcanti speaks English/],
+        ['Internal-4', 'https://tierklinik-ismaning.de/ueber-die-tierklinik-ismaning/unser-team-2/', /lists English.*team/],
+        ['Nuremberg-New-3', 'https://zoodocs.de/en/about.html', /most.*speak English/i],
+        ['Frankfurt-66', 'https://www.kleintierpraxis-oberursel.de/praxis', /German and English/],
+    ] as const)('uses the practice’s own language statement first for %s', (id, url, scope) => {
+        const vet = active.find(record => record.id === id)!;
+        expect(directoryEvidence(vet)).toBe('official_website');
+        expect(vet.verification.source_urls?.[0]).toBe(url);
+        expect(vet.verification.english_signals[0]).toMatch(scope);
+        expect(vet.verification.status).toBe('Verified');
+        expect(vet.community_status).toBe('Verified');
+    });
+
+    it.each([
+        ['Frankfurt-67', 'https://www.jameda.de/profil/katja-feuerbacher', /Jameda.*Katja Feuerbacher/],
+        ['Internal-Karlsruhe-1', 'https://petla.app/tierarzt-finden/wiesloch/anicura-fachtierarztpraxis-sandpfad', /Petla.*Sandpfad/],
+        ['Frankfurt-62', 'https://www.vetstage.de/arbeitgeber/tierklinik-dr-trillig-obertshausen', /VetStage.*staff/],
+    ] as const)('keeps %s under directory research with a booking prompt', (id, url, source) => {
+        const vet = active.find(record => record.id === id)!;
+        const review = vet.verification.directory_review;
+        expect(directoryEvidence(vet)).toBe('directory_research');
+        expect(review?.source_url).toBe(url);
+        expect(vet.verification.source_urls?.[0]).toBe(url);
+        expect(review?.source_note).toMatch(source);
+        expect(review?.source_note).toMatch(/English.*Ask /);
+        expect(review?.attested_on).toBe('2026-12-05');
+    });
+});
