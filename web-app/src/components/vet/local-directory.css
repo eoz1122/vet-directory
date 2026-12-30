@@ -128,3 +128,22 @@
 @media (forced-colors: active) {
     .local-district-choice:focus-within { outline-color: Highlight; }
 }
+
+.local-one .local-heading h1 { max-width: 100%; text-wrap: balance; }
+.local-one #city-practices { border-top: 2px solid var(--color-primary); }
+.local-one [data-directory-row] header h2 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.2; margin-bottom: .5rem; }
+.local-one :is(.local-heading h1, .local-columns, .local-call-help) { overflow-wrap: anywhere; }
+.local-one .local-jumps { column-gap: clamp(.85rem, 3vw, 2.4rem); }
+.local-directory .local-nearby-link {
+    display: flex; flex-direction: column; justify-content: center; gap: .16rem;
+    min-height: 56px; overflow-wrap: anywhere; min-width: 0;
+}
+.local-nearby-place { font-size: 1rem; text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
+.local-nearby-count { font-size: .94rem; font-variant-numeric: tabular-nums; }
+.local-nearby-name { color: var(--local-muted); font-size: .9rem; }
+.local-nearby-link:hover .local-nearby-place { color: var(--color-accent-ink); }
+.local-call-help { margin-top: 1.2rem; background: var(--local-paper); padding: 1.15rem 1.35rem .7rem; border-left: 3px solid var(--local-rule); }
+.local-call-help p { margin-top: .55rem; line-height: 1.5; color: var(--local-muted); }
+.local-call-help p[lang] { font-weight: 580; color: var(--color-primary); }
+.local-call-help a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .28rem; text-decoration: underline; text-underline-offset: .2em; }
+.local-call-help, #nearby-city-directories-heading { scroll-margin-top: 5rem; }

@@ -1,99 +1,61 @@
 import type { Vet } from '../types/vet';
+import { isMobileService, isOnlineOnly } from './directoryFilters';
+import { directoryEvidence } from './directoryEvidence';
 import { calculateDistance } from './distance';
 import { hasPracticeLocation } from './mapCamera';
-import { isVetVerified } from './verifiedLabel';
 
 export interface NearbyCity {
     city: string;
     practiceCount: number;
     distanceKm: number;
+    nearestPractice: string;
+    focus?: string;
+    includesRemoteServices: boolean;
 }
 
-interface CityCenter {
-    city: string;
-    lat: number;
-    lng: number;
-    practiceCount: number;
+// Use the same public city groups as the destination pages. A home visit
+// contributes to the city total, but it can never be a distance endpoint.
+const MAX_DISTANCE_KM = 50;
+
+// Some older mobile listings have an office address and coordinates.
+function remoteService(vet: Vet) {
+    return isMobileService(vet) || isOnlineOnly(vet) || /\bmobil(?:e|er)?\b/i.test(vet.practice_name);
 }
 
-interface CityAccumulator {
-    latTotal: number;
-    lngTotal: number;
-    practiceCount: number;
-}
+export function buildNearbyCityMap(groups: ReadonlyMap<string, Vet[]>, limit = 4) {
+    const locations = Array.from(groups.values(), group => ({
+        city: group[0].city,
+        practiceCount: group.length,
+        includesRemoteServices: group.some(remoteService),
+        pins: group.filter(hasPracticeLocation).filter(vet => !remoteService(vet) && directoryEvidence(vet) !== 'unspecified'),
+    })).filter(group => group.pins.length);
+    const nearby = new Map<string, NearbyCity[]>();
 
-function buildCityCenters(records: Vet[]): CityCenter[] {
-    const cityTotals = new Map<string, CityAccumulator>();
-
-    for (const vet of records) {
-        if (vet.verification?.status === 'Permanently Closed') continue;
-        if (!isVetVerified(vet) || !hasPracticeLocation(vet)) continue;
-
-        const current = cityTotals.get(vet.city) ?? {
-            latTotal: 0,
-            lngTotal: 0,
-            practiceCount: 0,
-        };
-        current.latTotal += vet.coordinates.lat;
-        current.lngTotal += vet.coordinates.lng;
-        current.practiceCount += 1;
-        cityTotals.set(vet.city, current);
+    for (const origin of locations) {
+        const choices: NearbyCity[] = [];
+        for (const candidate of locations) {
+            if (candidate === origin) continue;
+            let closest: NearbyCity | undefined;
+            for (const from of origin.pins) {
+                for (const to of candidate.pins) {
+                    const distanceKm = calculateDistance(
+                        from.coordinates.lat, from.coordinates.lng, to.coordinates.lat, to.coordinates.lng,
+                    );
+                    if (distanceKm > MAX_DISTANCE_KM || (closest && distanceKm >= closest.distanceKm)) continue;
+                    closest = {
+                        city: candidate.city,
+                        practiceCount: candidate.practiceCount,
+                        includesRemoteServices: candidate.includesRemoteServices,
+                        distanceKm,
+                        nearestPractice: to.practice_name,
+                        ...(to.practice_focus && { focus: to.practice_focus }),
+                    };
+                }
+            }
+            if (closest) choices.push(closest);
+        }
+        choices.sort((a, b) => a.distanceKm - b.distanceKm || a.city.localeCompare(b.city, 'en'));
+        nearby.set(origin.city, choices.slice(0, Math.max(0, limit)));
     }
-
-    return Array.from(cityTotals, ([city, totals]) => ({
-        city,
-        lat: totals.latTotal / totals.practiceCount,
-        lng: totals.lngTotal / totals.practiceCount,
-        practiceCount: totals.practiceCount,
-    }));
-}
-
-export function buildNearbyCityMap(
-    records: Vet[],
-    limit = 4,
-): Map<string, NearbyCity[]> {
-    const cityCenters = buildCityCenters(records);
-    const nearbyByCity = new Map<string, NearbyCity[]>();
-
-    for (const source of cityCenters) {
-        const nearby = cityCenters
-            .filter((candidate) => candidate.city !== source.city)
-            .map((candidate) => {
-                const distance = calculateDistance(
-                    source.lat,
-                    source.lng,
-                    candidate.lat,
-                    candidate.lng,
-                );
-
-                return {
-                    city: candidate.city,
-                    practiceCount: candidate.practiceCount,
-                    distanceKm: Math.max(1, Math.round(distance)),
-                    sortDistance: distance,
-                };
-            })
-            .sort((left, right) =>
-                left.sortDistance - right.sortDistance
-                || left.city.localeCompare(right.city, 'en'),
-            )
-            .slice(0, Math.max(0, limit))
-            .map(({ city, practiceCount, distanceKm }) => ({
-                city,
-                practiceCount,
-                distanceKm,
-            }));
-
-        nearbyByCity.set(source.city, nearby);
-    }
-
-    return nearbyByCity;
-}
-
-export function getNearbyCities(
-    currentCity: string,
-    records: Vet[],
-    limit = 4,
-): NearbyCity[] {
-    return buildNearbyCityMap(records, limit).get(currentCity) ?? [];
+    return nearby;
 }

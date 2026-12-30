@@ -13,7 +13,6 @@ export interface CityPageData {
 
 export function buildCityPages(records: Vet[]) {
     const vets = filterDisplayableVets(records);
-    const nearby = buildNearbyCityMap(vets);
     const groups = new Map<string, Vet[]>();
     for (const vet of vets) {
         const key = slugify(vet.city);
@@ -21,12 +20,13 @@ export function buildCityPages(records: Vet[]) {
         if (group) group.push(vet);
         else groups.set(key, [vet]);
     }
+    const nearby = buildNearbyCityMap(groups);
     const pages = new Map<string, CityPageData>();
     for (const [cityKey, cityVets] of groups) {
         const city = cityVets[0].city;
         pages.set(cityKey, {
             cityKey, cityVets, nearbyCities: nearby.get(city) ?? [],
-            summary: generateCitySummary(city, cityVets, vets),
+            summary: generateCitySummary(city, cityVets),
         });
     }
     return pages;

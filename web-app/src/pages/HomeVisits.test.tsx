@@ -65,7 +65,7 @@ describe('home visits without public premises', () => {
         const otherCity = Array.from({ length: 5 }, (_, i) => ({ ...clinic, id: 'b' + i, city: 'Berlin' }));
         const page = buildCityPages([stale, ...otherCity]).get('potsdam')!;
         expect(page.nearbyCities).toEqual([]);
-        expect(page.summary.nearestHub).toBeNull();
+        expect(page.summary.content).not.toMatch(/km away|straight line/);
     });
 
     it('publishes the service area and no postal address in city metadata', async () => {

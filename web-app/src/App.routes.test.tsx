@@ -77,7 +77,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Hannover: TiHo 24-Hour Help (2026)',
+            name: 'Emergency Vet Hannover: 24-Hour Clinics (2026)',
         })).toBeTruthy();
     });
 

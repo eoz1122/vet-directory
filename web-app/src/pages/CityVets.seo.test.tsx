@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -244,16 +244,16 @@ describe('CityVets search and trust contract', () => {
         expect(links).toHaveLength(4);
         expect(links[0].textContent).toMatch(/\d+ km · \d+ practices?/);
         expect(links.map((link) => link.getAttribute('href'))).toEqual([
-            '/vets/teltow',
+            '/vets/kleinmachnow',
+            '/vets/bernau-bei-berlin',
             '/vets/hoppegarten',
-            '/vets/potsdam',
-            '/vets/werder-havel',
+            '/vets/teltow',
         ]);
         expect(within(nearbyNav).getByRole('link', {
-            name: /English-speaking vets in Hoppegarten, about \d+ km away/,
+            name: /Hoppegarten.*[\d.]+ km/,
         })).toBeTruthy();
         expect(within(nearbyNav).getByRole('link', {
-            name: /English-speaking vets in Werder \(Havel\), about \d+ km away/,
+            name: /Bernau bei Berlin.*[\d.]+ km/,
         })).toBeTruthy();
     });
 
@@ -417,5 +417,67 @@ describe('CityVets search and trust contract', () => {
         expect(screen.getByRole('link', {
             name: 'Emergency vet help in Mainz',
         }).getAttribute('href')).toBe('/guides/emergency-vets-mainz');
+    });
+});
+
+describe('one local practice', () => {
+    it('puts the result first, with real neighbouring practices, a booking phrase and accurate metadata', async () => {
+        renderCity('/vets/aschheim');
+        expect(screen.queryByRole('search', { name: /Filter Aschheim/ })).toBeNull();
+        const results = screen.getByRole('region', { name: 'Aschheim vet results' });
+        expect(within(results).getAllByRole('article')).toHaveLength(1);
+        expect(within(results).getByRole('link', { name: /call Kleintierpraxis Aschheim/i })).toBeTruthy();
+        expect(document.querySelector('#aschheim-booking [lang=de]')?.textContent).toContain('Englisch');
+        const panel = screen.getByRole('navigation', { name: 'Nearby English-speaking vets' });
+        const first = within(panel).getAllByRole('link')[0];
+        expect(first.getAttribute('href')).toBe('/vets/feldkirchen');
+        expect(first.textContent).toMatch(/Tierarztpraxis Dr. Andre Synilo/);
+        expect(document.querySelector('main')?.textContent).not.toContain('Our directory lists');
+        await waitFor(() => {
+            expect(document.head.querySelector('meta[name=description]')?.getAttribute('content')).toContain('Kleintierpraxis Aschheim');
+            const types = [...document.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!)['@type']);
+            expect(types).toContain('CollectionPage');
+            expect(types).not.toContain('FAQPage');
+        });
+    });
+
+    it('links Bochum to Herne without replacing the call-only booking note', () => {
+        renderCity('/vets/bochum');
+        expect(screen.getByText(/does not accept bookings by email/i)).toBeTruthy();
+        const nearby = screen.getByRole('navigation', { name: 'Nearby English-speaking vets' });
+        const closest = within(nearby).getAllByRole('link')[0];
+        expect(closest.getAttribute('href')).toBe('/vets/herne');
+        expect(closest.textContent).toContain('2.1 km');
+        expect(screen.queryByText(/check Düsseldorf/)).toBeNull();
+    });
+
+    it('preserves filtered visits and lets the owner restore the single listing', () => {
+        renderCity('/vets/aschheim?emergency=1');
+        expect(screen.getByText('No practices match these filters.')).toBeTruthy();
+        expect(screen.queryByLabelText('Filter by district')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Show all practices' }));
+        expect(screen.getByRole('link', { name: /call Kleintierpraxis Aschheim/i })).toBeTruthy();
+    });
+
+    it('provides a wider search without presenting distant listings as nearby', () => {
+        renderCity('/vets/rostock');
+        expect(screen.queryByRole('navigation', { name: 'Nearby English-speaking vets' })).toBeNull();
+        expect(screen.getByRole('link', { name: 'Search all cities' }).getAttribute('href')).toBe('/cities');
+        expect(screen.getByRole('link', { name: /How we check English support/ }).getAttribute('href')).toBe('/quality-promise');
+    });
+
+    it('gives Gladenbach a home visit question with no distances or directions', () => {
+        renderCity('/vets/gladenbach');
+        expect(document.querySelector('#gladenbach-booking [lang=de]')?.textContent).toContain('Hausbesuch');
+        expect(document.querySelector('main')?.textContent).not.toMatch(/\d+ km|straight.line/);
+        expect(document.querySelector('main a[href*="google.com/maps"]')).toBeNull();
+    });
+});
+
+it('includes the local phone and English booking request in ordinary one-practice descriptions', async () => {
+    renderCity('/vets/aschheim');
+    await waitFor(() => {
+        expect(document.head.querySelector('meta[name=description]')?.getAttribute('content'))
+            .toMatch(/Kleintierpraxis Aschheim.*\+49 89 9033583.*in English/);
     });
 });

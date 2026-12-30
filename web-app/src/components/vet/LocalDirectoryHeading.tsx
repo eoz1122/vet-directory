@@ -18,6 +18,6 @@ export function LocalDirectoryHeading({ title, city, district, cityPath, childre
             {district && <><span aria-hidden="true">/</span><span aria-current="page">{district}</span></>}
         </nav>
         <h1>{title}</h1>
-        <p>{children}</p>
+        {children && <p>{children}</p>}
     </header>;
 }

@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/guides/emergency-vets-hannover",
-    "title": "Emergency Vet Hannover: TiHo 24-Hour Help",
+    "title": "Emergency Vet Hannover: 24-Hour Clinics",
     "emoji": "🏥",
     "category": "Emergency",
-    "desc": "TiHo's current 24-hour dog-and-cat service, separate exotic-pet emergency access, triage guidance, warning signs and GOT fees.",
+    "desc": "Call TiHo for dogs and cats or exotic pets, or reach AniCura Wülfel’s 24-hour emergency service.",
     "topics": ["emergency", "vet-care", "costs", "hannover", "exotic-pets", "dog", "cat"],
     "order": 9
 }
@@ -18,11 +18,11 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Hannover: TiHo 24-Hour Help (2026)';
-const DESCRIPTION = "Need an emergency vet in Hannover? Find TiHo's 24-hour dog-and-cat service, exotic-pet emergency access, warning signs, GOT fees, and call phrases.";
+const TITLE = 'Emergency Vet Hannover: 24-Hour Clinics (2026)';
+const DESCRIPTION = "Find 24-hour emergency vet care in Hannover. Call AniCura Wülfel or choose the TiHo number for dogs and cats or exotic pets.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-hannover';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-12-12';
+const DATE_MODIFIED = '2026-12-30';
 
 const SMALL_ANIMAL_PHONE = '0511 953-6200';
 const SMALL_ANIMAL_PHONE_HREF = 'tel:+495119536200';
@@ -106,16 +106,16 @@ export default function EmergencyVetHannoverGuide() {
                         <h1 className="mb-6 mt-2 text-4xl font-bold leading-tight text-primary md:text-5xl">
                             {TITLE}
                         </h1>
-                        <p className="mb-8 text-sm text-primary/60">
-                            Clinic access and phone details checked against official sources on 12 December 2026.
+                        <p className="mb-4 text-sm text-primary/60">
+                            TiHo checked 12 December · AniCura checked 30 December 2026
                         </p>
 
-                        <section className="guide-emphasis mb-8 text-secondary">
+                        <section className="guide-emphasis mb-4 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Call first when it is safe
                             </p>
                             <p className="mb-5 text-lg leading-relaxed">
-                                TiHo publishes separate 24-hour emergency access for dogs and cats and for exotic pets. Use the number for your animal&apos;s clinic and describe the emergency clearly.
+                                TiHo has two 24-hour emergency numbers. Choose the one for your pet.
                             </p>
                             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                 <a
@@ -135,6 +135,17 @@ export default function EmergencyVetHannoverGuide() {
                             </div>
                         </section>
 
+                        <section className="guide-note mb-8" aria-labelledby="wuelfel">
+                            <h2 id="wuelfel" className="text-xl font-bold">AniCura Wülfel</h2>
+                            <p className="mt-2">24-hour emergency care at Hildesheimer Str. 386, 30519 Hannover.</p>
+                            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                                <a className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold" href="tel:+4951198634848">
+                                    Call AniCura: 0511 986348 48
+                                </a>
+                                <a className="inline-flex min-h-11 items-center underline" href="https://www.anicura.de/standorte/anicura-hannover/kontakt/">Clinic hours and contact details</a>
+                            </div>
+                        </section>
+
                         <div className="guide-urgent mb-8">
                             <p className="mb-2 text-lg font-bold text-red-900">
                                 If your animal may be in danger, contact a veterinary professional now.
@@ -151,10 +162,6 @@ export default function EmergencyVetHannoverGuide() {
                             <p className="mt-2 text-sm text-amber-900/80">
                                 TiHo&apos;s emergency pages do not promise English coverage on every shift. Ask when you call and keep the German phrases below ready.
                             </p>
-                        </div>
-
-                        <div className="guide-caution mb-8">
-                            <p><strong>AniCura Wülfel overnight closure.</strong> On 12 December the clinic reported that emergency intake was closed from 19:00 to 08:00. It announced plans to resume overnight care on 14 December. <a className="underline" href="https://www.anicura.de/standorte/anicura-hannover/kontakt/">Check AniCura’s current notice before travelling.</a></p>
                         </div>
 
                         <TableOfContents items={TABLE_OF_CONTENTS} />

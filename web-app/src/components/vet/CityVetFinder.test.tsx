@@ -90,7 +90,7 @@ function getResults() {
 describe('CityVetFinder', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); });
     it('includes descriptive 24/7 clinic labels in emergency results', () => {
-        render(<CityVetFinder city="Berlin" vets={[{
+        render(<CityVetFinder city="Berlin" vets={[berlinVets[0], {
             ...berlinVets[1],
             verification: { ...berlinVets[1].verification, emergency_services: '24/7 Emergency Care' },
         }]} />);

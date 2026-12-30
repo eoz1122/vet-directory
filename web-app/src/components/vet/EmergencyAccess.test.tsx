@@ -100,9 +100,9 @@ describe.each([
 });
 
 describe.each([
-    { id: 'Hannover-New-1', point: [52.3275581, 9.7786537], overnight: false },
-    { id: 'Internal-6', point: [52.3553441, 9.8005454], overnight: true },
-])('Hannover emergency access for $id', ({ id, point, overnight }) => {
+    { id: 'Hannover-New-1', point: [52.3275581, 9.7786537] },
+    { id: 'Internal-6', point: [52.3553441, 9.8005454] },
+])('Hannover emergency access for $id', ({ id, point }) => {
     const vet = vets.find(row => row.id === id) as Vet;
 
     it.each([
@@ -112,13 +112,15 @@ describe.each([
     ])('shows the clinic’s published route and intake on the %s', (_, view) => {
         const { container } = render(<MemoryRouter>{view}</MemoryRouter>);
         expect([vet.coordinates.lat, vet.coordinates.lng]).toEqual(point);
-        expect(Boolean(screen.queryByText(/24h Emergency Service/))).toBe(overnight);
-        if (overnight) {
+        expect(screen.getByText(/24h Emergency Service/)).toBeTruthy();
+        if (id === 'Internal-6') {
             expect(screen.getByRole('link', { name: /dogs and cats/i }).getAttribute('href')?.replace(/\s/g, '')).toBe('tel:05119536200');
             expect(screen.getByRole('link', { name: /rabbits.*birds/i }).getAttribute('href')).toBe('tel:+495119536800');
             expect(container.textContent).toMatch(/building 280.*building 282.*right-hand entrance/i);
         } else {
-            expect(container.textContent).toMatch(/19:00 to 08:00/);
+            expect(container.textContent).toMatch(/24-hour emergency care at Hildesheimer Str. 386/i);
+            expect(container.textContent).not.toMatch(/nightly closure|19:00 to 08:00/);
+            expect(container.querySelector('a[href^="tel:"]')?.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:051198634848');
             expect(screen.getByRole('heading', { name: vet.practice_name })).toBeTruthy();
         }
     });

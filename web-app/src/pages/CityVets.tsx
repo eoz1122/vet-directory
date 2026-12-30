@@ -109,6 +109,25 @@ const EVIDENCE_FIRST_CITIES = new Set([
     'Leipzig',
 ]);
 
+function BookingHelp({ vet, cityKey }: { vet: Vet; cityKey: string }) {
+    const phrase = vet.home_visits_only
+        ? ['Bieten Sie Hausbesuche in meiner Straße an? Ist die Beratung auf Englisch möglich?',
+            'Do you make home visits on my street? Could we speak English during the visit?']
+        : vet.practice_focus
+        ? ['Brauche ich eine Überweisung? Ist eine Beratung auf Englisch möglich?',
+            'Do I need a referral? Could we have the consultation in English?']
+        : ['Nehmen Sie neue Patienten auf? Ich hätte gern einen Termin auf Englisch.',
+            'Are you taking new patients? I’d like an appointment in English.'];
+    return (
+        <section className="local-call-help" id={cityKey + '-booking'}>
+            <h2>{vet.home_visits_only ? 'Ask for a home visit' : 'Booking in English'}</h2>
+            <p lang="de">{phrase[0]}</p>
+            <p>{phrase[1]}</p>
+            <Link to="/blog/german-vet-survival-kit-phrases">More German vet phrases</Link>
+        </section>
+    );
+}
+
 export default function CityVets({ data }: { data?: CityPageData }) {
     const { city } = useParams();
     const cityKey = data?.cityKey ?? city?.toLowerCase() ?? '';
@@ -122,7 +141,9 @@ export default function CityVets({ data }: { data?: CityPageData }) {
         vet => hasEmergencyCare(vet.verification?.emergency_services),
     );
     const listingTitle = `${cityVets.length} English-Speaking ${cityVets.length === 1 ? 'Vet' : 'Vets'} in ${capitalizedCity}`;
-    const listingDescription = `See ${cityVets.length} veterinary ${cityVets.length === 1 ? 'practice' : 'practices'} listed in ${capitalizedCity}. Check English support and find contact details.`;
+    const single = cityVets.length === 1 ? cityVets[0] : null;
+    const listingDescription = single && summary ? summary.content
+        : `See ${cityVets.length} veterinary practices listed in ${capitalizedCity}. Check English support and find contact details.`;
 
     if (!summary) {
         return (
@@ -193,7 +214,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
         }
     };
 
-    const faqLd = {
+    const faqLd = single ? null : {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
@@ -277,17 +298,18 @@ export default function CityVets({ data }: { data?: CityPageData }) {
             </section>
         );
     })();
-    const nearbyDirectory = <NearbyCityLinks currentCity={capitalizedCity} cities={nearbyCities} />;
+    const nearbyDirectory = <NearbyCityLinks currentCity={capitalizedCity} cities={nearbyCities} singlePractice={Boolean(single)} />;
     const hasRail = Boolean(districtDirectory || nearbyCities.length);
     const practiceSection = (
         <section id="city-practices" className="scroll-mt-24">
-            <h2 className="text-2xl font-bold text-primary mb-6">Find a practice</h2>
+            {!single && <h2 className="text-2xl font-bold text-primary mb-6">Find a practice</h2>}
             <CityVetFinder city={capitalizedCity} vets={cityVets} />
+            {single && <BookingHelp vet={single} cityKey={cityKey} />}
         </section>
     );
 
     return (
-        <div className="local-directory directory-page">
+        <div className={single ? "local-directory directory-page local-one" : "local-directory directory-page"}>
             <Helmet>
                 <title>{`${cityData.title} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={cityData.description} />
@@ -303,19 +325,20 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 <meta name="twitter:description" content={cityData.description} />
                 <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
                 <script type="application/ld+json">{JSON.stringify(collectionLd)}</script>
-                <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+                {faqLd && <script type="application/ld+json">{JSON.stringify(faqLd)}</script>}
             </Helmet>
 
             <DirectoryMasthead directoryArea />
             <main className="local-frame">
                 <LocalDirectoryHeading title={cityData.title} city={capitalizedCity}>
-                    {cityVets.length === 1
-                        ? 'See how English support was checked and use the contact details below to book.'
-                        : 'Find a practice near you and check where its English information comes from.'}
+                    {!single && 'Find a practice near you and check where its English information comes from.'}
                 </LocalDirectoryHeading>
                 <nav className="local-jumps" aria-label={capitalizedCity + ' page sections'}>
                     {districtDirectory && <a href={'#' + cityKey + '-districts'}>Districts</a>}
                     <a href={LOCAL_CITY_CARE[capitalizedCity] ? '#local-booking-notes' : '#' + cityKey + '-booking'}>Booking advice</a>
+                    {single && (nearbyCities.length
+                        ? <a href="#nearby-city-directories-heading">Nearby vets</a>
+                        : <Link to="/cities" aria-label="Search all cities">All cities</Link>)}
                     <Link to={directoryEmergencyGuide(cityKey)}>Emergency care</Link>
                 </nav>
                 <div className={hasRail ? 'local-columns' : 'local-columns local-single-column'}>
@@ -328,7 +351,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                         <aside className="local-nearby-rail" aria-labelledby="nearby-city-directories-heading">{nearbyDirectory}</aside>
                     )}
                 </div>
-                <div id={cityKey + '-booking'} className="local-booking-intro">{bookingNote && renderBlocks([bookingNote])}</div>
+                {!single && <div id={cityKey + '-booking'} className="local-booking-intro">{bookingNote && renderBlocks([bookingNote])}</div>}
                 {EVIDENCE_FIRST_CITIES.has(capitalizedCity) && (
                     <CityEvidenceOverview
                         city={capitalizedCity}
@@ -339,11 +362,11 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                 {districtDirectory && nearbyDirectory}
                 <LocalCityCare city={capitalizedCity} />
 
-                <section className="mt-16 max-w-3xl">
-                    <h2 className="text-2xl font-bold text-primary mb-4">Practice details for {capitalizedCity}</h2>
-                    <div className="prose prose-lg max-w-none text-primary/80 space-y-4">
+                {(!single || CITY_CONFIG[capitalizedCity]) && <section className="mt-16 max-w-3xl">
+                    {!single && <h2 className="text-2xl font-bold text-primary mb-4">Practice details for {capitalizedCity}</h2>}
+                    {!single && <div className="prose prose-lg max-w-none text-primary/80 space-y-4">
                         {renderBlocks(localDetails)}
-                    </div>
+                    </div>}
                     {CITY_CONFIG[capitalizedCity]?.guides.length > 0 && (
                         <div className="mt-8 flex flex-wrap gap-3">
                             {CITY_CONFIG[capitalizedCity].guides.filter(guide => guide.href !== LOCAL_CITY_CARE[capitalizedCity]?.emergencyGuide).map((guide) => (
@@ -359,7 +382,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                             ))}
                         </div>
                     )}
-                </section>
+                </section>}
 
                 <section className="mt-16 bg-primary/5 p-8 rounded-2xl border border-primary/10">
                     <h2 className="text-2xl font-bold text-primary mb-4">Know a practice we should list in {capitalizedCity}?</h2>

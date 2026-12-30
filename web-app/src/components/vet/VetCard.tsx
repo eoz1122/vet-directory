@@ -5,7 +5,7 @@ import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
 import { englishEvidenceFragments, DIRECTORY_LAST_CHECKED_YEAR, isVetVerified, reviewedCommunityReport } from '../../utils/verifiedLabel';
-import { isMobileService } from '../../utils/directoryFilters';
+import { isMobileService, isOnlineOnly } from '../../utils/directoryFilters';
 import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { ConfirmEnglish } from './ConfirmEnglish';
 import { EmergencyAccess } from './EmergencyAccess';
@@ -54,7 +54,7 @@ export const VetCard: React.FC<VetCardProps> = ({
     localDirectory = false,
 }) => {
     const directoryRow = directoryLayout || localDirectory;
-    const onlineOnly = localDirectory && vet.verification.english_signals?.some(signal => /^digital-only service\b/i.test(signal.trim()));
+    const onlineOnly = localDirectory && isOnlineOnly(vet);
     const Contributions = directoryRow ? 'details' : 'div';
     const evidenceType = directoryEvidence(vet);
     const report = reviewedCommunityReport(vet);
@@ -153,6 +153,7 @@ export const VetCard: React.FC<VetCardProps> = ({
             <EmergencyAccess registration={vet.after_hours_registration} arrival={vet.emergency_arrival} referral={vet.after_hours_referral} />
             {directoryRow ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
+                    {localDirectory && research && !evidenceSource && <Link to="/quality-promise">How we check English support</Link>}
                     {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
                 </p>
                 {(localDirectory || research) && (evidenceType === 'unspecified'

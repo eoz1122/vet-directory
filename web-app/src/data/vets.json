@@ -3575,7 +3575,7 @@
     "district": "Wülfel",
     "address": "Hildesheimer Str. 386 30519 Hannover",
     "emergency_arrival": {
-      "instructions": "Daytime emergency care only. On 12 December the clinic reported a nightly closure from 19:00 to 08:00. Check the clinic’s current notice before travelling.",
+      "instructions": "24-hour emergency care at Hildesheimer Str. 386 in Wülfel. The clinic treats the most urgent cases first.",
       "source_url": "https://www.anicura.de/standorte/anicura-hannover/kontakt/"
     },
     "coordinates": {
@@ -3589,11 +3589,11 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-01-26",
+      "last_scanned": "2026-12-30",
       "english_signals": [
         "English spoken"
       ],
-      "emergency_services": "Emergency treatment during opening hours only",
+      "emergency_services": "24-hour emergency care",
       "directory_review": {
         "attested_on": "2026-12-05"
       }

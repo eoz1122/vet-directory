@@ -84,13 +84,14 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
         emergencyOnly,
     );
 
+    const showTools = vets.length !== 1 || hasActiveFilters;
     const resetFilters = () => {
         setParams(patchDirectoryParams(params, {}, true), { preventScrollReset: true });
     };
 
     return (
         <div data-directory-shell className="space-y-6">
-            <form
+            {showTools && <form
                 role="search"
                 aria-label={`Filter ${city} vets`}
                 onSubmit={(event) => event.preventDefault()}
@@ -113,23 +114,25 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                         />
                     </label>
 
-                    <label className="space-y-2">
-                        <span className="block text-xs font-bold uppercase tracking-widest text-primary/80">
-                            District
-                        </span>
-                        <span className="local-district-choice">
-                            <select
-                                data-directory-field="district"
-                                aria-label="Filter by district"
-                                value={district}
-                                onChange={(event) => setDistrict(event.target.value)}
-                            >
-                                <option value={ALL_DISTRICTS}>All districts</option>
-                                {districts.map(name => <option key={name} value={name}>{name}</option>)}
-                            </select>
-                            <span aria-hidden="true">{district === ALL_DISTRICTS ? 'All districts' : district}</span>
-                        </span>
-                    </label>
+                    {districts.length > 0 && (
+                        <label className="space-y-2">
+                            <span className="block text-xs font-bold uppercase tracking-widest text-primary/80">
+                                District
+                            </span>
+                            <span className="local-district-choice">
+                                <select
+                                    data-directory-field="district"
+                                    aria-label="Filter by district"
+                                    value={district}
+                                    onChange={(event) => setDistrict(event.target.value)}
+                                >
+                                    <option value={ALL_DISTRICTS}>All districts</option>
+                                    {districts.map(name => <option key={name} value={name}>{name}</option>)}
+                                </select>
+                                <span aria-hidden="true">{district === ALL_DISTRICTS ? 'All districts' : district}</span>
+                            </span>
+                        </label>
+                    )}
 
                     <label className="space-y-2">
                         <span className="block text-xs font-bold uppercase tracking-widest text-primary/80">
@@ -180,9 +183,9 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                         Reset filters
                     </button>
                 </div>
-            </form>
+            </form>}
 
-            <div
+            {showTools && <div
                 aria-live="polite"
                 className="flex flex-wrap items-center justify-between gap-2"
             >
@@ -195,7 +198,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                         From {vets.length} in {city}
                     </p>
                 )}
-            </div>
+            </div>}
 
             <div
                 role="region"
@@ -215,7 +218,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                             vet={vet}
                             analyticsLocation="CityVets_Page"
                             localDirectory
-                            headingLevel={3}
+                            headingLevel={vets.length === 1 ? 2 : 3}
                             linkDistrict={Boolean(
                                 vet.district && indexableDistricts.has(slugify(vet.district)),
                             )}
@@ -228,7 +231,9 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                 <div className="rounded-3xl border border-primary/10 bg-white p-8 text-center">
                     <p className="font-bold text-primary">No practices match these filters.</p>
                     <p className="mt-2 text-sm text-primary/70">
-                        Try a shorter search, choose another district or show every listing in {city}.
+                        {vets.length === 1
+                            ? `Clear the filters to see the practice in ${city}.`
+                            : `Try a shorter search or show every listing in ${city}.`}
                     </p>
                     <button
                         type="button"

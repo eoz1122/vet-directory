@@ -8,6 +8,10 @@ export type DirectoryPatch = Record<string, string | number | null>;
 const fold = (value: string) => value.trim().toLocaleLowerCase('de').normalize('NFD').replace(/\p{Diacritic}/gu, '');
 const aliases: Record<string, string> = { koln: 'Cologne', koeln: 'Cologne', munchen: 'Munich', muenchen: 'Munich', nurnberg: 'Nuremberg', nuernberg: 'Nuremberg', frankfurtammain: 'Frankfurt' };
 
+export function isOnlineOnly(vet: Vet): boolean {
+    return Boolean(vet.verification.english_signals?.some(signal => /^digital-only service\b/i.test(signal.trim())));
+}
+
 export function isMobileService(vet: Vet): boolean {
     return Boolean(vet.home_visits_only || vet.address?.includes('Mobile Service') ||
         vet.address?.includes('Home Visits') || vet.address === 'Unknown');

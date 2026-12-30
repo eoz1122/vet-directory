@@ -41,7 +41,12 @@ describe('Local directory design', () => {
         const { container } = open(path);
         const nav = screen.getByRole('navigation', { name: city + ' page sections' });
         expect(within(nav).getByRole('link', { name: 'Emergency care' }).getAttribute('href')).toBe(guide);
-        expect(screen.getByRole('search', { name: 'Filter ' + city + ' vets' })).toBeTruthy();
+        if (city === 'Bad Homburg') {
+            expect(screen.queryByRole('search', { name: 'Filter Bad Homburg vets' })).toBeNull();
+            expect(screen.getByRole('region', { name: 'Bad Homburg vet results' }).querySelectorAll('article')).toHaveLength(1);
+        } else {
+            expect(screen.getByRole('search', { name: 'Filter ' + city + ' vets' })).toBeTruthy();
+        }
         expect(container.querySelectorAll('main [data-directory-row]').length).toBeGreaterThan(0);
         for (const jump of nav.querySelectorAll('a[href^="#"]')) {
             expect(document.getElementById(jump.hash.slice(1))).toBeTruthy();
