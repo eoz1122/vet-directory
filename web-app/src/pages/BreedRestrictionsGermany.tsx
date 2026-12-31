@@ -13,6 +13,8 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import GuideFaq from '../components/GuideFaq';
+import RestrictedDogLinks from '../components/RestrictedDogLinks';
 import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -21,7 +23,7 @@ const ARTICLE_TITLE = 'Are Pit Bulls Banned in Germany? 2026 Rules for Pit Bulls
 const ARTICLE_DESCRIPTION = 'Are Pit Bulls allowed in Germany? Check import restrictions, Rottweiler rules, state permits, exceptions and the official steps before travel.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/blog/breed-restrictions-germany';
 const DATE_PUBLISHED = '2026-04-28';
-const DATE_MODIFIED = '2026-09-12';
+const DATE_MODIFIED = '2026-12-31';
 
 const FEDERAL_IMPORT_LAW_URL = 'https://www.gesetze-im-internet.de/hundverbreinfg/__2.html';
 const FEDERAL_EXCEPTIONS_URL = 'https://www.gesetze-im-internet.de/hundverbreinfvo/__2.html';
@@ -54,7 +56,7 @@ const tableOfContents = [
     { id: 'federal-import-rule', label: '3. Federal Import Restriction' },
     { id: 'limited-exceptions', label: '4. Limited Federal Exceptions' },
     { id: 'state-examples', label: '5. Berlin, Hamburg and Bavaria' },
-    { id: 'moving-checklist', label: '6. Before You Travel' },
+    { id: 'moving-checklist', label: '6. Who can confirm eligibility?' },
 ];
 
 const officialSources = [
@@ -74,8 +76,9 @@ const destinationRules = [
         sourceLabel: 'Berlin dangerous-dog rules',
         points: [
             'Berlin lists Pitbull Terrier, American Staffordshire Terrier, Bull Terrier and crosses of those breeds as dangerous by breed.',
-            'The holding must be reported to the district Ordnungsamt immediately. Berlin then requires a certificate of conduct within three weeks and proof of expertise, liability insurance and a Wesenstest within eight weeks.',
-            'Breed-listed dogs are subject to a muzzle requirement from seven months old. A positive Wesenstest does not remove that breed-based muzzle requirement.',
+            'Notify your district Ordnungsamt immediately. After notification, apply for a certificate of conduct within three weeks. Provide proof of competence, liability insurance and a temperament test (Wesenstest) within eight weeks.',
+            'For a dog under 15 months, the test has a separate deadline. Submit proof within four weeks of the dog turning 15 months.',
+            'Berlin requires a muzzle from the start of the seventh month of life. A positive test does not remove it. Berlin allows narrow exceptions for veterinary reasons and the test itself.',
             'Staffordshire Bull Terrier is covered by the federal import restriction even though it is not named on Berlin’s current breed-based list.',
         ],
     },
@@ -111,71 +114,28 @@ const destinationRules = [
     },
 ];
 
-const movingChecklist = [
+const questions = [
     {
-        title: 'Identify the exact breed or cross',
-        text: 'Collect the pedigree, adoption record, chip details and any official breed assessment. A casual visual guess is not a safe basis for border travel.',
+        question: 'Are Pit Bulls banned in Germany?',
+        answer: 'The usual rule bars bringing a Pit Bull Terrier or its crosses across the German border. If the dog already lives in Germany, ask the local authority which keeping rules apply at your address.',
     },
     {
-        title: 'Check the federal border rule',
-        text: 'If you will cross into Germany, check the federal import law first. A local holding permit or Wesenstest does not automatically make a federally restricted import legal.',
+        question: 'Are Rottweilers banned in Germany?',
+        answer: 'The destination matters. In Bavaria, the owner can submit evidence to challenge a category two classification. In Hamburg, ask about an exemption and the required temperament test. Confirm the result before crossing the border.',
     },
     {
-        title: 'Check the destination authority',
-        text: 'Ask the Ordnungsamt or other competent authority where the dog will live which state and municipal requirements apply to that individual dog.',
+        question: 'Can the rules change if I move within Germany?',
+        answer: 'Yes. Ask the authority at the new address about registration, permits and any existing test results before you move. Give it your dog’s chip number and the records from your previous district.',
     },
     {
-        title: 'Get written confirmation before travel',
-        text: 'Confirm the lawful route and required original documents with Customs and the destination authority before booking transport. Do not rely on a general article or an informal assurance.',
+        question: 'Does a Wesenstest allow me to import a restricted dog?',
+        answer: 'A temperament test can matter to the local authority. It does not by itself lift the federal import restriction. Ask Customs which provision applies to your dog.',
+    },
+    {
+        question: 'Can I visit for less than four weeks?',
+        answer: 'The short-stay exception requires an accompanying person who lives outside Germany. You need official evidence about the dog and proof that the stay is temporary. Check the documents and local rules even for a weekend visit.',
     },
 ];
-
-const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-        {
-            '@type': 'Question',
-            name: 'Are Pit Bulls banned in Germany?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Yes, for import. Federal law generally prohibits bringing Pitbull Terriers, American Staffordshire Terriers, Staffordshire Bull Terriers, Bull Terriers and their crosses into Germany. Keeping rules are separate, and limited statutory exceptions exist.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Are Rottweilers banned in Germany?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Rottweilers are not one of the four breeds named in the federal first-sentence import prohibition, but destination-state rules can still affect them. Bavaria applies a rebuttable category-two presumption, while Hamburg allows a possible exemption after a passed Wesenstest. Confirm the individual route with Customs and the destination authority.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Are the import rule and state keeping rules the same?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. Federal law controls bringing affected dogs into Germany. State and sometimes municipal law controls whether and under what conditions a dog may be kept at the destination. Both layers must be checked.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Does a Wesenstest allow me to import a restricted dog?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Not automatically. A Wesenstest can matter under a specific state procedure, but it does not by itself cancel the federal import restriction. Confirm the individual case with Customs and the destination authority before travel.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Can a visitor bring a restricted dog to Germany?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'The federal exceptions regulation includes a limited temporary-stay exception for an accompanied dog whose handler does not reside in Germany and will stay no longer than four weeks. Required proof must be available, and state rules still need to be checked.',
-            },
-        },
-    ],
-};
 
 export default function BreedRestrictionsGermany() {
     return (
@@ -193,34 +153,26 @@ export default function BreedRestrictionsGermany() {
                 <script type="application/ld+json">
                     {JSON.stringify(articleSchema)}
                 </script>
-                <script type="application/ld+json">
-                    {JSON.stringify(faqSchema)}
-                </script>
             </Helmet>
 
             <div className="article-content">
                         <ArticleHeader
-                            eyebrow="Relocation and Dog-Law Guide"
+                            eyebrow="German breed rules"
                             title="Banned Dog Breeds in Germany: Pit Bull, Rottweiler and State Rules"
-                            review={(
-                                <>
-                                    Last verified periodically: 12 September 2026
-                                    <span className="hidden sm:inline" aria-hidden="true"> · </span>
-                                    <span className="italic">Check the authorities again before every border crossing or move.</span>
-                                </>
-                            )}
+                            review="Federal and state sources checked 31 December 2026"
                         />
 
                         <p className="guide-note mb-8 text-xl text-primary/80">
-                            Yes, for import. Federal law generally prohibits bringing Pit Bull Terriers, American Staffordshire Terriers, Staffordshire Bull Terriers, Bull Terriers, and their crosses into Germany. Keeping a dog already in Germany is governed separately by state and local rules, and limited federal exceptions exist.
+                            Federal law generally prohibits bringing Pit Bull Terriers, American Staffordshire Terriers, Staffordshire Bull Terriers, Bull Terriers and their crosses into Germany. This includes journeys from another EU country.
                         </p>
-
-                        <div className="guide-urgent my-6 not-prose">
-                            <p className="font-bold text-red-900 mb-2">Do not travel on an assumption</p>
-                            <p className="text-sm text-red-900/80">
-                                A state permit, a positive Wesenstest, or lawful ownership abroad does not automatically make a federally restricted import legal. Confirm the individual case with German Customs and the authority at the destination before travel.
+                        <div className="guide-urgent not-prose mb-6">
+                            <p className="font-bold">Is your dog already in Germany?</p>
+                            <p>
+                                Start with the <a className="font-bold underline" href="#state-examples">rules where you live</a>. A local permit or a positive temperament test does not automatically make a federally restricted import legal.
                             </p>
                         </div>
+
+                        <RestrictedDogLinks current="rules" />
 
                         <ArticleCover
                             image="germany-breed-rules-staffie-rulebook"
@@ -228,31 +180,6 @@ export default function BreedRestrictionsGermany() {
                         />
 
                         <TableOfContents items={tableOfContents} />
-
-                        <nav
-                            aria-label="Related restricted-dog guides"
-                            className="not-prose flex flex-wrap items-center gap-2 mb-8"
-                        >
-                            <span className="text-sm font-bold text-primary mr-1">Next checks:</span>
-                            <Link
-                                to="/blog/moving-to-germany-with-restricted-dog"
-                                className="guide-secondary-action inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-accent-ink"
-                            >
-                                Moving to Germany with a restricted dog
-                            </Link>
-                            <Link
-                                to="/blog/restricted-dog-laws-by-country"
-                                className="guide-secondary-action inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-accent-ink"
-                            >
-                                Compare restricted-dog laws by country
-                            </Link>
-                            <Link
-                                to="/vets/berlin"
-                                className="guide-secondary-action inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-accent-ink"
-                            >
-                                Find an English-speaking vet in Berlin
-                            </Link>
-                        </nav>
 
                         <section
                             id="quick-answer"
@@ -264,8 +191,8 @@ export default function BreedRestrictionsGermany() {
                             </h2>
                             <dl className="grid gap-4 md:grid-cols-3">
                                 <div className="guide-entry">
-                                    <dt className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Federal import gate</dt>
-                                    <dd className="text-sm text-primary/80">Pit Bull, American Staffordshire Terrier, Staffordshire Bull Terrier and Bull Terrier are generally prohibited for import, including named crosses.</dd>
+                                    <dt className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Crossing the border</dt>
+                                    <dd className="text-sm text-primary/80">If your dog falls under the federal ban, check whether you qualify for a specific exception before planning the trip.</dd>
                                 </div>
                                 <div className="guide-entry">
                                     <dt className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Rottweiler</dt>
@@ -273,7 +200,7 @@ export default function BreedRestrictionsGermany() {
                                 </div>
                                 <div className="guide-entry">
                                     <dt className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Keeping in Germany</dt>
-                                    <dd className="text-sm text-primary/80">The destination state and municipality apply separate keeping rules after the border-import question is answered.</dd>
+                                    <dd className="text-sm text-primary/80">Ask the local Ordnungsamt about permits, registration and muzzle rules at the address where your dog will live.</dd>
                                 </div>
                             </dl>
                         </section>
@@ -304,21 +231,17 @@ export default function BreedRestrictionsGermany() {
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Crossing into Germany</p>
                                     <h3 className="font-bold text-primary mb-2">Federal law comes first</h3>
                                     <p className="text-sm text-primary/75">
-                                        The federal HundVerbrEinfG controls import and movement into Germany. Its restriction applies at the national border, including movement from another EU country.
+                                        A dog coming from France to Berlin crosses the German border. Start with the federal law, even if the dog has an EU pet passport.
                                     </p>
                                 </div>
                                 <div className="guide-entry">
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Keeping the dog</p>
                                     <h3 className="font-bold text-primary mb-2">The destination state comes next</h3>
                                     <p className="text-sm text-primary/75">
-                                        Each state defines its own dangerous-dog categories, permits and public-control rules. Municipal procedures can add another practical step.
+                                        A dog moving from Berlin to Hamburg stays in Germany. Ask Hamburg about keeping the dog there before you move, even if you have already registered it in Berlin.
                                     </p>
                                 </div>
                             </div>
-
-                            <p>
-                                This distinction corrects a common misunderstanding: Germany does have a federal breed list for import, even though there is no single nationwide breed list governing how dogs are kept inside every state.
-                            </p>
 
                             <h2 id="federal-import-rule" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 3. The federal import restriction
@@ -341,21 +264,26 @@ export default function BreedRestrictionsGermany() {
                             <h2 id="limited-exceptions" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 4. Limited federal exceptions
                             </h2>
-                            <p>The federal exceptions regulation covers defined situations, including:</p>
+                            <p>Ask which part of the exceptions regulation applies to your journey.</p>
                             <ul>
-                                <li>specified service, assistance, guide, rescue and disaster-response dogs;</li>
-                                <li>a dog returning after a temporary trip abroad to a German location where it may lawfully be kept; and</li>
-                                <li>an accompanied dog visiting with a non-resident handler for no longer than four weeks.</li>
+                                <li><strong>Short visit.</strong> The person accompanying the dog must live outside Germany and the stay must normally last no more than four weeks. This cannot cover a permanent move.</li>
+                                <li><strong>Returning home.</strong> A dog coming back from a temporary trip abroad needs proof that it can lawfully live at its German destination.</li>
+                                <li><strong>Working dogs.</strong> The regulation identifies specific service, guide, assistance, disaster response and rescue roles. You need official proof of the role.</li>
+                                <li><strong>State classification.</strong> For a dog restricted only under the destination state’s rule, official proof that you can lawfully keep it there can permit a permanent move. This exception does not cover the four named breeds or their crosses.</li>
                             </ul>
                             <p>
-                                An exception is not a general relocation route. Carry the required original evidence and confirm the case before travel. The destination’s state and municipal rules remain relevant.
+                                Carry official proof of identity and the evidence for your exception. Present originals on request. Foreign-language documents need an officially certified German translation.
+                            </p>
+                            <p>
+                                For a short visit, bring official confirmation that the dog has no history of dangerous behaviour and evidence of the temporary stay. For an import, obtain the dated Customs certificate and show it again on departure. Read the{' '}
+                                <a className="font-bold underline" href="https://www.gesetze-im-internet.de/hundverbreinfvo/__3.html" target="_blank" rel="noopener noreferrer">document requirements in section 3</a>.
                             </p>
 
                             <h2 id="state-examples" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 5. Verified examples: Berlin, Hamburg and Bavaria
                             </h2>
                             <p>
-                                These examples show why one national quick-reference table is unsafe. The named breeds, legal categories, tests and permit effects differ materially.
+                                Choose the state where you plan to live. For a different state, use the German Customs overview above and confirm the current requirements with the municipality.
                             </p>
 
                             <div className="space-y-5 my-6 not-prose">
@@ -400,21 +328,11 @@ export default function BreedRestrictionsGermany() {
                             </div>
 
                             <h2 id="moving-checklist" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                6. What to do before moving or travelling
+                                6. Who can confirm eligibility?
                             </h2>
-                            <div className="guide-entry my-6 not-prose space-y-5">
-                                {movingChecklist.map((step, index) => (
-                                    <div key={step.title} className="flex items-start gap-4">
-                                        <span className="bg-accent text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{step.title}</p>
-                                            <p className="text-primary/70 text-sm mt-1">{step.text}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                            <p>
+                                Send Customs the breed records and the reason for the journey. Ask which rule applies at the border and which original certificates you need. Ask the authority at the destination separately whether you can keep this dog at your address.
+                            </p>
 
                             <div className="guide-note my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">What a local vet can and cannot do</h3>
@@ -426,7 +344,7 @@ export default function BreedRestrictionsGermany() {
                             <div className="guide-note my-8 not-prose">
                                 <h3 className="font-bold text-primary mb-2">Planning a permanent move?</h3>
                                 <p className="text-sm text-primary/75 mb-3">
-                                    Work through the federal decision, origin-country paperwork, transit, carrier and destination authority in the correct order before paying for transport.
+                                    Once you have both answers, check the paperwork for your starting country and each stop along the way.
                                 </p>
                                 <Link
                                     to="/blog/moving-to-germany-with-restricted-dog"
@@ -462,20 +380,7 @@ export default function BreedRestrictionsGermany() {
                             </div>
                         </div>
 
-                        <h2 className="text-2xl font-bold text-primary mt-16 mb-6">Frequently Asked Questions</h2>
-                        <div className="space-y-4 my-8 not-prose">
-                            {faqSchema.mainEntity.map((question) => (
-                                <details key={question.name} className="guide-faq group">
-                                    <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                        {question.name}
-                                        <span className="text-accent transition-transform group-open:rotate-45 shrink-0" aria-hidden="true">+</span>
-                                    </summary>
-                                    <p className="text-primary/70 text-sm mt-3 leading-relaxed">
-                                        {question.acceptedAnswer.text}
-                                    </p>
-                                </details>
-                            ))}
-                        </div>
+                        <GuideFaq items={questions} />
             </div>
         </ArticleLayout>
     );

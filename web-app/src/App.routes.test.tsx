@@ -176,7 +176,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Moving to Germany With a Pit Bull or Restricted Dog (2026)',
+            name: 'Moving to Germany with a restricted dog',
         })).toBeTruthy();
     });
 
@@ -187,7 +187,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Restricted Dog Laws by Country: Germany, UK and US (2026)',
+            name: 'Restricted Dog Laws by Country',
         })).toBeTruthy();
     });
 });

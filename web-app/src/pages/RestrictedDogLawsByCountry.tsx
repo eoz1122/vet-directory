@@ -4,7 +4,7 @@
     "title": "Restricted Dog Laws by Country: Germany, UK and US",
     "emoji": "🌍",
     "category": "Moving",
-    "desc": "Compare official Germany, UK and US checks for restricted dogs, then build a written destination, transit and carrier file before booking.",
+    "desc": "Compare German breed restrictions, the UK’s rules for banned types and US health and local checks. Choose a destination to find the official sources.",
     "topics": ["moving", "travel", "legal", "dog"],
     "order": 23
 }
@@ -12,16 +12,18 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import GuideFaq from '../components/GuideFaq';
+import RestrictedDogLinks from '../components/RestrictedDogLinks';
 import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import ArticleHeader from '../components/ArticleHeader';
 import { generateArticleSchema } from '../utils/schema';
 
-const ARTICLE_TITLE = 'Restricted Dog Laws by Country: Germany, UK and US (2026)';
-const ARTICLE_DESCRIPTION = 'Moving with a Pit Bull or other restricted dog? Compare Germany, UK and US breed-law checks, official sources and a safe pre-travel workflow.';
+const ARTICLE_TITLE = 'Restricted Dog Laws by Country | Germany, UK and US';
+const ARTICLE_DESCRIPTION = 'Compare German import restrictions, UK dog types and US entry checks. Find the authority to ask about your destination and any stop on the way.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/blog/restricted-dog-laws-by-country';
 const DATE_PUBLISHED = '2026-09-10';
-const DATE_MODIFIED = '2026-09-15';
+const DATE_MODIFIED = '2026-12-31';
 
 const GERMANY_IMPORT_LAW_URL = 'https://www.gesetze-im-internet.de/hundverbreinfg/__2.html';
 const GERMANY_EXCEPTIONS_URL = 'https://www.gesetze-im-internet.de/hundverbreinfvo/__2.html';
@@ -42,72 +44,37 @@ const articleSchema = generateArticleSchema(
 );
 
 const tableOfContents = [
-    { id: 'quick-answer', label: '1. Quick answer: country rules are not interchangeable' },
-    { id: 'start-with-destination', label: '2. Start with the destination and transit countries' },
-    { id: 'germany', label: '3. Germany: federal import law plus state keeping rules' },
-    { id: 'united-kingdom', label: '4. Great Britain: banned types and exemption evidence' },
-    { id: 'united-states', label: '5. United States: health entry plus state and local checks' },
-    { id: 'safe-workflow', label: '6. Build a safe pre-travel file' },
+    { id: 'quick-answer', label: '1. Where are you taking your dog?' },
+    { id: 'start-with-destination', label: '2. Stopovers' },
+    { id: 'germany', label: '3. Germany' },
+    { id: 'united-kingdom', label: '4. UK' },
+    { id: 'united-states', label: '5. United States' },
+    { id: 'safe-workflow', label: '6. Check the return journey' },
 ];
 
-const quickAnswerCards = [
+const questions = [
     {
-        title: 'Germany',
-        text: 'Start with the federal import gate, then check the state and municipality where the dog will live. A passport or health certificate is not a breed-law approval.',
+        question: 'Does the same breed name mean the same thing in each country?',
+        answer: 'No. A breed recorded on a passport can be relevant in Germany. Great Britain also assesses appearance. For the US, check the exact destination as well as federal health rules.',
     },
     {
-        title: 'Great Britain',
-        text: 'The banned-type test is based on appearance. Entry and any Certificate of Exemption are separate checks, and Northern Ireland follows different travel guidance.',
+        question: 'Can I use a German temperament test in Great Britain?',
+        answer: 'A German test result cannot serve as a British Certificate of Exemption. If the dog could be a banned type, ask the relevant authority before arranging entry.',
     },
     {
-        title: 'United States',
-        text: 'CDC entry rules cover health and documentation. Breed, housing and insurance restrictions still require state, county and city checks.',
+        question: 'Can I follow the Great Britain checklist for Belfast?',
+        answer: 'Belfast is in Northern Ireland. Consult Northern Ireland’s banned-type guidance and check the pet travel rules for the specific route, including any onward trip into Ireland.',
+    },
+    {
+        question: 'Does a US entry form cover the return to Germany?',
+        answer: 'No. Check the German return conditions for your dog and the evidence of lawful keeping before leaving. Ask your vet which health records you will need for the return journey.',
     },
 ];
 
-const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-        {
-            '@type': 'Question',
-            name: 'Is there one global banned-breed list?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. Germany, the United Kingdom and the United States use different legal layers and definitions. Check the destination, every transit country and the carrier separately before booking.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Are Germany and the UK using the same restricted-dog rules?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. Germany has a federal import law with named breeds and additional state-law provisions. Great Britain has banned dog types and a Certificate of Exemption route. You need the rules for the country where the dog will enter and live.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Are Pit Bulls banned everywhere in the United States?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Do not treat the United States as one breed-law jurisdiction. Current CDC federal entry guidance focuses on health and documentation, while the CDC also directs travelers to comply with state or territory rules. Confirm the exact destination city, county and state.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Do a microchip, rabies certificate and airline booking prove a restricted dog can enter?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. Those documents address animal-health or transport steps. They do not replace a destination authority decision about breed restrictions, exemptions, permits or keeping conditions.',
-            },
-        },
-    ],
-};
-
-const comparisonCards = [
-    {
-        title: 'Germany',
-        summary: 'Start with the federal import gate. Four named breeds and their crosses are covered by the first prohibition, while other dogs can be affected by the law of the state where they will be kept.',
+const destinations = {
+    germany: {
+        label: 'Germany',
+        summary: 'Check federal import rules and the state where you will live.',
         links: [
             { href: GERMANY_IMPORT_LAW_URL, label: 'Germany federal import law' },
             { href: GERMANY_EXCEPTIONS_URL, label: 'Germany exceptions regulation' },
@@ -115,43 +82,27 @@ const comparisonCards = [
             { href: USDA_GERMANY_URL, label: 'USDA travel from the US to Germany' },
         ],
     },
-    {
-        title: 'Great Britain',
-        summary: 'Great Britain uses banned dog types, judged by appearance rather than the name on a document. A banned dog cannot enter unless it already has a valid Certificate of Exemption, and entry paperwork is a separate step.',
+    'united-kingdom': {
+        label: 'United Kingdom',
+        summary: 'Great Britain looks at appearance. Check Northern Ireland separately.',
         links: [
             { href: UK_BANNED_DOGS_URL, label: 'UK banned-dog rules' },
             { href: UK_PET_ENTRY_URL, label: 'UK pet-entry steps' },
+            { href: 'https://www.nidirect.gov.uk/articles/banned-breeds-dogs-northern-ireland', label: 'Banned dog types in Northern Ireland' },
             { href: NORTHERN_IRELAND_PET_ENTRY_URL, label: 'Northern Ireland pet travel guidance' },
         ],
     },
-    {
-        title: 'United States',
-        summary: 'Use the current CDC entry pathway for health, age, microchip and documentation. Then check state, county and city rules for the exact destination. This is a jurisdiction-by-jurisdiction check, not a single national breed answer.',
+    'united-states': {
+        label: 'United States',
+        summary: 'Check CDC entry rules, then state and local restrictions.',
         links: [
             { href: CDC_DOG_ENTRY_URL, label: 'CDC dog-entry requirements' },
-            { href: CDC_LAWS_URL, label: 'CDC laws and state-rule guidance' },
+            { href: 'https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html', label: 'CDC checklist for low-risk and rabies-free countries' },
+            { href: 'https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/dogs', label: 'USDA dog import and state requirements' },
+            { href: CDC_LAWS_URL, label: 'CDC import regulations' },
         ],
     },
-];
-
-const workflow = [
-    {
-        title: '1. Identify the legal destination',
-        text: 'Write down the country, state or Land, county, municipality and planned address. A country-level answer is not enough when local keeping rules apply.',
-    },
-    {
-        title: '2. Separate law from logistics',
-        text: 'Keep breed eligibility, health certificates, border routing, transit permission and airline acceptance as separate checks. A pass at one gate does not approve the others.',
-    },
-    {
-        title: '3. Ask for written decisions',
-        text: 'Send the authority the dog’s records, route, purpose, dates and destination. Save the reply with the exact facts you supplied and note any expiry or renewal condition.',
-    },
-    {
-        title: '4. Recheck before payment',
-        text: 'Review the official pages periodically and reconfirm every authority, transit country and carrier before buying non-refundable transport.',
-    },
-];
+};
 
 function SourceLinks({ links }: { links: Array<{ href: string; label: string }> }) {
     return (
@@ -186,31 +137,32 @@ export default function RestrictedDogLawsByCountry() {
                 <meta property="og:url" content={ARTICLE_URL} />
                 <link rel="canonical" href={ARTICLE_URL} />
                 <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-                <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
             </Helmet>
 
             <ArticleLayout>
                         <ArticleHeader
-                            eyebrow="International Restricted-Dog Guide"
-                            title="Restricted Dog Laws by Country: Germany, UK and US (2026)"
-                            review="Reviewed periodically. Last checked September 15, 2026"
+                            eyebrow="Germany, the UK and the US"
+                            title="Restricted Dog Laws by Country"
+                            review="Country guidance checked 31 December 2026"
                         />
 
-                        <p className="guide-note mb-8 text-xl text-primary/85">
-                            There is no single global banned-breed list. Germany, the United Kingdom and the United States use different legal tests, definitions and authority layers. Check the destination and every transit country in writing before you book a restricted dog’s journey.
+                        <p className="guide-note mb-4 text-base text-primary/85">
+                            Choose where your dog will enter. Check the return trip separately.
                         </p>
-
-                        <nav aria-label="Related restricted-dog guides" className="guide-entry mb-8">
-                            <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Continue with a Germany-specific guide</p>
-                            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                                <Link className="underline decoration-accent/50 underline-offset-4" to="/blog/breed-restrictions-germany">
-                                    Banned dog breeds in Germany
-                                </Link>
-                                <Link className="underline decoration-accent/50 underline-offset-4" to="/blog/moving-to-germany-with-restricted-dog">
-                                    Moving to Germany with a restricted dog
-                                </Link>
-                            </div>
-                        </nav>
+                        <section id="quick-answer" aria-labelledby="destination-heading" className="scroll-mt-24 mb-6">
+                            <h2 id="destination-heading" className="text-2xl font-bold mb-3">1. Where are you taking your dog?</h2>
+                            <ul className="divide-y border-y border-primary/20 divide-primary/20">
+                                {Object.entries(destinations).map(([id, country]) => (
+                                    <li key={id}>
+                                        <a href={'#' + id} className="block py-2" aria-label={country.label}>
+                                            <span className="block font-bold underline underline-offset-4">{country.label}</span>
+                                            <span className="block text-base mt-1 leading-snug">{country.summary}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                        <RestrictedDogLinks current="compare" />
 
                         <ArticleCover
                             image="restricted-dog-laws-bull-terrier-globe"
@@ -220,29 +172,15 @@ export default function RestrictedDogLawsByCountry() {
                         <TableOfContents items={tableOfContents} />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <section id="quick-answer">
-                                <h2 className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                    1. Quick answer: country rules are not interchangeable
-                                </h2>
-                                <div className="grid gap-3 sm:grid-cols-3 not-prose">
-                                    {quickAnswerCards.map((card) => (
-                                        <div key={card.title} className="guide-comparison">
-                                            <h3 className="font-bold text-primary text-lg mb-2">{card.title}</h3>
-                                            <p className="text-sm text-primary/80">{card.text}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </section>
-
                             <section id="start-with-destination">
                                 <h2 className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                    2. Start with the destination and every transit country
+                                    2. What happens at a stopover?
                                 </h2>
                                 <p>
-                                    Breed laws are territorial. A dog can meet the animal-health rules for a journey and still be refused because the destination or a transit country applies a separate restriction. Record every place where the dog will enter, clear immigration or leave a secure transit area.
+                                    For a flight change, find out whether your dog stays in the international transit area or you must collect it and clear the border. Check both the planned transfer and what the airport would do after a cancellation.
                                 </p>
                                 <p>
-                                    Do not use a breed name, an adoption label or an airline acceptance as a substitute for an authority decision. Ask the relevant government or municipal office to assess the dog, purpose, route and address you actually plan to use.
+                                    For a drive, list every country you cross. Ask each authority about your breed or cross and how long you can stay. An onward ticket alone cannot establish that an exception applies.
                                 </p>
                             </section>
 
@@ -251,15 +189,14 @@ export default function RestrictedDogLawsByCountry() {
                                     3. Germany: federal import law plus state keeping rules
                                 </h2>
                                 <p>
-                                    Germany’s first federal prohibition covers Pit Bull Terrier, American Staffordshire Terrier, Staffordshire Bull Terrier, Bull Terrier and specified crosses. The same federal law also refers to additional dogs whose dangerousness is presumed under the law of the German state where the dog will be kept.
+                                    A Staffordshire Bull Terrier illustrates why the two questions matter. Germany’s federal restriction covers this breed, even though Berlin’s own list for keeping a dog does not name it. Check entry before relying on a local answer.
                                 </p>
                                 <p>
-                                    The exceptions regulation is narrow. It includes working, guide, assistance, rescue and certain returning dogs, a limited temporary stay for a non-German resident, and a route for dogs covered by the state-law provision when lawful keeping in that Land can be shown. A normal move is not automatically approved by a passport, health certificate or temperament test.
+                                    Use the <Link className="underline" to="/blog/breed-restrictions-germany">German eligibility guide</Link> for the four breeds, crosses, exceptions and state examples. If you already have a decision, follow the <Link className="underline" to="/blog/moving-to-germany-with-restricted-dog">steps before booking transport</Link>.
                                 </p>
                                 <div className="guide-comparison my-6 not-prose">
-                                    <h3 className="font-bold text-primary text-xl mb-2">Germany decision to save</h3>
-                                    <p className="text-sm text-primary/80">Ask Customs and the destination authority for written answers about the exact dog, route, exception and address. Keep those answers beside the health and carrier file.</p>
-                                    <SourceLinks links={comparisonCards[0].links} />
+                                    <h3 className="font-bold text-primary text-xl mb-2">German sources</h3>
+                                    <SourceLinks links={destinations.germany.links} />
                                 </div>
                             </section>
 
@@ -271,12 +208,11 @@ export default function RestrictedDogLawsByCountry() {
                                     Great Britain lists banned dog types, including Pit Bull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro and XL Bully. The official test is based on what the dog looks like, not only the breed or name shown in a document.
                                 </p>
                                 <p>
-                                    A banned dog needs a valid Certificate of Exemption before entry, and the pet-travel document and approved-route rules still apply separately. Northern Ireland follows separate guidance for pet travel, so do not apply the Great Britain route to an NI journey.
+                                    A banned dog needs an existing, valid Certificate of Exemption to enter Great Britain. Check the approved route and pet travel documents separately. Northern Ireland follows separate guidance on prohibited dogs and pet travel.
                                 </p>
                                 <div className="guide-comparison my-6 not-prose">
-                                    <h3 className="font-bold text-primary text-xl mb-2">Great Britain decision to save</h3>
-                                    <p className="text-sm text-primary/80">Check the banned-type rules first. If an exemption exists, carry the certificate and confirm the current Great Britain pet-entry route before travel.</p>
-                                    <SourceLinks links={comparisonCards[1].links} />
+                                    <h3 className="font-bold text-primary text-xl mb-2">UK sources</h3>
+                                    <SourceLinks links={destinations['united-kingdom'].links} />
                                 </div>
                             </section>
 
@@ -285,40 +221,35 @@ export default function RestrictedDogLawsByCountry() {
                                     5. United States: health entry plus state and local checks
                                 </h2>
                                 <p>
-                                    The current CDC federal dog-entry pathway focuses on health, age, microchip and documentation, with additional requirements based on rabies risk and vaccination history. The CDC also directs travelers to comply with the destination state or territory’s regulations.
+                                    Start with the CDC health rules. List every country your dog has visited in the last six months and where it was vaccinated. If the dog has only been in rabies-free or low-risk countries, it must be at least six months old, appear healthy on arrival and have a readable microchip. Keep the CDC Dog Import Form receipt with your travel documentation.
                                 </p>
                                 <p>
-                                    That means there is no safe one-line national answer for a Pit Bull or another restricted dog travelling to the United States. Check the destination state, county and city, plus state or local rules for housing and insurance, before treating the federal health pathway as permission to keep the dog.
+                                    A federal health document does not tell you whether the dog can live at your address. Check the destination state or territory, then ask the city or county about state or local rules for that breed. Check housing and insurance terms separately.
                                 </p>
                                 <div className="guide-comparison my-6 not-prose">
-                                    <h3 className="font-bold text-primary text-xl mb-2">US decision to save</h3>
-                                    <p className="text-sm text-primary/80">Save the CDC entry result, the USDA or veterinarian paperwork, and written state or local answers for the exact destination address.</p>
-                                    <SourceLinks links={comparisonCards[2].links} />
+                                    <h3 className="font-bold text-primary text-xl mb-2">US sources</h3>
+                                    <SourceLinks links={destinations['united-states'].links} />
                                 </div>
                             </section>
 
                             <section id="safe-workflow">
                                 <h2 className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
-                                    6. Build a safe pre-travel file
+                                    6. Check the return journey
                                 </h2>
-                                <div className="grid gap-4 not-prose">
-                                    {workflow.map((step) => (
-                                        <div key={step.title} className="guide-entry">
-                                            <h3 className="font-bold text-primary text-lg mb-2">{step.title}</h3>
-                                            <p className="text-sm text-primary/80">{step.text}</p>
-                                        </div>
-                                    ))}
-                                </div>
+                                <p>
+                                    For example, a dog travelling from Germany to the US and back has two border checks. Before leaving, ask what proves your dog can return to its German home after a temporary trip. Keep that evidence with the outbound paperwork.
+                                </p>
                                 <p className="mt-6">
-                                    For a Germany-bound journey, use the dedicated <Link className="underline decoration-accent/50 underline-offset-4" to="/blog/moving-to-germany-with-restricted-dog">Germany restricted-dog relocation checklist</Link> after you have identified the federal and destination-state decision-makers. For the wider Germany pet-entry workflow, see the <Link className="underline decoration-accent/50 underline-offset-4" to="/blog/moving-to-germany-with-pet">Germany pet-entry guide</Link>.
+                                    For a permanent move, start with the <Link className="underline decoration-accent/50 underline-offset-4" to="/blog/moving-to-germany-with-restricted-dog">Germany restricted-dog relocation checklist</Link>. For health documents, see the <Link className="underline decoration-accent/50 underline-offset-4" to="/blog/moving-to-germany-with-pet">Germany pet-entry guide</Link>.
                                 </p>
                             </section>
 
                             <div className="guide-caution my-10 not-prose">
-                                <h2 className="font-bold text-amber-950 text-xl mb-2">Important: rules change</h2>
-                                <p className="text-sm text-amber-950/80">This comparison is an orientation tool, not personalised legal advice. Laws and guidance can change. Recheck the official source and obtain written confirmation before you pay for transport or move the dog.</p>
+                                <h2 className="font-bold text-amber-950 text-xl mb-2">Before you pay</h2>
+                                <p className="text-sm text-amber-950/80">This comparison gives general guidance. Confirm the rules for this dog with the relevant authorities, including those for your stops and return route, before buying non-refundable tickets.</p>
                             </div>
                         </div>
+                        <GuideFaq items={questions} />
             </ArticleLayout>
         </div>
     );

@@ -36,7 +36,7 @@ describe('BreedRestrictionsGermany conversion structure', () => {
             level: 1,
             name: 'Banned Dog Breeds in Germany: Pit Bull, Rottweiler and State Rules',
         })).toBeTruthy();
-        expect(screen.getByText('Last verified periodically: 12 September 2026')).toBeTruthy();
+        expect(screen.getByText('Federal and state sources checked 31 December 2026')).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
             name: '1. Quick answer: import vs keeping',

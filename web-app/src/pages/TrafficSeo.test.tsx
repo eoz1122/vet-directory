@@ -568,7 +568,7 @@ describe('traffic-focused search metadata', () => {
             level: 1,
             name: 'Banned Dog Breeds in Germany: Pit Bull, Rottweiler and State Rules',
         })).toBeTruthy();
-        expect(screen.getByText('Last verified periodically: 12 September 2026')).toBeTruthy();
+        expect(screen.getByText('Federal and state sources checked 31 December 2026')).toBeTruthy();
         const directAnswer = screen.getByText(
             /Federal law generally prohibits bringing Pit Bull Terriers.*into Germany/i,
         );
@@ -612,7 +612,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-04-28');
-        expect(schema.dateModified).toBe('2026-09-12');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('aligns the breed-restrictions discovery card with the federal and state guide', () => {
@@ -632,27 +632,27 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Moving to Germany With a Pit Bull: Restricted Dog Guide (2026)',
+                'Moving a Restricted Dog to Germany | Travel Checklist',
             );
         });
 
         expect(getMetaContent('description')).toBe(
-            'Moving to Germany with a Pit Bull or restricted dog? Check federal import bans, exceptions, EU, UK and US paperwork, transit, airlines, and state rules.',
+            'Before you book transport to Germany, get written answers about your dog, check the travel documents for your route and confirm each stop with the carrier.',
         );
         expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
             'https://englishspeakinggermany.online/blog/moving-to-germany-with-restricted-dog',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Moving to Germany With a Pit Bull or Restricted Dog (2026)',
+            name: 'Moving to Germany with a restricted dog',
         })).toBeTruthy();
-        const verificationMetadata = screen.getByText('Last verified: 10 September 2026');
+        const verificationMetadata = screen.getByText('Travel sources checked 31 December 2026');
         expect(verificationMetadata).toBeTruthy();
-        expect(verificationMetadata.parentElement?.className).toContain('text-primary/80');
-        expect(screen.getByText(/Reviewed periodically/i)).toBeTruthy();
+        expect(verificationMetadata.className).toContain('text-primary/80');
+        expect(screen.getByRole('link', { name: 'How we review guides' })).toBeTruthy();
 
         const directAnswer = screen.getByText(
-            /moving one of the four federally named breeds permanently to Germany is generally prohibited/i,
+            /Germany generally prohibits bringing a Pit Bull Terrier or its crosses into the country/i,
         );
         const tableOfContents = screen.getByRole('navigation', { name: 'Table of Contents' });
         expect(directAnswer.compareDocumentPosition(tableOfContents) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -660,7 +660,7 @@ describe('traffic-focused search metadata', () => {
 
         expect(screen.getByRole('heading', {
             level: 2,
-            name: "1. Check Germany's federal breed gate before booking",
+            name: "1. Ask about your dog and your destination",
         })).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
@@ -676,7 +676,7 @@ describe('traffic-focused search metadata', () => {
         })).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
-            name: '4. Get the destination decision in writing',
+            name: '4. Check the written reply against your plans',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', { name: 'Federal import restriction law' }).getAttribute('href'))
@@ -699,14 +699,14 @@ describe('traffic-focused search metadata', () => {
             .toBe('/blog/breed-restrictions-germany');
 
         const pageText = document.body.textContent ?? '';
-        expect(pageText).toMatch(/four-week visitor exception is not a permanent relocation route/i);
+        expect(pageText).toMatch(/four-week visitor exception cannot cover a permanent move/i);
         expect(pageText).toMatch(/airline acceptance does not make the import legal/i);
         expect(pageText).toMatch(/do not book non-refundable transport/i);
-        expect(pageText).toMatch(/Rottweiler.*not one of the four breeds named in the first federal prohibition/is);
+        expect(pageText).toMatch(/Rottweiler.*outside the four named breeds.*destination state/is);
 
         const articleSchema = getArticleSchema();
         expect(articleSchema.datePublished).toBe('2026-09-10');
-        expect(articleSchema.dateModified).toBe('2026-09-10');
+        expect(articleSchema.dateModified).toBe('2026-12-31');
         expect(getStructuredData('FAQPage').mainEntity).toHaveLength(5);
     });
 
@@ -715,24 +715,24 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Restricted Dog Laws by Country: Germany, UK and US (2026)',
+                'Restricted Dog Laws by Country | Germany, UK and US',
             );
         });
 
         expect(getMetaContent('description')).toBe(
-            'Moving with a Pit Bull or other restricted dog? Compare Germany, UK and US breed-law checks, official sources and a safe pre-travel workflow.',
+            'Compare German import restrictions, UK dog types and US entry checks. Find the authority to ask about your destination and any stop on the way.',
         );
         expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
             'https://englishspeakinggermany.online/blog/restricted-dog-laws-by-country',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Restricted Dog Laws by Country: Germany, UK and US (2026)',
+            name: 'Restricted Dog Laws by Country',
         })).toBeTruthy();
-        expect(screen.getByText(/no single global banned-breed list/i)).toBeTruthy();
+        expect(screen.getByText(/Choose where your dog will enter/i)).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
-            name: '2. Start with the destination and every transit country',
+            name: '2. What happens at a stopover?',
         })).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
@@ -762,11 +762,11 @@ describe('traffic-focused search metadata', () => {
         expect(screen.getByRole('link', { name: 'Germany restricted-dog relocation checklist' }).getAttribute('href'))
             .toBe('/blog/moving-to-germany-with-restricted-dog');
 
-        const directAnswer = screen.getByText(/no single global banned-breed list/i);
+        const directAnswer = screen.getByText(/Choose where your dog will enter/i);
         const tableOfContents = screen.getByRole('navigation', { name: 'Table of Contents' });
         expect(directAnswer.compareDocumentPosition(tableOfContents) & Node.DOCUMENT_POSITION_FOLLOWING)
             .toBeTruthy();
-        expect(screen.getByText('Reviewed periodically. Last checked September 15, 2026')).toBeTruthy();
+        expect(screen.getByText('Country guidance checked 31 December 2026')).toBeTruthy();
 
         const pageText = document.body.textContent ?? '';
         expect(pageText).toMatch(/XL Bully/i);
@@ -776,7 +776,7 @@ describe('traffic-focused search metadata', () => {
 
         const articleSchema = getArticleSchema();
         expect(articleSchema.datePublished).toBe('2026-09-10');
-        expect(articleSchema.dateModified).toBe('2026-09-15');
+        expect(articleSchema.dateModified).toBe('2026-12-31');
         expect(getStructuredData('FAQPage').mainEntity).toHaveLength(4);
     });
 

@@ -25,13 +25,13 @@ describe('RestrictedDogLawsByCountry conversion structure', () => {
 
         expect(screen.getByRole('heading', {
             level: 2,
-            name: '1. Quick answer: country rules are not interchangeable',
+            name: '1. Where are you taking your dog?',
         })).toBeTruthy();
-        expect(screen.getByText(/There is no single global banned-breed list/i)).toBeTruthy();
-        expect(screen.getByText('Reviewed periodically. Last checked September 15, 2026')).toBeTruthy();
+        expect(screen.getByText(/Choose where your dog will enter/i)).toBeTruthy();
+        expect(screen.getByText('Country guidance checked 31 December 2026')).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
-            name: '2. Start with the destination and every transit country',
+            name: '2. What happens at a stopover?',
         })).toBeTruthy();
     });
 
