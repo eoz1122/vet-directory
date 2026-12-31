@@ -6,6 +6,7 @@
     "category": "Health",
     "desc": "Look up the surgery fee for a cat or dog, compare itemised estimates and check local rules for free-roaming cats.",
     "topics": ["health", "vet-care", "costs", "dog", "cat"],
+    "relatedTopics": ["vet-care", "costs", "health", "insurance"],
     "order": 39
 }
 */
@@ -13,6 +14,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
+import EstimateQuestion from '../components/EstimateQuestion';
 import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
@@ -29,7 +31,7 @@ const surgeryFees = [
     ['Female dog', 'Removal of ovaries and uterus', '604', '€192.00'],
 ];
 const faqs = [
-    { question: 'Does the fee in the table cover the whole operation?', answer: 'It covers the surgical procedure at the basic rate. A practice estimate can also include the examination, anaesthesia, monitoring, medicines, materials, follow-up care and VAT. Ask for the expected total for your animal.' },
+    { question: 'What will I pay when I collect my pet?', answer: 'Ask the practice how much is due at collection and whether the wound check and any take-home medicines will be billed separately. If you paid a deposit, check that the estimate shows the remaining balance.' },
     { question: 'Will my pet insurance pay?', answer: 'Check the terms for Kastration and ask the insurer whether it covers the reason for the operation. If the insurer requests a vet’s estimate, send it before you book.' },
 ];
 
@@ -45,14 +47,14 @@ export default function NeuteringCostsGermany() {
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
                 <meta property="og:url" content={url} />
                 <link rel="canonical" href={url} />
-                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-04'))}</script>
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-31'))}</script>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org', '@type': 'FAQPage',
                     mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
                 })}</script>
             </Helmet>
-            <ArticleHeader eyebrow="Vet costs" title={title} review="Sources checked 4 December 2026"
-                lead="If a practice quotes €56.48 for spaying a female cat, ask what that figure covers. It is the basic fee for removing the ovaries alone. Before booking, ask for a written estimate that includes the examination, anaesthesia, pain relief, materials and VAT." />
+            <ArticleHeader eyebrow="Vet costs" title={title} review="Fees checked 31 December 2026 · Cat rules checked 4 December 2026"
+                lead="For a female cat, the basic surgery fee is €56.48 to remove the ovaries or €89 to remove the ovaries and uterus. Neither figure includes anaesthesia or VAT. Check the name of the operation before comparing quotes." />
             <ArticleCover
                 image="neutering-costs-cat-recovery-cone"
                 alt="A grey-and-cream cat wearing a sage recovery cone."
@@ -68,15 +70,24 @@ export default function NeuteringCostsGermany() {
                 <p>Germany’s veterinary fee schedule (<em>Gebührenordnung für Tierärztinnen und Tierärzte</em>, or GOT) gives each procedure an item number. For routine care, vets generally charge between one and three times the basic fee for a service, taking account of factors such as time and difficulty. For a female animal, ask which of the two operations your vet proposes. <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html">Official GOT procedure list</a> · <a href="https://www.gesetze-im-internet.de/got_2022/BJNR140100022.html">How the rates and additional charges work, sections 1, 2 and 7</a></p>
                 <div className="guide-table overflow-x-auto"><table>
                     <caption>Surgery alone at the basic (1×) rate, before VAT</caption>
-                    <thead><tr><th scope="col">Animal</th><th scope="col">Procedure</th><th scope="col">GOT item</th><th scope="col">Fee</th></tr></thead>
+                    <thead><tr><th scope="col">Animal and procedure</th><th scope="col" className="whitespace-nowrap">GOT item</th><th scope="col">Fee</th></tr></thead>
                     <tbody>{surgeryFees.map(([animal, procedure, item, fee]) => (
-                        <tr key={item}><th scope="row">{animal}</th><td>{procedure}</td><td>{item}</td><td>{fee}</td></tr>
+                        <tr key={item}>
+                                <th scope="row">{animal}<span className="block font-normal">{procedure}</span></th>
+                                <td className="whitespace-nowrap">{item}</td>
+                                <td className="whitespace-nowrap">{fee}</td>
+                            </tr>
                     ))}</tbody>
                 </table></div>
 
                 <h2 id="whats-included">How €56.48 becomes part of a larger cat spay bill</h2>
                 <p>The German Federal Veterinary Chamber illustrates a routine spay with four services at the basic rate. The examination is €23.62, an injection €11.50, injectable anaesthesia €23.44 and removal of the ovaries €56.48. Those four services total <strong>€115.04 before VAT</strong>. Medicines and consumables still need to be added.</p>
-                <p>Ask what monitoring the practice plans, whether your pet needs pre-operative tests, and whether you pay separately for take-home pain relief and the wound check. A different anaesthetic plan or an unexpected finding can change the total. <a href="https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.1_Von_A_bis_Z/Informationen_GOT-allgemein_Tierhalterinnen.pdf">Veterinary chamber’s worked example (German PDF)</a> · <Link to="/blog/vet-costs-germany">How to read a vet bill</Link></p>
+                <p>Ask what monitoring the practice plans, whether your pet needs pre-operative tests, and whether you pay separately for take-home pain relief and the wound check. A different anaesthetic plan or an unexpected finding can change the total. <a href="https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.1_Von_A_bis_Z/Informationen_GOT-allgemein_Tierhalterinnen.pdf">Veterinary chamber’s worked example (German PDF)</a></p>
+
+                <EstimateQuestion
+                    german="Was kostet der Eingriff einschließlich Narkose, Schmerzmitteln, Nachkontrolle und Mehrwertsteuer?"
+                    english="How much does the operation cost including anaesthesia, pain relief, the follow-up check and VAT?"
+                />
 
                 <h2 id="mandatory">Does my cat have to be neutered?</h2>
                 <p>Check the rules where the cat goes outdoors. Section 13b of Germany’s Animal Welfare Act allows restrictions in designated areas to protect free-living cats. In Berlin, for example, a fertile cat aged five months or older must be kept from roaming beyond the handler’s control. The city also explains the identification and registration requirements for cats given uncontrolled outdoor access. Your local veterinary authority (<em>Veterinäramt</em>) can tell you which rule applies at your address. <a href="https://www.gesetze-im-internet.de/tierschg/__13b.html">Federal legal basis</a> · <a href="https://www.berlin.de/sen/verbraucherschutz/aufgaben/tierschutz/katzenschutzverordnung/artikel.1206331.php">Berlin’s cat protection rules</a></p>
@@ -86,7 +97,7 @@ export default function NeuteringCostsGermany() {
                 <p><em>Kastration</em> means removal of the testicles or ovaries. For females, <em>Ovarektomie</em> means removal of the ovaries and <em>Ovariohysterektomie</em> means removal of the ovaries and uterus. <em>Sterilisation</em> blocks reproduction while leaving the ovaries or testicles in place. Knowing the name of the operation makes the fee easier to find.</p>
 
                 <h2 id="budgeting">What to ask when comparing two estimates</h2>
-                <p>Ask each practice for a <em>Kostenvoranschlag</em> (estimate) for the same procedure. One useful question is <span lang="de">“Was kostet der Eingriff einschließlich Narkose, Schmerzmitteln, Nachkontrolle und Mehrwertsteuer?”</span> This asks for the cost including anaesthesia, pain medication, the follow-up check and VAT.</p>
+                <p>Check the item numbers first. If one cat estimate lists 601 and the other lists 605, the practices have quoted for different operations. Ask each vet why they recommend that procedure for your cat.</p>
                 <p>Compare the GOT items, the rate used and what you would pay on the day. If an item is missing from one estimate, ask whether it is included elsewhere or billed later. If you have <Link to="/blog/pet-insurance-germany">pet insurance</Link>, check your cover before agreeing to the procedure.</p>
 
                 <h2 id="faq">Costs and insurance</h2>

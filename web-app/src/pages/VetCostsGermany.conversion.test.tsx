@@ -37,10 +37,10 @@ describe('VetCostsGermany conversion structure', () => {
 
         expect(screen.getByRole('heading', {
             level: 2,
-            name: '1. Quick answer: what changes the final bill',
+            name: 'What are you booking?',
         })).toBeTruthy();
         expect(screen.getByText(/GOT 1x base fee of €23\.62 net/i)).toBeTruthy();
-        expect(screen.getByText('Published 11 July 2026 · Periodic review: cost examples checked 9 November 2026')).toBeTruthy();
+        expect(screen.getByText('Published 11 July 2026 · Fee examples checked 31 December 2026')).toBeTruthy();
     });
 
     it('surfaces VAT-inclusive examination examples before the contents without promising a total bill', () => {
@@ -53,16 +53,16 @@ describe('VetCostsGermany conversion structure', () => {
             .toBe('https://www.gesetze-im-internet.de/got_2022/anlage.html');
         expect(example.compareDocumentPosition(screen.getByRole('navigation', { name: 'Table of Contents' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Vaccination cost guide' }).getAttribute('href'))
-            .toBe('/blog/pet-vaccination-costs-germany');
+            .toBe('/blog/pet-vaccination-costs-germany#costs');
         expect(screen.getByRole('link', { name: 'Neutering cost guide' }).getAttribute('href'))
-            .toBe('/blog/neutering-cost-germany');
+            .toBe('/blog/neutering-cost-germany#whats-included');
     });
 
     it('shows the responsive vet bill cover after the examination prices', () => {
         renderPage();
         const priceTable = screen.getByRole('table', { name: 'Examination only, including 19% VAT' });
         const cover = screen.getByRole('img', { name: 'A black-and-white cat rests a paw on an itemised vet bill.' });
-        const quickAnswer = screen.getByRole('heading', { name: /Quick answer: what changes the final bill/i });
+        const quickAnswer = screen.getByRole('heading', { name: /What are you booking\?/i });
 
         expect(priceTable.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(quickAnswer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

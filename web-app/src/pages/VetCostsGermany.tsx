@@ -6,11 +6,13 @@
     "category": "Bureaucracy",
     "desc": "Understand GOT base fees, ordinary 1x-3x rates, emergency 2x-4x billing, invoice items, VAT and estimates.",
     "topics": ["vet-care", "costs", "insurance", "dog", "cat"],
+    "relatedTopics": ["vet-care", "costs", "health", "insurance"],
     "order": 38
 }
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import EstimateQuestion from '../components/EstimateQuestion';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
@@ -26,7 +28,7 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2026-07-11',
-    '2026-11-09',
+    '2026-12-31',
 );
 
 const BREADCRUMB_SCHEMA = {
@@ -41,24 +43,16 @@ const BREADCRUMB_SCHEMA = {
 
 const FAQ_ITEMS = [
     {
-        question: 'How much is a standard vet visit in Germany?',
-        answer: 'There is no universal average vet bill. The GOT 1x base fee for a general examination with consultation for a dog, cat, or ferret is 23.62 EUR net. The final invoice depends on the selected multiplier, additional services, medicine, materials, external costs, and VAT.',
+        question: 'Why are there two different rates on the same bill?',
+        answer: 'The vet sets the rate for each service. A straightforward examination and a difficult procedure can have different multipliers. Ask which part of the treatment took extra time or was more complex.',
     },
     {
-        question: 'Can German veterinarians choose any price?',
-        answer: 'No. Ordinary services generally use a continuous range from one to three times the GOT base fee. The veterinarian selects the rate using statutory case factors. A justified rate below 1x or above 3x can be agreed in text before treatment under section 5, subject to the regulation and its exceptions.',
+        question: 'Has the practice already added VAT?',
+        answer: 'Look for “netto” (before tax), “MwSt.” (VAT) and “brutto” (including tax). If the estimate gives a gross total, the VAT shown separately is already in that figure.',
     },
     {
-        question: 'How does emergency veterinary billing work?',
-        answer: 'Qualifying veterinary emergency service generally uses two to four times the GOT rate and adds a 50 EUR net emergency-service fee. The fee is charged once for the same matter, even when several animals belonging to one keeper are treated. A scheduled consultation during a practice regular opening hours is not automatically emergency service.',
-    },
-    {
-        question: 'Can I ask for a veterinary cost estimate?',
-        answer: 'Yes. Ask for a non-binding estimate before planned diagnostics or treatment and agree when the clinic should contact you if the plan changes. A firm final price may not be possible because the animal condition and necessary treatment can change.',
-    },
-    {
-        question: 'What must a German veterinary invoice show?',
-        answer: 'The invoice must include the treatment date, species, diagnosis or reason for consultation, the billed service with its GOT schedule number, the invoice amount, and VAT. Separately billed medicine, materials, expenses, and compensation must also be shown, and you can request further itemisation.',
+        question: 'Will the lab send me a separate bill?',
+        answer: 'Ask who bills for the analysis and whether the estimate includes it. A charge for collecting a blood sample alone does not tell you what the laboratory will charge to test it.',
     },
 ];
 
@@ -76,87 +70,16 @@ const FAQ_SCHEMA = {
 };
 
 const TABLE_OF_CONTENTS = [
-    { id: 'quick-answer', label: '1. Quick answer: what changes the final bill' },
+    { id: 'quick-answer', label: 'What are you booking?' },
     { id: 'got-basics', label: 'What the GOT regulates' },
     { id: 'ordinary-rates', label: 'Ordinary 1x to 3x rates' },
-    { id: 'exam-example', label: 'A transparent exam example' },
+    { id: 'exam-example', label: 'What “Faktor 2,0” means' },
     { id: 'emergency', label: 'Emergency 2x to 4x billing' },
     { id: 'invoice', label: 'How to read the invoice' },
     { id: 'estimate', label: 'Estimates and written agreements' },
-    { id: 'control-costs', label: 'Practical cost controls' },
+    { id: 'control-costs', label: 'Comparing estimates' },
     { id: 'sources', label: 'Official sources' },
     { id: 'faq', label: 'Frequently asked questions' },
-];
-
-const QUICK_ANSWER_CARDS = [
-    {
-        title: 'Standard consultation',
-        text: 'GOT schedule number 16 lists a 1x base fee of €23.62 net for a general examination with consultation for a dog, cat or ferret.',
-    },
-    {
-        title: 'Ordinary care',
-        text: 'Ordinary services generally use 1x to 3x the GOT base fee, selected per service and case factors.',
-    },
-    {
-        title: 'Emergency care',
-        text: 'Qualifying emergency service generally uses 2x to 4x the rate and adds a €50 net emergency-service fee.',
-    },
-    {
-        title: 'Final invoice',
-        text: 'VAT, medicine, materials, laboratory work and other expenses can sit outside the base fee.',
-    },
-];
-
-const INVOICE_ITEMS = [
-    {
-        title: 'Professional services',
-        text: 'Each billed veterinary service should identify the corresponding number in the GOT fee schedule.',
-    },
-    {
-        title: 'Multiplier',
-        text: 'Different services on one invoice can use different rates when the circumstances justify them.',
-    },
-    {
-        title: 'Additional items',
-        text: 'Medicine, consumable materials, laboratory work and travel can appear as separate line items or services.',
-    },
-    {
-        title: 'Tax and total',
-        text: 'The GOT schedule states net fees. The invoice must show VAT and the final amount due.',
-    },
-];
-
-const COST_CONTROLS = [
-    {
-        number: '01',
-        title: 'Ask what is included',
-        text: 'For planned care, ask which examinations, diagnostics, anaesthesia, monitoring, medicine, materials, follow-up, and external laboratory work are expected.',
-    },
-    {
-        number: '02',
-        title: 'Request a non-binding estimate',
-        text: 'Ask for a realistic low and high scenario and agree when the clinic should contact you before adding non-urgent work.',
-    },
-    {
-        number: '03',
-        title: 'Discuss diagnostic stages',
-        text: 'Ask what must happen now, what may depend on the first results, and what can safely be scheduled later. The veterinarian decides what is medically necessary.',
-    },
-    {
-        number: '04',
-        title: 'Use regular hours for non-urgent care',
-        text: 'Book routine work during ordinary opening hours. Do not delay urgent treatment to avoid an emergency-service fee.',
-    },
-    {
-        number: '05',
-        title: 'Clarify payment before treatment',
-        text: 'Ask which payment methods are accepted and whether instalments or external financing are available. A clinic is not required to offer credit.',
-    },
-    {
-        number: '06',
-        title: 'Plan for uninsured costs',
-        text: 'Compare policy limits and exclusions with an accessible emergency reserve. Insurance does not guarantee reimbursement of every invoice item.',
-    },
 ];
 
 export default function VetCostsGermany() {
@@ -193,19 +116,18 @@ export default function VetCostsGermany() {
                             eyebrow="Care guide"
                             title="What does a vet visit cost in Germany?"
                             lead={<>A general examination has a GOT 1x base fee of €23.62 net for a dog, cat, or ferret. The final bill depends on the selected rate, other services, medicines, materials and VAT.</>}
-                            review="Published 11 July 2026 · Periodic review: cost examples checked 9 November 2026"
+                            review="Published 11 July 2026 · Fee examples checked 31 December 2026"
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <nav className="cost-jumps" aria-label="Guide tasks">
-                                <a href="#exam-price-heading">Examination fees</a>
+                                <a href="#quick-answer">Treatment costs</a>
                                 <a href="#estimate">Ask for an estimate</a>
                                 <a href="#invoice">Read your invoice</a>
                             </nav>
 
                             <section aria-labelledby="exam-price-heading" className="not-prose mb-8 border-b border-primary/15 pb-5">
                                 <h2 id="exam-price-heading" className="text-xl font-bold text-primary">What the examination line can cost</h2>
-                                <p className="mt-2 text-sm leading-relaxed text-primary/75">For a dog, cat or ferret, GOT item 16 is €23.62 net at 1x. With 19% VAT, the ordinary 1x to 3x examination range works out as:</p>
                                 <table className="cost-rates">
                                     <caption>Examination only, including 19% VAT</caption>
                                     <thead><tr><th scope="col">Rate</th><th scope="col">Fee</th></tr></thead>
@@ -213,7 +135,7 @@ export default function VetCostsGermany() {
                                         <tr key={rate}><th scope="row">{rate}</th><td>{amount}</td></tr>
                                     ))}</tbody>
                                 </table>
-                                <p className="mt-4 text-sm leading-relaxed text-primary/75"><strong>Examination only, not a complete visit price.</strong> Tests, treatment, medicines and other items are additional when needed. Emergency billing follows the separate rules below.</p>
+                                <p className="mt-4 text-sm leading-relaxed text-primary/75"><strong>Examination only, not a complete visit price.</strong> If your pet needs a test or treatment, look for a separate charge. Emergency rates differ.</p>
                                 <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-accent-ink underline underline-offset-4">Check GOT examination item 16</a>
                             </section>
 
@@ -224,133 +146,61 @@ export default function VetCostsGermany() {
 
                             <section id="quick-answer" className="mb-10 not-prose" aria-labelledby="quick-answer-heading">
                                 <h2 id="quick-answer-heading" className="text-3xl font-bold text-primary mt-10 mb-6 scroll-mt-24">
-                                    1. Quick answer: what changes the final bill
+                                    What are you booking?
                                 </h2>
-                                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                                    {QUICK_ANSWER_CARDS.map((card) => (
-                                        <div key={card.title} className="guide-comparison">
-                                            <h3 className="text-base font-bold text-primary mb-2">{card.title}</h3>
-                                            <p className="text-sm leading-relaxed text-primary/70">{card.text}</p>
-                                        </div>
-                                    ))}
-                                </div>
+                                <nav aria-label="Treatment costs">
+                                    <Link className="guide-resource" to="/blog/pet-vaccination-costs-germany#costs" aria-label="Vaccination cost guide">
+                                        <strong>Vaccination cost guide</strong>
+                                        <span className="block mt-1">Check what one visit covers and how many appointments to budget for.</span>
+                                    </Link>
+                                    <Link className="guide-resource" to="/blog/neutering-cost-germany#whats-included" aria-label="Neutering cost guide">
+                                        <strong>Neutering cost guide</strong>
+                                        <span className="block mt-1">See how anaesthesia and the exam add to the cost of a cat spay.</span>
+                                    </Link>
+                                    <Link className="guide-resource" to="/blog/pet-dental-care-germany#worked-examples" aria-label="Dental cost and GOT fee guide">
+                                        <strong>Dental cost and GOT fee guide</strong>
+                                        <span className="block mt-1">Compare a cleaning with a procedure that includes X-rays and extractions.</span>
+                                    </Link>
+                                </nav>
                             </section>
 
                             <nav aria-label="Related vet-cost guides" className="guide-entry mb-8 not-prose">
-                                <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Plan for the cost and the visit</p>
+                                <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Planning a visit</p>
                                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                                    <Link to="/blog/pet-insurance-germany" className="text-accent-ink hover:underline">Compare pet insurance</Link>
-                                    <Link to="/blog/first-vet-visit-germany" className="text-accent-ink hover:underline">Prepare for your first vet visit</Link>
-                                    <Link to="/guides/pet-emergency-germany" className="text-accent-ink hover:underline">Prepare for a pet emergency</Link>
-                                    <Link to="/blog/pet-vaccination-costs-germany" className="inline-flex min-h-11 items-center text-accent-ink hover:underline">Vaccination cost guide</Link>
-                                    <Link to="/blog/neutering-cost-germany" className="inline-flex min-h-11 items-center text-accent-ink hover:underline">Neutering cost guide</Link>
+                                    <Link to="/blog/pet-insurance-germany" className="inline-flex min-h-11 items-center text-accent-ink underline underline-offset-4">Compare pet insurance</Link>
+                                    <Link to="/blog/first-vet-visit-germany" className="inline-flex min-h-11 items-center text-accent-ink underline underline-offset-4">Prepare for your first vet visit</Link>
+                                    <Link to="/guides/pet-emergency-germany" className="inline-flex min-h-11 items-center text-accent-ink underline underline-offset-4">Prepare for a pet emergency</Link>
                                 </div>
                             </nav>
 
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 
-                            <p className="guide-note text-xl mb-8">
-                                The German veterinary fee schedule gives each service a base fee, but that is only one part of the invoice. GOT base fees are not fixed total prices.
-                            </p>
-
-                            <aside className="guide-entry my-8 not-prose">
-                                <p className="font-bold text-primary mb-2">Quick calculation</p>
-                                <p className="text-sm leading-relaxed text-primary/75">
-                                    GOT service fee × selected rate, plus other billable services, medicine, materials, expenses and VAT = final invoice.
-                                </p>
-                            </aside>
-
-                            <h2 id="got-basics" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">
-                                What the GOT regulates
-                            </h2>
+                            <h2 id="got-basics" className="scroll-mt-24">What the GOT regulates</h2>
                             <p>
-                                The <strong>Gebührenordnung für Tierärztinnen und Tierärzte</strong>, shortened to GOT, is the federal regulation governing payment for veterinary professional services in Germany. Its schedule lists individual services and the fee for the 1x rate.
+                                The German veterinary fee schedule (<em>Gebührenordnung für Tierärztinnen und Tierärzte</em>, or GOT) gives each service a number and a basic fee. GOT base fees are not fixed total prices. Listed GOT amounts exclude VAT.
                             </p>
                             <p>
-                                The current regulation took effect on 22 November 2022 and was amended in March 2023. Listed GOT amounts exclude VAT. They also do not automatically include every medicine, material, diagnostic step, external expense, house visit, or travel cost that may be necessary.
+                                Medicine, consumable materials, laboratory work and travel can appear as separate charges. For example, a blood test can involve both a fee for taking the sample and a lab charge for analysing it.
                             </p>
-
-                            <div className="guide-emphasis text-secondary my-8 not-prose">
-                                <h3 className="text-xl font-bold text-accent mb-3">Why two similar visits can cost different amounts</h3>
-                                <p className="text-sm leading-relaxed text-secondary/85">
-                                    The fee schedule regulates the calculation, not one national package price. The animal&apos;s condition, the work performed, the rate applied to each service, and separately billable items determine the total.
-                                </p>
-                            </div>
 
                             <h2 id="ordinary-rates" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Ordinary services: one to three times the GOT rate
+                                How the vet chooses a rate
                             </h2>
                             <p>
-                                For ordinary veterinary services, the statutory range is generally one to three times the GOT base fee. The rate is continuous, so it is not limited to only 1x, 2x, or 3x.
+                                For ordinary veterinary services, the statutory range is generally one to three times the GOT base fee. You might also see a rate such as 1.5×.
                             </p>
                             <p>
-                                Section 2 tells the veterinarian to consider the difficulty, time required, timing of the service, value of the animal, and local circumstances. There is no statutory rule that every routine visit uses one rate or that every city clinic uses another.
+                                Section 2 tells the veterinarian to consider the difficulty, time required, timing of the service, value of the animal, and local circumstances. A longer examination can therefore cost more even if the item number is the same.
                             </p>
 
-                            <div className="grid md:grid-cols-3 gap-4 my-8 not-prose">
-                                <section className="guide-entry">
-                                    <p className="text-2xl font-black text-accent-ink mb-2">1x</p>
-                                    <p className="font-bold text-primary mb-2">Base rate</p>
-                                    <p className="text-sm text-primary/65">The amount printed in the GOT schedule before VAT.</p>
-                                </section>
-                                <section className="guide-entry">
-                                    <p className="text-2xl font-black text-accent-ink mb-2">1x to 3x</p>
-                                    <p className="font-bold text-primary mb-2">Ordinary range</p>
-                                    <p className="text-sm text-primary/65">Selected for each service using the statutory case factors.</p>
-                                </section>
-                                <section className="guide-entry">
-                                    <p className="text-2xl font-black text-accent-ink mb-2">Not a package</p>
-                                    <p className="font-bold text-primary mb-2">Several line items</p>
-                                    <p className="text-sm text-primary/65">An examination, imaging, laboratory work and treatment are separate services.</p>
-                                </section>
-                            </div>
-
-                            <h2 id="exam-example" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                A transparent examination example
-                            </h2>
+                            <h2 id="exam-example" className="scroll-mt-24">What “Faktor 2,0” means on your bill</h2>
                             <p>
-                                GOT schedule number 16 sets the 1x base fee for a general examination with consultation for a dog, cat, or ferret at <strong>€23.62 net</strong>.
+                                Look for item 16, a general examination with consultation for a dog, cat, or ferret. Its basic fee is €23.62 net. If the bill says <strong>Faktor 2,0</strong>, the practice has doubled that fee to €47.24. Adding 19% VAT brings the examination to €56.22.
                             </p>
-
-                            <div
-                                className="guide-table overflow-x-auto my-8 not-prose"
-                                role="region"
-                                aria-label="GOT examination fee example"
-                                tabIndex={0}
-                            >
-                                <table className="min-w-[520px] w-full text-left border-collapse text-sm">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm">Rate</th>
-                                            <th className="p-4 font-bold text-sm">Fee before VAT</th>
-                                            <th className="p-4 font-bold text-sm">Illustration with 19% VAT</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/10">
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">1x</td>
-                                            <td className="p-4 text-primary/70">€23.62</td>
-                                            <td className="p-4 text-primary/70">€28.11</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">2x</td>
-                                            <td className="p-4 text-primary/70">€47.24</td>
-                                            <td className="p-4 text-primary/70">€56.22</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-4 font-bold text-primary">3x</td>
-                                            <td className="p-4 text-primary/70">€70.86</td>
-                                            <td className="p-4 text-primary/70">€84.32</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p>
-                                This arithmetic covers that examination service only. It is not a typical or guaranteed total, and it is not a quote for your animal. Other services and items can change the invoice substantially.
-                            </p>
+                            <p>That figure is for one line of the bill. It is not a typical or guaranteed total for a visit.</p>
 
                             <h2 id="emergency" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Qualifying emergency service: two to four times the rate
+                                When emergency rates apply
                             </h2>
                             <p>
                                 During qualifying emergency service, veterinary services generally use two to four times the GOT rate and add a <strong>€50 net emergency-service fee</strong>. VAT is added to the fee. The fee can be charged only once for the same matter, even when several animals belonging to one keeper need treatment, and the regulation permits it to be waived in a justified individual case.
@@ -377,80 +227,36 @@ export default function VetCostsGermany() {
                                 Under section 7, the invoice must show the treatment date, species, diagnosis or reason for consultation, billed service, GOT service number, invoice amount, and VAT. You can request an itemised invoice if you need more detail.
                             </p>
 
-                            <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
-                                {INVOICE_ITEMS.map((item) => (
-                                    <section key={item.title} className="guide-entry">
-                                        <h3 className="text-lg font-bold text-primary mb-2">{item.title}</h3>
-                                        <p className="text-sm leading-relaxed text-primary/70">{item.text}</p>
-                                    </section>
-                                ))}
-                            </div>
-
-                            <p>
-                                Medicine, consumable materials, laboratory work and travel can be billed separately when permitted by the regulation. A low-looking examination line therefore does not establish that the total invoice is wrong.
-                            </p>
+                            <ul>
+                                <li><strong>Leistung</strong> is the service. Match the GOT number to the work described on your estimate.</li>
+                                <li><strong>Anzahl</strong> is the quantity. For X-rays, check how many images the team took.</li>
+                                <li><strong>Faktor</strong> is the rate applied to each unit. Multiply the basic fee by the rate and quantity to check the net charge.</li>
+                                <li><strong>Gesamtbetrag</strong> is the total. Check where the practice has added VAT before comparing it with your estimate.</li>
+                            </ul>
 
                             <h2 id="estimate" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Estimates, rate agreements and payment
+                                How to ask for a written estimate
                             </h2>
+                            <EstimateQuestion
+                                german="Könnten Sie mir bitte einen schriftlichen Kostenvoranschlag inklusive Mehrwertsteuer geben?"
+                                english="Could I have a written estimate including VAT?"
+                                showInvoiceLink={false}
+                            />
                             <p>
-                                Ask for an estimate before planned diagnostics or treatment. An estimate is useful but not binding because findings, complications, and the medically necessary plan can change. Ask the clinic to explain assumptions and agree when it should contact you before proceeding with additional non-urgent work.
+                                An estimate is not binding. Ask what could change once the vet examines your pet. Agree when the team should call you before doing extra non-urgent work.
                             </p>
                             <p>
-                                The ordinary GOT framework is not an absolute ban on every price discussion. In a justified individual case, a rate below the 1x rate or above the 3x rate can be agreed in text before treatment under section 5. The regulation also contains narrow exceptions, including specified work involving free-roaming cats. This is different from demanding an informal cash discount after treatment.
-                            </p>
-                            <p>
-                                Payment terms are separate from the fee calculation. Ask before treatment which methods are accepted and whether instalments or external financing are available. Do not assume that a clinic must provide credit.
-                            </p>
-
-                            <h2 id="control-costs" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Six practical ways to control uncertainty
-                            </h2>
-                            <p>
-                                There is no universal average vet bill, but you can make the scope and payment process clearer before planned care.
+                                A different fee agreement has its own rules. In a justified individual case, a rate below the 1x rate or above the 3x rate can be agreed in text before treatment under section 5.
                             </p>
 
-                            <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
-                                {COST_CONTROLS.map((item) => (
-                                    <section key={item.number} className="guide-entry">
-                                        <p className="text-xs font-black text-accent-ink mb-2">{item.number}</p>
-                                        <h3 className="text-lg font-bold text-primary mb-2">{item.title}</h3>
-                                        <p className="text-sm leading-relaxed text-primary/70">{item.text}</p>
-                                    </section>
-                                ))}
-                            </div>
-
+                            <h2 id="control-costs" className="scroll-mt-24">How to compare two estimates</h2>
                             <p>
-                                For a worked example of how examination, anaesthesia, radiography, scaling, and extraction fees can combine, use our{' '}
-                                <Link to="/blog/pet-dental-care-germany" className="text-accent-ink font-bold hover:underline">
-                                    Dental cost and GOT fee guide
-                                </Link>
-                                .
+                                There is no universal average vet bill. Compare the same services side by side. If one practice includes a follow-up visit and the other lists only the procedure, ask what the second practice would charge for the follow-up.
                             </p>
-
                             <p>
-                                If you are comparing health cover with self-funding, use our{' '}
-                                <Link to="/blog/pet-insurance-germany" className="text-accent-ink font-bold hover:underline">
-                                    Pet insurance comparison guide
-                                </Link>
-                                . Check the policy&apos;s GOT reimbursement ceiling, deductible, annual limit, waiting periods, and exclusions rather than assuming every veterinary invoice will be paid.
+                                Ask how much you need to pay on the day and which payment methods the practice accepts. If you have insurance, check the reimbursement rate, deductible and exclusions in your policy. Our <Link to="/blog/pet-insurance-germany">Pet insurance comparison guide</Link> explains what to look for.
                             </p>
-
-                            <section className="grid gap-4 md:grid-cols-3 my-10 not-prose" aria-labelledby="next-steps-heading">
-                                <h2 id="next-steps-heading" className="sr-only">Next steps</h2>
-                                <Link to="/blog/pet-insurance-germany" aria-label="Compare pet insurance" className="guide-secondary-action p-5 transition-colors">
-                                    <span className="font-bold text-primary">Compare pet insurance</span>
-                                    <span className="block text-sm text-primary/70 mt-2">Review GOT limits, exclusions and deductibles before choosing cover.</span>
-                                </Link>
-                                <Link to="/guides/pet-emergency-germany" aria-label="Prepare for a pet emergency" className="guide-secondary-action p-5 transition-colors">
-                                    <span className="font-bold text-primary">Prepare for a pet emergency</span>
-                                    <span className="block text-sm text-primary/70 mt-2">Save warning signs, duty-service guidance and emergency questions.</span>
-                                </Link>
-                                <Link to="/" aria-label="Browse the Germany vet directory" className="guide-secondary-action p-5 transition-colors">
-                                    <span className="font-bold text-primary">Browse the Germany vet directory</span>
-                                    <span className="block text-sm text-primary/70 mt-2">Find English-language signals and confirm availability before booking.</span>
-                                </Link>
-                            </section>
+                            <Link className="guide-resource" to="/">Browse the Germany vet directory</Link>
 
                             <h2 id="sources" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Official sources
@@ -483,6 +289,8 @@ export default function VetCostsGermany() {
                                         Official GOT section 4 on emergency fees
                                     </a>
                                 </li>
+                                <li><a href="https://www.gesetze-im-internet.de/got_2022/__5.html">Official GOT section 5 on fee agreements</a></li>
+                                <li><a href="https://www.gesetze-im-internet.de/ustg_1980/__12.html">German VAT rates under section 12</a></li>
                                 <li>
                                     <a
                                         href="https://www.gesetze-im-internet.de/got_2022/__7.html"
@@ -519,10 +327,6 @@ export default function VetCostsGermany() {
                             </div>
 
                             <div className="guide-note my-12 text-center not-prose">
-                                <h3 className="text-2xl font-bold text-primary mb-3">Ask about the plan before the bill</h3>
-                                <p className="mb-6 text-primary/75">
-                                    Clear communication helps you understand the proposed work, alternatives, estimated range, and payment process.
-                                </p>
                                 <Link
                                     to="/"
                                     className="guide-action min-h-11 inline-flex items-center justify-center font-bold py-3 px-7 transition-colors"

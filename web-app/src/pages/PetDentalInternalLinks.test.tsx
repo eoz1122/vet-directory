@@ -25,14 +25,14 @@ describe('pet dental care topic cluster', () => {
     afterEach(cleanup);
 
     it.each([
-        ['vet costs guide', <VetCostsGermany />, 'Dental cost and GOT fee guide'],
+        ['vet costs guide', <VetCostsGermany />, 'Dental cost and GOT fee guide', '#worked-examples'],
         ['first vet visit guide', <FirstVetVisitGermany />, 'Dental care costs and appointment guide'],
         ['pet insurance guide', <PetInsuranceGermany />, 'Dental costs and insurance exclusions guide'],
-    ])('links to the dental guide from the %s', (_label, page, linkName) => {
+    ])('links to the dental guide from the %s', (_label, page, linkName, section = '') => {
         renderPage(page);
 
         expect(screen.getByRole('link', { name: linkName }).getAttribute('href')).toBe(
-            '/blog/pet-dental-care-germany',
+            '/blog/pet-dental-care-germany' + section,
         );
     });
 });

@@ -1564,7 +1564,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-07-11');
-        expect(schema.dateModified).toBe('2026-11-09');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('keeps the vet-cost discovery card aligned with the statutory billing guide', () => {

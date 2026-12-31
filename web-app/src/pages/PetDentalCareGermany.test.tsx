@@ -134,7 +134,7 @@ describe('PetDentalCareGermany', () => {
             document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]'),
         ).map((link) => link.getAttribute('href'));
 
-        expect(hrefs).toContain('/blog/vet-costs-germany');
+        expect(hrefs).toContain('/blog/vet-costs-germany#invoice');
         expect(hrefs).toContain('/blog/pet-insurance-germany');
         expect(hrefs).toContain('/blog/first-vet-visit-germany');
         expect(hrefs).toContain('/blog/german-vet-survival-kit-phrases');
@@ -152,7 +152,7 @@ describe('PetDentalCareGermany', () => {
             'https://englishspeakinggermany.online/blog/pet-dental-care-germany',
         );
         expect(article.datePublished).toBe('2026-08-02');
-        expect(article.dateModified).toBe('2026-12-07');
+        expect(article.dateModified).toBe('2026-12-31');
         expect(article.headline).toBe(
             'My vet recommended a Zahnsanierung. What should I ask before I book?',
         );

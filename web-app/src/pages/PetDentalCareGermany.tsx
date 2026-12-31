@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
+import EstimateQuestion from '../components/EstimateQuestion';
 import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
@@ -27,13 +28,13 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2026-08-02',
-    '2026-12-07',
+    '2026-12-31',
 );
 
 const FAQ_ITEMS = [
     {
         question: 'How much does a dental cleaning cost for a dog or cat in Germany?',
-        answer: 'There is no single national price. The GOT 1x fee for removal of tartar and deposits with scaling and polishing is 61.97 EUR net, and a straightforward case is usually billed together with a general examination at 23.62 EUR net and inhalation anaesthesia at 61.57 EUR net. At the 2x rate plus 19% VAT that combination illustrates roughly 350 EUR, but dental radiographs, extractions, monitoring, infusions, laboratory work and medicine are billed separately and can raise the invoice well beyond 1,000 EUR.',
+        answer: 'The basic fee for scaling and polishing (GOT 932) is €61.97 before VAT. In our dog example, an examination, gas anaesthesia and cleaning at twice the basic rate come to €350.24 including VAT. Ask whether your estimate also allows for monitoring, X-rays, extractions and medicines.',
     },
     {
         question: 'Why does my German vet insist on anaesthesia for a dental cleaning?',
@@ -145,6 +146,34 @@ const GERMAN_TERMS = [
     { de: 'Kostenvoranschlag', en: 'Non-binding written cost estimate' },
 ];
 
+function DentalFeeTable({ label, items }: { label: string; items: typeof GOT_DENTAL_ITEMS }) {
+    return (
+        <div className="guide-table overflow-x-auto my-8 not-prose">
+            <table aria-label={label}>
+                <thead>
+                    <tr>
+                        <th scope="col" className="whitespace-nowrap">Item</th>
+                        <th scope="col">Service</th>
+                        <th scope="col" className="whitespace-nowrap">1×, net</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {items.map(item => (
+                        <tr key={item.number}>
+                            <th scope="row" className="whitespace-nowrap">{item.number}</th>
+                            <td>
+                                {item.english}
+                                <span lang="de" className="block mt-1 text-sm [overflow-wrap:anywhere]">{item.service}</span>
+                            </td>
+                            <td className="whitespace-nowrap">€{item.fee}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
 export default function PetDentalCareGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
@@ -173,16 +202,15 @@ export default function PetDentalCareGermany() {
                         <ArticleHeader
                             eyebrow="Dental care for dogs and cats in Germany"
                             title={HEADING}
-                            lead={<>A <em lang="de">Zahnsanierung</em> means dental treatment. The word alone won’t tell you whether your pet needs a cleaning, an extraction or both. Ask your vet to show you what they can see now and explain what they can only check under anaesthesia.</>}
-                            review="German veterinary fees and worked examples checked 7 December 2026"
+                            lead={<>A <em lang="de">Zahnsanierung</em> means dental treatment. A cleaning and an extraction can both fall under that heading. Ask for the cost of the planned work and a separate estimate for anything the vet might find under anaesthesia.</>}
+                            review="Fees and worked examples checked 31 December 2026"
                         />
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <ol aria-label="Questions to ask your vet">
-                                <li><strong>What did you find?</strong> Ask which tooth or area of gum concerns the vet, what treatment they recommend and how soon your pet needs it.</li>
-                                <li><strong>Does the written estimate include anaesthesia, monitoring and dental X-rays?</strong> Ask for a <em lang="de">Kostenvoranschlag</em> showing the expected total with VAT. Check whether pain relief and any take-home medicine are included.</li>
-                                <li><strong>If a tooth needs removing, when will you call me and what could it cost?</strong> Before you leave your pet, agree what work you authorise, when the team should call for a decision, and what they should do if they can’t reach you.</li>
+                                <li><strong>What did you find?</strong> Ask the vet to show you the tooth or gum that needs attention.</li>
+                                <li><strong>Does the estimate include anaesthesia, monitoring and dental X-rays?</strong> Ask for the total with pain relief and VAT.</li>
+                                <li><strong>Will you call before removing a tooth, and what could it cost?</strong> Leave a number you can answer and agree what to do if you miss the call.</li>
                             </ol>
-                            <p>One question you can use at the practice is <span lang="de">„Rufen Sie mich bitte an, bevor Sie einen Zahn ziehen?“</span> (Could you call me before you remove a tooth?) Leave a number you can answer during the procedure.</p>
                         </div>
                         <ArticleCover
                             image="pet-dental-cat-toothbrush"
@@ -206,55 +234,13 @@ export default function PetDentalCareGermany() {
                                 Veterinary charges in Germany follow the <strong>Gebührenordnung für Tierärztinnen und Tierärzte</strong> (GOT). Dental work sits in section <strong>14. Stomatologie</strong> of the fee schedule, items 921 to 979. Every amount below is the <strong>1x rate, net of VAT</strong>, taken from the current official schedule.
                             </p>
 
-                            <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="min-w-[640px] w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm">Item</th>
-                                            <th className="p-4 font-bold text-sm">Service in the schedule</th>
-                                            <th className="p-4 font-bold text-sm">In English</th>
-                                            <th className="p-4 font-bold text-sm">1x, net</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/10">
-                                        {GOT_DENTAL_ITEMS.map((item) => (
-                                            <tr key={item.number}>
-                                                <td className="p-4 font-bold text-primary">{item.number}</td>
-                                                <td className="p-4 text-primary/70 text-sm">{item.service}</td>
-                                                <td className="p-4 text-primary/70 text-sm">{item.english}</td>
-                                                <td className="p-4 font-bold text-primary whitespace-nowrap">€{item.fee}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                            <DentalFeeTable label="Basic dental fees" items={GOT_DENTAL_ITEMS} />
 
                             <p>
                                 Look elsewhere on the estimate for the examination, anaesthesia and X-rays. They have their own item numbers in the same schedule.
                             </p>
 
-                            <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="min-w-[640px] w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4 font-bold text-sm">Item</th>
-                                            <th className="p-4 font-bold text-sm">Service in the schedule</th>
-                                            <th className="p-4 font-bold text-sm">In English</th>
-                                            <th className="p-4 font-bold text-sm">1x, net</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="bg-white divide-y divide-primary/10">
-                                        {SUPPORT_ITEMS.map((item) => (
-                                            <tr key={item.number}>
-                                                <td className="p-4 font-bold text-primary">{item.number}</td>
-                                                <td className="p-4 text-primary/70 text-sm">{item.service}</td>
-                                                <td className="p-4 text-primary/70 text-sm">{item.english}</td>
-                                                <td className="p-4 font-bold text-primary whitespace-nowrap">€{item.fee}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                            <DentalFeeTable label="Examination, anaesthesia and X-ray fees" items={SUPPORT_ITEMS} />
 
                             <aside className="guide-entry my-8 not-prose">
                                 <p className="font-bold text-primary mb-2">A detail worth knowing</p>
@@ -263,114 +249,107 @@ export default function PetDentalCareGermany() {
                                 </p>
                             </aside>
 
-                            <p>
-                                For ordinary services the vet selects a continuous rate between 1x and 3x using the statutory case factors, and the emergency rules are different again. Our{' '}
-                                <Link to="/blog/vet-costs-germany" className="text-accent-ink font-bold hover:underline">
-                                    guide to GOT fees and veterinary invoices
-                                </Link>{' '}
-                                explains how the multiplier is chosen and what the invoice must show.
-                            </p>
-
                             <h2 id="worked-examples" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Two worked invoice examples
                             </h2>
                             <p>
-                                To compare your estimate, match the item numbers first, then check the quantities and fee multiplier. Both examples double the listed fees and add 19% VAT. They leave out blood tests, monitoring, fluids, pain relief and take-home medicine. Each total covers only the lines shown.
+                                The first estimate covers a cleaning. The second includes eight X-rays and three extractions. Both use twice the basic fees plus 19% VAT. They leave out blood tests, monitoring, fluids, pain relief and take-home medicine. Each total covers only the lines shown.
                             </p>
 
                             <h3 className="text-2xl font-bold text-primary mt-10 mb-4">A dog’s estimate with three items</h3>
                             <div className="guide-table overflow-x-auto my-6 not-prose">
-                                <table className="min-w-[560px] w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
+                                <table aria-label="Dog cleaning estimate">
+                                    <thead>
                                         <tr>
-                                            <th className="p-4 font-bold text-sm">Service</th>
-                                            <th className="p-4 font-bold text-sm">Item</th>
-                                            <th className="p-4 font-bold text-sm">1x, net</th>
+                                            <th scope="col">Service</th>
+                                            <th scope="col" className="whitespace-nowrap">Item</th>
+                                            <th scope="col" className="whitespace-nowrap">1×, net</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="bg-white divide-y divide-primary/10">
+                                    <tbody>
                                         <tr>
-                                            <td className="p-4 text-primary/70">General examination with consultation</td>
-                                            <td className="p-4 text-primary/70">16</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€23.62</td>
+                                            <td>General examination with consultation</td>
+                                            <td className="whitespace-nowrap">16</td>
+                                            <td className="whitespace-nowrap">€23.62</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 text-primary/70">Inhalation anaesthesia</td>
-                                            <td className="p-4 text-primary/70">337</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€61.57</td>
+                                            <td>Inhalation anaesthesia</td>
+                                            <td className="whitespace-nowrap">337</td>
+                                            <td className="whitespace-nowrap">€61.57</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 text-primary/70">Scaling and polishing</td>
-                                            <td className="p-4 text-primary/70">932</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€61.97</td>
+                                            <td>Scaling and polishing</td>
+                                            <td className="whitespace-nowrap">932</td>
+                                            <td className="whitespace-nowrap">€61.97</td>
                                         </tr>
                                         <tr className="bg-secondary/60">
-                                            <td className="p-4 font-bold text-primary">Subtotal at 1x</td>
-                                            <td className="p-4"></td>
-                                            <td className="p-4 font-bold text-primary whitespace-nowrap">€147.16</td>
+                                            <th scope="row" colSpan={2}>Subtotal at 1×</th>
+                                            <td className="font-bold text-primary whitespace-nowrap">€147.16</td>
                                         </tr>
                                         <tr className="bg-secondary/60">
-                                            <td className="p-4 font-bold text-primary">At 2x, plus 19% VAT</td>
-                                            <td className="p-4"></td>
-                                            <td className="p-4 font-bold text-accent-ink whitespace-nowrap">€350.24</td>
+                                            <th scope="row" colSpan={2}>At 2×, plus 19% VAT</th>
+                                            <td className="font-bold text-accent-ink whitespace-nowrap">€350.24</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                             <p>
-                                The €350.24 covers the exam, gas anaesthesia and cleaning. There are no X-rays or extractions in this subtotal. If your estimate includes either, compare those fees separately.
+                                The €350.24 covers the exam, gas anaesthesia and cleaning. If an X-ray shows a tooth needs removing, check how the team will get your consent and what the extra work will cost.
                             </p>
+
+                            <EstimateQuestion
+                                german="Können Sie mich bitte anrufen, bevor Sie einen Zahn ziehen?"
+                                english="Could you call me before you remove a tooth?"
+                            />
 
                             <h3 className="text-2xl font-bold text-primary mt-10 mb-4">A cat’s estimate with X-rays and three extractions</h3>
                             <div className="guide-table overflow-x-auto my-6 not-prose">
-                                <table className="min-w-[560px] w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
+                                <table aria-label="Cat extraction estimate">
+                                    <thead>
                                         <tr>
-                                            <th className="p-4 font-bold text-sm">Service</th>
-                                            <th className="p-4 font-bold text-sm">Item</th>
-                                            <th className="p-4 font-bold text-sm">1x, net</th>
+                                            <th scope="col">Service</th>
+                                            <th scope="col" className="whitespace-nowrap">Item</th>
+                                            <th scope="col" className="whitespace-nowrap">1×, net</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="bg-white divide-y divide-primary/10">
+                                    <tbody>
                                         <tr>
-                                            <td className="p-4 text-primary/70">General examination with consultation</td>
-                                            <td className="p-4 text-primary/70">16</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€23.62</td>
+                                            <td>General examination with consultation</td>
+                                            <td className="whitespace-nowrap">16</td>
+                                            <td className="whitespace-nowrap">€23.62</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 text-primary/70">Inhalation anaesthesia</td>
-                                            <td className="p-4 text-primary/70">337</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€61.57</td>
+                                            <td>Inhalation anaesthesia</td>
+                                            <td className="whitespace-nowrap">337</td>
+                                            <td className="whitespace-nowrap">€61.57</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 text-primary/70">Scaling and polishing</td>
-                                            <td className="p-4 text-primary/70">932</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€61.97</td>
+                                            <td>Scaling and polishing</td>
+                                            <td className="whitespace-nowrap">932</td>
+                                            <td className="whitespace-nowrap">€61.97</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 text-primary/70">Radiographs, first two</td>
-                                            <td className="p-4 text-primary/70">166 x2</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€53.06</td>
+                                            <td>Radiographs, first two</td>
+                                            <td className="whitespace-nowrap">166 x2</td>
+                                            <td className="whitespace-nowrap">€53.06</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 text-primary/70">Radiographs, six more</td>
-                                            <td className="p-4 text-primary/70">167 x6</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€108.18</td>
+                                            <td>Radiographs, six more</td>
+                                            <td className="whitespace-nowrap">167 x6</td>
+                                            <td className="whitespace-nowrap">€108.18</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 text-primary/70">Three complicated extractions</td>
-                                            <td className="p-4 text-primary/70">955 x3</td>
-                                            <td className="p-4 text-primary/70 whitespace-nowrap">€123.12</td>
+                                            <td>Three complicated extractions</td>
+                                            <td className="whitespace-nowrap">955 x3</td>
+                                            <td className="whitespace-nowrap">€123.12</td>
                                         </tr>
                                         <tr className="bg-secondary/60">
-                                            <td className="p-4 font-bold text-primary">Subtotal at 1x</td>
-                                            <td className="p-4"></td>
-                                            <td className="p-4 font-bold text-primary whitespace-nowrap">€431.52</td>
+                                            <th scope="row" colSpan={2}>Subtotal at 1×</th>
+                                            <td className="font-bold text-primary whitespace-nowrap">€431.52</td>
                                         </tr>
                                         <tr className="bg-secondary/60">
-                                            <td className="p-4 font-bold text-primary">At 2x, plus 19% VAT</td>
-                                            <td className="p-4"></td>
-                                            <td className="p-4 font-bold text-accent-ink whitespace-nowrap">€1,027.02</td>
+                                            <th scope="row" colSpan={2}>At 2×, plus 19% VAT</th>
+                                            <td className="font-bold text-accent-ink whitespace-nowrap">€1,027.02</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -438,7 +417,7 @@ export default function PetDentalCareGermany() {
                                 What insurance actually covers
                             </h2>
                             <p>
-                                Dental cover is where German pet health policies differ from one another most, and where expats most often discover a clause after the fact. Do not assume a health policy pays a dental invoice. Read the contract for these four points before you need them:
+                                Send the itemised estimate to your insurer before the appointment. Ask for written confirmation of which procedures it will cover. Look for these four points in your policy.
                             </p>
                             <ul>
                                 <li><strong>Is dentistry included at all,</strong> or is it a paid add-on module?</li>
@@ -495,18 +474,18 @@ export default function PetDentalCareGermany() {
                             </p>
 
                             <div className="guide-table overflow-x-auto my-8 not-prose">
-                                <table className="min-w-[480px] w-full text-left border-collapse">
-                                    <thead className="bg-primary text-secondary">
+                                <table aria-label="German dental terms">
+                                    <thead>
                                         <tr>
-                                            <th className="p-4 font-bold text-sm">German</th>
-                                            <th className="p-4 font-bold text-sm">What it means</th>
+                                            <th scope="col">German</th>
+                                            <th scope="col">What it means</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="bg-white divide-y divide-primary/10">
+                                    <tbody>
                                         {GERMAN_TERMS.map((term) => (
                                             <tr key={term.de}>
-                                                <td className="p-4 font-bold text-primary text-sm">{term.de}</td>
-                                                <td className="p-4 text-primary/70 text-sm">{term.en}</td>
+                                                <th scope="row" lang="de" className="text-sm [overflow-wrap:normal]">{term.de}</th>
+                                                <td className="text-sm">{term.en}</td>
                                             </tr>
                                         ))}
                                     </tbody>
