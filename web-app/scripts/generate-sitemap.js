@@ -93,11 +93,14 @@ function getVetRoutes() {
                 return (v.verification.last_scanned > latest) ? v.verification.last_scanned : latest;
             }, '2024-01-01');
 
+            const url = `/vets/${sanitizeSlug(city)}`;
+            const rendered = path.join(DIST_DIRECTORY, url, 'index.html');
+            const edited = extractPageLastModified(fs.readFileSync(rendered, 'utf8'));
             return {
-                url: `/vets/${sanitizeSlug(city)}`,
+                url,
                 changefreq: 'weekly',
-                priority: 0.9, // City landing pages - high priority
-                lastmod: latestScan
+                priority: 0.9,
+                lastmod: edited && edited > latestScan ? edited : latestScan,
             };
         });
 

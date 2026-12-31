@@ -19,6 +19,8 @@ describe('QualityPromise freshness language', () => {
 
         expect(screen.getByText(/review listings periodically/i)).toBeTruthy();
         expect(screen.getByText(/when the editor confirmed the research/i).textContent).toMatch(/record scan/i);
+        expect(screen.getByRole('link', { name: 'See directory coverage by city' }).getAttribute('href'))
+            .toBe('/english-speaking-vet-access-germany');
         expect(screen.queryByText(/monthly freshness check/i)).toBeNull();
         expect(screen.queryByText(/every 30 days/i)).toBeNull();
     });

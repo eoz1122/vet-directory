@@ -25,6 +25,15 @@ import { getVetDirectoryCounts } from '../utils/vetDirectoryStats';
 const vets = filterDisplayableVets(vetsData as Vet[]);
 const evidenceCounts = countDirectoryEvidence(vets);
 const directoryCounts = getVetDirectoryCounts(vetsData as Vet[]);
+const reportReviewed = '2026-12-31';
+const latestScan = vets.reduce((latest, vet) => {
+    const scan = vet.verification.last_scanned;
+    return /^\d{4}-\d{2}-\d{2}$/.test(scan) && scan > latest ? scan : latest;
+}, '');
+const homeVisits = vets.filter(vet => vet.home_visits_only).length;
+const asDate = (date: string) => new Date(date).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
 
 const TITLE = "Mapping English-Speaking Vets Across Germany (2026)";
 const DESCRIPTION = "A snapshot of our community directory's coverage of English-speaking veterinary practices in Germany: how many we have mapped, where coverage is strongest, and which cities we are still expanding into.";
@@ -79,7 +88,7 @@ export default function VetAccessReport() {
                 <meta property="og:url" content={URL} />
                 <link rel="canonical" href={URL} />
                 <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-06-24", "2026-12-05"))}
+                    {JSON.stringify(generateArticleSchema(TITLE, DESCRIPTION, URL, "2026-06-24", reportReviewed))}
                 </script>
             </Helmet>
 
@@ -89,13 +98,24 @@ export default function VetAccessReport() {
                     Mapping English-Speaking Vets Across Germany
                 </h1>
 
-                <div className="guide-caution mb-8 text-sm text-amber-900 not-prose">
-                    <strong>What this is:</strong> a snapshot of <em>our directory's</em> coverage so far, built from expat recommendations and research focused on Germany's biggest international-community cities. It is <strong>not</strong> a census of every English-speaking vet in the country. Where a city shows a low or zero count, it usually means <strong>we have not mapped it yet</strong>, not that English-speaking care is unavailable there.
+                <div className="mb-6 text-sm">
+                    {latestScan && <p>Latest listing scan on <time dateTime={latestScan}>{asDate(latestScan)}</time></p>}
+                    <p>Report reviewed on <time dateTime={reportReviewed}>{asDate(reportReviewed)}</time></p>
                 </div>
 
-                <p className="text-lg text-primary/70 mb-10 leading-relaxed">
-                    The directory currently contains {directoryCounts.mapped} mapped practices, including {directoryCounts.communityVerified} community-verified listings. On {evidenceCounts.directory_research} listings, the English-support label credits the directory editor’s own research. A community-verified listing has a reviewed visitor account of using English at that practice.
+                <p>
+                    The directory covers {directoryCounts.cities} cities and {directoryCounts.mapped} listed practices, including {directoryCounts.communityVerified} community-verified listings.
+                    The total includes {homeVisits} services offering home visits without map pins.
                 </p>
+                <p>
+                    On {evidenceCounts.directory_research} listings, our editor checked the evidence for English.
+                    A community-verified listing has a reviewed account from a pet owner who spoke English during a visit.
+                </p>
+                <div className="guide-caution my-6">
+                    <h2>How to read the figures</h2>
+                    <p>These figures describe our directory. A low count can mean we’ve done less research in that area.
+                        The scan date is the most recent record check. Individual practices have their own check dates.</p>
+                </div>
 
                 <TableOfContents items={[
                     { id: 'coverage', label: 'What the map shows' },
@@ -107,7 +127,7 @@ export default function VetAccessReport() {
                 {/* Headline stats */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-10 not-prose">
                     {[
-                        { n: directoryCounts.mapped, l: 'Practices mapped' },
+                        { n: directoryCounts.mapped, l: 'Practices listed' },
                         { n: evidenceCounts.directory_research, l: 'Directory research' },
                         { n: s.cityCount, l: 'Cities so far' },
                         { n: s.districtCount, l: 'Districts mapped' },
@@ -166,7 +186,7 @@ export default function VetAccessReport() {
                             <tr>
                                 <th className="px-4 py-3 font-bold">City</th>
                                 <th className="px-4 py-3 font-bold">Population (approx.)</th>
-                                <th className="px-4 py-3 font-bold">Practices mapped</th>
+                                <th className="px-4 py-3 font-bold">Practices listed</th>
                             </tr>
                         </thead>
                         <tbody className="text-sm">
@@ -203,7 +223,7 @@ export default function VetAccessReport() {
                 </div>
 
                 <p className="text-xs text-primary/40 mt-8 italic">
-                    Free to cite with attribution to EnglishSpeakingVets (englishspeakinggermany.online), provided figures are described as our directory's current coverage rather than a national total. Last updated June 2026.
+                    You can cite these figures with credit to EnglishSpeakingVets. Include the date you accessed the report and describe the figures as directory coverage.
                 </p>
             </ArticleLayout>
         </div>

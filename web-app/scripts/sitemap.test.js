@@ -15,6 +15,11 @@ describe('sitemap metadata', () => {
         expect(paths.filter(url => url === 'https://englishspeakinggermany.online/cities')).toHaveLength(1);
     });
 
+    it('includes city booking edits even when the practice record was scanned earlier', () => {
+        const xml = fs.readFileSync('public/sitemap.xml', 'utf8');
+        expect(xml).toMatch(/<loc>https:\/\/englishspeakinggermany\.online\/vets\/magdeburg<\/loc>\s*<lastmod>2026-12-31<\/lastmod>/);
+    });
+
     it('reads a guide modification date from prerendered Article JSON-LD', () => {
         const html = `
             <script type="application/ld+json">

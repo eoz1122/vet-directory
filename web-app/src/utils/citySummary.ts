@@ -9,6 +9,10 @@ export interface PracticeVisit {
     advice: string;
     source: string;
     sourceLabel?: string;
+    title?: string;
+    updated?: string;
+    alternative?: string;
+    homeVisitsOnly?: boolean;
     de: string;
     en: string;
 }
@@ -36,14 +40,14 @@ export function generateCitySummary(city: string, cityVets: Vet[]): CitySummary 
         const place = vet.district && vet.district !== 'Unknown' && vet.district !== city
             ? vet.district + ', ' + city : city;
         const name = vet.practice_name.endsWith(place) ? vet.practice_name : `${vet.practice_name} in ${place}`;
-        if (vet.home_visits_only) {
-            return { content: `Home visits with ${name}. Ask whether the service covers your address.` };
-        }
-        // Never pass a practice's instructions to another listing in the same city.
+        // Keep instructions tied to one practice, its city and the way it sees patients.
         const visit = visits[vet.id];
-        if (visit?.city === city && vet.city === city) {
+        if (visit?.city === city && vet.city === city && Boolean(visit.homeVisitsOnly) === Boolean(vet.home_visits_only)) {
             const location = vet.practice_name.endsWith(city) ? vet.practice_name : name;
             return { visit, content: location + '. ' + visit.advice };
+        }
+        if (vet.home_visits_only) {
+            return { content: `Home visits with ${name}. Ask whether the service covers your address.` };
         }
         if (hasEmergencyCare(vet.verification.emergency_services)) {
             return { content: `${name}. Check emergency access, phone numbers and arrival instructions.` };

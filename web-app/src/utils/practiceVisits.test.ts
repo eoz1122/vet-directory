@@ -5,9 +5,9 @@ import { filterDisplayableVets } from './activeVets';
 import { buildCityPages } from './cityPageData';
 
 describe('local visit details', () => {
-    it('pairs each of the 118 local notes with one eligible practice and its own bilingual question', () => {
+    it('pairs each of the 132 local notes with one eligible practice and its own bilingual question', () => {
         const pages = [...buildCityPages(records as Vet[]).values()].filter(page => page.summary.visit);
-        expect(pages).toHaveLength(118);
+        expect(pages).toHaveLength(132);
         expect(new Set(pages.map(page => page.summary.visit!.advice)).size).toBe(pages.length);
         expect(new Set(pages.map(page => page.summary.visit!.de)).size).toBe(pages.length);
         for (const { cityVets, summary: { visit, content } } of pages) {
@@ -39,4 +39,10 @@ it('uses specific booking advice in the city description without changing the ev
     expect(page.summary.content).toMatch(/Duisburg.*written referral/);
     const active = filterDisplayableVets(records as Vet[]);
     expect(page.cityVets[0]).toEqual(active.find(v => v.id === 'Internal-Duisburg-1'));
+});
+
+it('keeps the home visit instructions specific to the mobile service', () => {
+    const mobile = (records as Vet[]).find(v => v.id === 'gladenbach-heidrich')!;
+    expect(buildCityPages([mobile]).get('gladenbach')?.summary.visit?.de).toContain('Hausbesuch');
+    expect(buildCityPages([{ ...mobile, home_visits_only: false }]).get('gladenbach')?.summary.visit).toBeUndefined();
 });

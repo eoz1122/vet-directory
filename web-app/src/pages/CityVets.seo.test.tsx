@@ -537,3 +537,60 @@ describe('practice-specific visit instructions', () => {
         expect(document.querySelector('.local-visit')).toBeTruthy();
     });
 });
+
+describe('local care and wider search', () => {
+    it.each([
+        ['magdeburg', /Magdeburg/, /Rennau.*chiropractic/i, /Termin/],
+        ['marburg', /canine rehabilitation/i, /Gießen.*surgery/i, /Befunde/],
+        ['gladenbach', /home visits/i, /clinic/i, /Hausbesuch/],
+        ['alt-tucheband', /Alt Tucheband/, /small.animal/i, /Kleintier/],
+        ['bosau', /chiropractic/i, /routine/i, /Hund/],
+        ['dettelbach', /neurology/i, /routine/i, /Überweisung/],
+        ['greifswald', /Greifswald/, /another practice/i, /Zufahrt/],
+        ['homburg', /dentistry/i, /Wallhalben.*cat/i, /Zahn/],
+        ['mülheim-an-der-ruhr', /dentistry/i, /routine/i, /Zahn/],
+        ['norden', /Norden/, /new patient/i, /Patient/],
+        ['rennau', /chiropractic/i, /routine/i, /Chiropraktik/],
+        ['sittensen', /orthopaedics/i, /routine/i, /Orthopädie/],
+        ['wallhalben', /feline medicine/i, /dog/i, /Katze/],
+        ['weissach', /dentistry/i, /routine/i, /Zahn/],
+    ] as const)('explains the type of appointment and alternative in %s', async (slug, specialty, alternative, german) => {
+        renderCity('/vets/' + slug);
+        const heading = screen.getByRole('heading', { level: 1 }).textContent!;
+        expect(heading).toMatch(specialty);
+        await waitFor(() => expect(document.title).toBe(heading + ' | EnglishSpeakingVets'));
+        expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(document.title);
+        const collection = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+            .map(el => JSON.parse(el.textContent!)).find(item => item['@type'] === 'CollectionPage');
+        expect(collection.dateModified).toBe('2026-12-31');
+        const guidance = document.querySelector('article .local-visit')!;
+        expect(guidance?.querySelector('a')?.href).toMatch(/^https:\/\//);
+        const call = document.querySelector('article a[href^="tel:"]')!;
+        expect(guidance.compareDocumentPosition(call) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(document.querySelector('.local-call-help [lang=de]')?.textContent).toMatch(german);
+        const other = document.querySelector('.local-call-help .local-alternative')!;
+        expect(other?.textContent).toMatch(alternative);
+        expect(other?.querySelector('a')?.getAttribute('href')).toBe('/cities');
+        if (slug === 'magdeburg') {
+            expect(document.querySelector('.local-nearby-name')?.textContent).toMatch(/Chiropractic/);
+            expect(document.querySelector('.local-nearby-link')?.getAttribute('href')).toBe('/vets/rennau');
+        }
+        if (slug === 'greifswald') expect(guidance.textContent).toMatch(/31 December 2026.*Marienstraße.*Hafenstraße/);
+        if (slug === 'gladenbach') expect(guidance.textContent).toMatch(/postcode.*how far ahead/i);
+    });
+});
+
+it('lets the browser load the static city index through both city links', () => {
+    renderCity('/vets/gladenbach');
+    const links = Array.from(document.querySelectorAll('main a[href="/cities"]'));
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+        let intercepted = false;
+        document.addEventListener('click', event => {
+            intercepted = event.defaultPrevented;
+            event.preventDefault();
+        }, { once: true });
+        fireEvent.click(link);
+        expect(intercepted).toBe(false);
+    }
+});

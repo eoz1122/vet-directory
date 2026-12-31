@@ -125,6 +125,12 @@ function BookingHelp({ vet, cityKey, visit }: { vet: Vet; cityKey: string; visit
             <p lang="de">{phrase[0]}</p>
             <p>{phrase[1]}</p>
             <Link to="/blog/german-vet-survival-kit-phrases">More German vet phrases</Link>
+            {visit?.alternative && (
+                <div className="local-alternative">
+                    <p>{visit.alternative}</p>
+                    <a href="/cities">Browse other cities</a>
+                </div>
+            )}
         </section>
     );
 }
@@ -141,7 +147,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
     const emergencyVets = cityVets.filter(
         vet => hasEmergencyCare(vet.verification?.emergency_services),
     );
-    const listingTitle = `${cityVets.length} English-Speaking ${cityVets.length === 1 ? 'Vet' : 'Vets'} in ${capitalizedCity}`;
+    const listingTitle = summary?.visit?.title ?? `${cityVets.length} English-Speaking ${cityVets.length === 1 ? 'Vet' : 'Vets'} in ${capitalizedCity}`;
     const single = cityVets.length === 1 ? cityVets[0] : null;
     const listingDescription = single && summary ? summary.content
         : `See ${cityVets.length} veterinary practices listed in ${capitalizedCity}. Check English support and find contact details.`;
@@ -185,9 +191,11 @@ export default function CityVets({ data }: { data?: CityPageData }) {
         ]
     };
 
+    const updated = summary.visit?.updated;
     const collectionLd = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
+        ...(updated && single && { dateModified: single.verification.last_scanned > updated ? single.verification.last_scanned : updated }),
         "name": cityData.title,
         "description": cityData.description,
         "url": `https://englishspeakinggermany.online/vets/${cityKey}`,
@@ -339,7 +347,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
                     <a href={LOCAL_CITY_CARE[capitalizedCity] ? '#local-booking-notes' : '#' + cityKey + '-booking'}>Booking advice</a>
                     {single && (nearbyCities.length
                         ? <a href="#nearby-city-directories-heading">Nearby vets</a>
-                        : <Link to="/cities" aria-label="Search all cities">All cities</Link>)}
+                        : <a href="/cities" aria-label="Search all cities">All cities</a>)}
                     <Link to={directoryEmergencyGuide(cityKey)}>Emergency care</Link>
                 </nav>
                 <div className={hasRail ? 'local-columns' : 'local-columns local-single-column'}>
