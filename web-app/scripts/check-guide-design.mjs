@@ -166,6 +166,21 @@ try {
                 }).length
             );
             if (crowdedCells) errors.add('table cells need a horizontal gutter and top alignment');
+            // A table can fit the viewport while a column wraps one letter per line.
+            const splitLabel = await page.$$eval('.guide-table > table:not([class]) th', headers => {
+                const range = document.createRange();
+                for (const header of headers) {
+                    const words = document.createTreeWalker(header, NodeFilter.SHOW_TEXT);
+                    for (let node = words.nextNode(); node; node = words.nextNode()) {
+                        for (const match of node.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+                            range.setStart(node, match.index);
+                            range.setEnd(node, match.index + match[0].length);
+                            if (range.getClientRects().length > 1) return match[0];
+                        }
+                    }
+                }
+            });
+            if (splitLabel) errors.add('table header splits a word across lines: ' + splitLabel);
             const indices = await page.evaluate(interactiveExamples);
             const controls = await page.$$(selector);
             for (const i of indices) {

@@ -106,6 +106,8 @@
     text-align: start;
 }
 .guide-table > table:not([class]) :is(th, td) {
+    /* Preserve whole words when the browser calculates minimum column widths. */
+    overflow-wrap: break-word;
     padding: .7rem clamp(.55rem, 2vw, 1rem);
     text-align: start;
     vertical-align: top;

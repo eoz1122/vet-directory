@@ -42,3 +42,38 @@ it('labels the annualised Hesse estimate and distinguishes net vet fees from the
     expect(screen.getByText(/€35\.12 before VAT/).textContent).toMatch(/vaccine/i);
     expect(screen.getByRole('link', { name: /Hesse.*cost checklist/i }).getAttribute('href')).toContain('tierschutz.hessen.de');
 });
+
+it('counts from birth, gives a dated example and links to the full dog schedule', () => {
+    openGuide();
+    const example = screen.getByText(/puppy born on 1 March/i, { selector: 'p' });
+    expect(example.textContent).toMatch(/12 weeks on 24 May/);
+    expect(example.textContent).toMatch(/17 May.*one week/);
+    expect(example.textContent).toMatch(/ask the vet/i);
+    const schedule = screen.getByRole('link', { name: 'Full dog vaccination schedule and boosters' });
+    expect(schedule.getAttribute('href')).toBe('/blog/pet-vaccination-costs-germany#dog-schedule');
+});
+
+it('sends general arrival tasks to the checklist and keeps the puppy visit first', () => {
+    openGuide();
+    const first = screen.getByRole('heading', { name: 'What to do in the first week' });
+    const arrival = screen.getByRole('link', { name: 'First-month checklist for a new dog or cat' });
+    expect(arrival.getAttribute('href')).toBe('/blog/new-pet-checklist-germany#checklist');
+    const sessions = screen.getByRole('heading', { name: 'Which vaccinations are due, and when?' });
+    expect(first.compareDocumentPosition(arrival) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(arrival.compareDocumentPosition(sessions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText(/which visits are still due/i).closest('li')).toBeTruthy();
+});
+
+it('carries the same birthday through the first year and the following June', () => {
+    openGuide();
+    const table = within(screen.getByRole('table', { name: /core vaccination/i }));
+    expect(table.getByRole('columnheader', { name: 'Example for a puppy born on 1 March' })).toBeTruthy();
+    for (const [age, date] of [
+        ['8 weeks', '26 April'], ['12 weeks', '24 May'], ['16 weeks', '21 June'], ['15 months', '1 June the following year'],
+    ]) {
+        const row = table.getByRole('row', { name: new RegExp(age) });
+        expect(within(row).getByRole('cell', { name: date })).toBeTruthy();
+    }
+    expect(screen.getByRole('link', { name: 'Dog liability rules in five states' }).getAttribute('href'))
+        .toBe('/blog/dog-liability-insurance-germany#state-rules');
+});

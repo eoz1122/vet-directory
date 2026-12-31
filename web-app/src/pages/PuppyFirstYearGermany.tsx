@@ -40,14 +40,14 @@ export default function PuppyFirstYearGermany() {
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
                 <meta property="og:url" content={url} />
                 <link rel="canonical" href={url} />
-                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-05'))}</script>
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-31'))}</script>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org', '@type': 'FAQPage',
                     mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
                 })}</script>
             </Helmet>
-            <ArticleHeader eyebrow="New puppy" title={title} review="Sources checked 5 December 2026"
-                lead="Ask for the vaccination record and chip number when you collect your puppy. Call a vet with the dates of the doses already given. That tells you which visits to book and which costs still belong in your first-year budget." />
+            <ArticleHeader eyebrow="New puppy" title={title} review="Puppy vaccination milestones checked 31 December 2026"
+                lead="How old will your puppy be when you bring them home? Count from their date of birth, then compare the vaccination record with the ages below. Your vet can tell you which visits to book and what to budget for each one." />
             <ArticleCover
                 image="puppy-first-year-spaniel-growth-chart"
                 alt="A chocolate-and-cream spaniel puppy beside a growth chart marked with a coral paw print."
@@ -60,12 +60,13 @@ export default function PuppyFirstYearGermany() {
             ]} />
             <div className="prose">
                 <h2 id="first-week">What to do in the first week</h2>
+                <p>A puppy born on 1 March turns 12 weeks on 24 May. If you bring them home on 17 May, that’s just one week away. Call with the vaccination record and ask the vet whether that date fits your puppy’s course.</p>
                 <ul>
-                    <li><strong>Book the next vet visit.</strong> Bring the <em>Impfpass</em> (vaccination record) or pet passport. Ask the practice to check the chip number against the paperwork. <Link to="/blog/first-vet-visit-germany">What to bring to a first vet visit</Link></li>
-                    <li><strong>Check the local register and dog tax.</strong> Look up <em>Hundesteuer</em> on your municipality’s website. In Berlin, you must enter your dog in the city register as soon as you start keeping it. This also handles tax registration. <a href="https://www.hunderegister.berlin.de/faq/">Berlin dog register</a> · <Link to="/blog/hundesteuer-dog-tax-germany">Dog tax guide</Link></li>
-                    <li><strong>Put your contact details against the chip.</strong> If the puppy is already in a lost-pet register, arrange a change of keeper. TASSO offers free registration so a finder can reach you through the register. <a href="https://www.tasso.net/Tierregister/Tier-registrieren/Informationen-zur-kostenlosen-Registrierung">TASSO registration</a></li>
-                    <li><strong>Check liability cover before the handover.</strong> Ask which requirements apply where you live and when your own cover starts. <em>Hundehaftpflicht</em> covers liability for harm your dog causes to others. For help comparing it with cover for vet bills, see the <Link to="/blog/pet-insurance-germany">pet insurance guide</Link>.</li>
+                    <li><strong>Check the dates.</strong> Read out the entries in the <em>Impfpass</em> (vaccination record) or pet passport. Ask which visits are still due and what each will cost. <Link to="/blog/first-vet-visit-germany">What to bring to a first vet visit</Link></li>
+                    <li><strong>Ask about puppy classes.</strong> Find out what proof of vaccination the school wants. Show the vet the start date before paying for the course.</li>
+                    <li><strong>Check liability cover before the handover.</strong> Ask when your cover starts and which rules apply where you live. <Link to="/blog/dog-liability-insurance-germany#state-rules">Dog liability rules in five states</Link></li>
                 </ul>
+                <p>Check local registration as soon as you take the puppy home. For dog tax, chip records and finding a practice, use the <Link to="/blog/new-pet-checklist-germany#checklist">First-month checklist for a new dog or cat</Link>.</p>
                 <div className="guide-entry my-6 not-prose">
                     <p className="text-sm font-bold">Dog liability insurance</p>
                     <a href={AFFILIATE_LINKS.helden.puppyLiability} target="_blank" rel="noopener noreferrer sponsored"
@@ -76,18 +77,18 @@ export default function PuppyFirstYearGermany() {
                 </div>
 
                 <h2 id="timeline">Which vaccinations are due, and when?</h2>
-                <p>These are the ages in Germany’s Standing Committee on Veterinary Vaccination (StIKo Vet) guideline for a puppy starting on schedule. Count from the puppy’s date of birth. If the dates in the record differ, ask the vet for an individual plan.</p>
+                <p>Germany’s Standing Committee on Veterinary Vaccination (StIKo Vet) gives these ages for puppies starting on schedule. If a date is missing or different, ask your vet to write down the next visit for your puppy.</p>
                 <div className="guide-table overflow-x-auto"><table>
                     <caption>Standard core vaccination schedule for puppies in Germany</caption>
-                    <thead><tr><th scope="col">Puppy’s age</th><th scope="col">Protection due</th></tr></thead>
+                    <thead><tr><th scope="col">Puppy’s age</th><th scope="col">Protection due</th><th scope="col">Example for a puppy born on 1 March</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">8 weeks</th><td>Distemper, parvovirus and leptospirosis</td></tr>
-                        <tr><th scope="row">12 weeks</th><td>Distemper, parvovirus and leptospirosis</td></tr>
-                        <tr><th scope="row">16 weeks</th><td>Distemper and parvovirus</td></tr>
-                        <tr><th scope="row">15 months</th><td>Distemper, parvovirus and leptospirosis. This visit after the first birthday completes the primary course.</td></tr>
+                        <tr><th scope="row">8 weeks</th><td>Distemper, parvovirus and leptospirosis</td><td>26 April</td></tr>
+                        <tr><th scope="row">12 weeks</th><td>Distemper, parvovirus and leptospirosis</td><td>24 May</td></tr>
+                        <tr><th scope="row">16 weeks</th><td>Distemper and parvovirus</td><td>21 June</td></tr>
+                        <tr><th scope="row">15 months</th><td>Distemper, parvovirus and leptospirosis. This visit after the first birthday completes the primary course.</td><td>1 June the following year</td></tr>
                     </tbody>
                 </table></div>
-                <p>Set a reminder for when your puppy turns 15 months. <a href="https://www.tieraerzteverband.de/bpt/berufspolitik/leitlinien/dokumente/impfleitlinien/Impfleitlinie_Kleintiere_2025-01-06.pdf#page=8">StIKo Vet dog vaccination schedule (German PDF)</a> · <Link to="/blog/pet-vaccination-costs-germany">Vaccination records and boosters</Link></p>
+                <p>Set a reminder for when your puppy turns 15 months. <a href="https://www.tieraerzteverband.de/bpt/berufspolitik/leitlinien/dokumente/impfleitlinien/Impfleitlinie_Kleintiere_2025-01-06.pdf#page=8">StIKo Vet dog vaccination schedule (German PDF)</a> · <Link to="/blog/pet-vaccination-costs-germany#dog-schedule">Full dog vaccination schedule and boosters</Link></p>
                 <p>Planning to cross a border? Give the vet your route and travel date. For ordinary private EU travel, the microchip must be read or implanted before the rabies vaccination. The puppy must be at least 12 weeks old for its first rabies dose, and the usual wait is at least 21 days after completion of the primary rabies vaccination. Ask the vet to show you the valid-from date in the passport. <a href="https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm">EU pet travel rules and destination exceptions</a></p>
 
                 <h3>From six months to the first birthday</h3>
@@ -102,17 +103,18 @@ export default function PuppyFirstYearGermany() {
                         <tr><th scope="row">Equipment, once</th><td>Hesse allows €60 to €100 for a harness or collar and lead, and about €20 for bowls. Check what comes with the puppy before buying more.</td></tr>
                         <tr><th scope="row">Food and treats</th><td>Hesse’s estimate spans €20 to €300 a month. Use the daily portion for your puppy’s food and the price per kilogram to narrow that down. <Link to="/blog/best-dog-food-germany">Reading food labels</Link></td></tr>
                         <tr><th scope="row">Routine vet visits</th><td>Ask for an estimate for the doses still due. At the basic German veterinary fee rate, an examination with advice (€23.62) and one injection (€11.50) total €35.12 before VAT. The vaccine, materials and any certificate cost extra. Routine service fees generally range from one to three times the basic rate. <a href="https://www.gesetze-im-internet.de/got_2022/anlage.html">Official fee schedule, items 16 and 221</a> · <a href="https://www.gesetze-im-internet.de/got_2022/__2.html">How the rate is set</a></td></tr>
-                        <tr><th scope="row">Dog tax and insurance</th><td>Use the municipal rate and your insurer’s quote. For example, Berlin’s standard rate is €120 a year for a first dog. That is the tax alone. <a href="https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.8848.php">Berlin dog tax rates and exemptions</a></td></tr>
+                        <tr><th scope="row">Dog tax and insurance</th><td>Use the municipal rate and your insurer’s quote. Budget separately for <Link to="/blog/pet-insurance-germany">cover for vet bills</Link>. For example, Berlin’s standard rate is €120 a year for a first dog. That is the tax alone. <a href="https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.8848.php">Berlin dog tax rates and exemptions</a></td></tr>
                         <tr><th scope="row">Puppy classes</th><td>Hesse allows €40 to €80 per month for training. Check the course price and count only the months you plan to attend.</td></tr>
                     </tbody>
                 </table></div>
                 <p>Food, routine visits, tax, liability cover and training are already categories in Hesse’s monthly estimate. Replace them with your own figures as you get quotes. If you and your vet decide on neutering, request a separate estimate including anaesthesia, medicines and VAT. <Link to="/blog/neutering-cost-germany">How to read a neutering estimate</Link></p>
 
                 <h2 id="hundeschule">Choosing a puppy class</h2>
-                <p>Ask a <em>Hundeschule</em> how many puppies are in a group, what vaccination record it needs and whether the price covers one session or the whole course. If you need a <em>Sachkundenachweis</em> (proof of competence), check the deadlines before you get your puppy. In Lower Saxony, owners who must take the tests need the theory exam before they start keeping the dog and the practical exam within their first year of ownership. <a href="https://www.ml.niedersachsen.de/startseite/themen/tiergesundheit_tierschutz/tierschutz_allgemein/mit-dem-zentralen-register-und-dem-sachkundenachweis-sind-seit-dem-1-juli-2013-alle-regelungen-des-hundegesetzes-in-kraft-getreten-93854.html">Lower Saxony’s dog ownership rules and exemptions</a> · <Link to="/blog/german-dog-etiquette-rules">Walking your dog in Germany</Link></p>
+                <p>Ask a <em>Hundeschule</em> how many puppies are in a group and whether the price covers one session or the whole course. If you need a <em>Sachkundenachweis</em> (proof of competence), check the deadlines before you get your puppy. In Lower Saxony, owners who must take the tests need the theory exam before they start keeping the dog and the practical exam within their first year of ownership. <a href="https://www.ml.niedersachsen.de/startseite/themen/tiergesundheit_tierschutz/tierschutz_allgemein/mit-dem-zentralen-register-und-dem-sachkundenachweis-sind-seit-dem-1-juli-2013-alle-regelungen-des-hundegesetzes-in-kraft-getreten-93854.html">Lower Saxony’s dog ownership rules and exemptions</a> · <Link to="/blog/german-dog-etiquette-rules">Walking your dog in Germany</Link></p>
 
                 <h2 id="faq">Records, estimates and dog tax</h2>
                 {faqs.map(({ question, answer }) => <details className="guide-faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+                <p><Link to="/blog/hundesteuer-dog-tax-germany">How to register for dog tax</Link> · <a href="https://www.hunderegister.berlin.de/faq/">Berlin dog register</a> · <a href="https://www.tasso.net/Tierregister/Tier-registrieren/Informationen-zur-kostenlosen-Registrierung">TASSO registration</a></p>
                 <p><Link to="/">Find a vet for your puppy’s first visit</Link>.</p>
             </div>
         </ArticleLayout>

@@ -41,14 +41,14 @@ export default function NewPetChecklistGermany() {
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
                 <meta property="og:url" content={url} />
                 <link rel="canonical" href={url} />
-                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-05'))}</script>
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-07-11', '2026-12-31'))}</script>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org', '@type': 'FAQPage',
                     mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
                 })}</script>
             </Helmet>
-            <ArticleHeader eyebrow="New pet checklist" title={title} review="Sources checked 5 December 2026"
-                lead="Brought home a dog? Look up your town’s dog tax registration today. For a cat, check local rules before letting them roam outdoors. For either pet, ask for the chip number, vaccination record and the name of the last vet." />
+            <ArticleHeader eyebrow="New pet checklist" title={title} review="Handover checklist updated 31 December 2026"
+                lead="Ask the person handing over your dog or cat for the chip number, vaccination record and the last vet’s contact details. With a dog, check the local tax deadline today. With a cat, check local rules before letting them roam outside." />
             <ArticleCover
                 image="new-pet-checklist-dog-welcome-mat"
                 alt="A cream-and-caramel dog resting its paws on a mat with a coral paw print."
@@ -62,11 +62,16 @@ export default function NewPetChecklistGermany() {
             ]} />
             <div className="prose">
                 <h2 id="checklist">What to do in the first month</h2>
+                <p>Still choosing a dog or cat at a <em>Tierheim</em> (animal shelter)? <Link to="/blog/adopting-pet-tierheim-germany">How to apply and what adoption costs</Link>.</p>
+                <h3>Before you leave with your pet</h3>
+                <p>Write down the last vet’s name and the next appointment, if one is booked. If your pet takes medication, ask for the written instructions and the time of the last dose.</p>
+                <p>Say your adult cat comes with a chip number. Ask which register holds it and who will start the change of keeper. Keep the confirmation so you can check that the phone number is yours.</p>
                 <h3>The day your pet comes home</h3>
                 <ul>
                     <li><strong>If you have a dog, check the local deadline.</strong> Search your town’s website for <em>Hundesteuer anmelden</em> (register for dog tax). Have the date your dog joined your household ready. If your state requires dog liability insurance, check when cover must start. <Link to="/blog/dog-liability-insurance-germany">Dog liability insurance guide</Link></li>
-                    <li><strong>Put your number against the chip.</strong> Ask the previous keeper which lost-pet register they used. Update the contact details there, or register the chip if it has no entry. TASSO offers this service free. <a href="https://www.tasso.net/Tierregister/Tier-registrieren/Informationen-zur-kostenlosen-Registrierung">TASSO registration and changes of keeper</a></li>
+                    <li><strong>Update the lost-pet register.</strong> Follow up with the register the previous keeper used. If the chip has no entry, you can register it free with TASSO. <a href="https://www.tasso.net/Tierregister/Tier-registrieren/Informationen-zur-kostenlosen-Registrierung">TASSO registration and changes of keeper</a></li>
                     <li><strong>Save a vet’s number and the after-hours instructions.</strong> Ask whether the practice takes new patients and where to call when it’s closed. Save both numbers in your phone. <Link to="/blog/first-vet-visit-germany">What to ask at the first visit</Link> · <Link to="/guides/pet-emergency-germany">Finding help after hours</Link></li>
+                    <li><strong>Bringing home a puppy?</strong> Have the date of birth and vaccination record ready when you call. <Link to="/blog/puppy-first-year-germany#timeline">Check the next visit by your puppy’s age</Link>.</li>
                     <li><strong>If you have travel booked, check the passport today.</strong> Take your dates and destination to the vet while there is still time to change the booking. <a href="#rabies-travel">Check the rabies dates below</a>.</li>
                 </ul>
                 <h3>During the first week</h3>
@@ -92,7 +97,7 @@ export default function NewPetChecklistGermany() {
                 </div>
                 <h3>Before the month is out</h3>
                 <ul>
-                    <li>File the registration confirmations with the vaccination record and put the next vet date in your calendar. If you have a puppy, check when the next dose is due and what to ask before booking a class. <Link to="/blog/puppy-first-year-germany">Your puppy’s first year</Link></li>
+                    <li>Check which confirmations you’re still waiting for. Follow up with the town or the chip register and keep their replies with the vaccination record.</li>
                     <li>If you are considering insurance for vet bills, ask for the cover start date, any waiting periods and the exclusions in writing. <Link to="/blog/pet-insurance-germany">Comparing pet health policies</Link></li>
                 </ul>
 
@@ -102,8 +107,8 @@ export default function NewPetChecklistGermany() {
                     <thead><tr><th scope="col">Paperwork</th><th scope="col">Dog</th><th scope="col">Cat</th></tr></thead>
                     <tbody>
                         <tr><th scope="row">Local registration</th><td>Look up dog tax, exemptions and any separate dog register.</td><td>Dog tax does not apply. Before giving your cat unsupervised outdoor access, check your town’s cat protection ordinance.</td></tr>
-                        <tr><th scope="row">Identification</th><td>Check any official chip requirement. Keep your details current in the lost-pet register too.</td><td>Local outdoor-cat rules can require identification and registration. Check which register your town accepts.</td></tr>
-                        <tr><th scope="row">Liability cover</th><td>Check state requirements for your dog and the start date on your policy.</td><td>Ask your private liability insurer whether your policy covers damage caused by your cat.</td></tr>
+                        <tr><th scope="row">Pet ID</th><td>Check the chip rules where you live. Keep your details current in the lost-pet register too.</td><td>Local outdoor-cat rules can require identification and registration. Check which register your town accepts.</td></tr>
+                        <tr><th scope="row">Liability cover</th><td>Check your state’s rules and when your cover starts.</td><td>Ask your private liability insurer whether your policy covers damage caused by your cat.</td></tr>
                         <tr><th scope="row">Local transport</th><td>Look up ticket, lead and muzzle rules for your route.</td><td>Check the operator’s carrier and ticket rules before boarding.</td></tr>
                     </tbody>
                 </table></div>

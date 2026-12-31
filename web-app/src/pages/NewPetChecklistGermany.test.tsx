@@ -44,3 +44,26 @@ it('explains which vaccination starts a waiting period for private EU travel', (
     expect(booster.textContent).toMatch(/expires.*primary/i);
     expect(screen.getByRole('link', { name: 'EU pet travel rules and destination exceptions' }).getAttribute('href')).toContain('europa.eu/');
 });
+
+it('separates shelter decisions from the handover for an adult dog or cat', () => {
+    openGuide();
+    const shelter = screen.getByRole('link', { name: 'How to apply and what adoption costs' });
+    expect(shelter.getAttribute('href')).toBe('/blog/adopting-pet-tierheim-germany');
+    const handover = screen.getByRole('heading', { name: 'Before you leave with your pet' });
+    const day = screen.getByRole('heading', { name: 'The day your pet comes home' });
+    expect(shelter.compareDocumentPosition(handover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const example = screen.getByText(/adult cat comes with a chip number/i);
+    expect(example.textContent).toMatch(/change of keeper/i);
+    expect(handover.compareDocumentPosition(example) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(example.compareDocumentPosition(day) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+it('links to puppy milestones on arrival, before the first week has passed', () => {
+    openGuide();
+    const puppy = screen.getByRole('link', { name: 'Check the next visit by your puppy’s age' });
+    expect(puppy.getAttribute('href')).toBe('/blog/puppy-first-year-germany#timeline');
+    const day = screen.getByRole('heading', { name: 'The day your pet comes home' });
+    const week = screen.getByRole('heading', { name: 'During the first week' });
+    expect(day.compareDocumentPosition(puppy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(puppy.compareDocumentPosition(week) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
