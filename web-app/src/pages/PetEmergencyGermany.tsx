@@ -58,7 +58,7 @@ const regionalGuides = [
     ['Leipzig', '/guides/emergency-vets-leipzig', 'Go straight to the university small-animal clinic for life-threatening emergencies.'],
     ['Mainz', '/guides/emergency-vets-mainz', 'Call the practice on today’s rota. Check when Hofheim accepts direct arrivals and when you need a referral.'],
     ['Munich', '/guides/emergency-vets-munich', 'For a dog or cat emergency at LMU, go directly. Check its current treatment limits.'],
-    ['Münster', '/guides/emergency-vets-muenster', 'Weekend and holiday duty changes at 08:00. Check the calendar and call the listed practice.'],
+    ['Münster', '/guides/emergency-vets-muenster', 'Check the start times on the duty calendar. Two practices can share a shift. Call before travelling.'],
     ['Nuremberg', '/guides/emergency-vets-nuremberg', 'Go directly to Hafen for an acute life-threatening emergency. After hours it only sees critical cases.'],
     ['Stuttgart', '/guides/emergency-vets-stuttgart', 'Call the vet named by the city service. Plieningen accepts direct emergency arrivals.'],
 ] as const;

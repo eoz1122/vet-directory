@@ -400,6 +400,7 @@ describe('traffic-focused search metadata', () => {
         expect(instructions('bremen')).toMatch(/Posthausen.*leave immediately/i);
         expect(instructions('dresden')).toMatch(/stay on the line/i);
         expect(instructions('karlsruhe')).toMatch(/call the practice named/i);
+        expect(instructions('muenster')).toMatch(/start times.*call/i);
         expect(instructions('ruhr')).toMatch(/Essen.*Dortmund.*Recklinghausen/i);
         expect(document.querySelector('.guide-urgent')?.textContent).toMatch(/go straight in.*do not wait/i);
     });

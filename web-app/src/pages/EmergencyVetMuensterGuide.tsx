@@ -1,10 +1,10 @@
 /* @guide
 {
     "url": "/guides/emergency-vets-muenster",
-    "title": "Emergency Vet Münster: Official 2026 Duty Rota",
+    "title": "Emergency Vet Münster: Duty Rota and Phone List",
     "emoji": "🏥",
     "category": "Emergency",
-    "desc": "The chamber's current 2026 calendar, participating-practice lookup, 08:00 handover, call-ahead steps, transport rules and GOT fees.",
+    "desc": "Match the chamber calendar to the phone list, check split shifts and call the duty practice before travelling.",
     "topics": ["emergency", "vet-care", "costs", "münster", "muenster", "dog", "cat"],
     "order": 16
 }
@@ -15,19 +15,23 @@ import { Link } from 'react-router-dom';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
+import PhraseList from '../components/PhraseList';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Münster: Official 2026 Duty Rota';
-const DESCRIPTION = 'Need an emergency vet in Münster? Use the official 2026 rota and participating-practice list, call-ahead steps, 08:00 handover time, warning signs, and GOT fees.';
+const TITLE = 'Emergency Vet Münster: Duty Rota and Phone List';
+const DESCRIPTION = 'Find the emergency vet on duty in Münster. Match the chamber calendar to the phone list, check the handover time and call before travelling.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-muenster';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-12-13';
+const DATE_MODIFIED = '2026-12-31';
 
 const FINDER_URL = 'https://www.tieraerztekammer-wl.de/fuer-tierhalter/notdienst-finder/';
-const CALENDAR_URL = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NotdienstMuenster2026_240926.pdf';
-const PRACTICE_LIST_URL = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/NamenslisteKollegenNotdienstMuenster2025Neu.pdf';
-const INSTRUCTIONS_URL = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/Was_tun_im_Notfall.pdf';
+const CHAMBER_FILES = 'https://www.tieraerztekammer-wl.de/fileadmin/user_upload/tak/04_Fuer_Tierhalter/04.3_Notdienst-Finder/';
+const DUTY_DOCUMENTS = [
+    { year: 2027, calendar: 'Tieraerztlicher_Notdienst_2027_161226.pdf', phones: 'NamenslisteKollegenNotdienst27.pdf' },
+    { year: 2026, calendar: 'NotdienstMuenster2026_240926.pdf', phones: 'NamenslisteKollegenNotdienstMuenster2025Neu.pdf' },
+] as const;
+const INSTRUCTIONS_URL = CHAMBER_FILES + 'Was_tun_im_Notfall.pdf';
 const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
 const ARTICLE_SCHEMA = {
@@ -60,11 +64,11 @@ const CALL_DETAILS = [
 
 const GERMAN_PHRASES = [
     ['Mein Tier hat einen Notfall.', 'My pet has an emergency.'],
-    ['Haben Sie heute Notdienst?', 'Are you on duty today?'],
+    ['Haben Sie jetzt Notdienst, oder hat eine andere Praxis übernommen?', 'Are you on duty now, or has another practice taken over?'],
     ['Ist jemand da, der Englisch spricht?', 'Is someone there who speaks English?'],
     ['Mein Tier kann nicht richtig atmen.', 'My pet cannot breathe properly.'],
     ['Wir sind in ungefähr 20 Minuten da.', 'We will arrive in about 20 minutes.'],
-];
+] as const;
 
 const TABLE_OF_CONTENTS = [
     { id: 'find-practice', label: 'Find the current practice' },
@@ -84,7 +88,7 @@ export default function EmergencyVetMuensterGuide() {
                 <meta name="description" content={DESCRIPTION} />
                 <meta
                     name="keywords"
-                    content="emergency vet Münster, Tierarzt Notdienst Münster, veterinary emergency Münster, Münster Notdienstplan 2026"
+                    content="emergency vet Münster, Tierarzt Notdienst Münster, veterinary emergency Münster, Münster Notdienstplan"
                 />
                 <link rel="canonical" href={URL} />
                 <meta property="og:title" content={TITLE} />
@@ -103,42 +107,36 @@ export default function EmergencyVetMuensterGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Calendar, practice list and handover checked on 13 December 2026. Warning signs, transport and fees checked against official chamber sources on 26 July 2026.
+                            Duty calendars and phone lists checked on 31 December 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
                                 Which practice is on duty now?
                             </p>
-                            <p className="mb-3 text-lg leading-relaxed">
-                                On weekends and public holidays, each shift starts at 08:00.
+                            <p className="mb-3">
+                                On weekends and public holidays, use Münster time.
                                 <strong> Before 08:00, check yesterday’s date. From 08:00, check today’s date.</strong>
+                                {' '}If you see two start times, switch to the second practice at the later time.
                             </p>
                             <p className="mb-4">
-                                Find the name on the calendar, look up the phone number in the practice list and call to arrange your visit before travelling.
+                                Match the name to the same year’s phone list. <strong>Call before travelling.</strong>
                             </p>
-                            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                                <a
-                                    href={CALENDAR_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Open 2026 calendar (PDF) for Münster veterinary duty"
-                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
-                                >
-                                    Open 2026 calendar (PDF)
-                                </a>
-                                <a
-                                    href={PRACTICE_LIST_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Practice phone list (PDF) for Münster"
-                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
-                                >
-                                    Practice phone list (PDF)
-                                </a>
-                            </div>
+                            {DUTY_DOCUMENTS.map(({ year, calendar, phones }) => (
+                                <div key={year} role="group" aria-label={`${year} Münster duty documents`} className="mb-3 grid grid-cols-2 gap-3">
+                                    <a className="guide-action text-center text-sm font-bold" href={CHAMBER_FILES + calendar} target="_blank" rel="noopener noreferrer">
+                                        {year} calendar (PDF)
+                                    </a>
+                                    <a className="guide-action text-center text-sm font-bold" href={CHAMBER_FILES + phones} target="_blank" rel="noopener noreferrer">
+                                        {year} phone list (PDF)
+                                    </a>
+                                </div>
+                            ))}
                             <p className="mt-4">
-                                If a link fails or you need a newer rota, look for <strong lang="de">Kreisstelle Münster</strong> in the{' '}
+                                <strong>Before 08:00 on 1 January 2027,</strong> use 31 December 2026. Switch to the 2027 files at 08:00.
+                            </p>
+                            <p className="mt-4">
+                                For updates or a missing file, look for <strong lang="de">Kreisstelle Münster</strong> in the{' '}
                                 <a href={FINDER_URL} target="_blank" rel="noopener noreferrer" className="underline"
                                     aria-label="Chamber finder for Westfalen-Lippe veterinary emergencies">chamber finder</a>.
                             </p>
@@ -171,14 +169,19 @@ export default function EmergencyVetMuensterGuide() {
                             </h2>
                             <p>
                                 The Westfalen-Lippe Veterinary Chamber does not publish a central duty number for Münster.
-                                The July to December page of the calendar is dated 24 September 2026.
-                                The chamber still links to the practice list dated 10 June 2025.
+                                Check the name and start time together. On 21 March and 21 November 2027, the calendar lists one practice from 08:00 and a second from 18:00.
+                                At 18:00, call the second practice. It also covers the early hours of Monday until 08:00.
                             </p>
                             <ol className="guide-entry my-6 space-y-3">
                                 <li>Find the month and day in the calendar. For example, at 07:30 on Sunday, use Saturday’s entry. At 08:00, switch to Sunday’s.</li>
-                                <li>Match the name in the practice list. For example, “Radev Schilp” appears as “Radev/Schilp” in the row marked “R/S”.</li>
+                                <li>Match the name in the practice list. For example, look for “Radev/Schilp” in the row marked “R/S”.</li>
                                 <li>Call the number in the <strong lang="de">Tel</strong> column. Ask whether the practice is on duty, describe the emergency and confirm where and when to arrive.</li>
                             </ol>
+
+                            <p className="text-sm">
+                                The 2027 calendar is dated 16 December 2026 and its phone list is dated 4 December 2026.
+                                For the last shift of 2026, the chamber links to the calendar updated on 24 September 2026 and a phone list dated 10 June 2025.
+                            </p>
 
                             <h2 id="hours" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Duty hours and telephone registration
@@ -191,7 +194,7 @@ export default function EmergencyVetMuensterGuide() {
                                     08:00 until the following day at 08:00
                                 </p>
                                 <p className="mt-3 text-sm text-primary/65">
-                                    This is an on-call service. Arrange your visit by phone before setting off.
+                                    Two practices may share these hours. Check the times beside each name and arrange your visit by phone before setting off.
                                 </p>
                             </div>
                             <p>
@@ -248,14 +251,12 @@ export default function EmergencyVetMuensterGuide() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="guide-note my-6 space-y-3 not-prose">
-                                {GERMAN_PHRASES.map(([german, english]) => (
-                                    <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                                        <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
-                                        <span className="text-sm text-primary/70">{english}</span>
-                                    </div>
-                                ))}
+                            <div className="guide-note my-6 not-prose">
+                                <PhraseList pairs={GERMAN_PHRASES} />
                             </div>
+                            <p className="text-sm">
+                                Warning signs, transport and fees checked against official chamber sources on 26 July 2026.
+                            </p>
 
                             <ArticleCover
                                 image="muenster-emergency-spaniel-rota-leaflet"

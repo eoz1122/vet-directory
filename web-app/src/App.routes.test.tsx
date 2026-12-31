@@ -154,7 +154,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Münster: Official 2026 Duty Rota',
+            name: 'Emergency Vet Münster: Duty Rota and Phone List',
         })).toBeTruthy();
     });
 

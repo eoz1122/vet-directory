@@ -70,6 +70,8 @@ describe('guide catalogue', () => {
         }));
         expect(GUIDE_CATALOG).toContainEqual(expect.objectContaining({
             url: '/guides/emergency-vets-muenster',
+            title: 'Emergency Vet Münster: Duty Rota and Phone List',
+            desc: expect.stringMatching(/calendar.*phone list.*split shifts/i),
             category: 'Emergency',
             topics: expect.arrayContaining(['emergency', 'münster', 'vet-care']),
         }));
