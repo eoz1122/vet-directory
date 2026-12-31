@@ -14,25 +14,13 @@ import { Link } from 'react-router-dom';
 import ArticleCover from '../components/ArticleCover';
 import ArticleHeader from '../components/ArticleHeader';
 import ArticleLayout from '../components/ArticleLayout';
+import PhraseList from '../components/PhraseList';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
 const title = 'Calling the vet in German';
 const description = 'Read a short call aloud in German, describe what changed for your dog or cat and check the vet’s instructions. Each phrase has an English translation.';
 const url = 'https://englishspeakinggermany.online/blog/german-vet-survival-kit-phrases';
-
-function PhraseList({ pairs }: { pairs: [string, string][] }) {
-    return (
-        <dl className="space-y-4">
-            {pairs.map(([german, english]) => (
-                <div key={german}>
-                    <dt lang="de" className="font-bold">{german}</dt>
-                    <dd className="m-0">{english}</dd>
-                </div>
-            ))}
-        </dl>
-    );
-}
 
 export default function GermanVetPhrases() {
     return (

@@ -5,7 +5,7 @@
     "emoji": "💶",
     "category": "Bureaucracy",
     "desc": "Understand GOT base fees, ordinary 1x-3x rates, emergency 2x-4x billing, invoice items, VAT and estimates.",
-    "topics": ["vet-care", "costs", "insurance", "dog", "cat"],
+    "topics": ["vet-care", "costs", "billing", "insurance", "dog", "cat"],
     "relatedTopics": ["vet-care", "costs", "health", "insurance"],
     "order": 38
 }

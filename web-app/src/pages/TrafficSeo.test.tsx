@@ -1624,7 +1624,7 @@ describe('traffic-focused search metadata', () => {
         expect(screen.getByRole('link', { name: 'Pet emergency guide' }).getAttribute('href'))
             .toBe('/guides/pet-emergency-germany');
         expect(screen.getByRole('link', { name: 'EU pet passport guide' }).getAttribute('href'))
-            .toBe('/blog/eu-pet-passport-germany');
+            .toBe('/blog/eu-pet-passport-germany#how-to');
         expect(screen.getByRole('link', { name: 'Official GOT guide for pet owners' }).getAttribute('href'))
             .toBe('https://www.bundestieraerztekammer.de/tieraerzte/beruf/got/');
         expect(screen.getByRole('link', { name: 'Official GOT invoice rules' }).getAttribute('href'))
@@ -1649,7 +1649,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-04-14');
-        expect(schema.dateModified).toBe('2026-12-06');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('shows a responsive booking illustration after the opening instructions', () => {

@@ -6,6 +6,7 @@
     "category": "Vet Care",
     "desc": "What to bring, what to ask, how GOT billing and invoices work, and when pet-passport rules matter.",
     "topics": ["vet-care", "new-pet", "costs", "language", "dog", "cat"],
+    "relatedTopics": ["vet-care", "language", "billing", "travel"],
     "order": 49
 }
 */
@@ -13,6 +14,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
+import PhraseList from '../components/PhraseList';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
@@ -25,13 +27,14 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     CANONICAL_URL,
     '2026-04-14',
-    '2026-12-06',
+    '2026-12-31',
 );
 
 const TABLE_OF_CONTENTS = [
     { id: 'choose', label: 'Book a visit in English' },
     { id: 'bring', label: 'Pack for the appointment' },
     { id: 'costs', label: 'Ask about costs and payment' },
+    { id: 'phrases', label: 'German phrases for the visit' },
 ];
 
 const CITY_LINKS = [
@@ -57,7 +60,7 @@ const GERMAN_PHRASES = [
     ['Was sind die Vorteile, Risiken und Alternativen?', 'What are the benefits, risks and alternatives?'],
     ['Können Sie mir die voraussichtlichen Kosten erklären?', 'Can you explain the expected costs?'],
     ['Bitte geben Sie mir eine detaillierte Rechnung.', 'Please give me an itemised invoice.'],
-];
+] as const;
 
 const externalLinkClass = 'font-bold text-accent underline decoration-accent/30 underline-offset-4 hover:text-primary';
 
@@ -113,6 +116,13 @@ export default function FirstVetVisitGermany() {
                                 Tell reception why you’re calling. “My cat needs a check-up” and “My cat stopped eating yesterday”
                                 give them different information when they decide how soon to see you. Ask who can see your pet in English
                                 on the day. A practice may have one English-speaking vet who works particular shifts.
+                            </p>
+                            <p>
+                                If reception answers in German, use these{' '}
+                                <Link to="/blog/german-vet-survival-kit-phrases#making-appointments" className={externalLinkClass}>
+                                    German phrases for calling the vet
+                                </Link>{' '}
+                                to ask for English, book a time and confirm the address.
                             </p>
                             <p>
                                 The listing status tells you where our language information came from. Our{' '}
@@ -180,6 +190,13 @@ export default function FirstVetVisitGermany() {
                                 for the German recommendations for small animals.
                             </p>
                             <p>
+                                Unsure which doses your dog or cat has had? Here’s{' '}
+                                <Link to="/blog/pet-vaccination-costs-germany#who-decides" className={externalLinkClass}>
+                                    how to read the vaccination record
+                                </Link>{' '}
+                                before your visit.
+                            </p>
+                            <p>
                                 An EU pet passport is a travel document for dogs, cats and ferrets. An authorised veterinarian can issue one for an EU resident. If you have a trip planned, tell the vet
                                 the destination and dates. For a pet being microchipped, the microchip must be in place before the rabies vaccination
                                 used for travel. The destination and vaccination history affect when you can leave.
@@ -195,7 +212,7 @@ export default function FirstVetVisitGermany() {
                                     European Commission pet passport FAQ
                                 </a>{' '}
                                 and our{' '}
-                                <Link to="/blog/eu-pet-passport-germany" className={externalLinkClass}>
+                                <Link to="/blog/eu-pet-passport-germany#how-to" className={externalLinkClass}>
                                     EU pet passport guide
                                 </Link>{' '}
                                 before relying on a document for travel.
@@ -232,6 +249,13 @@ export default function FirstVetVisitGermany() {
                                     service number, amount and VAT. Additional medicines, materials and other permitted
                                     charges must be shown separately where required. Keep the itemised invoice. You can get a further breakdown on request.
                                 </p>
+                                <p>
+                                    If you see <em lang="de">Anzahl</em> or <em lang="de">Faktor</em> on the bill, our guide to{' '}
+                                    <Link to="/blog/vet-costs-germany#invoice" className={externalLinkClass}>
+                                        reading a German vet invoice
+                                    </Link>{' '}
+                                    explains how to check the quantity and rate for each service.
+                                </p>
                                 <a
                                     href="https://www.gesetze-im-internet.de/got_2022/__7.html"
                                     className="mt-4 min-h-11 inline-flex items-center font-bold text-accent underline decoration-accent/30 underline-offset-4 hover:text-primary"
@@ -262,25 +286,8 @@ export default function FirstVetVisitGermany() {
                                 <li>Check that any travel-document entry is complete before leaving.</li>
                             </ul>
 
-                            <h3 id="phrases" className="scroll-mt-24">Useful German phrases</h3>
-                            <div className="guide-table overflow-x-auto my-6 not-prose">
-                                <table className="w-full min-w-[640px] bg-white text-left">
-                                    <thead className="bg-primary text-secondary">
-                                        <tr>
-                                            <th className="p-4">German</th>
-                                            <th className="p-4">English</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {GERMAN_PHRASES.map(([german, english]) => (
-                                            <tr key={german} className="border-t border-primary/10">
-                                                <td lang="de" className="p-4 font-bold text-primary">{german}</td>
-                                                <td className="p-4 text-primary/70">{english}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                            <h3 id="phrases" className="scroll-mt-24">German phrases for the visit</h3>
+                            <PhraseList pairs={GERMAN_PHRASES} />
 
                             <div className="guide-emphasis text-secondary my-12 not-prose">
                                 <h2 className="text-2xl font-bold text-accent mb-4 mt-0">
