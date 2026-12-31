@@ -54,6 +54,15 @@ describe('Insurance guide destinations', () => {
         expect(article.querySelector('a[href*="anmeldung-89208"]')).toBeTruthy();
     });
 
+    it.each([health, liability])('lists the destinations for %s in reading order', path => {
+        const article = openGuide(path);
+        const nav = within(article).getByRole('navigation', { name: 'Table of Contents' });
+        const ids = Array.from(nav.querySelectorAll('a'), link => link.hash.slice(1));
+        const destinations = Array.from(article.querySelectorAll('[id]'), node => node.id);
+        expect(ids).toContain('faq');
+        expect(ids).toEqual(destinations.filter(id => ids.includes(id)));
+    });
+
     it.each([health, liability])('shows the same four answers in the guide and FAQ metadata for %s', async path => {
         const article = openGuide(path);
         await waitFor(() => expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'))

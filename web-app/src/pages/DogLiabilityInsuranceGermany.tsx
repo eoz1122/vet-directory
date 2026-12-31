@@ -54,11 +54,11 @@ const FAQ_ITEMS = [
 
 const TABLE_OF_CONTENTS = [
     { id: 'quick-answer', label: 'Do I need liability cover?' },
-    { id: 'state-rules', label: 'Rules in five states' },
-    { id: 'claim', label: 'After an incident' },
     { id: 'liability', label: 'Why owners can be liable' },
+    { id: 'state-rules', label: 'Rules in five states' },
     { id: 'coverage', label: 'What to compare' },
     { id: 'cost', label: 'Price and quote checks' },
+    { id: 'claim', label: 'After an incident' },
     { id: 'related', label: 'Related owner tasks' },
     { id: 'sources', label: 'Official sources' },
     { id: 'faq', label: 'Frequently asked questions' },
