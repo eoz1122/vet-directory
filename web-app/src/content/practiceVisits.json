@@ -1293,11 +1293,11 @@
   },
   "dahlenburg-kleintierzentrum": {
     "updated": "2026-12-31",
-    "advice": "Call the Kleintierzentrum to book your first appointment. The digital new client form saves time at reception, but you still need an agreed appointment time.",
+    "advice": "Call to book even if you’ve filled in the new client form. Arrive about 10 minutes early with your pet’s vaccination record, previous reports and a list of any medicines your pet takes.",
     "city": "Dahlenburg",
     "de": "Ich habe das Neukundenformular ausgefüllt. Wann kann ich mit meinem Tier zu einem Termin auf Englisch kommen?",
     "en": "I’ve filled in the new client form. When can I bring my pet for an appointment in English?",
-    "heading": "Registering a pet in Dahlenburg",
+    "heading": "What to bring to the Kleintierzentrum",
     "source": "https://kleintierzentrum-dahlenburg.de/erster-besuch",
     "sourceLabel": "Dahlenburg first visit instructions"
   },
@@ -1604,7 +1604,7 @@
   },
   "wuppertal-kim": {
     "updated": "2026-12-31",
-    "advice": "Phone Dr Kim’s team to check holiday hours and the wait for an open session. Book ahead for blood tests, surgery or examinations under anaesthesia. The practice handles enquiries by phone only.",
+    "advice": "Phone Dr Kim’s team to check holiday hours and the wait for an open session. Book ahead for blood tests, surgery or examinations under anaesthesia. Email replies can take longer.",
     "city": "Wuppertal",
     "de": "Mein Tier braucht eine Blutabnahme. Wann kann ich dafür einen Termin auf Englisch bekommen?",
     "en": "My pet needs a blood test. When can I book an appointment for that in English?",

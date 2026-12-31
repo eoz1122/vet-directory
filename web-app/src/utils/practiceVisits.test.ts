@@ -56,9 +56,12 @@ it('keeps phone, online and walk-in advice distinct for different local booking 
     expect(check('neuss')?.advice).toMatch(/10 minutes/);
     expect(check('krummesse')?.advice).toMatch(/request.*confirm/i);
     expect(check('dahlenburg')?.advice).toMatch(/phone|call/i);
+    expect(check('dahlenburg')?.advice).toMatch(/vaccination record.*reports.*medicines/i);
     expect(check('eggenstein-leopoldshafen')?.advice).toMatch(/open|walk-in/i);
     expect(check('laichingen')?.advice).toMatch(/collection|collect|pick.up/i);
     expect(check('wuppertal')?.advice).toMatch(/blood/i);
+    expect(check('wuppertal')?.advice).not.toMatch(/phone only/i);
+    expect(check('wuppertal')?.advice).toMatch(/email.*longer/i);
     expect(check('wesseln')?.advice).toContain('Hochfeld 1');
     expect(check('weinheim')?.source).toBe('https://tierarzt-liste.de/tierarztpraxis/kleintierpraxis-corinna-mueller');
 });
