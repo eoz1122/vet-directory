@@ -1,6 +1,19 @@
+import practiceVisits from '../content/practiceVisits.json';
 import type { Vet } from '../types/vet';
 import { hasEmergencyCare } from './emergency';
 import { countDirectoryEvidence, describeDirectoryEvidence } from './directoryEvidence';
+
+export interface PracticeVisit {
+    city: string;
+    heading: string;
+    advice: string;
+    source: string;
+    sourceLabel?: string;
+    de: string;
+    en: string;
+}
+
+const visits: Readonly<Record<string, PracticeVisit>> = practiceVisits;
 
 /**
  * Data-driven intro content for city pages.
@@ -9,6 +22,7 @@ import { countDirectoryEvidence, describeDirectoryEvidence } from './directoryEv
  * Same philosophy as districtContent: only say what the data supports.
  */
 export interface CitySummary {
+    visit?: PracticeVisit;
     content: string;
 }
 
@@ -24,6 +38,12 @@ export function generateCitySummary(city: string, cityVets: Vet[]): CitySummary 
         const name = vet.practice_name.endsWith(place) ? vet.practice_name : `${vet.practice_name} in ${place}`;
         if (vet.home_visits_only) {
             return { content: `Home visits with ${name}. Ask whether the service covers your address.` };
+        }
+        // Never pass a practice's instructions to another listing in the same city.
+        const visit = visits[vet.id];
+        if (visit?.city === city && vet.city === city) {
+            const location = vet.practice_name.endsWith(city) ? vet.practice_name : name;
+            return { visit, content: location + '. ' + visit.advice };
         }
         if (hasEmergencyCare(vet.verification.emergency_services)) {
             return { content: `${name}. Check emergency access, phone numbers and arrival instructions.` };

@@ -20,7 +20,7 @@ export interface VerificationPresentation {
 
 export function englishEvidenceFragments(signals: string[]): string[] {
     // Free-text notes also contain addresses, local landmarks and practice amenities.
-    const language = /\b(?:speaks?|spoke|speaking|offers?|lists?|mentions?|confirms?|(?:consultations?|appointments?|communication|service|care|available|fluent|fluency) in|German and)\s+English\b|\bEnglish[- ](?:speaking|spoken|language|staff|support|service|consultation|appointment|communication|capability|available|website|page|registration|form|version)\b/i;
+    const language = /\b(?:speaks?(?: fluent)?|spoke|speaking|offers?|lists?|mentions?|confirms?|(?:consultations?|appointments?|communication|service|care|available|fluent|fluency) in|German(?:, French)? and)\s+English\b|\bEnglish[- ](?:speaking|spoken|language|staff|support|service|consultation|appointment|communication|capability|available|website|page|registration|form|version)\b/i;
     return signals.flatMap(signal => signal.split(';'))
         .map(part => part.trim())
         .filter(part => language.test(part) && !/google review/i.test(part));

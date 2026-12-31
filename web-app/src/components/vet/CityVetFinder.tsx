@@ -4,6 +4,7 @@ import { patchDirectoryParams, type DirectoryPatch } from '../../utils/directory
 import { directoryEvidence, evidenceFilter, evidenceFilterLabels } from '../../utils/directoryEvidence';
 import { useDirectoryScrollRestore } from '../../hooks/useDirectoryScrollRestore';
 
+import type { PracticeVisit } from '../../utils/citySummary';
 import type { Vet } from '../../types/vet';
 import { VetCard } from './VetCard';
 import { shouldIndexDistrict } from '../../utils/directoryIndexPolicy';
@@ -13,6 +14,7 @@ import { is24HourEmergency } from '../../utils/emergency';
 interface CityVetFinderProps {
     city: string;
     vets: Vet[];
+    visit?: PracticeVisit;
 }
 
 const ALL_DISTRICTS = 'all';
@@ -27,7 +29,7 @@ function includesSearchTerm(vet: Vet, searchTerm: string): boolean {
     ].some((value) => value?.toLocaleLowerCase().includes(searchTerm));
 }
 
-export function CityVetFinder({ city, vets }: CityVetFinderProps) {
+export function CityVetFinder({ city, vets, visit }: CityVetFinderProps) {
     useDirectoryScrollRestore();
     const [params, setParams] = useSearchParams();
     const update = (patch: DirectoryPatch, replace = false) =>
@@ -216,6 +218,7 @@ export function CityVetFinder({ city, vets }: CityVetFinderProps) {
                     >
                         <VetCard
                             vet={vet}
+                            visit={visit}
                             analyticsLocation="CityVets_Page"
                             localDirectory
                             headingLevel={vets.length === 1 ? 2 : 3}

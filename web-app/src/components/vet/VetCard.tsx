@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+import type { PracticeVisit } from '../../utils/citySummary';
 import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
@@ -24,6 +25,17 @@ interface VetCardProps {
     linkDistrict?: boolean;
     directoryLayout?: boolean;
     localDirectory?: boolean;
+    visit?: PracticeVisit;
+}
+
+// Only shorten standard notes. Keep details about specific clinicians and availability.
+function localLanguageSource(signal: string): string | undefined {
+    if (signal === 'The official practice page lists English among the languages spoken by the team') {
+        return 'Team languages include English';
+    }
+    return signal.match(
+        /^(?:Birds and reptiles\. )?([^.!?]+ lists English)(?: for this practice)?\. (?:Ask for an English-speaking vet|Request English) when booking\.$/,
+    )?.[1];
 }
 
 function formatEvidenceSignal(rawSignals: string[]): string | null {
@@ -52,6 +64,7 @@ export const VetCard: React.FC<VetCardProps> = ({
     linkDistrict = false,
     directoryLayout = false,
     localDirectory = false,
+    visit,
 }) => {
     const directoryRow = directoryLayout || localDirectory;
     const onlineOnly = localDirectory && isOnlineOnly(vet);
@@ -79,6 +92,7 @@ export const VetCard: React.FC<VetCardProps> = ({
     const evidenceSignal = research?.source_note ?? report?.summary ?? (isVetVerified(vet) && vet.verification.english_signals?.length
         ? formatEvidenceSignal(vet.verification.english_signals)
         : null);
+    const shortSource = visit && evidenceSource && evidenceSignal && localLanguageSource(evidenceSignal);
     const districtPath = `/vets/${slugify(vet.city)}/${slugify(vet.district)}`;
 
     return (
@@ -154,11 +168,11 @@ export const VetCard: React.FC<VetCardProps> = ({
             {directoryRow ? <div className="directory-evidence" role="group" aria-label="English-language evidence">
                 <p><strong>{evidenceLabels[evidenceType]}</strong>
                     {localDirectory && research && !evidenceSource && <Link to="/quality-promise">How we check English support</Link>}
-                    {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>View source</a>}
+                    {evidenceSource && <a href={evidenceSource} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>{shortSource || 'View source'}</a>}
                 </p>
                 {(localDirectory || research) && (evidenceType === 'unspecified'
                     ? <p className="local-evidence-signal">English availability: confirm when booking</p>
-                    : evidenceSignal && !/^verified english support$/i.test(evidenceSignal) && <p className="local-evidence-signal">{evidenceSignal}</p>)}
+                    : !shortSource && evidenceSignal && !/^verified english support$/i.test(evidenceSignal) && <p className="local-evidence-signal">{evidenceSignal}</p>)}
                 <p>{vet.verification.last_scanned ? <>Record scan · <time dateTime={vet.verification.last_scanned}>{vet.verification.last_scanned}</time></> : 'Date unknown'}</p>
             </div> : (
             <div role="group" aria-label="English-language evidence" className="mb-2 flow-root">
@@ -171,6 +185,17 @@ export const VetCard: React.FC<VetCardProps> = ({
                         className="underline" onClick={event => event.stopPropagation()}>Read the visitor report</a></>}
                 </p>
             </div>
+            )}
+
+            {visit && (
+                <section className="local-visit" aria-label={visit.heading}>
+                    <h3>{visit.heading}</h3>
+                    <p>{visit.advice}</p>
+                    <a href={visit.source} target="_blank" rel="noopener noreferrer"
+                        onClick={event => event.stopPropagation()}>
+                        {visit.sourceLabel ?? 'Practice information'}
+                    </a>
+                </section>
             )}
 
             {!hasDirectContact && (

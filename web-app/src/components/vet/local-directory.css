@@ -142,6 +142,10 @@
 .local-nearby-count { font-size: .94rem; font-variant-numeric: tabular-nums; }
 .local-nearby-name { color: var(--local-muted); font-size: .9rem; }
 .local-nearby-link:hover .local-nearby-place { color: var(--color-accent-ink); }
+.local-visit { max-width: 62ch; margin: .85rem 0 .45rem; }
+.local-visit h3 { font-weight: 680; font-size: 1.09rem; line-height: 1.35; letter-spacing: -.015em; }
+.local-visit p { color: var(--color-primary); line-height: 1.55; margin-top: .25rem; }
+.local-visit a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
 .local-call-help { margin-top: 1.2rem; background: var(--local-paper); padding: 1.15rem 1.35rem .7rem; border-left: 3px solid var(--local-rule); }
 .local-call-help p { margin-top: .55rem; line-height: 1.5; color: var(--local-muted); }
 .local-call-help p[lang] { font-weight: 580; color: var(--color-primary); }

@@ -481,3 +481,52 @@ it('includes the local phone and English booking request in ordinary one-practic
             .toMatch(/Kleintierpraxis Aschheim.*\+49 89 9033583.*in English/);
     });
 });
+
+describe('practice-specific visit instructions', () => {
+    it('distinguishes Kaiserberg referral rules from direct emergency arrival before the call action', () => {
+        renderCity('/vets/duisburg');
+        const result = screen.getByRole('article');
+        const guidance = within(result).getByRole('region', { name: 'Do I need a referral?' });
+        expect(guidance.textContent).toMatch(/new outpatients.*written referral/i);
+        expect(guidance.textContent).toMatch(/returning patients/i);
+        expect(guidance.textContent).toMatch(/emergency.*go straight to the clinic/i);
+        expect(within(guidance).getByRole('link').getAttribute('href')).toBe('https://tierklinik-kaiserberg.de/');
+        const call = within(result).getByRole('link', { name: /Call Tierklinik Kaiserberg/ });
+        expect(guidance.compareDocumentPosition(call) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(document.querySelector('#duisburg-booking [lang=de]')?.textContent).toMatch(/Überweisung.*Englisch/);
+        expect(screen.getByText('How we check English support')).toBeTruthy();
+        expect(within(result).queryByText('View source')).toBeNull();
+        expect(screen.queryByText(/24h Emergency Service/)).toBeNull();
+    });
+
+    it('keeps Aalen’s phone-only procedures separate from the English profile', () => {
+        renderCity('/vets/aalen');
+        const visit = document.querySelector('.local-visit')!;
+        expect(visit.textContent).toMatch(/surgery.*dental.*by phone/i);
+        expect(document.querySelector('.directory-evidence a')?.getAttribute('href')).toContain('petla.app/');
+        expect(visit.querySelector('a')?.href).toBe('https://kleintierpraxis-wasseralfingen.de/');
+        expect(screen.queryByText(/Ask for an English-speaking vet when booking/)).toBeNull();
+        expect(document.querySelector('#aalen-booking [lang=de]')?.textContent).toContain('Zahn');
+    });
+
+    it.each([['bad-vilbel', /fluent English/], ['schutterwald', /French and English/]] as const)(
+        'shows the existing language evidence on %s', (slug, phrase) => {
+            renderCity('/vets/' + slug);
+            expect(document.querySelector('.local-evidence-signal')?.textContent).toMatch(phrase);
+        });
+
+    it('links the team language list without repeating a generic sentence on Elmshorn', () => {
+        renderCity('/vets/elmshorn');
+        const source = screen.getByRole('link', { name: 'Team languages include English' });
+        expect(source.getAttribute('href')).toBe('https://www.medivetgroup.com/de-de/tierarzt/elmshorn/');
+        expect(screen.queryByText(/The official practice page lists English/)).toBeNull();
+    });
+
+    it('does not present a hidden practice’s access instructions as a matching result', () => {
+        renderCity('/vets/duisburg?emergency=1');
+        expect(screen.getByText('No practices match these filters.')).toBeTruthy();
+        expect(document.querySelector('.local-visit')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Show all practices' }));
+        expect(document.querySelector('.local-visit')).toBeTruthy();
+    });
+});

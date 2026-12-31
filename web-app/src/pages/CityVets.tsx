@@ -11,6 +11,7 @@ import { slugify, titleCaseSlug } from '../utils/url';
 import { countDirectoryEvidence, describeDirectoryEvidence } from '../utils/directoryEvidence';
 import { parseCityContent, type Block } from '../utils/cityMarkdown';
 import type { CityPageData } from '../utils/cityPageData';
+import type { PracticeVisit } from '../utils/citySummary';
 import type { Vet } from '../types/vet';
 import { NearbyCityLinks } from '../components/vet/NearbyCityLinks';
 import { CityVetFinder } from '../components/vet/CityVetFinder';
@@ -109,8 +110,8 @@ const EVIDENCE_FIRST_CITIES = new Set([
     'Leipzig',
 ]);
 
-function BookingHelp({ vet, cityKey }: { vet: Vet; cityKey: string }) {
-    const phrase = vet.home_visits_only
+function BookingHelp({ vet, cityKey, visit }: { vet: Vet; cityKey: string; visit?: PracticeVisit }) {
+    const phrase = visit ? [visit.de, visit.en] : vet.home_visits_only
         ? ['Bieten Sie Hausbesuche in meiner Straße an? Ist die Beratung auf Englisch möglich?',
             'Do you make home visits on my street? Could we speak English during the visit?']
         : vet.practice_focus
@@ -120,7 +121,7 @@ function BookingHelp({ vet, cityKey }: { vet: Vet; cityKey: string }) {
             'Are you taking new patients? I’d like an appointment in English.'];
     return (
         <section className="local-call-help" id={cityKey + '-booking'}>
-            <h2>{vet.home_visits_only ? 'Ask for a home visit' : 'Booking in English'}</h2>
+            <h2>{visit ? 'What to say in German' : vet.home_visits_only ? 'Ask for a home visit' : 'Booking in English'}</h2>
             <p lang="de">{phrase[0]}</p>
             <p>{phrase[1]}</p>
             <Link to="/blog/german-vet-survival-kit-phrases">More German vet phrases</Link>
@@ -303,8 +304,8 @@ export default function CityVets({ data }: { data?: CityPageData }) {
     const practiceSection = (
         <section id="city-practices" className="scroll-mt-24">
             {!single && <h2 className="text-2xl font-bold text-primary mb-6">Find a practice</h2>}
-            <CityVetFinder city={capitalizedCity} vets={cityVets} />
-            {single && <BookingHelp vet={single} cityKey={cityKey} />}
+            <CityVetFinder city={capitalizedCity} vets={cityVets} visit={summary.visit} />
+            {single && <BookingHelp vet={single} cityKey={cityKey} visit={summary.visit} />}
         </section>
     );
 
