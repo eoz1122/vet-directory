@@ -46,7 +46,7 @@ export default function PetGpsTrackerGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>{TITLE} | EnglishSpeakingVets</title>
+                <title>{`${TITLE} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={DESCRIPTION} />
                 <meta property="og:title" content={TITLE} />
                 <meta property="og:description" content={DESCRIPTION} />

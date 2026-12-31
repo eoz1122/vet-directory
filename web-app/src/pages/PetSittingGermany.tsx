@@ -27,7 +27,7 @@ export default function PetSittingGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>{pageTitle} | EnglishSpeakingVets</title>
+                <title>{`${pageTitle} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={description} />
                 <meta property="og:title" content={pageTitle} />
                 <meta property="og:description" content={description} />

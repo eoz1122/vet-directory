@@ -29,7 +29,7 @@ export default function BestDogParksBerlin() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>{title} | EnglishSpeakingVets</title>
+                <title>{`${title} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={description} />
                 <link rel="canonical" href={url} />
                 <meta property="og:type" content="article" />

@@ -1,5 +1,11 @@
+import { readFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer';
 import { preview } from 'vite';
+
+function readPageTitle(html) {
+    const doc = html === undefined ? document : new DOMParser().parseFromString(html, 'text/html');
+    return doc.head.querySelectorAll('title').length === 1 ? doc.title : '';
+}
 
 // Run in the page so these assertions check the painted CSS, including conditional utilities.
 function inspectDesign(root, state = 'rest') {
@@ -121,11 +127,24 @@ try {
     await page.waitForSelector('.guides-page [data-guide-url]');
     const articles = await page.$$eval('[data-guide-url]', items => [...new Set(items.map(el => el.getAttribute('data-guide-url')))]);
     if (!articles.length) throw new Error('The guides index is empty');
+    // Vite can serve the homepage shell for extensionless URLs. Check the actual
+    // prerendered files separately, then compare them with the mounted pages.
+    const titles = new Map();
+    const owners = new Map();
+    for (const path of ['/blog', ...articles]) {
+        const html = await readFile(new URL('../dist' + path + '/index.html', import.meta.url), 'utf8');
+        const title = await page.evaluate(readPageTitle, html);
+        if (!title) throw new Error(path + ' needs exactly one non-empty prerendered title');
+        const key = title.toLowerCase();
+        if (owners.has(key)) throw new Error(path + ' duplicates the title of ' + owners.get(key));
+        owners.set(key, path);
+        titles.set(path, title);
+    }
     let failedPages = 0;
     const selector = 'main a, main button, main summary, footer a, footer button, footer input';
     for (const width of [390, 1440]) {
         await page.setViewport({ width, height: width === 390 ? 844 : 900 });
-        for (const path of ['/blog', ...articles]) {
+        for (const [path, title] of titles) {
             const response = await page.goto(origin + path);
             if (![200, 304].includes(response.status())) throw new Error(path + ' returned HTTP ' + response.status());
             await page.waitForSelector(path === '/blog' ? '.guides-page main h1' : 'main article.guide-article h1');
@@ -134,6 +153,9 @@ try {
             });
             await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
             const errors = new Set();
+            if (await page.evaluate(readPageTitle) !== title) {
+                errors.add('rendered title must match the prerendered title: ' + title);
+            }
             for (const region of ['main', 'footer']) {
                 for (const message of await page.$eval(region, inspectDesign)) errors.add(message);
             }

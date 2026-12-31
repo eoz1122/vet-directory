@@ -21,13 +21,15 @@ describe('catalogue article layout', () => {
         }
     });
 
-    it.each(GUIDE_CATALOG)('$url uses the guide frame, cover order and valid section links', async ({ url, category }) => {
+    it.each(GUIDE_CATALOG)('$url has a page title, guide frame, cover order and valid section links', async ({ url, category }) => {
         const route = appRoutes.find(entry => entry.path === url)!;
         await route.prepare();
         const markup = renderToStaticMarkup(
             <HelmetProvider><MemoryRouter initialEntries={[url]}>{route.element}</MemoryRouter></HelmetProvider>,
         );
         const page = new DOMParser().parseFromString(markup, 'text/html');
+        expect(page.head.querySelectorAll('title')).toHaveLength(1);
+        expect(page.title.replace(/\s*\|\s*EnglishSpeakingVets$/i, '').trim(), url).not.toBe('');
         const article = page.querySelector('main article')!;
         const headings = article.querySelectorAll('h1');
         const covers = article.querySelectorAll('img[srcset][loading="lazy"]');

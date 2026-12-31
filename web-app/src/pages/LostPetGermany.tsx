@@ -31,7 +31,7 @@ export default function LostPetGermany() {
     return (
         <ArticleLayout references={references}>
             <Helmet>
-                <title>{title} | EnglishSpeakingVets</title>
+                <title>{`${title} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={description} />
                 <link rel="canonical" href={canonical} />
                 <meta property="og:title" content={title} />

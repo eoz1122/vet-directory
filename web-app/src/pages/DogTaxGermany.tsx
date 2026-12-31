@@ -27,7 +27,7 @@ export default function DogTaxGermany() {
     return (
         <div className="min-h-screen bg-secondary font-sans text-primary">
             <Helmet>
-                <title>{title} | EnglishSpeakingVets</title>
+                <title>{`${title} | EnglishSpeakingVets`}</title>
                 <meta name="description" content={description} />
                 <meta property="og:title" content={title} />
                 <meta property="og:description" content={description} />
