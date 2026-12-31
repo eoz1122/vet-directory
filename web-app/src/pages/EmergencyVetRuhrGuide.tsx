@@ -4,7 +4,7 @@
     "title": "Emergency Vets in Essen and Dortmund: Who to Call at Night",
     "emoji": "🏥",
     "category": "Emergency",
-    "desc": "Essen’s paid duty line, Dortmund’s rota and two 24-hour clinics in the Ruhr area with phone numbers and directions.",
+    "desc": "Call Dr Apelt in Essen, find the practice on duty in Dortmund or get directions to the 24-hour emergency clinic in Recklinghausen.",
     "topics": ["emergency", "vet-care", "costs", "essen", "dortmund", "ruhr", "dog", "cat"],
     "order": 6
 }
@@ -16,37 +16,38 @@ import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { NORDRHEIN_INFO_URL } from '../content/emergencySources';
+import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vets in Essen and Dortmund: Who to Call at Night';
-const DESCRIPTION = 'Find Essen’s paid duty line, Dortmund’s rota and two 24-hour emergency clinics in the Ruhr area with phone numbers and directions.';
+const DESCRIPTION = 'Call Dr Apelt in Essen, find the practice on duty in Dortmund or get directions to the 24-hour emergency clinic in Recklinghausen.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-ruhr';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-12-13';
+const DATE_MODIFIED = '2026-12-31';
 
-const ESSEN_DUTY_PHONE = '01806 451300';
-const ESSEN_DUTY_PHONE_HREF = 'tel:+491806451300';
-const NORDRHEIN_INFO_URL = 'https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/';
 const DORTMUND_DUTY_URL = 'https://www.tiernotdienst-dortmund.de/';
 const WESTFALEN_DUTY_URL = 'https://www.tieraerztekammer-wl.de/fuer-tierhalter/notdienst-finder/';
 
+const ESSEN_CLINIC = {
+    id: 'apelt',
+    name: 'Tierärztliche Klinik für Kleintiere Dr. Jan Apelt',
+    address: 'Stankeitstraße 11, 45326 Essen',
+    advice: 'The clinic asks you to call ahead outside regular hours. Regular consultations run Monday to Friday from 08:30 to 18:00.',
+    phone: '0201 342604',
+    phoneHref: 'tel:+49201342604',
+    directions: 'Directions to Dr Apelt in Essen',
+    source: 'Official Essen clinic emergency information',
+    sourceUrl: 'https://tieraerztliche-klinik.de/kontakt/',
+};
+
 const OVERNIGHT_CLINICS = [
+    ESSEN_CLINIC,
     {
-        name: 'Tierärztliche Klinik für Kleintiere Dr. Jan Apelt',
-        address: 'Stankeitstraße 11, 45326 Essen',
-        advice: 'The clinic asks you to call ahead outside regular hours. Regular consultations run Monday to Friday from 08:30 to 18:00.',
-        call: 'Call Dr Apelt 0201 342604',
-        phoneHref: 'tel:+49201342604',
-        directions: 'Directions to Dr Apelt in Essen',
-        source: 'Official Essen clinic emergency information',
-        sourceUrl: 'https://tieraerztliche-klinik.de/kontakt/',
-    },
-    {
+        id: 'recklinghausen',
         name: 'AniCura Tierärztliche Klinik für Kleintiere Recklinghausen',
         address: 'Am Stadion 113, 45659 Recklinghausen',
-        advice: 'Call ahead if possible. The emergency team prioritises urgent cases. You may wait several hours or need a regular appointment for less urgent tests.',
-        call: 'Call AniCura 02361 9045 980',
-        phoneHref: 'tel:+4923619045980',
+        advice: 'AniCura reports 24-hour emergency care on site but says you cannot reach the team by phone. Do not wait for a callback. Check the clinic’s notice for changes. The team sees the most urgent cases first.',
         directions: 'Directions to AniCura Recklinghausen',
         destination: '51.5966291,7.1853074',
         source: 'AniCura emergency information',
@@ -80,27 +81,14 @@ const WARNING_SIGNS = [
     'A traffic accident or other serious trauma',
 ];
 
-const CALL_DETAILS = [
-    ['Animal', 'Species, breed, age, and approximate weight'],
-    ['Problem', 'What happened, when it began, and whether it is getting worse'],
-    ['Medical details', 'Medication, health conditions, and possible exposure to toxins'],
-    ['Arrival', 'Your location and how quickly you can reach the requested practice'],
-];
-
-const GERMAN_PHRASES = [
-    ['Mein Tier hat einen Notfall.', 'My pet has an emergency.'],
-    ['Ist jemand da, der Englisch spricht?', 'Is someone there who speaks English?'],
-    ['Mein Tier kann nicht richtig atmen.', 'My pet cannot breathe properly.'],
-    ['Können wir jetzt kommen?', 'Can we come now?'],
-    ['Wie lautet die Adresse?', 'What is the address?'],
-];
+const CALL_HEADING = 'Check the Dortmund rota by phone';
 
 const TABLE_OF_CONTENTS = [
     { id: 'essen', label: 'Emergency help in Essen' },
     { id: 'dortmund', label: 'Emergency help in Dortmund' },
     { id: 'overnight', label: '24-hour clinics' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
-    { id: 'call', label: 'What to say when calling' },
+    { id: 'call', label: CALL_HEADING },
     { id: 'fees', label: 'Official emergency fees' },
     { id: 'regular-vets', label: 'Find a regular local vet' },
 ];
@@ -132,23 +120,23 @@ export default function EmergencyVetRuhrGuide() {
                             {TITLE}
                         </h1>
                         <p className="mb-8 text-sm text-primary/60">
-                            Duty services and overnight clinics checked on 13 December 2026. Fees checked on 25 July 2026.
+                            Duty services, clinic instructions and emergency fees checked on 31 December 2026.
                         </p>
 
                         <section className="guide-emphasis mb-8 text-secondary">
                             <p className="mb-2 text-xs font-black uppercase tracking-widest text-accent">
-                                Call before you travel
+                                Where to go in the Ruhr area
                             </p>
                             <p className="mb-5 text-lg leading-relaxed">
-                                In <strong>Essen</strong>, use the paid duty line to find the vet on call.
-                                In <strong>Dortmund</strong>, the rota covers weekdays from 18:00 to 22:00 and weekends and public holidays from 10:00 to 18:00.
+                                In <a className="underline" href="#essen">Essen</a>, call Dr Apelt’s 24-hour clinic before travelling outside regular hours.
+                                In <a className="underline" href="#dortmund">Dortmund</a>, the rota covers weekdays from 18:00 to 22:00 and weekends and public holidays from 10:00 to 18:00.
                             </p>
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <a
-                                    href={ESSEN_DUTY_PHONE_HREF}
+                                    href={ESSEN_CLINIC.phoneHref}
                                     className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
-                                    Call Essen duty line {ESSEN_DUTY_PHONE} (paid)
+                                    Call the Essen clinic {ESSEN_CLINIC.phone}
                                 </a>
                                 <a
                                     href={DORTMUND_DUTY_URL}
@@ -160,8 +148,8 @@ export default function EmergencyVetRuhrGuide() {
                                 </a>
                             </div>
                             <p className="mt-4 leading-relaxed">
-                                Is the Dortmund rota closed or is nobody answering?{' '}
-                                <a className="font-bold underline" href="#overnight">Call a 24-hour clinic in Essen or Recklinghausen</a>.
+                                In <a className="underline" href="#recklinghausen">Recklinghausen</a>, AniCura is open for emergencies but says you cannot reach the team by phone.{' '}
+                                <a className="font-bold underline" href="#overnight">See both 24-hour clinics and directions</a>.
                             </p>
                         </section>
 
@@ -179,7 +167,7 @@ export default function EmergencyVetRuhrGuide() {
                                 English availability is not guaranteed.
                             </p>
                             <p className="mt-2 text-sm text-amber-900/80">
-                                Ask whether an English-speaking team member is available when you call. An English form or directory listing does not verify the language coverage of an emergency shift.
+                                Use the <a href="#call">German phrases for this call</a> if you need help explaining the emergency.
                             </p>
                         </div>
 
@@ -190,16 +178,10 @@ export default function EmergencyVetRuhrGuide() {
                                 Emergency veterinary help in Essen
                             </h2>
                             <p>
-                                The Nordrhein Veterinary Chamber lists <strong>{ESSEN_DUTY_PHONE}</strong> for Essen.
-                                The cost of the call depends on your network. Register by phone with the vet on duty and confirm the address before you leave.
+                                The Nordrhein Veterinary Chamber is updating Essen’s duty number. For 24-hour care, contact
+                                <a href="#apelt"> Dr Apelt’s clinic on Stankeitstraße</a>. Call ahead outside regular consultations (Monday to Friday, 08:30 to 18:00).
                             </p>
                             <div className="my-6 flex flex-col gap-3 not-prose sm:flex-row sm:flex-wrap">
-                                <a
-                                    href={ESSEN_DUTY_PHONE_HREF}
-                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
-                                >
-                                    Call {ESSEN_DUTY_PHONE} (paid)
-                                </a>
                                 <a
                                     href={NORDRHEIN_INFO_URL}
                                     target="_blank"
@@ -252,24 +234,25 @@ export default function EmergencyVetRuhrGuide() {
                                 24-hour clinics in Essen and Recklinghausen
                             </h2>
                             <p>
-                                Both clinics provide emergency care overnight. Call to ask if the team can see your pet now.
-                                If you cannot reach one clinic, try the other. Both are outside Dortmund.
+                                Travelling from Dortmund? Both clinics are outside the city. Check the arrival instructions for your destination.
                             </p>
                             <div className="my-6 grid gap-5 not-prose">
                                 {OVERNIGHT_CLINICS.map(clinic => (
-                                    <section className="guide-entry" key={clinic.phoneHref}>
+                                    <section id={clinic.id} className="guide-entry scroll-mt-24" key={clinic.id}>
                                         <h3 className="text-xl font-bold text-primary">{clinic.name}</h3>
                                         <address className="mt-2 not-italic">{clinic.address}</address>
                                         <p className="mt-3 leading-relaxed">{clinic.advice}</p>
                                         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                                            {'phoneHref' in clinic && (
+                                                <a
+                                                    href={clinic.phoneHref}
+                                                    className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
+                                                >
+                                                    Call Dr Apelt {clinic.phone}
+                                                </a>
+                                            )}
                                             <a
-                                                href={clinic.phoneHref}
-                                                className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
-                                            >
-                                                {clinic.call}
-                                            </a>
-                                            <a
-                                                href={`https://www.google.com/maps/dir/?api=1&destination=${clinic.destination ?? encodeURIComponent(clinic.address)}`}
+                                                href={`https://www.google.com/maps/dir/?api=1&destination=${'destination' in clinic ? clinic.destination : encodeURIComponent(clinic.address)}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/15 px-5 py-3 text-center font-bold text-accent"
@@ -296,63 +279,27 @@ export default function EmergencyVetRuhrGuide() {
                                 ))}
                             </ul>
 
-                            <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                What to say when you call
-                            </h2>
-                            <div className="guide-entry my-6 space-y-3 not-prose">
-                                {CALL_DETAILS.map(([label, detail], index) => (
-                                    <div key={label} className="flex items-start gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{label}</p>
-                                            <p className="text-sm text-primary/70">{detail}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="guide-note my-6 space-y-3 not-prose">
-                                {GERMAN_PHRASES.map(([german, english]) => (
-                                    <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                                        <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
-                                        <span className="text-sm text-primary/70">{english}</span>
-                                    </div>
-                                ))}
-                            </div>
+                            <EmergencyCall
+                                heading={CALL_HEADING}
+                                context="Call the number on today’s Dortmund rota. Confirm the street before you set off."
+                                phrases={[
+                                    ['Haben Sie heute in Dortmund Notdienst?', 'Are you on emergency duty in Dortmund today?'],
+                                    ['Wie lautet die Adresse?', 'What is the address?'],
+                                ]}
+                            />
 
                             <ArticleCover
                                 image="ruhr-emergency-grey-cat-torch"
                                 alt="A grey cat beside a torch with a soft amber beam."
                             />
 
-                            <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Official emergency fees
-                            </h2>
-                            <p>
-                                The Nordrhein Veterinary Chamber explains that qualifying out-of-hours emergency work is billed under section 4 of the federal GOT fee schedule. The emergency periods include nights from 18:00 to 08:00, Friday 18:00 to Monday 08:00, and public holidays.
-                            </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <ul className="space-y-3 text-sm text-primary/80">
-                                    <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
-                                    <li>Emergency treatment is billed at two to four times the GOT rate.</li>
-                                    <li>Diagnostics, treatment, medication, consumables, and VAT can add to the total.</li>
-                                </ul>
-                                <a
-                                    href={NORDRHEIN_INFO_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-5 inline-flex min-h-11 items-center font-bold text-accent underline transition-colors hover:text-primary"
-                                >
-                                    Official Nordrhein emergency and fee information
-                                </a>
-                            </div>
+                            <EmergencyFees northRhine />
 
                             <h2 id="regular-vets" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Find a regular English-speaking vet
                             </h2>
                             <p>
-                                A regular practice can maintain your pet&apos;s records and explain its own out-of-hours arrangement. Save the relevant duty route before an emergency occurs.
+                                If you travelled from Dortmund to an overnight clinic, ask whether your own vet can handle the next check before making the trip again.
                             </p>
                             <div className="my-6 grid gap-3 sm:grid-cols-2 not-prose">
                                 <Link

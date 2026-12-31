@@ -345,7 +345,7 @@ describe('traffic-focused search metadata', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-cologne',
         );
         expect(schema.datePublished).toBe('2026-07-25');
-        expect(schema.dateModified).toBe('2026-12-12');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('lists every regional emergency guide once and distinguishes different arrival rules', () => {
@@ -478,7 +478,9 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-12-14');
+        expect(articleText).not.toContain('paid duty line');
+        expect(articleText).toContain('Dr Apelt in Essen');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('keeps the emergency discovery card aligned with the verified national guide', () => {

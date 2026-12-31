@@ -16,18 +16,18 @@ import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Cologne: Official Numbers and 24/7 Help (2026)';
 const DESCRIPTION = 'Need an emergency vet in Cologne? Call the official duty line, compare two 24/7 clinics, check current hours, GOT fees, warning signs and English call phrases.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-cologne';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-12-12';
+const DATE_MODIFIED = '2026-12-31';
 
 const DUTY_PHONE = '02203 962339';
 const DUTY_PHONE_HREF = 'tel:+492203962339';
 const DUTY_SERVICE_URL = 'https://koelner-tieraerztenotdienst.de/';
-const NORDRHEIN_INFO_URL = 'https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/';
 
 const ARTICLE_SCHEMA = {
     ...generateArticleSchema(
@@ -79,26 +79,13 @@ const WARNING_SIGNS = [
     'Heatstroke, burns, scalds, or a traffic accident',
 ];
 
-const CALL_DETAILS = [
-    ['Animal', 'Species, breed, age, and approximate weight'],
-    ['Problem', 'What happened, when it began, and whether it is getting worse'],
-    ['Medical details', 'Current medication, health conditions, and possible exposure to toxins'],
-    ['Arrival', 'Your location and how quickly you can reach the requested clinic'],
-];
-
-const GERMAN_PHRASES = [
-    ['Mein Tier hat einen Notfall.', 'My pet has an emergency.'],
-    ['Ist jemand da, der Englisch spricht?', 'Is someone there who speaks English?'],
-    ['Mein Tier kann nicht richtig atmen.', 'My pet cannot breathe properly.'],
-    ['Können wir jetzt kommen?', 'Can we come now?'],
-    ['Wie lautet die Adresse?', 'What is the address?'],
-];
+const CALL_HEADING = 'Check admission in Cologne';
 
 const TABLE_OF_CONTENTS = [
     { id: 'duty-service', label: 'Official Cologne duty service' },
     { id: 'clinics', label: 'Current 24/7 clinics' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
-    { id: 'call', label: 'What to say when calling' },
+    { id: 'call', label: CALL_HEADING },
     { id: 'fees', label: 'Official emergency fees' },
     { id: 'regular-vet', label: 'Find a regular Cologne vet' },
 ];
@@ -138,7 +125,9 @@ export default function EmergencyVetCologneGuide() {
                                 Official Cologne veterinary duty line
                             </p>
                             <p className="mb-5 text-lg leading-relaxed">
-                                Call before you travel. Use the duty line to find the practice on duty, then call that practice before setting out.
+                                For the rotating service, call before you travel. Ask which practice is on duty, then phone that practice.
+                                After 22:00, use the <a className="underline" href="#clinics">24-hour clinic instructions</a>.
+                                Vet Zentrum Köln asks you to come directly in a life-threatening emergency.
                             </p>
                             <div className="flex flex-col gap-3 sm:flex-row">
                                 <a
@@ -173,7 +162,7 @@ export default function EmergencyVetCologneGuide() {
                                 English availability is not guaranteed.
                             </p>
                             <p className="mt-2 text-sm text-amber-900/80">
-                                Ask whether an English-speaking team member is available when you call. This English-language guide does not verify the language coverage of an emergency shift.
+                                Use the <a href="#call">German phrases for this call</a> if you need help explaining the emergency.
                             </p>
                         </div>
 
@@ -252,66 +241,27 @@ export default function EmergencyVetCologneGuide() {
                                 ))}
                             </ul>
 
-                            <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                What to say when you call
-                            </h2>
-                            <div className="guide-entry my-6 space-y-3 not-prose">
-                                {CALL_DETAILS.map(([label, detail], index) => (
-                                    <div key={label} className="flex items-start gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{label}</p>
-                                            <p className="text-sm text-primary/70">{detail}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="guide-note my-6 space-y-3 not-prose">
-                                {GERMAN_PHRASES.map(([german, english]) => (
-                                    <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                                        <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
-                                        <span className="text-sm text-primary/70">{english}</span>
-                                    </div>
-                                ))}
-                            </div>
+                            <EmergencyCall
+                                heading={CALL_HEADING}
+                                context="Ask the duty practice or Köln-Süd about admission. Vet Zentrum Köln has separate instructions for critical cases."
+                                phrases={[
+                                    ['Nehmen Sie gerade Notfälle auf?', 'Are you accepting emergencies right now?'],
+                                    ['Wie lautet die Adresse?', 'What is the address?'],
+                                ]}
+                            />
 
                             <ArticleCover
                                 image="cologne-emergency-whippet-care-case"
                                 alt="A brown whippet beside a cream veterinary care case."
                             />
 
-                            <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Official emergency fees
-                            </h2>
-                            <p>
-                                The Veterinary Chamber states that qualifying out-of-hours emergency work is billed under section 4 of the federal GOT fee schedule. The emergency periods include nights from 18:00 to 08:00, Friday 18:00 to Monday 08:00, and public holidays.
-                            </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <ul className="space-y-3 text-sm text-primary/80">
-                                    <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
-                                    <li>Emergency treatment is billed at two to four times the GOT rate.</li>
-                                    <li>Diagnostics, treatment, medication, consumables, and VAT can add to the total.</li>
-                                </ul>
-                                <a
-                                    href={NORDRHEIN_INFO_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-5 inline-flex min-h-11 items-center font-bold text-accent underline transition-colors hover:text-primary"
-                                >
-                                    Official Nordrhein emergency and fee information
-                                </a>
-                            </div>
-                            <p>
-                                Ask about accepted payment methods when you call. Emergency treatment is intended to stabilize the patient, with follow-up care usually handled by the regular veterinary practice.
-                            </p>
+                            <EmergencyFees northRhine />
 
                             <h2 id="regular-vet" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Find a regular Cologne vet
                             </h2>
                             <p>
-                                A regular practice can maintain your pet&apos;s records and explain its own out-of-hours arrangement. Save both your regular vet number and the official duty number before an emergency occurs.
+                                If your pet stays at a Cologne clinic, ask who will send the discharge report to your regular vet and when to book the next check.
                             </p>
                             <div className="guide-note my-6 not-prose">
                                 <Link

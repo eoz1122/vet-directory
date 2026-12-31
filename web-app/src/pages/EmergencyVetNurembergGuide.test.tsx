@@ -87,6 +87,6 @@ describe('EmergencyVetNurembergGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-nuremberg',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-12-12');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 });

@@ -116,6 +116,6 @@ describe('EmergencyVetDuesseldorfGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-duesseldorf',
         );
         expect(schema.datePublished).toBe('2026-07-25');
-        expect(schema.dateModified).toBe('2026-12-13');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 });

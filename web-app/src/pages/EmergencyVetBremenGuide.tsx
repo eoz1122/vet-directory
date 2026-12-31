@@ -16,20 +16,20 @@ import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { WARNING_SIGNS_URL } from '../content/emergencySources';
+import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Bremen: Official Duty Number & Hours (2026)';
 const DESCRIPTION = 'Find the number to call before visiting Bremen’s duty practice and how to reach Tierklinik Posthausen immediately in a life-threatening emergency.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-bremen';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-12-13';
+const DATE_MODIFIED = '2026-12-31';
 
 const DUTY_PHONE = '0421 43 81 67';
 const DUTY_PHONE_HREF = 'tel:+49421438167';
 const CHAMBER_URL = 'https://tieraerztekammer-bremen.org/notdienst/';
 const BREMEN_GOV_URL = 'https://www.gesundheit.bremen.de/das-ressort/stabsbereich-landesbeauftragte-fuer-den-tierschutz/tiernotfall-46575';
-const WARNING_SIGNS_URL = 'https://www.bundestieraerztekammer.de/d.php?id=8659';
-const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
 const ARTICLE_SCHEMA = {
     ...generateArticleSchema(TITLE, DESCRIPTION, URL, DATE_PUBLISHED, DATE_MODIFIED),
@@ -77,27 +77,14 @@ const WARNING_SIGNS = [
     'A serious traffic accident or bite injury',
 ];
 
-const CALL_DETAILS = [
-    ['Animal', 'Species, breed, age, and approximate weight'],
-    ['Problem', 'What happened, when it began, and whether it is getting worse'],
-    ['Medical details', 'Medication, health conditions, and possible exposure to toxins'],
-    ['Location', 'Where you are and how quickly you can reach the assigned practice'],
-];
-
-const GERMAN_PHRASES = [
-    ['Mein Tier hat einen Notfall.', 'My pet has an emergency.'],
-    ['Ist jemand da, der Englisch spricht?', 'Is someone there who speaks English?'],
-    ['Mein Tier kann nicht richtig atmen.', 'My pet cannot breathe properly.'],
-    ['Welche Praxis hat heute Notdienst?', 'Which practice is on duty today?'],
-    ['Können wir jetzt kommen?', 'Can we come now?'],
-];
+const CALL_HEADING = 'Register with Bremen’s duty practice';
 
 const TABLE_OF_CONTENTS = [
     { id: 'official-service', label: 'Official Bremen duty service' },
     { id: 'hours', label: 'Current service hours' },
     { id: 'outside-hours', label: 'Help outside those hours' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
-    { id: 'call', label: 'What to say when calling' },
+    { id: 'call', label: CALL_HEADING },
     { id: 'fees', label: 'Official emergency fees' },
     { id: 'regular-vets', label: 'Regular and nearby vet guides' },
 ];
@@ -174,7 +161,7 @@ export default function EmergencyVetBremenGuide() {
                                 English availability is not guaranteed.
                             </p>
                             <p className="mt-2 text-sm text-amber-900/80">
-                                The official Bremen sources do not promise English coverage on every shift. Ask when you call and keep the German phrases below ready.
+                                Use the <a href="#call">German phrases for this call</a> if you need help explaining the emergency.
                             </p>
                         </div>
 
@@ -289,64 +276,27 @@ export default function EmergencyVetBremenGuide() {
                                 Official German veterinary emergency warning signs
                             </a>
 
-                            <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                What to say when you call
-                            </h2>
-                            <div className="guide-entry my-6 space-y-3 not-prose">
-                                {CALL_DETAILS.map(([label, detail], index) => (
-                                    <div key={label} className="flex items-start gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{label}</p>
-                                            <p className="text-sm text-primary/70">{detail}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="guide-note my-6 space-y-3 not-prose">
-                                {GERMAN_PHRASES.map(([german, english]) => (
-                                    <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                                        <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
-                                        <span className="text-sm text-primary/70">{english}</span>
-                                    </div>
-                                ))}
-                            </div>
+                            <EmergencyCall
+                                heading={CALL_HEADING}
+                                context="Use this for the city rota. If your pet’s life is in danger, follow the Posthausen instructions above immediately."
+                                phrases={[
+                                    ['Ich möchte mein Tier für den Bremer Notdienst anmelden.', 'I’d like to register my pet for the Bremen emergency service.'],
+                                    ['Können wir jetzt kommen?', 'Can we come now?'],
+                                ]}
+                            />
 
                             <ArticleCover
                                 image="bremen-emergency-setter-compass"
                                 alt="A black-and-white setter beside a brass compass."
                             />
 
-                            <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Official emergency fees
-                            </h2>
-                            <p>
-                                Qualifying out-of-hours treatment is billed under section 4 of Germany&apos;s federal veterinary fee schedule.
-                            </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <ul className="space-y-3 text-sm text-primary/80">
-                                    <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
-                                    <li>Emergency treatment is billed at two to four times the GOT rate.</li>
-                                    <li>Diagnostics, treatment, medication, consumables, and VAT can add to the total.</li>
-                                    <li>Ask the receiving practice which payment methods it accepts.</li>
-                                </ul>
-                                <a
-                                    href={GOT_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-5 inline-flex min-h-11 items-center font-bold text-accent underline transition-colors hover:text-primary"
-                                >
-                                    Official federal GOT section 4
-                                </a>
-                            </div>
+                            <EmergencyFees />
 
                             <h2 id="regular-vets" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Find regular and nearby veterinary help
                             </h2>
                             <p>
-                                Save your regular practice&apos;s out-of-hours instructions before an emergency occurs. The directory can help you find routine veterinary care in Bremen.
+                                After a visit to Posthausen, ask for a discharge report (Entlassungsbericht) to take to your vet in Bremen.
                             </p>
                             <div className="my-6 grid gap-3 sm:grid-cols-2 not-prose">
                                 <Link

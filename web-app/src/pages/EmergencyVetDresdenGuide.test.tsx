@@ -96,6 +96,6 @@ describe('EmergencyVetDresdenGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-dresden',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-12-13');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 });

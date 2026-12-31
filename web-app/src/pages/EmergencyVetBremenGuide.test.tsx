@@ -87,7 +87,7 @@ describe('EmergencyVetBremenGuide', () => {
         expect(screen.getByRole('link', {
             name: 'Official German veterinary emergency warning signs',
         }).getAttribute('href')).toBe(
-            'https://www.bundestieraerztekammer.de/d.php?id=8659',
+            'https://www.bundestieraerztekammer.de/tierhalter/downloads/Notdienst_NEU.pdf?m=1751375232',
         );
         expect(screen.getByRole('link', {
             name: 'Browse English-speaking vets in Bremen',
@@ -113,6 +113,6 @@ describe('EmergencyVetBremenGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-bremen',
         );
         expect(schema.datePublished).toBe('2026-07-26');
-        expect(schema.dateModified).toBe('2026-12-13');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 });

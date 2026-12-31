@@ -16,20 +16,20 @@ import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { WARNING_SIGNS_URL } from '../content/emergencySources';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Nuremberg: 24/7 Critical Care (2026)';
 const DESCRIPTION = 'Need an emergency vet in Nuremberg? Find the Hafen clinic address, 24/7 pathway for life-threatening cases, call limits, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-nuremberg';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-12-12';
+const DATE_MODIFIED = '2026-12-31';
 
 const CLINIC_PHONE = '0911 64 31 10';
 const CLINIC_PHONE_HREF = 'tel:+49911643110';
 const CLINIC_URL = 'https://www.tierklinik-nbg.de/';
 const CLINIC_CONTACT_URL = 'https://www.tierklinik-nbg.de/kontakt/';
 const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=49.4095742,11.0487749';
-const WARNING_SIGNS_URL = 'https://www.bundestieraerztekammer.de/d.php?id=8659';
 const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
 const ARTICLE_SCHEMA = {

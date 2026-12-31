@@ -26,19 +26,26 @@ const getArticleSchema = () => Array.from(
     .find((schema) => schema?.['@type'] === 'Article');
 
 describe('EmergencyVetRuhrGuide', () => {
-    it('shows the paid line and the limits of the Dortmund rota beside the first actions', () => {
+    it('shows the Essen clinic and the limits of the Dortmund rota beside the first actions', () => {
         renderGuide();
 
         const lead = document.querySelector('.guide-emphasis');
-        expect(lead?.textContent).toMatch(/paid.*18:00 to 22:00.*10:00 to 18:00/i);
-        expect(lead?.querySelector('a[href="#overnight"]')).toBeTruthy();
+        expect(lead?.textContent).toMatch(/Essen.*18:00 to 22:00.*10:00 to 18:00/i);
+        for (const id of ['essen', 'dortmund', 'overnight', 'recklinghausen']) {
+            expect(lead?.querySelector('a[href="#' + id + '"]')).toBeTruthy();
+            expect(document.getElementById(id)).toBeTruthy();
+        }
+        expect(lead?.querySelector('a[href="tel:+49201342604"]')).toBeTruthy();
+        expect(lead?.textContent).toMatch(/Recklinghausen.*cannot.*phone/i);
+        expect(document.body.textContent).not.toMatch(/paid duty line|01806|02361 9045/);
+        expect(document.body.textContent).toMatch(/updating.*duty number/i);
         expect(screen.getByRole('link', { name: 'Dortmund practice on duty' }).getAttribute('href'))
             .toBe('https://www.tiernotdienst-dortmund.de/');
         expect(document.body.textContent).toMatch(/call the practice.*before travelling/i);
         expect(document.body.textContent).not.toMatch(/0231 533|Tina Brahm/);
     });
 
-    it('pairs each overnight number and route with the right clinic', () => {
+    it('pairs each overnight admission rule and route with the right clinic', () => {
         renderGuide();
 
         const apelt = screen.getByRole('link', { name: 'Directions to Dr Apelt in Essen' });
@@ -54,8 +61,9 @@ describe('EmergencyVetRuhrGuide', () => {
             'https://www.google.com/maps/dir/?api=1&destination=51.5966291,7.1853074',
         );
         const recklinghausen = aniCura.closest('section');
-        expect(recklinghausen?.querySelector('a[href="tel:+4923619045980"]')?.textContent).toContain('02361 9045 980');
-        expect(recklinghausen?.textContent).toMatch(/Am Stadion 113, 45659 Recklinghausen.*call ahead/i);
+        expect(recklinghausen?.querySelector('a[href^="tel:"]')).toBeNull();
+        expect(recklinghausen?.textContent).toMatch(/Am Stadion 113, 45659 Recklinghausen.*24-hour.*cannot.*phone/i);
+        expect(recklinghausen?.textContent).not.toMatch(/call ahead/i);
         expect(screen.getByRole('link', { name: 'AniCura emergency information' }).getAttribute('href'))
             .toBe('https://www.anicura.de/standorte/recklinghausen-tieraerztliche-klinik-fuer-kleintiere/kontakt/');
         expect(document.getElementById('overnight')?.textContent).toMatch(/24-hour clinics/i);
@@ -73,7 +81,7 @@ describe('EmergencyVetRuhrGuide', () => {
         expect(
             document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
         ).toBe(
-            'Find Essen’s paid duty line, Dortmund’s rota and two 24-hour emergency clinics in the Ruhr area with phone numbers and directions.',
+            'Call Dr Apelt in Essen, find the practice on duty in Dortmund or get directions to the 24-hour emergency clinic in Recklinghausen.',
         );
         expect(
             document.head.querySelector('link[rel="canonical"]')?.getAttribute('href'),
@@ -84,8 +92,8 @@ describe('EmergencyVetRuhrGuide', () => {
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {
-            name: 'Call Essen duty line 01806 451300 (paid)',
-        }).getAttribute('href')).toBe('tel:+491806451300');
+            name: 'Call the Essen clinic 0201 342604',
+        }).getAttribute('href')).toBe('tel:+49201342604');
         expect(screen.getByRole('link', {
             name: 'Call Dr Apelt 0201 342604',
         }).getAttribute('href')).toBe('tel:+49201342604');
@@ -118,13 +126,13 @@ describe('EmergencyVetRuhrGuide', () => {
         }).getAttribute('href')).toBe('/guides/emergency-vets-duesseldorf');
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/checked on 13 December 2026.*fees checked on 25 July 2026/i);
+        expect(articleText).toMatch(/checked on 31 December 2026/i);
         expect(articleText).toMatch(/English availability is not guaranteed/i);
         expect(articleText).toMatch(/Monday to Friday, 18:00 to 22:00/i);
         expect(articleText).toMatch(/Weekends and public holidays, 10:00 to 18:00/i);
         expect(articleText).toMatch(/€59\.50 gross emergency-service fee/i);
         expect(articleText).toMatch(/two to four times the GOT rate/i);
-        expect(articleText).toMatch(/call before (you )?travel/i);
+        expect(articleText).toMatch(/call ahead outside regular hours/i);
         expect(articleText).not.toMatch(/English-speaking staff/i);
         expect(articleText).not.toMatch(/can wait.*morning/i);
 
@@ -133,6 +141,6 @@ describe('EmergencyVetRuhrGuide', () => {
             'https://englishspeakinggermany.online/guides/emergency-vets-ruhr',
         );
         expect(schema.datePublished).toBe('2026-07-25');
-        expect(schema.dateModified).toBe('2026-12-13');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 });

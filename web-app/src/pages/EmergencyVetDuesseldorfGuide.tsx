@@ -16,13 +16,15 @@ import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { NORDRHEIN_INFO_URL } from '../content/emergencySources';
+import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Düsseldorf: 24/7 Clinic Help (2026)';
 const DESCRIPTION = "Need an emergency vet in Düsseldorf? Call a current 24/7 clinic, see the chamber's hotline status, GOT fees, warning signs, and English phrases.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-duesseldorf';
 const DATE_PUBLISHED = '2026-07-25';
-const DATE_MODIFIED = '2026-12-13';
+const DATE_MODIFIED = '2026-12-31';
 
 const CLINIC_PHONE = '0211 62 68 68';
 const CLINIC_PHONE_HREF = 'tel:+49211626868';
@@ -30,7 +32,6 @@ const CLINIC_ADDRESS = 'Münsterstraße 359, 40470 Düsseldorf';
 const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=51.2534945,6.802864799999999';
 const CLINIC_URL = 'https://www.anicura.de/standorte/tierklinik-duesseldorf/kontakt/';
 const CLINIC_ENGLISH_URL = 'https://www.anicura.de/en/our-clinics/tierklinik-duesseldorf/';
-const NORDRHEIN_INFO_URL = 'https://www.tieraerztekammer-nordrhein.de/informationen-zum-tieraerztlichen-notdienst/';
 
 const ARTICLE_SCHEMA = {
     ...generateArticleSchema(
@@ -58,26 +59,13 @@ const WARNING_SIGNS = [
     'A traffic accident or other serious trauma',
 ];
 
-const CALL_DETAILS = [
-    ['Animal', 'Species, breed, age, and approximate weight'],
-    ['Problem', 'What happened, when it began, and whether it is getting worse'],
-    ['Medical details', 'Medication, health conditions, and possible exposure to toxins'],
-    ['Arrival', 'Your location and how quickly you can reach the clinic'],
-];
-
-const GERMAN_PHRASES = [
-    ['Mein Tier hat einen Notfall.', 'My pet has an emergency.'],
-    ['Ist jemand da, der Englisch spricht?', 'Is someone there who speaks English?'],
-    ['Mein Tier kann nicht richtig atmen.', 'My pet cannot breathe properly.'],
-    ['Können wir jetzt kommen?', 'Can we come now?'],
-    ['Wie lautet die Adresse?', 'What is the address?'],
-];
+const CALL_HEADING = 'Ask about your animal in Düsseldorf';
 
 const TABLE_OF_CONTENTS = [
     { id: 'clinic', label: 'Current 24-hour clinic' },
     { id: 'hotline', label: 'Düsseldorf duty-line status' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
-    { id: 'call', label: 'What to say when calling' },
+    { id: 'call', label: CALL_HEADING },
     { id: 'fees', label: 'Official emergency fees' },
     { id: 'regular-vets', label: 'Find a regular local vet' },
 ];
@@ -158,7 +146,7 @@ export default function EmergencyVetDuesseldorfGuide() {
                                 English availability is not guaranteed.
                             </p>
                             <p className="mt-2 text-sm text-amber-900/80">
-                                The clinic provides an official English page, but that does not verify English coverage on every emergency shift. Ask when you call.
+                                Use the <a href="#call">German phrases for this call</a> if you need help explaining the emergency.
                             </p>
                         </div>
 
@@ -243,63 +231,27 @@ export default function EmergencyVetDuesseldorfGuide() {
                                 ))}
                             </ul>
 
-                            <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                What to say when you call
-                            </h2>
-                            <div className="guide-entry my-6 space-y-3 not-prose">
-                                {CALL_DETAILS.map(([label, detail], index) => (
-                                    <div key={label} className="flex items-start gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{label}</p>
-                                            <p className="text-sm text-primary/70">{detail}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="guide-note my-6 space-y-3 not-prose">
-                                {GERMAN_PHRASES.map(([german, english]) => (
-                                    <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                                        <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
-                                        <span className="text-sm text-primary/70">{english}</span>
-                                    </div>
-                                ))}
-                            </div>
+                            <EmergencyCall
+                                heading={CALL_HEADING}
+                                context="Name your animal first. If the clinic cannot take your pet, ask where to go instead."
+                                phrases={[
+                                    ['Behandeln Sie diese Tierart im Notdienst?', 'Do you treat this species in the emergency service?'],
+                                    ['Welche Klinik kann uns jetzt aufnehmen?', 'Which clinic can take us now?'],
+                                ]}
+                            />
 
                             <ArticleCover
                                 image="duesseldorf-emergency-siamese-car-key"
                                 alt="A Siamese cat beside a car key with a coral button."
                             />
 
-                            <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Official emergency fees
-                            </h2>
-                            <p>
-                                The Nordrhein Veterinary Chamber explains that qualifying out-of-hours emergency work is billed under section 4 of the federal GOT fee schedule. The emergency periods include nights from 18:00 to 08:00, Friday 18:00 to Monday 08:00, and public holidays.
-                            </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <ul className="space-y-3 text-sm text-primary/80">
-                                    <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
-                                    <li>Emergency treatment is billed at two to four times the GOT rate.</li>
-                                    <li>Diagnostics, treatment, medication, consumables, and VAT can add to the total.</li>
-                                </ul>
-                                <a
-                                    href={NORDRHEIN_INFO_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-5 inline-flex min-h-11 items-center font-bold text-accent underline transition-colors hover:text-primary"
-                                >
-                                    Official Nordrhein emergency and fee information
-                                </a>
-                            </div>
+                            <EmergencyFees northRhine />
 
                             <h2 id="regular-vets" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Find a regular English-speaking vet
                             </h2>
                             <p>
-                                A regular practice can maintain your pet&apos;s records and explain its own out-of-hours arrangement. Save the relevant route before an emergency occurs.
+                                For a follow-up visit, tell your Düsseldorf practice which clinic treated your pet and bring the medication list.
                             </p>
                             <div className="my-6 grid gap-3 sm:grid-cols-2 not-prose">
                                 <Link

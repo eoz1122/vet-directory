@@ -16,21 +16,21 @@ import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { WARNING_SIGNS_URL } from '../content/emergencySources';
+import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Dresden: Official Duty Service (2026)';
 const DESCRIPTION = 'Need an emergency vet in Dresden? Find the official Saxony duty number, live practice lookup, current night and weekend hours, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-dresden';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-12-13';
+const DATE_MODIFIED = '2026-12-31';
 
 const DUTY_PHONE = '01805 84 37 36';
 const DUTY_PHONE_HREF = 'tel:+491805843736';
 const DUTY_LOOKUP_URL = 'https://vetnotdienst.de/kleintiere';
 const DRESDEN_AUTHORITY_URL = 'https://www.dresden.de/de/rathaus/aemter-und-einrichtungen/oe/dborg/stadt_dresden_6360.php?shortcut=gefluegelpest';
 const DRESDEN_PUBLICATION_URL = 'https://www.dresden.de/media/pdf/schoenfeld/HLK_01_2026_oA.pdf';
-const WARNING_SIGNS_URL = 'https://www.bundestieraerztekammer.de/d.php?id=8659';
-const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
 const ARTICLE_SCHEMA = {
     ...generateArticleSchema(TITLE, DESCRIPTION, URL, DATE_PUBLISHED, DATE_MODIFIED),
@@ -52,27 +52,14 @@ const WARNING_SIGNS = [
     'A serious traffic accident or bite injury',
 ];
 
-const CALL_DETAILS = [
-    ['Animal', 'Species, breed, age, and approximate weight'],
-    ['Problem', 'What happened, when it began, and whether it is getting worse'],
-    ['Medical details', 'Medication, health conditions, and possible exposure to toxins'],
-    ['Location', 'Where you are and how quickly you can reach the assigned practice'],
-];
-
-const GERMAN_PHRASES = [
-    ['Mein Tier hat einen Notfall.', 'My pet has an emergency.'],
-    ['Ist jemand da, der Englisch spricht?', 'Is someone there who speaks English?'],
-    ['Mein Tier kann nicht richtig atmen.', 'My pet cannot breathe properly.'],
-    ['Welche Praxis hat heute Notdienst?', 'Which practice is on duty today?'],
-    ['Können wir jetzt kommen?', 'Can we come now?'],
-];
+const CALL_HEADING = 'Confirm which practice covers your postcode';
 
 const TABLE_OF_CONTENTS = [
     { id: 'official-service', label: 'Official Dresden duty service' },
     { id: 'hours', label: 'Current service hours' },
     { id: 'use-service', label: 'How to use the service' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
-    { id: 'call', label: 'What to say when calling' },
+    { id: 'call', label: CALL_HEADING },
     { id: 'fees', label: 'Official emergency fees' },
     { id: 'regular-vets', label: 'Regular and national vet guides' },
 ];
@@ -132,6 +119,9 @@ export default function EmergencyVetDresdenGuide() {
                                     Find today&apos;s duty practice
                                 </a>
                             </div>
+                            <p className="mt-4">
+                                Using the map? Enter your pet’s postcode, for example <strong>01277</strong> in Dresden, and call the practice shown.
+                            </p>
                         </section>
 
                         <div className="guide-urgent mb-8">
@@ -148,7 +138,7 @@ export default function EmergencyVetDresdenGuide() {
                                 English availability is not guaranteed.
                             </p>
                             <p className="mt-2 text-sm text-amber-900/80">
-                                The official service does not promise English coverage on every shift. Ask when you call and keep the German phrases below ready.
+                                Use the <a href="#call">German phrases for this call</a> if you need help explaining the emergency.
                             </p>
                         </div>
 
@@ -246,65 +236,27 @@ export default function EmergencyVetDresdenGuide() {
                                 Official German veterinary emergency warning signs
                             </a>
 
-                            <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                What to say when you call
-                            </h2>
-                            <div className="guide-entry my-6 space-y-3 not-prose">
-                                {CALL_DETAILS.map(([label, detail], index) => (
-                                    <div key={label} className="flex items-start gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{label}</p>
-                                            <p className="text-sm text-primary/70">{detail}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="guide-note my-6 space-y-3 not-prose">
-                                {GERMAN_PHRASES.map(([german, english]) => (
-                                    <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                                        <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
-                                        <span className="text-sm text-primary/70">{english}</span>
-                                    </div>
-                                ))}
-                            </div>
+                            <EmergencyCall
+                                heading={CALL_HEADING}
+                                context="Tell the practice where your pet is, especially if you’re calling from a different postcode."
+                                phrases={[
+                                    ['Welche Praxis ist für meine Postleitzahl in Dresden zuständig?', 'Which practice covers my postcode in Dresden?'],
+                                    ['Können wir jetzt kommen?', 'Can we come now?'],
+                                ]}
+                            />
 
                             <ArticleCover
                                 image="dresden-emergency-tortoiseshell-magnifier"
                                 alt="A tortoiseshell cat beside a magnifying glass with a paw in the lens."
                             />
 
-                            <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Official emergency fees
-                            </h2>
-                            <p>
-                                Qualifying out-of-hours treatment is billed under section 4 of Germany&apos;s federal veterinary fee schedule.
-                            </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <ul className="space-y-3 text-sm text-primary/80">
-                                    <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
-                                    <li>Emergency treatment is billed at two to four times the GOT rate.</li>
-                                    <li>Diagnostics, treatment, medication, consumables, and VAT can add to the total.</li>
-                                    <li>Ask the receiving practice which payment methods it accepts.</li>
-                                </ul>
-                                <a
-                                    href={GOT_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Federal GOT section 4"
-                                    className="mt-5 inline-flex min-h-11 items-center font-bold text-accent underline"
-                                >
-                                    Federal GOT section 4
-                                </a>
-                            </div>
+                            <EmergencyFees />
 
                             <h2 id="regular-vets" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Regular veterinary care in Dresden
                             </h2>
                             <p>
-                                Save your regular practice&apos;s out-of-hours instructions before an emergency occurs. The directory can help you find routine veterinary care in Dresden.
+                                Save the Saxony duty number alongside your Dresden vet’s number. The practice you saw last night may be off duty tonight.
                             </p>
                             <div className="my-6 grid gap-4 not-prose sm:grid-cols-2">
                                 <Link

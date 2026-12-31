@@ -16,13 +16,15 @@ import GuideDisclaimer from '../components/GuideDisclaimer';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
+import { WARNING_SIGNS_URL } from '../content/emergencySources';
+import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
 const TITLE = 'Emergency Vet Karlsruhe: Official 24-Hour Duty Line (2026)';
 const DESCRIPTION = 'Need an emergency vet in Karlsruhe? Find the official 24-hour duty number, rotating-practice instructions, Durlach centre hours, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-karlsruhe';
 const DATE_PUBLISHED = '2026-07-26';
-const DATE_MODIFIED = '2026-12-13';
+const DATE_MODIFIED = '2026-12-31';
 
 const DUTY_PHONE = '0721 49 55 66';
 const DUTY_PHONE_HREF = 'tel:+49721495566';
@@ -32,8 +34,6 @@ const DURLACH_URL = 'https://tierarzt-karlsruhe-durlach.de/tierarzt-notdienst-ka
 const DURLACH_PHONE = '0721 75088610';
 const DURLACH_ADDRESS = 'Bergwaldstraße 30, 76227 Karlsruhe';
 const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DURLACH_ADDRESS)}`;
-const WARNING_SIGNS_URL = 'https://www.bundestieraerztekammer.de/d.php?id=8659';
-const GOT_URL = 'https://www.gesetze-im-internet.de/got_2022/__4.html';
 
 const ARTICLE_SCHEMA = {
     ...generateArticleSchema(TITLE, DESCRIPTION, URL, DATE_PUBLISHED, DATE_MODIFIED),
@@ -55,27 +55,13 @@ const WARNING_SIGNS = [
     'A serious traffic accident or bite injury',
 ];
 
-const CALL_DETAILS = [
-    ['Animal', 'Species, breed, age, and approximate weight'],
-    ['Problem', 'What happened, when it began, and whether it is getting worse'],
-    ['Medical details', 'Medication, health conditions, and possible exposure to toxins'],
-    ['Journey', 'Where you are and how quickly you can reach the assigned practice'],
-    ['Contact', 'A phone number where the veterinarian can reach you'],
-];
-
-const GERMAN_PHRASES = [
-    ['Mein Tier hat einen Notfall.', 'My pet has an emergency.'],
-    ['Welcher Tierarzt hat gerade Notdienst?', 'Which veterinarian is currently on duty?'],
-    ['Ist jemand da, der Englisch spricht?', 'Is someone there who speaks English?'],
-    ['Mein Tier kann nicht richtig atmen.', 'My pet cannot breathe properly.'],
-    ['Wir sind in ungefähr 20 Minuten da.', 'We will arrive in about 20 minutes.'],
-];
+const CALL_HEADING = 'Confirm the address after the recording';
 
 const TABLE_OF_CONTENTS = [
     { id: 'duty-line', label: 'Official 24-hour duty line' },
     { id: 'durlach', label: 'Durlach centre hours' },
     { id: 'warning-signs', label: 'Emergency warning signs' },
-    { id: 'call', label: 'Information to prepare' },
+    { id: 'call', label: CALL_HEADING },
     { id: 'fees', label: 'Official emergency fees' },
     { id: 'regular-vets', label: 'Regular and national vet guides' },
 ];
@@ -153,7 +139,7 @@ export default function EmergencyVetKarlsruheGuide() {
                                 English availability is not guaranteed.
                             </p>
                             <p className="mt-2 text-sm text-amber-900/80">
-                                If you need help asking for an English speaker, use the German phrases below.
+                                Use the <a href="#call">German phrases for this call</a> if you need help explaining the emergency.
                             </p>
                         </div>
 
@@ -256,65 +242,27 @@ export default function EmergencyVetKarlsruheGuide() {
                                 Official German veterinary emergency warning signs
                             </a>
 
-                            <h2 id="call" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Information to prepare
-                            </h2>
-                            <div className="guide-entry my-6 space-y-3 not-prose">
-                                {CALL_DETAILS.map(([label, detail], index) => (
-                                    <div key={label} className="flex items-start gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{label}</p>
-                                            <p className="text-sm text-primary/70">{detail}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="guide-note my-6 space-y-3 not-prose">
-                                {GERMAN_PHRASES.map(([german, english]) => (
-                                    <div key={german} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                                        <span className="font-bold italic text-accent sm:min-w-72">{german}</span>
-                                        <span className="text-sm text-primary/70">{english}</span>
-                                    </div>
-                                ))}
-                            </div>
+                            <EmergencyCall
+                                heading={CALL_HEADING}
+                                context="Use these words when you reach the practice named on the recording. Give your own travel time."
+                                phrases={[
+                                    ['Ich habe Ihre Nummer auf dem Anrufbeantworter gehört. Wohin soll ich kommen?', 'I heard your number on the recorded message. Where should I go?'],
+                                    ['Wir sind in ungefähr 20 Minuten da.', 'We’ll be there in about 20 minutes.'],
+                                ]}
+                            />
 
                             <ArticleCover
                                 image="karlsruhe-emergency-silver-tabby-telephone"
                                 alt="A silver tabby beside a teal rotary telephone."
                             />
 
-                            <h2 id="fees" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
-                                Official emergency fees
-                            </h2>
-                            <p>
-                                Qualifying out-of-hours treatment is governed by section 4 of Germany&apos;s federal veterinary fee schedule.
-                            </p>
-                            <div className="guide-entry my-6 not-prose">
-                                <ul className="space-y-3 text-sm text-primary/80">
-                                    <li>There is a €59.50 gross emergency-service fee (€50 net).</li>
-                                    <li>Emergency treatment is billed at two to four times the GOT rate.</li>
-                                    <li>Diagnostics, treatment, medication, consumables, hospitalisation, and VAT can add to the total.</li>
-                                    <li>Ask the receiving practice which payment methods it accepts.</li>
-                                </ul>
-                                <a
-                                    href={GOT_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Federal GOT section 4"
-                                    className="mt-5 inline-flex min-h-11 items-center font-bold text-accent underline"
-                                >
-                                    Federal GOT section 4
-                                </a>
-                            </div>
+                            <EmergencyFees />
 
                             <h2 id="regular-vets" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">
                                 Regular veterinary care in Karlsruhe
                             </h2>
                             <p>
-                                Save your regular practice&apos;s out-of-hours instructions before an emergency occurs. The directory separately verifies English-language signals for routine practices in Karlsruhe.
+                                If Durlach treated your pet in the evening, check where to go for follow-up care and ask for the notes before leaving.
                             </p>
                             <div className="my-6 grid gap-4 not-prose sm:grid-cols-2">
                                 <Link

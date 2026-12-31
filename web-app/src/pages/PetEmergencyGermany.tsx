@@ -22,7 +22,7 @@ const ARTICLE_TITLE = 'Emergency Vet Germany (2026): Night, Weekend and 24-Hour 
 const ARTICLE_DESCRIPTION = 'Find an emergency vet in Germany. Check when to call or go directly, what to say in German and how much the night or weekend fee adds to your bill.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/guides/pet-emergency-germany';
 const DATE_PUBLISHED = '2025-01-01';
-const DATE_MODIFIED = '2026-12-14';
+const DATE_MODIFIED = '2026-12-31';
 
 const articleSchema = generateArticleSchema(
     ARTICLE_TITLE,
@@ -49,7 +49,7 @@ const regionalGuides = [
     ['Cologne', '/guides/emergency-vets-cologne', 'Call the assigned duty practice first. Köln-Süd accepts direct arrivals in acute emergencies.'],
     ['Dresden', '/guides/emergency-vets-dresden', 'Stay on the line after the announcement to reach the duty practice.'],
     ['Düsseldorf', '/guides/emergency-vets-duesseldorf', 'Call AniCura if you can. If nobody answers, check the alternatives without waiting for a callback.'],
-    ['Essen and Dortmund (Ruhr)', '/guides/emergency-vets-ruhr', 'Essen has a paid duty line. Dortmund’s rota ends in the evening. Find overnight clinics in Essen and Recklinghausen.'],
+    ['Essen and Dortmund (Ruhr)', '/guides/emergency-vets-ruhr', 'Call Dr Apelt in Essen or check Dortmund’s rota. For Recklinghausen, check the clinic’s arrival instructions.'],
     ['Frankfurt', '/guides/emergency-vets-frankfurt', 'Call Kalbach first. Hofheim’s phone is unstaffed at night and on weekends. Check its admission rules.'],
     ['Hamburg', '/blog/emergency-vet-hamburg-english', 'Use the duty line, then call the assigned practice before leaving.'],
     ['Hannover', '/guides/emergency-vets-hannover', 'TiHo has different emergency contacts for dogs and cats than for exotic pets.'],
