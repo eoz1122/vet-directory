@@ -47,3 +47,52 @@ describe('Moving guide planning workflow', () => {
         expect(document.querySelector('main article')?.className).toContain('min-w-0');
     });
 });
+
+describe('Entry, border checks and later travel', () => {
+    function openEntryGuide() {
+        render(<HelmetProvider><MemoryRouter><MovingWithPetChecklist /></MemoryRouter></HelmetProvider>);
+        return screen.getByRole('article');
+    }
+
+    it('puts the document choice and dog restrictions before the booking plan', () => {
+        openEntryGuide();
+        const plan = screen.getByRole('region', { name: 'Plan your move in the right order' });
+        const start = screen.getByRole('region', { name: 'Where are you travelling from?' });
+        expect(start.textContent).toMatch(/EU.*Northern Ireland.*pet passport.*non-EU.*health certificate.*blood test/is);
+        expect(within(start).getByRole('link', { name: 'Germany breed-restriction guide' }).getAttribute('href'))
+            .toBe('/blog/breed-restrictions-germany');
+        expect(within(start).getByRole('link', { name: 'Official non-EU country list' }).getAttribute('href'))
+            .toContain('listing-territories-and-non-eu-countries_en');
+        expect(start.compareDocumentPosition(plan) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.queryByText('Audit the rabies timeline')).toBeNull();
+    });
+
+    it('uses the Commission’s designated points of entry and links onward travel from the document section', () => {
+        openEntryGuide();
+        expect(screen.getByRole('link', { name: 'EU travellers’ points of entry' }).getAttribute('href'))
+            .toBe('https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/travellers-points-entry_en');
+        const next = screen.getByRole('link', { name: /certificate covers your next trip/i });
+        expect(next.getAttribute('href')).toBe('/blog/eu-pet-passport-germany');
+        for (const [first, second] of [[document.getElementById('documents')!, next], [next, document.getElementById('titration')!]]) {
+            expect(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        }
+    });
+
+    it('uses consistent identification guidance in the timing section, questions and search data', () => {
+        const article = openEntryGuide();
+        const visible = [...article.querySelectorAll('section[aria-labelledby="faq"] details')];
+        expect(visible).toHaveLength(4);
+        const timing = screen.getByRole('heading', { name: 'Match the vaccine to the pet' }).parentElement!;
+        for (const el of [timing, visible[0]]) {
+            expect(el.textContent).toMatch(/microchip.*before or on the same day.*rabies/i);
+            expect(el.textContent).toMatch(/readable tattoo.*before 3 July 2011/i);
+        }
+        const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')]
+            .map(s => JSON.parse(s.textContent!)).filter(s => s['@type'] === 'FAQPage');
+        expect(schemas).toHaveLength(1);
+        expect(schemas[0].mainEntity).toEqual(visible.map(el => ({
+            '@type': 'Question', name: el.querySelector('summary')!.firstChild!.textContent!.trim(),
+            acceptedAnswer: { '@type': 'Answer', text: el.querySelector('p')!.textContent },
+        })));
+    });
+});

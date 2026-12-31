@@ -833,7 +833,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-11-09');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('aligns the moving-pet discovery card with the current entry guide', () => {

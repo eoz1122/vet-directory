@@ -18,6 +18,7 @@ import RestrictedDogLinks from '../components/RestrictedDogLinks';
 import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
+import { EU_COUNTRY_LIST_URL, EU_ENTRY_POINTS_URL } from '../content/petTravelSources';
 
 const ARTICLE_TITLE = 'Moving a Restricted Dog to Germany | Travel Checklist';
 const ARTICLE_DESCRIPTION = 'Before you book transport to Germany, get written answers about your dog, check the travel documents for your route and confirm each stop with the carrier.';
@@ -30,8 +31,6 @@ const FEDERAL_EXCEPTIONS_URL = 'https://www.gesetze-im-internet.de/hundverbreinf
 const CUSTOMS_GUIDANCE_URL = 'https://www.zoll.de/DE/Privatpersonen/Reisen/Rueckkehr-aus-einem-Nicht-EU-Staat/Einschraenkungen/Gefaehrliche-Hunde/gefaehrliche_hunde.html';
 const CUSTOMS_STATE_RULES_URL = 'https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Einschraenkungen/Gefaehrliche-Hunde/regelungen_bundeslaender.html';
 const EU_PET_TRAVEL_URL = 'https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm';
-const EU_COUNTRY_LIST_URL = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en';
-const EU_ENTRY_POINTS_URL = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/travellers-points-entry_en';
 const EU_TRAVEL_FAQ_URL = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/faqs_en';
 const UK_HEALTH_CERTIFICATE_URL = 'https://www.gov.uk/taking-your-pet-abroad/getting-an-animal-health-certificate';
 const USDA_GERMANY_URL = 'https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-germany';

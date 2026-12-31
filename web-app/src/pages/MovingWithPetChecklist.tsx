@@ -18,18 +18,18 @@ import ArticleHeader from '../components/ArticleHeader';
 import AffiliateBanner from '../components/AffiliateBanner';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
+import { EU_COUNTRY_LIST_URL, EU_ENTRY_POINTS_URL } from '../content/petTravelSources';
+import GuideFaq from '../components/GuideFaq';
 
 const ARTICLE_TITLE = 'Moving to Germany With a Dog or Cat: 2026 Entry Rules';
 const ARTICLE_DESCRIPTION = 'Bringing a dog or cat to Germany? Check microchip and rabies timing, EU passport or health certificate, blood-test rules, owner travel and breed restrictions.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/blog/moving-to-germany-with-pet';
 const DATE_PUBLISHED = '2025-01-01';
-const DATE_MODIFIED = '2026-11-09';
+const DATE_MODIFIED = '2026-12-31';
 
 const EU_TRAVEL_RULES_URL = 'https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm';
 const NON_EU_ENTRY_URL = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en';
-const NON_EU_COUNTRY_LIST_URL = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en';
 const GERMAN_ENTRY_GUIDANCE_URL = 'https://www.bmel.de/EN/topics/animals/pets-and-zoo-animals/pets-entry-regulation.html';
-const TRAVELLERS_POINTS_OF_ENTRY_URL = 'https://food.ec.europa.eu/animals/movement-pets/travellers-points-entry_en';
 
 const articleSchema = generateArticleSchema(
     ARTICLE_TITLE,
@@ -81,78 +81,36 @@ const routeCards = [
 const officialSources = [
     { href: EU_TRAVEL_RULES_URL, label: 'Official EU pet travel rules' },
     { href: NON_EU_ENTRY_URL, label: 'European Commission non-EU entry guide' },
-    { href: NON_EU_COUNTRY_LIST_URL, label: 'Official non-EU country list' },
     { href: GERMAN_ENTRY_GUIDANCE_URL, label: 'German federal entry guidance' },
 ];
 
-const checklist = [
-    {
-        title: 'Confirm the journey type',
-        text: 'Record the origin country, any transit countries, the German entry point, who accompanies the pet, and whether ownership will change.',
-    },
-    {
-        title: 'Scan the identification',
-        text: 'Have the veterinarian scan the microchip and verify that its number matches every passport, vaccination record, laboratory report and certificate.',
-    },
-    {
-        title: 'Audit the rabies timeline',
-        text: 'Confirm whether the vaccination is primary or a continuous booster, whether 21 days are required, and whether a titration test and 90-day interval apply.',
-    },
-    {
-        title: 'Use the current certificate route',
-        text: 'Ask the competent authority or official veterinarian which certificate model applies on the planned issue and entry dates.',
-    },
-    {
-        title: 'Check German restrictions',
-        text: 'Verify the traveller point of entry, dangerous-dog rules, and any destination-state requirements before transport is booked.',
-    },
-];
-
 const preparationSteps = [
-    { title: 'Before booking transport', text: 'Confirm origin, transit, ownership and the correct entry route with the competent authority. Check the official country list and your carrier separately.' },
-    { title: 'Complete the health timetable', text: 'Check identification and rabies validity. A primary vaccination normally needs 21 days; when titration is required, plan the blood sample at least 90 days before certificate issue.' },
-    { title: 'Arrange the right documents', text: 'For non-EU certificate entry, coordinate the official issue or endorsement within the 10-day entry window, subject to the sea-travel extension. Do not order an old certificate model.' },
-    { title: 'Prepare for arrival', text: 'Keep the original documents accessible for the entry check and arrange everyday care at your destination. Local registration and housing checks are separate from travel clearance.' },
+    { title: 'Before booking transport', text: 'Write down the countries you will cross, your first stop in the EU and who will travel with your pet. Check the route with your carrier.' },
+    { title: 'Check the rabies dates', text: 'Ask your vet to match the ID and vaccination records. If a blood test is required, plan the sample at least 90 days before certificate issue.' },
+    { title: 'Arrange the documents', text: 'If you need a health certificate, work back from the border check. Allow for the 10-day entry window and any extension for sea travel.' },
+    { title: 'At the border', text: 'Keep the original documents with your pet. For a journey through another EU country, check where you must present them before you reach Germany.' },
 ];
 
-const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-        {
-            '@type': 'Question',
-            name: 'Must a dog or cat be microchipped before its rabies vaccination?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'For the rabies vaccination to support EU pet travel, the vaccination date must not precede the microchip implantation or reading date. A clearly readable tattoo applied before 3 July 2011 can qualify under the legacy exception.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Can a puppy or kitten younger than 15 weeks enter Germany?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Germany does not accept a young dog, cat or ferret that is not vaccinated against rabies or is not yet fully immune. A primary rabies vaccination can be given from 12 weeks and normally requires at least 21 days before travel, which produces an approximate 15-week earliest date.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Do pets entering from every non-EU country need a rabies blood test?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. The European Commission maintains a list of non-EU countries and territories whose pet movements do not require a rabies antibody titration test. Other origins normally require the test and its timing conditions.',
-            },
-        },
-        {
-            '@type': 'Question',
-            name: 'Does a pet have to travel on the same flight as its owner?',
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Not necessarily. An authorised person may accompany the pet, but the owner must travel within five days before or after the pet and the required written declaration must accompany the documents.',
-            },
-        },
-    ],
-};
+const identification = 'Have your vet implant or read the microchip before or on the same day as the rabies vaccination. A clearly readable tattoo applied before 3 July 2011 can also qualify.';
+
+const questions = [
+    {
+        question: 'Must a dog or cat be microchipped before its rabies vaccination?',
+        answer: identification,
+    },
+    {
+        question: 'Can a puppy or kitten younger than 15 weeks enter Germany?',
+        answer: 'Germany requires protection against rabies at entry. The first vaccination can start at 12 weeks. Allow at least 21 days after the primary course is complete. A blood test or a later vaccination can push the travel date back.',
+    },
+    {
+        question: 'Do pets entering from every non-EU country need a rabies blood test?',
+        answer: 'No. Look up your starting country on the European Commission list and check the countries you will pass through. If the exemption does not apply, ask your vet when to take the blood sample.',
+    },
+    {
+        question: 'Does a pet have to travel on the same flight as its owner?',
+        answer: 'An authorised person can accompany the pet if the owner travels within five days before or after it. Carry the required written authorisation and travel documents.',
+    },
+];
 
 export default function MovingWithPetChecklist() {
     return (
@@ -170,23 +128,36 @@ export default function MovingWithPetChecklist() {
                 <script type="application/ld+json">
                     {JSON.stringify(articleSchema)}
                 </script>
-                <script type="application/ld+json">
-                    {JSON.stringify(faqSchema)}
-                </script>
             </Helmet>
 
                     <div className="article-content">
                         <ArticleHeader
                             eyebrow="2026 Pet Entry Guide"
                             title="Moving to Germany With a Dog or Cat: 2026 Entry Rules"
-                            review="Reviewed periodically. Planning sequence and certificate guidance checked 9 November 2026"
+                            review="Entry documents and travel rules checked 31 December 2026"
                         />
-                        <p className="mb-8 text-sm text-primary/60">
-                            Rules below cover non-commercial movement of dogs, cats and ferrets.
-                        </p>
+                        <section aria-labelledby="where-from" className="mb-6">
+                            <h2 id="where-from" className="text-xl font-bold text-primary">Where are you travelling from?</h2>
+                            <dl className="mt-3 divide-y divide-primary/20">
+                                <div className="py-3">
+                                    <dt className="font-bold">Another EU country or Northern Ireland</dt>
+                                    <dd>Check your EU pet passport and the rabies vaccination dates.</dd>
+                                </div>
+                                <div className="py-3">
+                                    <dt className="font-bold">A non-EU country</dt>
+                                    <dd>You usually need a health certificate. Check if a rabies blood test is required.</dd>
+                                    <dd><a href={EU_COUNTRY_LIST_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Official non-EU country list</a></dd>
+                                </div>
+                            </dl>
+                            <div className="guide-note">
+                                <p><strong>Check your dog’s breed before you book.</strong></p>
+                                <Link to="/blog/breed-restrictions-germany" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Germany breed-restriction guide</Link>
+                            </div>
+                        </section>
 
                         <section aria-labelledby="move-plan-heading" className="guide-entry mb-8">
                             <h2 id="move-plan-heading" className="text-xl font-bold text-primary">Plan your move in the right order</h2>
+                            <p className="mt-2">The correct checklist depends on where the journey starts. These steps cover private travel with your dog, cat or ferret.</p>
                             <ol className="mt-4 grid gap-4 sm:grid-cols-2">
                                 {preparationSteps.map((step, index) => (
                                     <li key={step.title} className="min-w-0 border-l-2 border-accent/40 pl-3">
@@ -195,14 +166,9 @@ export default function MovingWithPetChecklist() {
                                     </li>
                                 ))}
                             </ol>
-                            <p className="mt-4 text-sm text-primary/70">Use the route-specific requirements below; this sequence is not an entry clearance.</p>
                         </section>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="guide-note text-xl">
-                                The correct checklist depends on where the journey starts. An EU passport route, a listed non-EU route and a rabies-titration route are not interchangeable.
-                            </p>
-
                             <ArticleCover
                                 image="moving-with-pet-collie-suitcase"
                                 alt="A sable collie sits beside a teal suitcase with a coral luggage tag."
@@ -260,14 +226,14 @@ export default function MovingWithPetChecklist() {
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Identification first</p>
                                     <h3 className="font-bold text-primary mb-2">Match the vaccine to the pet</h3>
                                     <p className="text-sm text-primary/75">
-                                        The rabies vaccination date must not precede the microchip implantation or reading date. A clearly readable tattoo applied before 3 July 2011 is the limited legacy alternative.
+                                        {identification}
                                     </p>
                                 </div>
                                 <div className="guide-entry">
                                     <p className="text-xs font-bold uppercase tracking-wider text-accent-ink mb-2">Primary vaccination</p>
                                     <h3 className="font-bold text-primary mb-2">Allow at least 21 days</h3>
                                     <p className="text-sm text-primary/75">
-                                        The pet must be at least 12 weeks old for its primary rabies vaccination. At least 21 days must then pass before travel. A booster given before the previous vaccination expires maintains continuity and does not restart that primary-vaccination wait.
+                                        The pet must be at least 12 weeks old for its primary rabies vaccination. Wait at least 21 days after the primary course is complete before travel. A booster given before the previous vaccination expires maintains continuity and does not restart that primary-vaccination wait.
                                     </p>
                                 </div>
                             </div>
@@ -312,11 +278,16 @@ export default function MovingWithPetChecklist() {
                             </div>
 
                             <p>
-                                Under the current 2026 rules, the non-EU animal health certificate uses the model linked by the European Commission and is generally valid for 10 days from official issue to the entry identity and document check. Sea travel can extend that period by the voyage duration.
+                                For most journeys from outside the EU, the document and identity checks at the first EU point of entry must take place within 10 days after the official vet issues the certificate. For travel by sea, add the length of the sea crossing.
                             </p>
                             <p>
-                                For a certificate issued now, use the current model supplied by the competent authority. The Commission limits the legacy Annex IV model to certificates issued before 1 October 2026; that is not an option for a newly issued certificate. Check the actual issue and entry dates with the official veterinarian.
+                                For a certificate issued now, use the current model from the authority in your country of departure. Check the issue date against the date you enter the EU, even if you reach Germany later.
                             </p>
+                            <div className="guide-note my-6 not-prose">
+                                <h3 className="font-bold text-primary">Already in the EU?</h3>
+                                <p>For a later trip to another EU country, check the date of the entry inspection and when the rabies vaccination expires.</p>
+                                <Link to="/blog/eu-pet-passport-germany" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Check whether your certificate covers your next trip</Link>
+                            </div>
 
                             <h2 id="titration" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 4. When the rabies antibody test is required
@@ -361,28 +332,14 @@ export default function MovingWithPetChecklist() {
                             <h2 id="germany-checks" className="text-2xl font-bold text-primary mt-12 mb-4 scroll-mt-24">
                                 6. Germany-specific checks before booking
                             </h2>
-                            <div className="guide-entry my-6 not-prose space-y-5">
-                                {checklist.map((step, index) => (
-                                    <div key={step.title} className="flex items-start gap-4">
-                                        <span className="bg-accent text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <p className="font-bold text-primary">{step.title}</p>
-                                            <p className="text-primary/70 text-sm mt-1">{step.text}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
                             <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
                                 <div className="guide-comparison">
                                     <h3 className="font-bold text-primary mb-2">Travellers’ point of entry</h3>
                                     <p className="text-sm text-primary/75 mb-3">
-                                        A pet arriving from a non-EU origin generally needs the designated entry and identity-check route, subject to defined country exceptions.
+                                        If your route requires a designated point of entry, choose the first EU country on your route from the official list. For example, if you enter the EU in France and then drive to Germany, check the French entry points.
                                     </p>
                                     <a
-                                        href={TRAVELLERS_POINTS_OF_ENTRY_URL}
+                                        href={EU_ENTRY_POINTS_URL}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex min-h-11 items-center font-bold text-accent-ink underline underline-offset-4"
@@ -396,12 +353,6 @@ export default function MovingWithPetChecklist() {
                                         Germany has a separate federal import restriction for specific breeds and crosses, plus destination-state keeping rules.
                                     </p>
                                     <div className="flex flex-col items-start gap-1">
-                                        <Link
-                                            to="/blog/breed-restrictions-germany"
-                                            className="inline-flex min-h-11 items-center font-bold text-accent-ink underline underline-offset-4"
-                                        >
-                                            Germany breed-restriction guide
-                                        </Link>
                                         <Link
                                             to="/blog/moving-to-germany-with-restricted-dog"
                                             className="inline-flex min-h-11 items-center font-bold text-accent-ink underline underline-offset-4"
@@ -478,20 +429,7 @@ export default function MovingWithPetChecklist() {
                             </div>
                         </div>
 
-                        <h2 className="text-2xl font-bold text-primary mt-16 mb-6">Frequently Asked Questions</h2>
-                        <div className="space-y-4 my-8 not-prose">
-                            {faqSchema.mainEntity.map((question) => (
-                                <details key={question.name} className="guide-faq group">
-                                    <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                        {question.name}
-                                        <span className="text-accent transition-transform group-open:rotate-45 shrink-0" aria-hidden="true">+</span>
-                                    </summary>
-                                    <p className="text-primary/70 text-sm mt-3 leading-relaxed">
-                                        {question.acceptedAnswer.text}
-                                    </p>
-                                </details>
-                            ))}
-                        </div>
+                        <GuideFaq items={questions} />
                     </div>
         </ArticleLayout>
     );
