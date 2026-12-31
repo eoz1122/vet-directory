@@ -56,6 +56,10 @@ it('separates the state-only exception from the four named breeds and explains p
     const article = openGuide(Rules);
     expect(article.textContent).toMatch(/only under the destination state.*four named breeds/is);
     expect(article.textContent).toMatch(/officially certified German translation/i);
+    const shortVisit = within(article).getByText('Short visit.').closest('li')!;
+    expect(shortVisit.textContent).toMatch(/import.*Customs certificate.*departure/is);
+    expect(article.textContent?.match(/Customs certificate/gi)).toHaveLength(1);
+    expect(article.textContent).toMatch(/originals on request/i);
     expect(article.textContent).toMatch(/apply for a certificate of conduct within three weeks/i);
     expect(article.querySelector('a[href="https://www.gesetze-im-internet.de/hundverbreinfvo/__3.html"]')).toBeTruthy();
     expect(article.querySelector('a[href="#state-examples"]')).toBeTruthy();

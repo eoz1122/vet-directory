@@ -266,16 +266,16 @@ export default function BreedRestrictionsGermany() {
                             </h2>
                             <p>Ask which part of the exceptions regulation applies to your journey.</p>
                             <ul>
-                                <li><strong>Short visit.</strong> The person accompanying the dog must live outside Germany and the stay must normally last no more than four weeks. This cannot cover a permanent move.</li>
+                                <li><strong>Short visit.</strong> The person accompanying the dog must live outside Germany and the stay must normally last no more than four weeks. This cannot cover a permanent move. Bring proof of the temporary stay and official confirmation that the dog has no history of dangerous behaviour. If you import the dog for this short visit, get a Customs certificate showing the import date and present it again on departure.</li>
                                 <li><strong>Returning home.</strong> A dog coming back from a temporary trip abroad needs proof that it can lawfully live at its German destination.</li>
                                 <li><strong>Working dogs.</strong> The regulation identifies specific service, guide, assistance, disaster response and rescue roles. You need official proof of the role.</li>
                                 <li><strong>State classification.</strong> For a dog restricted only under the destination state’s rule, official proof that you can lawfully keep it there can permit a permanent move. This exception does not cover the four named breeds or their crosses.</li>
                             </ul>
                             <p>
-                                Carry official proof of identity and the evidence for your exception. Present originals on request. Foreign-language documents need an officially certified German translation.
+                                Carry official proof of the dog’s identity and the evidence for your exception. Present originals on request. Foreign-language documents need an officially certified German translation.
                             </p>
                             <p>
-                                For a short visit, bring official confirmation that the dog has no history of dangerous behaviour and evidence of the temporary stay. For an import, obtain the dated Customs certificate and show it again on departure. Read the{' '}
+                                Read the{' '}
                                 <a className="font-bold underline" href="https://www.gesetze-im-internet.de/hundverbreinfvo/__3.html" target="_blank" rel="noopener noreferrer">document requirements in section 3</a>.
                             </p>
 
