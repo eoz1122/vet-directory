@@ -247,7 +247,7 @@ export default function BreedRestrictionsGermany() {
                                 Compare restricted-dog laws by country
                             </Link>
                             <Link
-                                to="/blog/english-speaking-vet-berlin"
+                                to="/vets/berlin"
                                 className="guide-secondary-action inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-accent-ink"
                             >
                                 Find an English-speaking vet in Berlin

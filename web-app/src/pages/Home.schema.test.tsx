@@ -248,6 +248,10 @@ describe('Home WebSite structured data', () => {
         const guideNavigation = within(section).getByRole('navigation', {
             name: 'Essential pet guides',
         });
+        expect(within(guideNavigation).getByRole('link', { name: 'Booking a vet online in Berlin' })
+            .getAttribute('href')).toBe('/blog/english-speaking-vet-berlin');
+        expect(within(guideNavigation).getByRole('link', { name: 'Booking a vet by phone in Hamburg' })
+            .getAttribute('href')).toBe('/blog/english-speaking-vet-hamburg');
         expect(within(guideNavigation).getAllByRole('link').map(
             (link) => link.getAttribute('href'),
         )).toEqual(expectedPaths);

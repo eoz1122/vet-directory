@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { cityBookingGuide } from '../../content/guideTopics';
 import { directoryReviewLabel } from '../../utils/verifiedLabel';
 import type { countDirectoryEvidence } from '../../utils/directoryEvidence';
 
@@ -57,6 +58,7 @@ const bookingSteps = [
 
 export function CityEvidenceOverview({ city, counts }: CityEvidenceOverviewProps) {
     const evidenceHeadingId = `city-evidence-${city.toLowerCase()}`;
+    const guide = cityBookingGuide(city);
     const bookingHeadingId = `city-booking-${city.toLowerCase()}`;
 
     return (
@@ -125,6 +127,11 @@ export function CityEvidenceOverview({ city, counts }: CityEvidenceOverviewProps
                         </li>
                     ))}
                 </ol>
+                {guide && (
+                    <Link to={guide.url} className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-2">
+                        {guide.title}
+                    </Link>
+                )}
             </section>
         </div>
     );

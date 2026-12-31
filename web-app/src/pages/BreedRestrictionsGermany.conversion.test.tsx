@@ -61,6 +61,6 @@ describe('BreedRestrictionsGermany conversion structure', () => {
         }).getAttribute('href')).toBe('/blog/restricted-dog-laws-by-country');
         expect(within(navigation).getByRole('link', {
             name: 'Find an English-speaking vet in Berlin',
-        }).getAttribute('href')).toBe('/blog/english-speaking-vet-berlin');
+        }).getAttribute('href')).toBe('/vets/berlin');
     });
 });

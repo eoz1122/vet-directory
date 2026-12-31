@@ -85,6 +85,13 @@ describe('CityVets search and trust contract', () => {
             expect(within(booking).getByText('Confirm English for your appointment')).toBeTruthy();
             expect(within(booking).getByText('Confirm services, hours and likely fees')).toBeTruthy();
             expect(booking.textContent).not.toMatch(/accepting new patients/i);
+            const guideLink = booking.querySelector('a[href^="/blog/english-speaking-vet-"]');
+            if (city === 'Berlin' || city === 'Hamburg') {
+                expect(guideLink?.getAttribute('href')).toBe(`/blog/english-speaking-vet-${slug}`);
+                expect(guideLink?.textContent).toContain(city);
+            } else {
+                expect(guideLink).toBeNull();
+            }
         },
     );
 

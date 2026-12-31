@@ -3,6 +3,9 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
+import vetsData from '../data/vets.json';
+import type { Vet } from '../types/vet';
+import { filterDisplayableVets } from '../utils/activeVets';
 import EnglishSpeakingVetBerlin from './EnglishSpeakingVetBerlin';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
@@ -22,16 +25,30 @@ describe('EnglishSpeakingVetBerlin', () => {
         );
 
         expect(document.title).toBe(
-            'English-Speaking Vets in Berlin (2026): How to Find and Book',
+            'How to book a vet appointment in English in Berlin',
         );
         expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-            'Looking for an English-speaking vet in Berlin? Compare local practices, check the language evidence, and keep the official emergency number ready.',
+            'Booking online in Berlin? See how to use Petleo in Weißensee, confirm your vet speaks English and change the time if you need to.',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'English-Speaking Vets in Berlin: How to Find and Book',
+            name: 'How to book a vet appointment in English in Berlin',
         })).toBeTruthy();
-        expect(screen.getByText(/Our directory currently lists/i)).toBeTruthy();
+        expect(screen.queryByText(/Our directory currently lists/i)).toBeNull();
+        const practice = filterDisplayableVets(vetsData as Vet[]).find(vet => vet.id === 'Berlin-11')!;
+        const listing = document.querySelector<HTMLAnchorElement>('#directory a[href^="/vets/"]')!;
+        expect(listing.pathname).toBe('/vets/berlin');
+        expect(new URL(listing.href).searchParams.get('s')).toBe(practice.practice_name);
+        expect(listing.hash).toBe('#city-practices');
+        expect(document.querySelector('#directory')?.textContent).toContain(practice.address);
+        expect(document.querySelector('#directory a[href^="tel:"]')?.getAttribute('href'))
+            .toBe('tel:' + practice.contact.phone?.replace(/\s/g, ''));
+        expect(document.querySelector('#directory')?.textContent).toContain('Dr. Anja Peters');
+        expect(document.querySelector('#directory a[href="https://www.tierarztpraxis-peters-weissensee.de/en/"]')).toBeTruthy();
+        expect(document.querySelector('#directory a[href="tel:+49309273441"]')).toBeTruthy();
+        expect(document.querySelector('#booking-checks [lang="de"]')?.textContent).toContain('Ist die Untersuchung auf Englisch möglich?');
+        expect(document.querySelector('#emergency a[href="/guides/emergency-vets-berlin"]')).toBeTruthy();
+        expect(document.querySelector('#quick-answer a[href="/vets/berlin"]')).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Browse all Berlin listings' }).getAttribute('href'))
             .toBe('/vets/berlin');
         expect(screen.getByRole('link', { name: 'Berlin veterinary emergency service' }).getAttribute('href'))
@@ -50,7 +67,7 @@ describe('EnglishSpeakingVetBerlin', () => {
             .find((schema) => schema?.['@type'] === 'Article');
 
         expect(articleSchema.datePublished).toBe('2026-11-09');
-        expect(articleSchema.dateModified).toBe('2026-12-05');
+        expect(articleSchema.dateModified).toBe('2026-12-31');
     });
 
     it('places the responsive map illustration after the opening advice and before the contents', () => {
@@ -62,7 +79,7 @@ describe('EnglishSpeakingVetBerlin', () => {
             </HelmetProvider>,
         );
 
-        const intro = screen.getByText(/^Use the Berlin listings to find English-speaking care/);
+        const intro = screen.getByRole('link', { name: 'Browse all Berlin listings' });
         const cover = screen.getByRole('img', { name: 'A spaniel peeks over a folded street map with a coral paw pin.' });
         const contents = screen.getByRole('navigation', { name: 'Table of Contents' });
 

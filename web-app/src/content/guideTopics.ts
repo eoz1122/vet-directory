@@ -15,3 +15,8 @@ export function guideTopic(pathname: string) {
     const guide = GUIDE_CATALOG.find(entry => entry.url === path);
     return guide && GUIDE_SECTION_DEFINITIONS.find(section => section.categories.includes(guide.category));
 }
+
+export function cityBookingGuide(city: string) {
+    const url = '/blog/english-speaking-vet-' + city.toLowerCase();
+    return GUIDE_CATALOG.find(guide => guide.url === url);
+}

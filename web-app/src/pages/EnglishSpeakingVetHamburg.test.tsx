@@ -3,6 +3,9 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
+import vetsData from '../data/vets.json';
+import type { Vet } from '../types/vet';
+import { filterDisplayableVets } from '../utils/activeVets';
 import EnglishSpeakingVetHamburg from './EnglishSpeakingVetHamburg';
 
 vi.mock('../components/Header', () => ({ default: () => <header /> }));
@@ -22,16 +25,30 @@ describe('EnglishSpeakingVetHamburg', () => {
         );
 
         expect(document.title).toBe(
-            'English-Speaking Vets in Hamburg (2026): How to Find and Book',
+            'How to book an English-speaking vet by phone in Hamburg',
         );
         expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-            'Looking for an English-speaking vet in Hamburg? Compare current listings, confirm new-patient and English availability, and keep Hamburg\'s official emergency number ready.',
+            'Call a Hamburg practice in St. Pauli, ask for a vet who speaks English and find out whether they can take your dog as a new patient.',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'English-Speaking Vets in Hamburg: How to Find and Book',
+            name: 'How to book an English-speaking vet by phone in Hamburg',
         })).toBeTruthy();
-        expect(screen.getByText(/Our directory currently lists/i)).toBeTruthy();
+        expect(screen.queryByText(/Our directory currently lists/i)).toBeNull();
+        const practice = filterDisplayableVets(vetsData as Vet[]).find(vet => vet.id === 'Hamburg-72')!;
+        const listing = document.querySelector<HTMLAnchorElement>('#directory a[href^="/vets/"]')!;
+        expect(listing.pathname).toBe('/vets/hamburg');
+        expect(new URL(listing.href).searchParams.get('s')).toBe(practice.practice_name);
+        expect(listing.hash).toBe('#city-practices');
+        expect(document.querySelector('#directory')?.textContent).toContain(practice.address);
+        expect(document.querySelector('#directory a[href^="tel:"]')?.getAttribute('href'))
+            .toBe('tel:' + practice.contact.phone?.replace(/\s/g, ''));
+        expect(document.querySelector('#directory')?.textContent).toContain('Karen Voelkel');
+        expect(document.querySelector('#directory a[href="https://www.tierarztpraxis-am-millerntor.de/en/team/"]')).toBeTruthy();
+        expect(document.querySelector('#directory a[href="tel:+4940434001"]')).toBeTruthy();
+        expect(document.querySelector('#booking-checks [lang="de"]')?.textContent).toContain('Nehmen Sie noch neue Patienten auf?');
+        expect(document.querySelector('#emergency a[href="/blog/emergency-vet-hamburg-english"]')).toBeTruthy();
+        expect(document.querySelector('#quick-answer a[href="/vets/hamburg"]')).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Browse all Hamburg listings' }).getAttribute('href'))
             .toBe('/vets/hamburg');
         expect(screen.getByRole('link', { name: 'Hamburg veterinary emergency service' }).getAttribute('href'))
@@ -50,6 +67,6 @@ describe('EnglishSpeakingVetHamburg', () => {
             .find((schema) => schema?.['@type'] === 'Article');
 
         expect(articleSchema.datePublished).toBe('2026-11-09');
-        expect(articleSchema.dateModified).toBe('2026-12-05');
+        expect(articleSchema.dateModified).toBe('2026-12-31');
     });
 });

@@ -19,3 +19,15 @@ it('exposes the related guides as a named list of links with readable descriptio
         expect(within(items[index]).getByText(guide.desc)).toBeTruthy();
     }
 });
+
+it.each([
+    ['berlin', '/guides/emergency-vets-berlin'],
+    ['hamburg', '/blog/emergency-vet-hamburg-english'],
+])('pairs the %s booking example with help for that city and the first appointment', (city, localHelp) => {
+    const path = '/blog/english-speaking-vet-' + city;
+    const related = pickRelated(GUIDE_CATALOG, path, 4).map(guide => guide.url);
+    expect(related).toEqual(expect.arrayContaining([
+        localHelp, '/blog/first-vet-visit-germany', '/blog/german-vet-survival-kit-phrases',
+    ]));
+    expect(related.filter(url => url.includes('emergency'))).toEqual([localHelp]);
+});
