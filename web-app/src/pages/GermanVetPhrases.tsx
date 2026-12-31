@@ -6,6 +6,7 @@
     "category": "Safety",
     "desc": "A call you can read aloud, with German and English phrases for describing symptoms, asking for help and checking instructions.",
     "topics": ["vet-care", "emergency", "language", "dog", "cat"],
+    "relatedTopics": ["language", "vet-care", "costs", "emergency", "billing"],
     "order": 33
 }
 */

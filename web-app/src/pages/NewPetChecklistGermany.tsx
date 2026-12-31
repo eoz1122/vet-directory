@@ -6,6 +6,7 @@
     "category": "New Pet",
     "desc": "What to do when you bring a pet home, from local dog tax deadlines and chip records to your first vet visit and travel dates.",
     "topics": ["new-pet", "registration", "insurance", "vet-care", "dog", "cat"],
+    "relatedTopics": ["new-pet", "registration", "vet-care", "costs", "adoption"],
     "order": 37
 }
 */

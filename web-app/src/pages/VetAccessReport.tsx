@@ -6,6 +6,7 @@
     "category": "Report",
     "desc": "A coverage snapshot of our directory: where practices are listed, how the editor checked English support, and which cities have fewer options.",
     "topics": ["vet-care", "directory", "data", "dog", "cat"],
+    "relatedTopics": ["language", "booking", "vet-care", "directory"],
     "order": 48
 }
 */

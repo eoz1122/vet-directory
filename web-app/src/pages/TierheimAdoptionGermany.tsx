@@ -6,6 +6,7 @@
     "category": "New Pet",
     "desc": "How to arrange a shelter visit, check the adoption fee and prepare for handover, with examples from Munich and Hannover.",
     "topics": ["new-pet", "adoption", "costs", "dog", "cat"],
+    "relatedTopics": ["new-pet", "adoption", "housing", "registration", "costs"],
     "order": 35
 }
 */

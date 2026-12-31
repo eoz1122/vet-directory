@@ -42,3 +42,9 @@ it('uses reading suggestions only for outgoing recommendations', () => {
     expect(pickRelated(articles, '/blog/appointment', 1)).toEqual([articles[2]]);
     expect(pickRelated(articles, '/blog/clinic', 1)).toEqual([articles[0]]);
 });
+
+it('does not fill spare places with unrelated regional emergency links even without current metadata', () => {
+    const national = { url: '/guides/pet-emergency-germany', category: 'Emergency' };
+    const berlin = { url: '/guides/emergency-vets-berlin', category: 'Emergency' };
+    expect(pickRelated([berlin, national], '/blog/unknown', 4)).toEqual([national]);
+});

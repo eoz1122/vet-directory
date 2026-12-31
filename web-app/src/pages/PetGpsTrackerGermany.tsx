@@ -6,6 +6,7 @@
     "category": "Safety",
     "desc": "What a collar tracker adds to a registered chip, what the plans cost in Germany and when the map can lose your pet.",
     "topics": ["safety", "products", "dog", "cat"],
+    "relatedTopics": ["safety", "registration", "products", "dog", "cat"],
     "order": 34
 }
 */

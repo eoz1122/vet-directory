@@ -6,6 +6,7 @@
     "category": "Bureaucracy",
     "desc": "Find the registration form, deadline and annual dog tax for Berlin, Hamburg, Munich, Frankfurt or Cologne.",
     "topics": ["dog", "legal", "registration", "costs"],
+    "relatedTopics": ["registration", "legal", "dog", "new-pet"],
     "order": 26
 }
 */
