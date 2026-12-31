@@ -6,6 +6,7 @@
     "category": "Emergency",
     "desc": "Find your local emergency vet, check when to call or go straight in, and see how night and weekend fees work.",
     "topics": ["emergency", "vet-care", "costs", "dog", "cat"],
+    "relatedTopics": ["emergency", "language", "vet-care", "billing", "directory"],
     "order": 1
 }
 */

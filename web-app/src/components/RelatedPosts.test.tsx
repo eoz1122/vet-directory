@@ -77,6 +77,7 @@ it.each([
     ['/english-speaking-vet-access-germany', ['/blog/english-speaking-vet-berlin', '/blog/english-speaking-vet-hamburg']],
     ['/blog/emergency-vet-hamburg-english', ['/blog/english-speaking-vet-hamburg']],
     ['/guides/emergency-vets-bonn', ['/guides/emergency-vets-cologne']],
+    [nationalEmergencyGuide, ['/blog/german-vet-survival-kit-phrases', '/blog/vet-costs-germany', '/blog/first-vet-visit-germany', '/english-speaking-vet-access-germany']],
 ])('offers relevant next steps on %s', (path, expected) => {
     expect(pickRelated(GUIDE_CATALOG, path, 4).map(guide => guide.url)).toEqual(expect.arrayContaining(expected));
 });
