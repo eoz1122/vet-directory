@@ -20,7 +20,7 @@ import { NORDRHEIN_INFO_URL } from '../content/emergencySources';
 import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Düsseldorf: 24/7 Clinic Help (2026)';
+const TITLE = 'Emergency Vet Düsseldorf: 24-Hour Clinic and Directions';
 const DESCRIPTION = "Need an emergency vet in Düsseldorf? Call a current 24/7 clinic, see the chamber's hotline status, GOT fees, warning signs, and English phrases.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-duesseldorf';
 const DATE_PUBLISHED = '2026-07-25';

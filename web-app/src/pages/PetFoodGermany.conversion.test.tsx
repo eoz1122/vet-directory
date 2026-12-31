@@ -26,7 +26,7 @@ describe('PetFoodGermany conversion structure', () => {
     it('presents a stronger search promise and a scannable comparison path', () => {
         renderPage();
 
-        expect(document.title).toBe('Best Dog Food in Germany (2026): How to Choose, Labels & Prices');
+        expect(document.title).toBe('Best Dog Food in Germany: How to Compare Labels and Prices');
         expect(getMetaContent('description')).toBe(
             'Find the best dog food in Germany for your dog: compare complete-food labels, dry and wet formats, prices, manufacturer checks and raw-diet risks.',
         );

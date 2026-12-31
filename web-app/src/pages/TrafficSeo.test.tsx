@@ -110,7 +110,7 @@ describe('traffic-focused search metadata', () => {
         renderPage(<PetFriendlyApartments />);
 
         await waitFor(() => {
-            expect(document.title).toBe('Pet-Friendly Apartments in Berlin: 2026 Rental Guide');
+            expect(document.title).toBe('Pet-Friendly Apartments in Berlin: Search and Landlord Consent');
         });
 
         expect(getMetaContent('description')).toBe(
@@ -118,7 +118,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Pet-Friendly Apartments in Berlin: 2026 Rental Guide',
+            name: 'Pet-Friendly Apartments in Berlin: Search and Landlord Consent',
         })).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
@@ -218,7 +218,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Hamburg (2026): Duty Number, Hours and English Help',
+                'Emergency Vet Hamburg: Duty Number, Hours and English Help',
             );
         });
 
@@ -227,7 +227,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Hamburg (2026): Duty Number, Hours and English Help',
+            name: 'Emergency Vet Hamburg: Duty Number, Hours and English Help',
         })).toBeTruthy();
         expect(screen.getByText(/call the assigned practice before travelling/i)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Call Hamburg veterinary duty service' }).getAttribute('href'))
@@ -258,7 +258,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                '24-Hour Emergency Vet Berlin (2026): Verified Clinics and English Help',
+                '24-Hour Emergency Vet Berlin: Clinic Numbers and Entrances',
             );
         });
 
@@ -267,7 +267,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: '24-Hour Emergency Vet Berlin (2026): Verified Clinics and English Help',
+            name: '24-Hour Emergency Vet Berlin: Clinic Numbers and Entrances',
         })).toBeTruthy();
         expect(getStructuredData('BreadcrumbList').itemListElement[2]).toEqual({
             '@type': 'ListItem',
@@ -333,7 +333,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Cologne: Official Numbers and 24/7 Help (2026)',
+                'Emergency Vet Cologne: Duty Line and 24-Hour Clinics',
             );
         });
 
@@ -345,7 +345,7 @@ describe('traffic-focused search metadata', () => {
         ).toBe('https://englishspeakinggermany.online/guides/emergency-vets-cologne');
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Cologne: Official Numbers and 24/7 Help (2026)',
+            name: 'Emergency Vet Cologne: Duty Line and 24-Hour Clinics',
         })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Call Cologne veterinary duty service' }).getAttribute('href'))
             .toBe('tel:+492203962339');
@@ -441,7 +441,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Germany (2026): Night, Weekend and 24-Hour Help',
+                'Emergency Vet Germany: Night, Weekend and 24-Hour Help',
             );
         });
 
@@ -450,7 +450,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Germany (2026): Night, Weekend and 24-Hour Help',
+            name: 'Emergency Vet Germany: Night, Weekend and 24-Hour Help',
         })).toBeTruthy();
         expect(screen.getByText(/Where should you go for emergency vet care in Germany\?/i)).toBeTruthy();
         expect(getStructuredData('BreadcrumbList').itemListElement[2]).toEqual({
@@ -541,7 +541,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                '24-Hour Emergency Vet Munich (2026): LMU Location, Phone and Limits',
+                '24-Hour Emergency Vet Munich: LMU Phone and Arrival Guide',
             );
         });
 
@@ -550,7 +550,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: '24-Hour Emergency Vet Munich (2026): LMU Location, Phone and Limits',
+            name: '24-Hour Emergency Vet Munich: LMU Phone and Arrival Guide',
         })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Official LMU emergency information in English' }).getAttribute('href'))
             .toBe('https://www.vetmed.lmu.de/kleintierklinik/en/for-pet-owners/emergency/');
@@ -598,7 +598,7 @@ describe('traffic-focused search metadata', () => {
         renderPage(<BreedRestrictionsGermany />);
 
         await waitFor(() => {
-            expect(document.title).toBe('Are Pit Bulls Banned in Germany? 2026 Rules for Pit Bulls & Rottweilers');
+            expect(document.title).toBe('Are Pit Bulls Banned in Germany? Pit Bull and Rottweiler Rules');
         });
 
         expect(getMetaContent('description')).toBe(
@@ -825,7 +825,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Moving to Germany With a Dog or Cat: 2026 Entry Rules',
+                'Moving to Germany With a Dog or Cat: Entry Rules',
             );
         });
 
@@ -834,7 +834,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Moving to Germany With a Dog or Cat: 2026 Entry Rules',
+            name: 'Moving to Germany With a Dog or Cat: Entry Rules',
         })).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
@@ -1089,7 +1089,7 @@ describe('traffic-focused search metadata', () => {
         renderPage(<PetFoodGermany />);
 
         await waitFor(() => {
-            expect(document.title).toBe('Best Dog Food in Germany (2026): How to Choose, Labels & Prices');
+            expect(document.title).toBe('Best Dog Food in Germany: How to Compare Labels and Prices');
         });
 
         expect(getMetaContent('description')).toBe(
@@ -1097,7 +1097,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Best Dog Food in Germany (2026): How to Choose, Labels & Prices',
+            name: 'Best Dog Food in Germany: How to Compare Labels and Prices',
         })).toBeTruthy();
         expect(screen.getByText('Food labels and shopping examples checked 31 December 2026', { exact: false })).toBeTruthy();
         expect(screen.getByRole('heading', {
@@ -1198,7 +1198,7 @@ describe('traffic-focused search metadata', () => {
         renderPage(<CatFoodGermany />);
 
         await waitFor(() => {
-            expect(document.title).toBe('Best Cat Food in Germany: How to Choose (2026)');
+            expect(document.title).toBe('Best Cat Food in Germany: Wet vs Dry and Food Labels');
         });
 
         expect(getMetaContent('description')).toBe(
@@ -1206,7 +1206,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Best Cat Food in Germany: How to Choose (2026)',
+            name: 'Best Cat Food in Germany: Wet vs Dry and Food Labels',
         })).toBeTruthy();
         expect(screen.getByText('Food labels and shopping examples checked 31 December 2026', { exact: false })).toBeTruthy();
         const catNewsletter = screen.getByRole('heading', { name: 'Practical pet updates for Germany' });
@@ -1279,7 +1279,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Tick Season in Germany: Protect Dogs & Cats (2026)',
+                'Tick Season in Germany: Protecting Dogs and Cats',
             );
         });
 
@@ -1288,7 +1288,7 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Tick Season in Germany: Protect Dogs & Cats (2026)',
+            name: 'Tick Season in Germany: Protecting Dogs and Cats',
         })).toBeTruthy();
         const introduction = screen.getByText(/^This guide follows German and European veterinary parasite guidance/i);
         const cover = screen.getByRole('img', { name: 'A fawn whippet beside a coral tick-removal hook.' });
@@ -1555,7 +1555,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Vet Costs in Germany (2026): GOT Fees, Prices and Estimates',
+                'Vet Costs in Germany: GOT Fees, Prices and Estimates',
             );
         });
 
@@ -1654,7 +1654,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'First Vet Visit in Germany: What to Bring (2026)',
+                'First Vet Visit in Germany: What to Bring and Ask',
             );
         });
 

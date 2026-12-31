@@ -27,7 +27,7 @@ describe('BreedRestrictionsGermany conversion structure', () => {
         renderPage();
 
         expect(document.title).toBe(
-            'Are Pit Bulls Banned in Germany? 2026 Rules for Pit Bulls & Rottweilers',
+            'Are Pit Bulls Banned in Germany? Pit Bull and Rottweiler Rules',
         );
         expect(getMetaContent('description')).toBe(
             'Are Pit Bulls allowed in Germany? Check import restrictions, Rottweiler rules, state permits, exceptions and the official steps before travel.',

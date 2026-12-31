@@ -19,7 +19,7 @@ import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Vet Costs in Germany (2026): GOT Fees, Prices and Estimates';
+const TITLE = 'Vet Costs in Germany: GOT Fees, Prices and Estimates';
 const DESCRIPTION = 'How much does a vet cost in Germany? Understand GOT 1x-3x fees, emergency billing, VAT, invoice items and estimates.';
 const URL = 'https://englishspeakinggermany.online/blog/vet-costs-germany';
 

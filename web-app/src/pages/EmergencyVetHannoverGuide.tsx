@@ -18,7 +18,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Hannover: 24-Hour Clinics (2026)';
+const TITLE = 'Emergency Vet Hannover: TiHo and Wülfel Phone Numbers';
 const DESCRIPTION = "Find 24-hour emergency vet care in Hannover. Call AniCura Wülfel or choose the TiHo number for dogs and cats or exotic pets.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-hannover';
 const DATE_PUBLISHED = '2026-07-25';

@@ -60,7 +60,7 @@ describe('EmergencyVetDuesseldorfGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Düsseldorf: 24/7 Clinic Help (2026)',
+                'Emergency Vet Düsseldorf: 24-Hour Clinic and Directions',
             );
         });
 
@@ -76,7 +76,7 @@ describe('EmergencyVetDuesseldorfGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Düsseldorf: 24/7 Clinic Help (2026)',
+            name: 'Emergency Vet Düsseldorf: 24-Hour Clinic and Directions',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

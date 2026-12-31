@@ -43,7 +43,7 @@ describe('EmergencyVetDresdenGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Dresden: Official Duty Service (2026)',
+                'Emergency Vet Dresden: Duty Number and Practice Finder',
             );
         });
 
@@ -59,7 +59,7 @@ describe('EmergencyVetDresdenGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Dresden: Official Duty Service (2026)',
+            name: 'Emergency Vet Dresden: Duty Number and Practice Finder',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

@@ -19,7 +19,7 @@ import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const ARTICLE_TITLE = 'Are Pit Bulls Banned in Germany? 2026 Rules for Pit Bulls & Rottweilers';
+const ARTICLE_TITLE = 'Are Pit Bulls Banned in Germany? Pit Bull and Rottweiler Rules';
 const ARTICLE_DESCRIPTION = 'Are Pit Bulls allowed in Germany? Check import restrictions, Rottweiler rules, state permits, exceptions and the official steps before travel.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/blog/breed-restrictions-germany';
 const DATE_PUBLISHED = '2026-04-28';

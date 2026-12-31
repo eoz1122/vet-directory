@@ -50,7 +50,7 @@ describe('EmergencyVetLeipzigGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Leipzig: Night & Weekend Help (2026)',
+                'Emergency Vet Leipzig: University Clinic and Duty Service',
             );
         });
 
@@ -66,7 +66,7 @@ describe('EmergencyVetLeipzigGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Leipzig: Night & Weekend Help (2026)',
+            name: 'Emergency Vet Leipzig: University Clinic and Duty Service',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

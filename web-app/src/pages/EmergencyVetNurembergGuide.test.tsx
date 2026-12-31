@@ -31,7 +31,7 @@ describe('EmergencyVetNurembergGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Nuremberg: 24/7 Critical Care (2026)',
+                'Emergency Vet Nuremberg: Critical Care at Hafen',
             );
         });
 
@@ -47,7 +47,7 @@ describe('EmergencyVetNurembergGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Nuremberg: 24/7 Critical Care (2026)',
+            name: 'Emergency Vet Nuremberg: Critical Care at Hafen',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

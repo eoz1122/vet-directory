@@ -31,7 +31,7 @@ describe('EmergencyVetStuttgartGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Stuttgart: Official Numbers & 24/7 Help (2026)',
+                'Emergency Vet Stuttgart: City Duty Line and 24-Hour Help',
             );
         });
 
@@ -47,7 +47,7 @@ describe('EmergencyVetStuttgartGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Stuttgart: Official Numbers & 24/7 Help (2026)',
+            name: 'Emergency Vet Stuttgart: City Duty Line and 24-Hour Help',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

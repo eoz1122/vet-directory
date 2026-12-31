@@ -20,7 +20,7 @@ import { WARNING_SIGNS_URL } from '../content/emergencySources';
 import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Karlsruhe: Official 24-Hour Duty Line (2026)';
+const TITLE = 'Emergency Vet Karlsruhe: Duty Line and Durlach Hours';
 const DESCRIPTION = 'Need an emergency vet in Karlsruhe? Find the official 24-hour duty number, rotating-practice instructions, Durlach centre hours, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-karlsruhe';
 const DATE_PUBLISHED = '2026-07-26';

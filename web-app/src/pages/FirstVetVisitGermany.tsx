@@ -18,7 +18,7 @@ import PhraseList from '../components/PhraseList';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'First Vet Visit in Germany: What to Bring (2026)';
+const TITLE = 'First Vet Visit in Germany: What to Bring and Ask';
 const DESCRIPTION = 'Prepare for your first vet visit in Germany. Bring records and medicines, confirm language and payment, understand GOT fees, and request an itemised invoice.';
 const CANONICAL_URL = 'https://englishspeakinggermany.online/blog/first-vet-visit-germany';
 
@@ -84,7 +84,7 @@ export default function FirstVetVisitGermany() {
                             Vet Care Guide
                         </span>
                         <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
-                            First Vet Visit in Germany: What to Bring and Ask
+                            {TITLE}
                         </h1>
                         <p className="text-sm text-primary/60 mb-8">
                             Reviewed against official German and EU guidance on 6 December 2026.

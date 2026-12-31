@@ -21,7 +21,7 @@ import TableOfContents from '../components/TableOfContents';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Dog Liability Insurance Germany: Rules & Checklist (2026)';
+const TITLE = 'Dog Liability Insurance in Germany: Rules and Checklist';
 const DESCRIPTION = 'Understand dog liability insurance in Germany, where it is mandatory, what Hundehaftpflicht covers, and which policy terms expat dog owners should check.';
 const URL = 'https://englishspeakinggermany.online/blog/dog-liability-insurance-germany';
 
@@ -115,7 +115,7 @@ export default function DogLiabilityInsuranceGermany() {
             <ArticleLayout sourcesId="sources">
                         <ArticleHeader
                             eyebrow="Insurance and dog law"
-                            title="Dog Liability Insurance in Germany: Rules and Checklist (2026)"
+                            title={TITLE}
                             lead={
                                 <>
                                     Your dog knocks a cyclist off their bike. Dog liability insurance (<em lang="de">Hundehaftpflicht</em>) can cover the cyclist’s claim.

@@ -18,7 +18,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Leipzig: Night & Weekend Help (2026)';
+const TITLE = 'Emergency Vet Leipzig: University Clinic and Duty Service';
 const DESCRIPTION = "Where to take a critically ill pet in Leipzig, how to call the Saxon veterinary duty service, and where to find night, weekend and exotic-pet care.";
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-leipzig';
 const DATE_PUBLISHED = '2026-07-26';

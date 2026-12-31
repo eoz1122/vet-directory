@@ -22,7 +22,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Dog Liability Insurance in Germany: Rules and Checklist (2026)',
+            name: 'Dog Liability Insurance in Germany: Rules and Checklist',
         })).toBeTruthy();
     });
 
@@ -33,7 +33,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Cologne: Official Numbers and 24/7 Help (2026)',
+            name: 'Emergency Vet Cologne: Duty Line and 24-Hour Clinics',
         })).toBeTruthy();
     });
 
@@ -55,7 +55,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Düsseldorf: 24/7 Clinic Help (2026)',
+            name: 'Emergency Vet Düsseldorf: 24-Hour Clinic and Directions',
         })).toBeTruthy();
     });
 
@@ -66,7 +66,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Stuttgart: Official Numbers & 24/7 Help (2026)',
+            name: 'Emergency Vet Stuttgart: City Duty Line and 24-Hour Help',
         })).toBeTruthy();
     });
 
@@ -77,7 +77,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Hannover: 24-Hour Clinics (2026)',
+            name: 'Emergency Vet Hannover: TiHo and Wülfel Phone Numbers',
         })).toBeTruthy();
     });
 
@@ -88,7 +88,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Bremen: Official Duty Number & Hours (2026)',
+            name: 'Emergency Vet Bremen: City Duty Line and Posthausen',
         })).toBeTruthy();
     });
 
@@ -99,7 +99,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Leipzig: Night & Weekend Help (2026)',
+            name: 'Emergency Vet Leipzig: University Clinic and Duty Service',
         })).toBeTruthy();
     });
 
@@ -110,7 +110,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Dresden: Official Duty Service (2026)',
+            name: 'Emergency Vet Dresden: Duty Number and Practice Finder',
         })).toBeTruthy();
     });
 
@@ -121,7 +121,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Nuremberg: 24/7 Critical Care (2026)',
+            name: 'Emergency Vet Nuremberg: Critical Care at Hafen',
         })).toBeTruthy();
     });
 
@@ -132,7 +132,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Karlsruhe: Official 24-Hour Duty Line (2026)',
+            name: 'Emergency Vet Karlsruhe: Duty Line and Durlach Hours',
         })).toBeTruthy();
     });
 
@@ -143,7 +143,7 @@ describe('guide routes', () => {
 
         expect(await screen.findByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Bonn: Official Duty Rota and Hours (2026)',
+            name: 'Emergency Vet Bonn: Duty Rota and After-Hours Care',
         })).toBeTruthy();
     });
 

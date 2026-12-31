@@ -21,7 +21,7 @@ import { generateArticleSchema } from '../utils/schema';
 import { EU_COUNTRY_LIST_URL, EU_ENTRY_POINTS_URL } from '../content/petTravelSources';
 import GuideFaq from '../components/GuideFaq';
 
-const ARTICLE_TITLE = 'Moving to Germany With a Dog or Cat: 2026 Entry Rules';
+const ARTICLE_TITLE = 'Moving to Germany With a Dog or Cat: Entry Rules';
 const ARTICLE_DESCRIPTION = 'Bringing a dog or cat to Germany? Check microchip and rabies timing, EU passport or health certificate, blood-test rules, owner travel and breed restrictions.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/blog/moving-to-germany-with-pet';
 const DATE_PUBLISHED = '2025-01-01';
@@ -133,7 +133,7 @@ export default function MovingWithPetChecklist() {
                     <div className="article-content">
                         <ArticleHeader
                             eyebrow="2026 Pet Entry Guide"
-                            title="Moving to Germany With a Dog or Cat: 2026 Entry Rules"
+                            title={ARTICLE_TITLE}
                             review="Entry documents and travel rules checked 31 December 2026"
                         />
                         <section aria-labelledby="where-from" className="mb-6">

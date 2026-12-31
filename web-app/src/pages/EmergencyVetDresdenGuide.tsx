@@ -20,7 +20,7 @@ import { WARNING_SIGNS_URL } from '../content/emergencySources';
 import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Dresden: Official Duty Service (2026)';
+const TITLE = 'Emergency Vet Dresden: Duty Number and Practice Finder';
 const DESCRIPTION = 'Need an emergency vet in Dresden? Find the official Saxony duty number, live practice lookup, current night and weekend hours, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-dresden';
 const DATE_PUBLISHED = '2026-07-26';

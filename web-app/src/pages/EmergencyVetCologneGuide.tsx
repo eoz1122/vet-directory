@@ -19,7 +19,7 @@ import TableOfContents from '../components/TableOfContents';
 import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Cologne: Official Numbers and 24/7 Help (2026)';
+const TITLE = 'Emergency Vet Cologne: Duty Line and 24-Hour Clinics';
 const DESCRIPTION = 'Need an emergency vet in Cologne? Call the official duty line, compare two 24/7 clinics, check current hours, GOT fees, warning signs and English call phrases.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-cologne';
 const DATE_PUBLISHED = '2026-07-25';

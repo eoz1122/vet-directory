@@ -16,7 +16,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Hamburg (2026): Duty Number, Hours and English Help';
+const TITLE = 'Emergency Vet Hamburg: Duty Number, Hours and English Help';
 const DESCRIPTION = 'Need an emergency vet in Hamburg? Call the official duty number, check current hours, GOT fees, warning signs and English phrases.';
 const URL = 'https://englishspeakinggermany.online/blog/emergency-vet-hamburg-english';
 const DATE_PUBLISHED = '2026-06-02';

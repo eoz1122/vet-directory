@@ -16,7 +16,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Tick Season in Germany: Protect Dogs & Cats (2026)';
+const TITLE = 'Tick Season in Germany: Protecting Dogs and Cats';
 const DESCRIPTION = 'Learn when ticks are active in Germany, how to check and remove them safely, choose species-appropriate prevention, and recognize warning signs in pets.';
 const URL = 'https://englishspeakinggermany.online/blog/tick-season-germany-pets';
 

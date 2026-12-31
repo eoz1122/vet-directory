@@ -59,7 +59,7 @@ describe('EmergencyVetBonnGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Bonn: Official Duty Rota and Hours (2026)',
+                'Emergency Vet Bonn: Duty Rota and After-Hours Care',
             );
         });
 
@@ -75,7 +75,7 @@ describe('EmergencyVetBonnGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Bonn: Official Duty Rota and Hours (2026)',
+            name: 'Emergency Vet Bonn: Duty Rota and After-Hours Care',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -13,7 +13,7 @@ vi.mock('../components/Header', () => ({ default: () => <header /> }));
 vi.mock('../components/Footer', () => ({ default: () => <footer /> }));
 
 describe('VetAccessReport', () => {
-    it('explains listed and community-verified totals together', () => {
+    it('explains listed and community-verified totals together', async () => {
         const displayable = filterDisplayableVets(vetsData as Vet[]);
         const verified = ['Frankfurt-51', 'Frankfurt-61', 'darmstadt-kniese-weber'];
         expect(displayable.filter(vet => getVerificationPresentation(vet).badge === 'Community Confirmed')
@@ -26,6 +26,11 @@ describe('VetAccessReport', () => {
                 </MemoryRouter>
             </HelmetProvider>,
         );
+
+        const title = 'Mapping English-Speaking Vets Across Germany';
+        await waitFor(() => expect(document.title).toBe(title + ' | EnglishSpeakingVets'));
+        expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(title);
+        expect(screen.getByRole('heading', { level: 1, name: title })).toBeTruthy();
 
         expect(screen.getByText(new RegExp(
             `${displayable.length} listed practices, including ${verified.length} community-verified listings`,

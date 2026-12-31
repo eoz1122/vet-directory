@@ -52,7 +52,7 @@ describe('EmergencyVetBremenGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Bremen: Official Duty Number & Hours (2026)',
+                'Emergency Vet Bremen: City Duty Line and Posthausen',
             );
         });
 
@@ -68,7 +68,7 @@ describe('EmergencyVetBremenGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Bremen: Official Duty Number & Hours (2026)',
+            name: 'Emergency Vet Bremen: City Duty Line and Posthausen',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

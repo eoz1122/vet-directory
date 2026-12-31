@@ -33,7 +33,7 @@ describe('EmergencyVetHannoverGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Hannover: 24-Hour Clinics (2026)',
+                'Emergency Vet Hannover: TiHo and Wülfel Phone Numbers',
             );
         });
 
@@ -49,7 +49,7 @@ describe('EmergencyVetHannoverGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Hannover: 24-Hour Clinics (2026)',
+            name: 'Emergency Vet Hannover: TiHo and Wülfel Phone Numbers',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

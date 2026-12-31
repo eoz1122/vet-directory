@@ -19,7 +19,7 @@ import TableOfContents from '../components/TableOfContents';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import { generateArticleSchema } from '../utils/schema';
 
-const ARTICLE_TITLE = 'Emergency Vet Germany (2026): Night, Weekend and 24-Hour Help';
+const ARTICLE_TITLE = 'Emergency Vet Germany: Night, Weekend and 24-Hour Help';
 const ARTICLE_DESCRIPTION = 'Find an emergency vet in Germany. Check when to call or go directly, what to say in German and how much the night or weekend fee adds to your bill.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/guides/pet-emergency-germany';
 const DATE_PUBLISHED = '2025-01-01';

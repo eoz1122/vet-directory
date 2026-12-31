@@ -19,7 +19,7 @@ import TableOfContents from '../components/TableOfContents';
 import { WARNING_SIGNS_URL } from '../content/emergencySources';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Nuremberg: 24/7 Critical Care (2026)';
+const TITLE = 'Emergency Vet Nuremberg: Critical Care at Hafen';
 const DESCRIPTION = 'Need an emergency vet in Nuremberg? Find the Hafen clinic address, 24/7 pathway for life-threatening cases, call limits, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-nuremberg';
 const DATE_PUBLISHED = '2026-07-26';

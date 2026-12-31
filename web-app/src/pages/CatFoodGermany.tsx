@@ -22,7 +22,7 @@ import NewsletterSignup from '../components/NewsletterSignup';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Best Cat Food in Germany: How to Choose (2026)';
+const TITLE = 'Best Cat Food in Germany: Wet vs Dry and Food Labels';
 const DESCRIPTION = 'Best cat food in Germany? Compare complete-food labels, wet vs dry formats, kitten needs, taurine and quality checks.';
 const URL = 'https://englishspeakinggermany.online/blog/best-cat-food-germany';
 
@@ -152,7 +152,7 @@ export default function CatFoodGermany() {
             <div className="article-content">
                         <ArticleHeader
                             eyebrow="Evidence-Based Cat Nutrition Guide"
-                            title="Best Cat Food in Germany: How to Choose (2026)"
+                            title={TITLE}
                             review="Food labels and shopping examples checked 31 December 2026"
                         />
 

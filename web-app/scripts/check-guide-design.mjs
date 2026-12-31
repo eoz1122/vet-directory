@@ -4,6 +4,26 @@ import { preview } from 'vite';
 
 function readPageTitle(html) {
     const doc = html === undefined ? document : new DOMParser().parseFromString(html, 'text/html');
+    // Review dates and years in the article text can legitimately be older.
+    const year = Number(new Intl.DateTimeFormat('en-GB', {
+        year: 'numeric', timeZone: 'Europe/Berlin',
+    }).format(new Date()));
+    const titles = [
+        doc.title,
+        doc.querySelector('main h1')?.textContent,
+        doc.querySelector('meta[property="og:title"]')?.content,
+        doc.querySelector('meta[name="twitter:title"]')?.content,
+        ...Array.from(doc.querySelectorAll('[data-guide-url] h3'), heading => heading.textContent),
+    ];
+    for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
+        const data = JSON.parse(script.textContent);
+        if (data?.['@type'] === 'Article') titles.push(data.headline);
+    }
+    for (const title of titles) {
+        if (title && [...title.matchAll(/\b20\d{2}\b/g)].some(match => Number(match[0]) < year)) {
+            throw new Error('Review the outdated year in this guide title: ' + title);
+        }
+    }
     return doc.head.querySelectorAll('title').length === 1 ? doc.title : '';
 }
 

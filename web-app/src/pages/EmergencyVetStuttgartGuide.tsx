@@ -18,7 +18,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Stuttgart: Official Numbers & 24/7 Help (2026)';
+const TITLE = 'Emergency Vet Stuttgart: City Duty Line and 24-Hour Help';
 const DESCRIPTION = 'Need an emergency vet in Stuttgart? Call the official city duty line or a current 24h clinic, plus GOT fees, warning signs, and English phrases.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-stuttgart';
 const DATE_PUBLISHED = '2026-07-25';

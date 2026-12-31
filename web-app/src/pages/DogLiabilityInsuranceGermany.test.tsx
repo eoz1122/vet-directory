@@ -31,7 +31,7 @@ describe('Dog liability insurance guide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Dog Liability Insurance Germany: Rules & Checklist (2026)',
+                'Dog Liability Insurance in Germany: Rules and Checklist',
             );
         });
 
@@ -52,7 +52,7 @@ describe('Dog liability insurance guide', () => {
 
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Dog Liability Insurance in Germany: Rules and Checklist (2026)',
+            name: 'Dog Liability Insurance in Germany: Rules and Checklist',
         })).toBeTruthy();
         expect(screen.getAllByRole('link', { name: 'German Civil Code section 833' })[0].getAttribute('href'))
             .toBe('https://www.gesetze-im-internet.de/bgb/__833.html');

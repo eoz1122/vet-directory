@@ -20,7 +20,7 @@ import { WARNING_SIGNS_URL } from '../content/emergencySources';
 import { EmergencyCall, EmergencyFees } from '../components/EmergencyGuideSections';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Bremen: Official Duty Number & Hours (2026)';
+const TITLE = 'Emergency Vet Bremen: City Duty Line and Posthausen';
 const DESCRIPTION = 'Find the number to call before visiting Bremen’s duty practice and how to reach Tierklinik Posthausen immediately in a life-threatening emergency.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-bremen';
 const DATE_PUBLISHED = '2026-07-26';

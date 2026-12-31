@@ -16,7 +16,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const ARTICLE_TITLE = '24-Hour Emergency Vet Berlin (2026): Verified Clinics and English Help';
+const ARTICLE_TITLE = '24-Hour Emergency Vet Berlin: Clinic Numbers and Entrances';
 const ARTICLE_DESCRIPTION = 'Need an emergency vet in Berlin? Find verified 24-hour clinics, phone numbers, warning signs, GOT fees and English call phrases.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/guides/emergency-vets-berlin';
 const DATE_PUBLISHED = '2026-04-21';

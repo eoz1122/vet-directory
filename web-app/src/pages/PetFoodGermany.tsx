@@ -22,7 +22,7 @@ import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Best Dog Food in Germany (2026): How to Choose, Labels & Prices';
+const TITLE = 'Best Dog Food in Germany: How to Compare Labels and Prices';
 const DESCRIPTION = 'Find the best dog food in Germany for your dog: compare complete-food labels, dry and wet formats, prices, manufacturer checks and raw-diet risks.';
 const URL = 'https://englishspeakinggermany.online/blog/best-dog-food-germany';
 

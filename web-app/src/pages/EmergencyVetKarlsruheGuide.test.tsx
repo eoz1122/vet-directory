@@ -50,7 +50,7 @@ describe('EmergencyVetKarlsruheGuide', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Emergency Vet Karlsruhe: Official 24-Hour Duty Line (2026)',
+                'Emergency Vet Karlsruhe: Duty Line and Durlach Hours',
             );
         });
 
@@ -66,7 +66,7 @@ describe('EmergencyVetKarlsruheGuide', () => {
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Emergency Vet Karlsruhe: Official 24-Hour Duty Line (2026)',
+            name: 'Emergency Vet Karlsruhe: Duty Line and Durlach Hours',
         })).toBeTruthy();
 
         expect(screen.getByRole('link', {

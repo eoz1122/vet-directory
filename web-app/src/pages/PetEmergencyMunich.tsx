@@ -16,7 +16,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import GuideDisclaimer from '../components/GuideDisclaimer';
 import { generateArticleSchema } from '../utils/schema';
 
-const ARTICLE_TITLE = '24-Hour Emergency Vet Munich (2026): LMU Location, Phone and Limits';
+const ARTICLE_TITLE = '24-Hour Emergency Vet Munich: LMU Phone and Arrival Guide';
 const ARTICLE_DESCRIPTION = 'Need an emergency vet in Munich? Find the LMU 24-hour route, phone, service limits, GOT fees and English information.';
 const ARTICLE_URL = 'https://englishspeakinggermany.online/guides/emergency-vets-munich';
 const DATE_PUBLISHED = '2025-01-01';

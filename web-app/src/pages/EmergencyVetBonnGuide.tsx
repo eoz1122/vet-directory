@@ -18,7 +18,7 @@ import ArticleLayout from '../components/ArticleLayout';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Emergency Vet Bonn: Official Duty Rota and Hours (2026)';
+const TITLE = 'Emergency Vet Bonn: Duty Rota and After-Hours Care';
 const DESCRIPTION = 'Need an emergency vet in Bonn? Find the current rotating practice, official duty hours, patient eligibility, Cologne 24-hour fallback, warning signs, and GOT fees.';
 const URL = 'https://englishspeakinggermany.online/guides/emergency-vets-bonn';
 const DATE_PUBLISHED = '2026-07-26';

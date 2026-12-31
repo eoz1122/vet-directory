@@ -18,7 +18,7 @@ import TableOfContents from '../components/TableOfContents';
 import ArticleHeader from '../components/ArticleHeader';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Pet-Friendly Apartments in Berlin: 2026 Rental Guide';
+const TITLE = 'Pet-Friendly Apartments in Berlin: Search and Landlord Consent';
 const DESCRIPTION = 'Looking for a pet-friendly apartment in Berlin? Find official listings, understand landlord consent, prepare a pet resume, and check German lease rules.';
 const URL = 'https://englishspeakinggermany.online/blog/pet-friendly-apartments-germany';
 const DATE_PUBLISHED = '2025-01-01';

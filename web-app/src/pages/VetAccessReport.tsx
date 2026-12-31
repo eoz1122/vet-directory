@@ -36,7 +36,7 @@ const asDate = (date: string) => new Date(date).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
 
-const TITLE = "Mapping English-Speaking Vets Across Germany (2026)";
+const TITLE = "Mapping English-Speaking Vets Across Germany";
 const DESCRIPTION = "A snapshot of our community directory's coverage of English-speaking veterinary practices in Germany: how many we have mapped, where coverage is strongest, and which cities we are still expanding into.";
 const URL = "https://englishspeakinggermany.online/english-speaking-vet-access-germany";
 
@@ -96,7 +96,7 @@ export default function VetAccessReport() {
             <ArticleLayout>
                 <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Coverage Snapshot</span>
                 <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-6 leading-tight">
-                    Mapping English-Speaking Vets Across Germany
+                    {TITLE}
                 </h1>
 
                 <div className="mb-6 text-sm">
