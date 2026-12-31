@@ -111,7 +111,7 @@ export default function PublicTransportMunich() {
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
-                                Taking two dogs on leads on the U-Bahn? Your valid MVV ticket covers the first. A child single for the second costs €2.10. If you change to a regional train, both dogs need a muzzle while out of their carriers.
+                                Two dogs on the U-Bahn? If both are pets on leads, your valid MVV ticket covers one. A child single for the second costs €2.10. On MVV regional trains, pet dogs outside carriers need a muzzle. Guide dogs and disability assistance dogs travel free and are exempt from the muzzle rule.
                             </p>
 
                             <ArticleCover

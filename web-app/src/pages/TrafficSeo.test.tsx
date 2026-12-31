@@ -1006,6 +1006,13 @@ describe('traffic-focused search metadata', () => {
         )).toBeTruthy();
     });
 
+    it('keeps assistance dogs out of the Munich pet fare and muzzle example on the first screen', () => {
+        renderPage(<PublicTransportMunich />);
+        const lead = document.querySelector('p.guide-note.text-xl')?.textContent;
+        expect(lead).toMatch(/both are pets on leads/i);
+        expect(lead).toMatch(/guide dogs and disability assistance dogs travel free and are exempt from the muzzle rule/i);
+    });
+
     it('prices a second Munich dog and distinguishes the regional train rule', async () => {
         renderPage(<PublicTransportMunich />);
         expect(document.querySelector('p.guide-note')?.textContent).toMatch(/two dogs.*€2\.10.*regional train.*muzzle/i);
