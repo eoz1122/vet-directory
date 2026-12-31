@@ -4,7 +4,7 @@
     "title": "Dogs on Cologne Public Transport",
     "emoji": "🚋",
     "category": "Transport",
-    "desc": "Dogs travel free on KVB and VRS services. Check short-leash, muzzle, seat, carrier and assistance-dog rules.",
+    "desc": "Check which KVB journeys are free for your dog and how to spot a shared taxi connection that excludes pets.",
     "topics": ["dog", "transport", "legal", "cologne"],
     "order": 51
 }
@@ -16,19 +16,20 @@ import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Dogs on Cologne Public Transport: KVB Rules (2026)';
-const DESCRIPTION = 'Taking a dog on Cologne public transport? Check 2026 KVB and VRS rules for free travel, short leashes, muzzles, seats, carriers and assistance dogs.';
+const TITLE = 'Dogs on Cologne Public Transport: KVB and VRS Rules';
+const DESCRIPTION = 'Dogs ride free on scheduled KVB buses and Stadtbahn trains in Cologne. Check the VRS shared taxi exception, short leash rules and when a muzzle is required.';
 const URL = 'https://englishspeakinggermany.online/blog/public-transport-with-dogs-cologne';
 
 const SOURCE_URLS = {
-    kvbFaq: 'https://www.kvb.koeln/abos-und-tickets/faq.html',
+    kvbFaq: 'https://www.kvb.koeln/tickets/faq.html',
     nrwConditions: 'https://www.vrs.de/fileadmin/01_Tickets/Downloads_und_Informationen/NRW_Befoerderungsbedingungen_01072026.pdf',
+    vrsDogs: 'https://www.vrs.de/tickets/ticketwissen/mitnahmeregeln-und-services',
     vrsTariff: 'https://www.vrs.de/tickets/tarifbestimmungen-rheinlandtarif',
     cologneDogRules: 'https://www.stadt-koeln.de/leben-in-koeln/umwelt-tiere/74472/index.html',
 } as const;
 
 const TABLE_OF_CONTENTS = [
-    { id: 'free-travel', label: 'Dogs Travel Free' },
+    { id: 'free-travel', label: 'KVB Fares and Shared Taxis' },
     { id: 'leash', label: 'Leash and Supervision' },
     { id: 'muzzle', label: 'Muzzle Rules' },
     { id: 'seats-carriers', label: 'Seats, Carriers and Assistance Dogs' },
@@ -42,7 +43,11 @@ const TABLE_OF_CONTENTS = [
 const FAQS = [
     {
         q: 'Does a dog need a ticket on KVB in Cologne?',
-        a: 'No. KVB states that dogs travel free, and the current NRW transport conditions allow animals to be carried without charge when safety, order, and other passengers are not adversely affected.',
+        a: 'No. Take your own valid ticket on scheduled KVB buses and Stadtbahn trains. Your dog travels free.',
+    },
+    {
+        q: 'Can I take my dog on a VRS shared taxi (AST)?',
+        a: 'VRS excludes pet dogs from on-demand services such as the Anruf-Sammel-Taxi. Guide dogs accompanying blind passengers are allowed.',
     },
     {
         q: 'Does a dog have to be on a leash on Cologne public transport?',
@@ -67,7 +72,7 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2026-05-05',
-    '2026-07-23',
+    '2027-01-01',
 );
 
 const FAQ_SCHEMA = {
@@ -133,15 +138,12 @@ export default function PublicTransportCologne() {
                             {TITLE}
                         </h1>
                         <p className="text-sm text-primary/60 mb-8">
-                            Published May 5, 2026 · Reviewed July 23, 2026
+                            Published 5 May 2026 · Reviewed 1 January 2027
                         </p>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
-                                Dogs travel free on KVB and throughout the VRS. You need a valid ticket for yourself, but there is no separate dog ticket for Cologne buses, trams, or Stadtbahn services.
-                            </p>
-                            <p className="mt-6">
-                                Free travel does not mean unconditional travel. The NRW transport conditions require safe, considerate handling and allow operational decisions by transport staff. This guide separates those official conditions from optional comfort advice.
+                                Dogs travel free on scheduled KVB buses and Stadtbahn trains in Cologne. If your VRS journey includes an AST shared taxi, choose another connection. The taxi does not take pet dogs.
                             </p>
 
                             <ArticleCover
@@ -152,10 +154,10 @@ export default function PublicTransportCologne() {
                             <TableOfContents className="not-prose" items={TABLE_OF_CONTENTS} />
 
                             <h2 id="free-travel" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                1. Dogs Travel Free
+                                1. KVB Fares and Shared Taxis
                             </h2>
                             <p>
-                                KVB&apos;s current FAQ states that dogs are carried free of charge. The NRW conditions that apply in the VRS likewise allow animals to travel without charge when their carriage does not endanger safety or order and does not bother other passengers.
+                                Suppose you take the Stadtbahn to your vet and change to a scheduled KVB bus. You need a ticket that covers both legs. Your dog travels free on both, even if you have a Deutschlandticket.
                             </p>
                             <div className="grid sm:grid-cols-2 gap-4 my-8 not-prose">
                                 <div className="guide-entry">
@@ -167,8 +169,11 @@ export default function PublicTransportCologne() {
                                     <p className="font-bold text-primary">No separate dog ticket</p>
                                 </div>
                             </div>
+                            <p className="guide-note">
+                                <strong>Look for AST on the way home.</strong> The same stop may have a different service later in the day. AST stands for <span lang="de">Anruf-Sammel-Taxi</span>, a shared taxi you book in advance. VRS excludes pet dogs from on-demand services like this. Guide dogs accompanying blind passengers are allowed.
+                            </p>
                             <p>
-                                This corrects a common misunderstanding: a child ticket is not the standard dog fare in Cologne. Do not buy an extra ticket solely because you are travelling with a dog on KVB or within the VRS.
+                                <ExternalSourceLink href={SOURCE_URLS.vrsDogs}>Check the VRS rules for dogs and shared taxis</ExternalSourceLink>
                             </p>
 
                             <h2 id="leash" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
@@ -236,17 +241,17 @@ export default function PublicTransportCologne() {
                                 5. Crowding and Staff Instructions
                             </h2>
                             <p>
-                                KVB does not publish a special peak-hour dog ban in the sources reviewed for this guide. Quieter travel can still be more comfortable, especially for a nervous, recovering, or easily overwhelmed dog, but it is a practical choice rather than a separate ticket or timetable rule.
+                                On a crowded Stadtbahn platform, check the next departure before deciding to wait. If the next service is a shared taxi, you may need a different route with your dog.
                             </p>
                             <p>
-                                Capacity and conditions can change during disruptions or crowded service. Keep clear of priority space and follow staff instructions. If the dog is distressed or safe control is no longer possible, leave at the next safe stop and reassess the journey.
+                                If another dog is too close, try these <Link to="/blog/german-dog-etiquette-rules#phrases" className="font-bold text-accent-ink underline">German phrases for asking other dog owners for space</Link>.
                             </p>
 
                             <h2 id="outside-nrw" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 6. Travel Outside NRW
                             </h2>
                             <p>
-                                A Deutschlandticket does not create one nationwide animal rule. Dogs travel free within NRW, including KVB and VRS services, but outside NRW local rules may differ. Check the transport operator for every region on a longer trip before boarding.
+                                Within NRW, dogs ride free on regular local buses and trains. Outside NRW, local rules may differ even when you travel with a Deutschlandticket.
                             </p>
                             <p>
                                 This guide covers local and regional public transport under the NRW and VRS conditions. Long-distance IC, EC, and ICE services use separate Deutsche Bahn rules.
@@ -279,7 +284,7 @@ export default function PublicTransportCologne() {
                                     <ExternalSourceLink href={SOURCE_URLS.kvbFaq}>
                                         Official KVB dog-travel FAQ
                                     </ExternalSourceLink>
-                                    {' '}for free dog travel on KVB and within NRW.
+                                    {' '}for dog fares on scheduled KVB services.
                                 </li>
                                 <li>
                                     <ExternalSourceLink href={SOURCE_URLS.nrwConditions}>

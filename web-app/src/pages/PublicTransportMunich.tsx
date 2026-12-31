@@ -4,7 +4,7 @@
     "title": "Dogs on Munich Public Transport",
     "emoji": "🥨",
     "category": "Transport",
-    "desc": "Current MVV rules for dog tickets, leads, muzzles, Deutschlandticket travel and the MVV FLEX exception.",
+    "desc": "Taking two dogs on the U-Bahn? See what the second dog costs and what changes on a regional train or MVV FLEX.",
     "topics": ["dog", "transport", "legal", "munich"],
     "order": 28
 }
@@ -16,11 +16,12 @@ import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Dogs on Munich Public Transport: MVV Rules (2026)';
-const DESCRIPTION = 'Taking a dog on Munich public transport? Check 2026 MVV ticket, leash and muzzle rules for U-Bahn, S-Bahn, trams, buses and the Deutschlandticket.';
+const TITLE = 'Dogs on Munich Public Transport: MVV Tickets and Rules';
+const DESCRIPTION = 'Taking two dogs on the Munich U-Bahn? Check the MVV child fare for a second dog, the regional train muzzle rule and the exceptions on MVV FLEX.';
 const URL = 'https://englishspeakinggermany.online/blog/public-transport-with-dogs-munich';
 const MVV_RULES_URL = 'https://www.mvv-muenchen.de/en/tickets-subscriptions-prices/all-about-tickets/tariff-structure/carry-on-baggage-rules/';
 const MVV_CONDITIONS_URL = 'https://www.mvv-muenchen.de/en/tickets-subscriptions-prices/all-about-tickets/tariff-structure/conditions-of-carriage-and-fare-rules/';
+const MVV_TARIFF = 'https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/tarif/261126_MVV-Gemeinschaftstarif_2027_Bek_1_Neuausgabe.pdf';
 const MVV_FLEX_URL = 'https://www.mvv-muenchen.de/en/vernetzte-mobilitaet/on-demand-services-ods/flex-line-1/';
 const DB_DOG_RULES_URL = 'https://www.bahn.de/angebot/zusatzticket/hund';
 const DB_DEUTSCHLANDTICKET_URL = 'https://int.bahn.de/en/faq/deutschlandticket-dogs';
@@ -45,7 +46,7 @@ const faqSchema = {
             name: 'Do dogs need a ticket on Munich public transport?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'One dog travels free when the accompanying passenger has a valid MVV ticket or Deutschlandticket. Each additional dog needs a child ticket unless it can travel in a basket or bag.',
+                text: 'One dog travels free when the accompanying passenger has a valid MVV ticket or Deutschlandticket. For a second dog on a lead, pay the child fare. Small dogs in suitable carriers travel free.',
             },
         },
         {
@@ -53,7 +54,7 @@ const faqSchema = {
             name: 'Does my dog need a muzzle on Munich public transport?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'MVV requires dogs to be kept on a lead in vehicles and in S-Bahn and U-Bahn stations. A muzzle is required if the dog presents a risk to passengers. Dangerous dogs are not permitted.',
+                text: 'On the U-Bahn, trams and regular buses, use a muzzle if your dog could endanger other passengers. On a regional train covered by MVV, a pet dog outside a suitable carrier needs a short lead and a muzzle even if it is calm.',
             },
         },
         {
@@ -80,7 +81,7 @@ const articleSchema = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2025-01-01',
-    '2026-07-23',
+    '2027-01-01',
 );
 
 export default function PublicTransportMunich() {
@@ -102,15 +103,15 @@ export default function PublicTransportMunich() {
             <ArticleLayout sourcesId="sources">
                         <span className="text-accent-ink font-bold tracking-wider text-sm uppercase">Expat Guide</span>
                         <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
-                            Dogs on Munich Public Transport: MVV Rules (2026)
+                            {TITLE}
                         </h1>
                         <p className="text-sm font-semibold text-primary/70 mb-8">
-                            Official rules reviewed 23 July 2026
+                            Official rules reviewed 1 January 2027
                         </p>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
-                                The main Munich rule is simple: your first dog is included with your own valid ticket. Extra dogs, safety requirements and travel outside the MVV fare area need more attention.
+                                Taking two dogs on leads on the U-Bahn? Your valid MVV ticket covers the first. A child single for the second costs €2.10. If you change to a regional train, both dogs need a muzzle while out of their carriers.
                             </p>
 
                             <ArticleCover
@@ -124,31 +125,31 @@ export default function PublicTransportMunich() {
                                 Does Your Dog Need an MVV Ticket?
                             </h2>
                             <p>
-                                One dog travels free when you have a valid MVV ticket or Deutschlandticket. This is the current MVV rule for the fare area, not a special benefit limited to a monthly pass.
+                                One dog travels free when you have a valid MVV ticket or Deutschlandticket within the MVV fare area. If two people each have a ticket, each can take one dog free.
                             </p>
                             <p>
-                                Additional dogs need a child ticket unless they travel in a basket or bag. Check the current child fare for the zones in your journey instead of relying on an old fixed price.
+                                Each additional dog on a lead needs a child ticket. The price is the same across all MVV zones. If you already use a strip ticket, validate one strip per extra dog. That works out at €1.95 on a digital <span lang="de">Streifenkarte</span> or €2.10 on paper.
                             </p>
 
                             <div className="overflow-x-auto not-prose my-6">
-                                <table className="w-full min-w-[34rem] text-left border-collapse guide-table">
+                                <table className="w-full text-left border-collapse guide-table">
                                     <thead>
                                         <tr className="bg-primary/5">
-                                            <th className="p-4 border border-primary/10">Situation</th>
-                                            <th className="p-4 border border-primary/10">Current MVV rule</th>
+                                            <th className="p-4 border border-primary/10" scope="col">Who travels</th>
+                                            <th className="p-4 border border-primary/10" scope="col">Dog fare</th>
                                         </tr>
                                     </thead>
                                     <tbody className="text-sm text-primary/80">
                                         <tr>
-                                            <td className="p-4 border border-primary/10 font-semibold">Passenger with one dog</td>
-                                            <td className="p-4 border border-primary/10">Dog travels free with the passenger's valid MVV ticket or Deutschlandticket</td>
+                                            <td className="p-4 border border-primary/10 font-semibold">First dog</td>
+                                            <td className="p-4 border border-primary/10">Free with your MVV ticket or Deutschlandticket</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 border border-primary/10 font-semibold">Each additional dog</td>
-                                            <td className="p-4 border border-primary/10">Child ticket required unless the dog travels in a basket or bag</td>
+                                            <td className="p-4 border border-primary/10 font-semibold">Each extra dog on a lead</td>
+                                            <td className="p-4 border border-primary/10">Child single, €2.10</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 border border-primary/10 font-semibold">Dog in a basket or bag</td>
+                                            <td className="p-4 border border-primary/10 font-semibold">Small dog in a suitable basket or bag</td>
                                             <td className="p-4 border border-primary/10">No additional dog ticket required</td>
                                         </tr>
                                     </tbody>
@@ -156,7 +157,9 @@ export default function PublicTransportMunich() {
                             </div>
 
                             <p className="guide-entry not-prose text-sm text-primary/80">
-                                <strong>Source:</strong>{' '}
+                                <a href={`${MVV_TARIFF}#page=66`} target="_blank" rel="noopener noreferrer" className="text-accent-ink font-bold hover:underline">
+                                    MVV child fares for 2027 (PDF)
+                                </a>{' · '}
                                 <a href={MVV_RULES_URL} target="_blank" rel="noopener noreferrer" className="text-accent-ink font-bold hover:underline">
                                     Read the official MVV rule
                                 </a>
@@ -166,15 +169,18 @@ export default function PublicTransportMunich() {
                                 Leash, Muzzle and Exclusions
                             </h2>
                             <p>
-                                Dogs must be kept on a lead on MVV vehicles and in S-Bahn and U-Bahn stations. They must wear a muzzle if there is a risk to passengers. The published rule does not create a blanket muzzle requirement based only on a dog's size or the time of day.
+                                Dogs must be kept on a lead on MVV vehicles and in S-Bahn and U-Bahn stations. On the U-Bahn, trams and regular buses, keep a dog outside a suitable carrier on a short lead. Use a muzzle if there is a risk to passengers.
                             </p>
                             <p>
                                 MVV excludes dogs classified as dangerous from its vehicles. If your dog may fall under Bavaria's fighting-dog categories, check the official Munich classification before travelling.
                             </p>
                             <p className="guide-caution not-prose text-sm text-amber-950">
-                                <strong>Practical precaution:</strong> Bring a suitable muzzle even when you do not expect to use it. Staff can respond to the circumstances on board, and avoiding a dispute is safer for your dog and other passengers.
+                                <strong>Changing to a regional train?</strong> On an MVV regional train, a pet dog outside a suitable carrier must wear a muzzle and stay on a short lead. Guide dogs and disability assistance dogs are exempt from the muzzle rule.
                             </p>
                             <p>
+                                <a href={`${MVV_TARIFF}#page=21`} target="_blank" rel="noopener noreferrer" className="text-accent-ink font-bold hover:underline">
+                                    MVV animal carriage rules, section 12 (PDF)
+                                </a>{' · '}
                                 <a href={MUNICH_DANGEROUS_DOGS_URL} target="_blank" rel="noopener noreferrer" className="text-accent-ink font-bold hover:underline">
                                     Munich's official dangerous-dog categories
                                 </a>
@@ -184,10 +190,10 @@ export default function PublicTransportMunich() {
                                 U-Bahn, S-Bahn, Tram and Bus
                             </h2>
                             <p>
-                                The published MVV carriage rule applies across vehicles in the network, including Munich's U-Bahn, S-Bahn, trams and regular buses. Keep the dog close, do not block doors or aisles, and follow staff instructions if a vehicle is crowded.
+                                For a U-Bahn to S-Bahn connection within MVV, you only need to work out the dog fare once. Keep your dog close when changing platforms and off the seats on board.
                             </p>
                             <p>
-                                The binding 2026 conditions cover the operators participating in the MVV joint fare. For an unusual service or a route operated by another company, check the journey details before boarding.
+                                Check the train type in your route planner. If it says RE (Regional-Express) or RB (Regionalbahn), have the muzzle on before boarding with a dog on a lead.
                             </p>
                             <p>
                                 <a href={MVV_CONDITIONS_URL} target="_blank" rel="noopener noreferrer" className="text-accent-ink font-bold hover:underline">
@@ -232,11 +238,11 @@ export default function PublicTransportMunich() {
                                 Before You Travel
                             </h2>
                             <ul className="space-y-2">
-                                <li>Carry your own valid ticket and buy child-fare tickets for additional dogs that are not in a basket or bag.</li>
+                                <li>Each ticket holder can take one dog free. Count any extra dogs on leads before buying tickets.</li>
                                 <li>Use a secure lead and bring a properly fitted muzzle.</li>
                                 <li>Check whether the whole journey stays inside the MVV fare area.</li>
                                 <li>Review the operator's rules before using regional, long-distance or on-demand services.</li>
-                                <li>Allow extra time so you can wait for a less crowded vehicle if your dog becomes stressed.</li>
+                                <li><Link to="/blog/german-dog-etiquette-rules#phrases" className="font-bold text-accent-ink underline">German phrases for asking other dog owners for space</Link></li>
                             </ul>
 
                             <h2 id="faq" className="text-2xl font-bold text-primary mt-12 mb-6 scroll-mt-24">
@@ -272,7 +278,7 @@ export default function PublicTransportMunich() {
                                 <h2 id="sources" className="font-bold text-primary mb-4 text-lg">Official sources</h2>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><a href={MVV_RULES_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Official MVV dog carriage rules</a></li>
-                                    <li><a href={MVV_CONDITIONS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Official MVV 2026 fare conditions</a></li>
+                                    <li><a href={MVV_CONDITIONS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Official MVV fare conditions</a></li>
                                     <li><a href={MVV_FLEX_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Official MVV FLEX dog rules</a></li>
                                     <li><a href={DB_DOG_RULES_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Deutsche Bahn dog travel rules</a></li>
                                     <li><a href={MUNICH_DANGEROUS_DOGS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent-ink underline">Munich's official dangerous-dog categories</a></li>

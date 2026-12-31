@@ -1006,25 +1006,40 @@ describe('traffic-focused search metadata', () => {
         )).toBeTruthy();
     });
 
+    it('prices a second Munich dog and distinguishes the regional train rule', async () => {
+        renderPage(<PublicTransportMunich />);
+        expect(document.querySelector('p.guide-note')?.textContent).toMatch(/two dogs.*€2\.10.*regional train.*muzzle/i);
+        expect(screen.getByRole('table').textContent).toMatch(/child single.*€2\.10.*small dog.*suitable/i);
+        expect(document.body.textContent).toMatch(/€1\.95.*digital Streifenkarte/i);
+        expect(document.body.textContent).not.toMatch(/child fare for the zones/i);
+        expect(document.body.textContent).toMatch(/guide dogs.*assistance dogs.*exempt/i);
+        for (const page of [21, 66]) {
+            expect(document.querySelector(`a[href="https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/tarif/261126_MVV-Gemeinschaftstarif_2027_Bek_1_Neuausgabe.pdf#page=${page}"]`)).toBeTruthy();
+        }
+        expect(document.querySelector('a[href="/blog/german-dog-etiquette-rules#phrases"]')).toBeTruthy();
+        await waitFor(() => expect(getStructuredData('FAQPage')?.mainEntity[1].acceptedAnswer.text)
+            .toMatch(/regional train.*outside.*carrier.*short lead.*muzzle/i));
+    });
+
     it('publishes the current MVV dog rules without unsupported local advice', async () => {
         renderPage(<PublicTransportMunich />);
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Dogs on Munich Public Transport: MVV Rules (2026)',
+                'Dogs on Munich Public Transport: MVV Tickets and Rules',
             );
         });
 
         expect(getMetaContent('description')).toBe(
-            'Taking a dog on Munich public transport? Check 2026 MVV ticket, leash and muzzle rules for U-Bahn, S-Bahn, trams, buses and the Deutschlandticket.',
+            'Taking two dogs on the Munich U-Bahn? Check the MVV child fare for a second dog, the regional train muzzle rule and the exceptions on MVV FLEX.',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Dogs on Munich Public Transport: MVV Rules (2026)',
+            name: 'Dogs on Munich Public Transport: MVV Tickets and Rules',
         })).toBeTruthy();
         expect(screen.getByText(/one dog travels free when you have a valid MVV ticket or Deutschlandticket/i))
             .toBeTruthy();
-        expect(screen.getByText(/additional dogs need a child ticket unless they travel in a basket or bag/i))
+        expect(screen.getByText(/each additional dog on a lead needs a child ticket/i))
             .toBeTruthy();
         expect(screen.getByText(/dogs must be kept on a lead/i)).toBeTruthy();
         expect(screen.getByText(/muzzle if there is a risk to passengers/i)).toBeTruthy();
@@ -1032,7 +1047,7 @@ describe('traffic-focused search metadata', () => {
 
         expect(screen.getByRole('link', { name: 'Official MVV dog carriage rules' }).getAttribute('href'))
             .toBe('https://www.mvv-muenchen.de/en/tickets-subscriptions-prices/all-about-tickets/tariff-structure/carry-on-baggage-rules/');
-        expect(screen.getByRole('link', { name: 'Official MVV 2026 fare conditions' }).getAttribute('href'))
+        expect(screen.getByRole('link', { name: 'Official MVV fare conditions' }).getAttribute('href'))
             .toBe('https://www.mvv-muenchen.de/en/tickets-subscriptions-prices/all-about-tickets/tariff-structure/conditions-of-carriage-and-fare-rules/');
         expect(screen.getByRole('link', { name: 'Official MVV FLEX dog rules' }).getAttribute('href'))
             .toBe('https://www.mvv-muenchen.de/en/vernetzte-mobilitaet/on-demand-services-ods/flex-line-1/');
@@ -1048,7 +1063,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-07-23');
+        expect(schema.dateModified).toBe('2027-01-01');
     });
 
     it('keeps the Munich transport discovery card aligned with the verified guide', () => {
@@ -1057,7 +1072,7 @@ describe('traffic-focused search metadata', () => {
         const guideLink = screen.getByRole('link', { name: /Dogs on Munich Public Transport/i });
         expect(guideLink.getAttribute('href')).toBe('/blog/public-transport-with-dogs-munich');
         expect(screen.getByText(
-            'Current MVV rules for dog tickets, leads, muzzles, Deutschlandticket travel and the MVV FLEX exception.',
+            'Taking two dogs on the U-Bahn? See what the second dog costs and what changes on a regional train or MVV FLEX.',
         )).toBeTruthy();
         expect(guideLink.textContent).not.toMatch(/muzzle gray zone/i);
         expect(guideLink.textContent).not.toMatch(/Germany's financial hub/i);
@@ -1324,21 +1339,32 @@ describe('traffic-focused search metadata', () => {
         expect(guideLink.textContent).not.toMatch(/highest tick burdens/i);
     });
 
+    it('distinguishes scheduled KVB services from a VRS shared taxi before the cover', async () => {
+        renderPage(<PublicTransportCologne />);
+        expect(document.querySelector('p.guide-note')?.textContent).toMatch(/scheduled.*AST.*pet dogs/i);
+        expect(document.body.textContent).toMatch(/Anruf-Sammel-Taxi.*guide dogs.*blind/i);
+        expect(document.body.textContent).not.toMatch(/free on KVB and throughout the VRS/i);
+        expect(document.querySelector('a[href="https://www.vrs.de/tickets/ticketwissen/mitnahmeregeln-und-services"]')).toBeTruthy();
+        expect(document.querySelector('a[href="/blog/german-dog-etiquette-rules#phrases"]')).toBeTruthy();
+        await waitFor(() => expect(JSON.stringify(getStructuredData('FAQPage')?.mainEntity))
+            .toMatch(/AST.*pet dogs/i));
+    });
+
     it('publishes the current KVB and VRS dog rules without false ticket or muzzle advice', async () => {
         renderPage(<PublicTransportCologne />);
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Dogs on Cologne Public Transport: KVB Rules (2026)',
+                'Dogs on Cologne Public Transport: KVB and VRS Rules',
             );
         });
 
         expect(getMetaContent('description')).toBe(
-            'Taking a dog on Cologne public transport? Check 2026 KVB and VRS rules for free travel, short leashes, muzzles, seats, carriers and assistance dogs.',
+            'Dogs ride free on scheduled KVB buses and Stadtbahn trains in Cologne. Check the VRS shared taxi exception, short leash rules and when a muzzle is required.',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Dogs on Cologne Public Transport: KVB Rules (2026)',
+            name: 'Dogs on Cologne Public Transport: KVB and VRS Rules',
         })).toBeTruthy();
 
         const articleText = document.body.textContent || '';
@@ -1355,7 +1381,7 @@ describe('traffic-focused search metadata', () => {
         expect(articleText).toMatch(/outside NRW.*local rules may differ/i);
 
         expect(screen.getByRole('link', { name: 'Official KVB dog-travel FAQ' }).getAttribute('href'))
-            .toBe('https://www.kvb.koeln/abos-und-tickets/faq.html');
+            .toBe('https://www.kvb.koeln/tickets/faq.html');
         expect(screen.getByRole('link', { name: 'Official NRW transport conditions effective July 2026' }).getAttribute('href'))
             .toBe('https://www.vrs.de/fileadmin/01_Tickets/Downloads_und_Informationen/NRW_Befoerderungsbedingungen_01072026.pdf');
         expect(screen.getByRole('link', { name: 'Official VRS tariff information' }).getAttribute('href'))
@@ -1375,7 +1401,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-05-05');
-        expect(schema.dateModified).toBe('2026-07-23');
+        expect(schema.dateModified).toBe('2027-01-01');
     });
 
     it('keeps the Cologne transport discovery card aligned with the current rules', () => {
@@ -1384,7 +1410,7 @@ describe('traffic-focused search metadata', () => {
         const guideLink = screen.getByRole('link', { name: /Dogs on Cologne Public Transport/i });
         expect(guideLink.getAttribute('href')).toBe('/blog/public-transport-with-dogs-cologne');
         expect(screen.getByText(
-            'Dogs travel free on KVB and VRS services. Check short-leash, muzzle, seat, carrier and assistance-dog rules.',
+            'Check which KVB journeys are free for your dog and how to spot a shared taxi connection that excludes pets.',
         )).toBeTruthy();
         expect(guideLink.textContent).not.toMatch(/peak hour tips/i);
     });
