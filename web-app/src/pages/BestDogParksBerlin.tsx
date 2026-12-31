@@ -37,11 +37,11 @@ export default function BestDogParksBerlin() {
                 <meta property="og:description" content={description} />
                 <meta property="og:url" content={url} />
                 <meta property="og:image" content="https://englishspeakinggermany.online/logo.png" />
-                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-06-09', '2026-12-06'))}</script>
+                <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2026-06-09', '2026-12-31'))}</script>
             </Helmet>
             <ArticleLayout>
                 <h1>{title}</h1>
-                <p className="text-sm text-primary/70">Checked against city, district and park maps on 6 December 2026.</p>
+                <p className="text-sm text-primary/70">Park maps checked 6 December 2026. Tempelhofer Feld access checked 31 December 2026.</p>
                 <p id="rules" className="guide-note">Keep the lead on in Berlin’s public parks until you reach a marked dog run. If you want a fence, look for the Bernauer Straße dog run on the Mauerpark map. For a swim, head to the dog beach on Grunewaldsee’s northwest shore. <a href="https://www.berlin.de/ba-pankow/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/parkanlagen/artikel.1116799.php">Mauerpark rules and map</a> · <a href="#lakes">Lake access and shore maps</a></p>
                 <ArticleCover
                     image="berlin-dog-parks-terrier-disc"
@@ -51,7 +51,7 @@ export default function BestDogParksBerlin() {
                 <TableOfContents items={sections} />
                 <div className="prose prose-lg text-primary/80 max-w-none">
                     <h2 id="parks">Find a dog run by neighbourhood</h2>
-                    <p>Look for <em lang="de">Hundeauslaufgebiet</em> or <em lang="de">Hundeauslauf</em> on the map and at the entrance. <em lang="de">Leinenpflicht</em> means the lead stays on. If your dog needs an enclosure, check the gate and fence before unclipping. Other dogs can enter a shared run. <a href="https://www.berlin.de/umwelt/themen/landschaft-stadtgruen-forsten/artikel.140528.php">Berlin’s rules for parks and forests</a></p>
+                    <p>Look for <em lang="de">Hundeauslaufgebiet</em> or <em lang="de">Hundeauslauf</em> on the map and at the entrance. <em lang="de">Leinenpflicht</em> means the lead stays on. If your dog needs an enclosure, check the gate and fence before unclipping. Other dogs can enter a shared run. <Link to="/blog/german-dog-etiquette-rules#phrases">How to ask another owner for space in German</Link>. <a href="https://www.berlin.de/umwelt/themen/landschaft-stadtgruen-forsten/artikel.140528.php">Berlin’s rules for parks and forests</a></p>
                     <section>
                         <h3 id="mitte-prenzlauer">Mauerpark</h3>
                         <p>Pankow’s park rules place the fenced run at Bernauer Straße. The southern entrance is on Eberswalder Straße. If that gate is closed for works, follow the zigzag path to the other entrances. Keep the lead on when you leave it for the flea market or the hillside. Dogs must stay out of playgrounds and signed sunbathing lawns. <a href="https://www.mauerpark.berlin/entwicklung-beteiligung/entwicklung/bauticker/detail/ueberarbeitung-des-suedlichen-eingangsbereichs-des-hundeauslaufgebiets/">Park operator’s entrance directions</a></p>
@@ -62,7 +62,9 @@ export default function BestDogParksBerlin() {
                     </section>
                     <section>
                         <h3 id="kreuzberg-neukolln">Tempelhofer Feld and Hasenheide</h3>
-                        <p>At Tempelhofer Feld, choose one of the three fenced dog runs marked on the field map. Clip the lead back on before stepping onto a runway or the open grass. <a href="https://www.tempelhoferfeld.de/fileadmin/tempelhoferFeld/content/08_Dokumente/tempelhoferfeld_dokumente_parkplan_2023.pdf">Field map (PDF)</a> · <a href="https://www.tempelhoferfeld.de/service-infos/faq/">Field operator’s dog rules</a></p>
+                        <p>From S+U Tempelhof, allow about three minutes on foot to the main entrance on Tempelhofer Damm. That gets you to the park gate. Keep the lead on until you reach one of the three fenced dog runs marked on the field map.</p>
+                        <p><a href="https://www.tempelhoferfeld.de/service-infos/besuch-planen/">Entrances and opening times</a> · <Link to="/blog/public-transport-with-dogs-berlin#park-trip">Compare dog tickets for the trip there and back</Link>.</p>
+                        <p>Clip the lead back on before stepping onto a runway or the open grass. <a href="https://www.tempelhoferfeld.de/fileadmin/tempelhoferFeld/content/08_Dokumente/tempelhoferfeld_dokumente_parkplan_2023.pdf">Field map (PDF)</a> · <a href="https://www.tempelhoferfeld.de/service-infos/faq/">Field operator’s dog rules</a></p>
                         <p>At Hasenheide, the district plan identifies a small dog run east of the Jahndenkmal monument. Follow the signs to the run and check for construction barriers on the approach. If a secure fence is essential for your dog, Tempelhofer Feld is a nearby option with confirmed enclosures. <a href="https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/klimaresiliente-hasenheide/red_11_pep_text.pdf">District park plan, area VIII (PDF)</a> · <a href="https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/klimaresiliente-hasenheide/">Neukölln’s Hasenheide plans and works notices</a></p>
                     </section>
                     <section>

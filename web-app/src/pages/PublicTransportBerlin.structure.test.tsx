@@ -25,7 +25,7 @@ describe('PublicTransportBerlin guide structure', () => {
         expect(header.textContent).toMatch(/closed carrier.*free/i);
         expect(header.textContent).toMatch(/single ticket.*reduced.fare/i);
         expect(header.textContent).toMatch(/24-hour ticket.*one dog/i);
-        expect(header.textContent).toContain('5 December 2026');
+        expect(header.textContent).toContain('31 December 2026');
     });
 
     it('gives the dog fare for each journey and the geographic limit on the Deutschlandticket', () => {
@@ -83,4 +83,22 @@ describe('PublicTransportBerlin guide structure', () => {
         expect(link.getAttribute('rel')).toContain('sponsored');
         expect(callout.textContent).toMatch(/advertising link/i);
     });
+});
+
+it('dates the VBB change and compares an adult and one dog on a return outing', () => {
+    render(<HelmetProvider><MemoryRouter><PublicTransportBerlin /></MemoryRouter></HelmetProvider>);
+    const fare = screen.getByRole('row', { name: /Berlin ABC single/i }).textContent;
+    expect(fare).toMatch(/€3\.50.*31 December 2026.*€3\.60.*1 January 2027/);
+    const example = screen.getByRole('heading', { name: 'To Tempelhofer Feld and back' }).closest('section')!;
+    expect(example.textContent).toMatch(/1 January 2027.*one adult.*one dog.*outside a carrier/i);
+    expect(example.textContent).toMatch(/€4\.00.*€2\.50.*€13\.00.*€11\.50.*€1\.50/);
+    expect(example.textContent).toMatch(/short trip/i);
+    expect(screen.getByRole('link', { name: 'VBB 24-hour prices' }).getAttribute('href'))
+        .toBe('https://www.vbb.de/tickets/tagestickets/24-stunden-karte/');
+    expect(screen.getByRole('link', { name: 'VBB single fares' }).getAttribute('href'))
+        .toBe('https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/');
+    expect(screen.getByRole('link', { name: 'Find the fenced runs at Tempelhofer Feld' }).getAttribute('href'))
+        .toBe('/blog/best-dog-parks-berlin#kreuzberg-neukolln');
+    expect(screen.getByRole('link', { name: 'German phrases for walking your dog' }).getAttribute('href'))
+        .toBe('/blog/german-dog-etiquette-rules#phrases');
 });

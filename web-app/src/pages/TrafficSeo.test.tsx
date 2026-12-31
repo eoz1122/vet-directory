@@ -953,7 +953,7 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'German Dog Etiquette: Leash Rules & Phrases (2026)',
+                'German Dog Etiquette: Leash Rules & Phrases',
             );
         });
 
@@ -990,7 +990,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-07-24');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('aligns the dog-etiquette discovery card with the verified guide', () => {

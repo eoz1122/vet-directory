@@ -11,16 +11,17 @@
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import PhraseList from '../components/PhraseList';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const ARTICLE_TITLE = 'German Dog Etiquette: Leash Rules & Phrases (2026)';
+const ARTICLE_TITLE = 'German Dog Etiquette: Leash Rules & Phrases';
 const ARTICLE_DESCRIPTION = "Learn how to ask 'Can I pet your dog?' in German, plus current leash, off-leash, certificate, waste and venue rules for dog owners in Germany.";
 const ARTICLE_URL = 'https://englishspeakinggermany.online/blog/german-dog-etiquette-rules';
 const DATE_PUBLISHED = '2025-01-01';
-const DATE_MODIFIED = '2026-07-24';
+const DATE_MODIFIED = '2026-12-31';
 
 const FEDERAL_WELFARE_URL = 'https://www.gesetze-im-internet.de/tierschhuv/__2.html';
 const BERLIN_DOG_LAW_URL = 'https://www.berlin.de/sen/verbraucherschutz/aufgaben/hundehaltung/artikel.1485419.php';
@@ -67,9 +68,10 @@ const LOCAL_RULE_EXAMPLES = [
     },
 ];
 
+const ASK_TO_PET = 'Darf ich Ihren Hund streicheln?';
 const GERMAN_PHRASES = [
     {
-        german: 'Darf ich Ihren Hund streicheln?',
+        german: ASK_TO_PET,
         english: 'May I pet your dog? Use this polite form with someone you do not know.',
     },
     {
@@ -87,6 +89,10 @@ const GERMAN_PHRASES = [
     {
         german: 'Mein Hund braucht Platz.',
         english: 'My dog needs space.',
+    },
+    {
+        german: 'Könnten Sie Ihren Hund bitte anleinen?',
+        english: 'Could you put your dog on a lead, please?',
     },
     {
         german: 'Ist hier Leinenpflicht?',
@@ -133,31 +139,24 @@ export default function GermanDogEtiquette() {
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mt-2 mb-6 leading-tight">
                             German Dog Etiquette: Leash Rules and Useful Phrases
                         </h1>
-                        <p className="text-sm text-primary/60 mb-10">Last verified: 24 July 2026</p>
+                        <p className="text-sm text-primary/60 mb-10">Rules reviewed 24 July 2026. Phrases and travel links updated 31 December 2026.</p>
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
-                                Dog etiquette becomes much easier when you separate courtesy from law.
-                                Germany does not have one nationwide public-space leash rule. State law,
-                                municipal rules, park signs, transport conditions and venue policies can
-                                all change the answer.
+                                Ask the owner before you reach for a dog. If you’re out with your own dog, you can say no to a greeting, even when the other dog is friendly.
                             </p>
 
                             <h2 id="quick-phrase" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 1. How to Ask “Can I Pet Your Dog?” in German
                             </h2>
                             <div className="guide-entry not-prose">
-                                <p className="text-2xl font-bold text-primary">Darf ich Ihren Hund streicheln?</p>
-                                <p className="mt-2 text-primary/75">
-                                    This is the polite form to use with someone you do not know. Ask the owner,
-                                    wait for a clear yes, and let the dog choose whether to approach. A dog that
-                                    turns away, freezes, hides or moves behind its owner is not asking to be touched.
-                                </p>
+                                <PhraseList pairs={[
+                                    [ASK_TO_PET, 'May I pet your dog?'],
+                                    ['Bitte nicht, mein Hund braucht Abstand.', 'Please don’t. My dog needs space.'],
+                                ]} />
                             </div>
                             <p>
-                                Asking first is useful everywhere, not uniquely German. It protects children,
-                                dogs in training, assistance dogs, nervous dogs, injured dogs and owners who simply
-                                do not want an interaction.
+                                Use <em lang="de">Ihren</em> with someone you don’t know. Wait for a clear yes, then let the dog approach you. If the dog turns away or moves behind the owner, give them space.
                             </p>
 
                             <ArticleCover
@@ -170,6 +169,7 @@ export default function GermanDogEtiquette() {
                             <h2 id="law-map" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 2. Which Dog Rules Apply?
                             </h2>
+                            <p>Germany does not have one nationwide public-space leash rule. Check the rules for the street, park or forest where you’re walking.</p>
                             <p>
                                 Start with the federal welfare baseline, then check the law of the federal state,
                                 the municipality or district, and the rule for the specific place. A forest,
@@ -213,8 +213,7 @@ export default function GermanDogEtiquette() {
                                 ))}
                             </div>
                             <p>
-                                These are examples, not a substitute for checking your own location. Rules can
-                                also differ for dogs officially classed as dangerous.
+                                In Berlin, check the <Link to="/blog/best-dog-parks-berlin#parks">dog runs and park maps by neighbourhood</Link> before you let your dog off the lead. Rules can differ for dogs officially classed as dangerous.
                             </p>
 
                             <h2 id="outside" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
@@ -244,41 +243,35 @@ export default function GermanDogEtiquette() {
                                 your dog out of aisles and service routes, and leave if staff asks.
                             </p>
                             <p>
-                                Public-transport rules are operator-specific. Check tickets, carriers, leads,
-                                muzzles and assistance-dog exceptions before the journey. The current Munich and
-                                Cologne rules, for example, are not identical.
+                                Taking a train, tram or bus? Check the operator’s rules for a carrier, lead or muzzle and whether your ticket covers your dog. If you change networks, check both legs.
                             </p>
-                            <div className="not-prose flex flex-col sm:flex-row sm:flex-wrap gap-3 my-6">
-                                <Link
-                                    to="/blog/public-transport-with-dogs-munich"
-                                    className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-4 py-2 text-sm font-bold"
-                                >
-                                    Munich dog-transport guide
-                                </Link>
-                                <Link
-                                    to="/blog/public-transport-with-dogs-cologne"
-                                    className="guide-secondary-action inline-flex min-h-11 items-center justify-center px-4 py-2 text-sm font-bold"
-                                >
-                                    Cologne dog-transport guide
-                                </Link>
-                            </div>
+                            <p>
+                                Dog tickets and boarding rules in{' '}
+                                <Link to="/blog/public-transport-with-dogs-berlin">Berlin</Link>,{' '}
+                                <Link to="/blog/public-transport-with-dogs-cologne">Cologne</Link>,{' '}
+                                <Link to="/blog/public-transport-with-dogs-frankfurt">Frankfurt</Link>,{' '}
+                                <Link to="/blog/public-transport-with-dogs-hamburg">Hamburg</Link>,{' '}
+                                <Link to="/blog/public-transport-with-dogs-munich">Munich</Link> and{' '}
+                                <Link to="/blog/public-transport-with-dogs-stuttgart">Stuttgart</Link>.
+                            </p>
 
                             <h2 id="phrases" className="text-3xl font-bold text-primary mt-14 mb-5 scroll-mt-24">
                                 6. Useful German Dog Phrases
                             </h2>
                             <div className="guide-table not-prose overflow-x-auto my-6">
-                                <table className="w-full min-w-[620px] border-collapse bg-white">
-                                    <thead className="bg-primary text-secondary">
+                                <table>
+                                    <caption>What to say when you meet another dog</caption>
+                                    <thead>
                                         <tr>
-                                            <th className="p-4 text-left text-sm">German</th>
-                                            <th className="p-4 text-left text-sm">Meaning and use</th>
+                                            <th scope="col">German</th>
+                                            <th scope="col">Meaning and use</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-primary/10">
+                                    <tbody>
                                         {GERMAN_PHRASES.map((phrase) => (
                                             <tr key={phrase.german}>
-                                                <td className="p-4 font-bold text-primary">{phrase.german}</td>
-                                                <td className="p-4 text-primary/75">{phrase.english}</td>
+                                                <th scope="row" lang="de">{phrase.german}</th>
+                                                <td>{phrase.english}</td>
                                             </tr>
                                         ))}
                                     </tbody>

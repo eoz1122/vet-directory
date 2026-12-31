@@ -33,3 +33,16 @@ it('distinguishes the dog beach from the two lakes with on-lead shoreline paths'
     expect(lakes.textContent).toMatch(/public bathing sites/i);
     expect(within(lakes).getByRole('link', {name: /shoreline map/i}).getAttribute('href')).toContain('berlin.de/forsten/');
 });
+
+it('distinguishes the park entrance from the dog runs and links back to the fare example', () => {
+    const article = openGuide();
+    const area = article.getByRole('heading', { name: 'Tempelhofer Feld and Hasenheide' }).closest('section')!;
+    expect(area.textContent).toMatch(/S\+U Tempelhof.*three minutes.*Tempelhofer Damm/i);
+    expect(area.textContent).toMatch(/lead on.*three fenced dog runs/i);
+    expect(within(area).getByRole('link', { name: 'Entrances and opening times' }).getAttribute('href'))
+        .toBe('https://www.tempelhoferfeld.de/service-infos/besuch-planen/');
+    expect(within(area).getByRole('link', { name: 'Compare dog tickets for the trip there and back' }).getAttribute('href'))
+        .toBe('/blog/public-transport-with-dogs-berlin#park-trip');
+    expect(article.getByRole('link', { name: 'How to ask another owner for space in German' }).getAttribute('href'))
+        .toBe('/blog/german-dog-etiquette-rules#phrases');
+});
