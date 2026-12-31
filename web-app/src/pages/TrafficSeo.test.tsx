@@ -125,14 +125,14 @@ describe('traffic-focused search metadata', () => {
             name: 'Where to search for apartments in Berlin',
         })).toBeTruthy();
         const cover = screen.getByRole('img', { name: 'A tuxedo cat on a teal apartment windowsill with a coral heart in the glass.' });
-        const openingAdvice = screen.getByText(/Build a complete application, read the lease/i);
+        const openingAdvice = screen.getByText(/Ask about your own dog or cat/i);
         const searchSteps = screen.getByRole('heading', { name: 'How to find a pet-friendly apartment in Berlin' });
         expect(openingAdvice.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.compareDocumentPosition(searchSteps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('pet-friendly-apartment-tuxedo-window-480.webp 480w');
         expect(screen.getByRole('link', {
             name: 'Search Berlin state-owned apartment listings',
-        }).getAttribute('href')).toBe('https://www.inberlinwohnen.de/');
+        }).getAttribute('href')).toBe('https://www.inberlinwohnen.de/wohnungsfinder');
         expect(screen.getByRole('link', {
             name: 'Check Berlin WBS eligibility',
         }).getAttribute('href')).toBe(
@@ -140,8 +140,8 @@ describe('traffic-focused search metadata', () => {
         );
         expect(screen.getByRole('link', { name: 'Browse English-speaking vets in Berlin' }).getAttribute('href'))
             .toBe('/vets/berlin');
-        expect(screen.getByRole('link', { name: 'Federal Court judgment VIII ZR 168/12' }).getAttribute('href'))
-            .toBe('https://juris.bundesgerichtshof.de/cgi-bin/bgh_notp/document.py?Art=en&Datum=2013-3-20&Gericht=bgh&Sort=3&anz=14&nr=28367&pos=6');
+        expect(screen.getByRole('link', { name: 'Federal Court summary of VIII ZR 168/12' }).getAttribute('href'))
+            .toBe('https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2013/2013047.html');
         expect(screen.getByRole('link', { name: 'Official Berlin apartment-search guidance' }).getAttribute('href'))
             .toBe('https://willkommenszentrum.berlin.de/wohnen/wohnungssuche');
         expect(screen.getByRole('link', { name: 'Official Berlin rental-contract guidance' }).getAttribute('href'))
@@ -160,7 +160,46 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-09-15');
+        expect(schema.dateModified).toBe('2026-12-31');
+    });
+
+    it('gives Berlin applicants and existing tenants separate German requests with matching translations', () => {
+        renderPage(<PetFriendlyApartments />);
+        const jump = screen.getByRole('link', { name: 'Two messages in German and English' });
+        expect(jump.getAttribute('href')).toBe('#quick-answer');
+        expect(jump.compareDocumentPosition(screen.getByRole('img', { name: /tuxedo cat/i })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(document.getElementById('quick-answer')?.textContent).toContain('What to ask your landlord');
+        const applicant = screen.getByRole('region', { name: 'Before a viewing' });
+        const tenant = screen.getByRole('region', { name: 'If you already rent the flat' });
+        expect(applicant.querySelector('[lang="de"]')?.textContent).toContain('Mein Hund ist vier Jahre alt und wiegt zwölf Kilo.');
+        expect(applicant.textContent).toContain('My dog is four years old and weighs 12 kg.');
+        expect(tenant.querySelector('[lang="de"]')?.textContent).toContain('eine Katze aus dem Tierheim aufnehmen');
+        expect(tenant.textContent).toContain('adopt a cat from a shelter');
+        expect(tenant.textContent).toContain('confirm in writing');
+        expect(screen.getByRole('link', { name: 'first month at home' }).getAttribute('href'))
+            .toBe('/blog/new-pet-checklist-germany');
+    });
+
+    it('separates a pending property management check from the tenant’s translated request', () => {
+        renderPage(<PetFriendlyApartments />);
+        const tenant = screen.getByRole('region', { name: 'If you already rent the flat' });
+        const reply = screen.getByRole('heading', { level: 3, name: 'Has the landlord agreed?' });
+        expect(tenant.nextElementSibling).toBe(reply);
+        const explanation = reply.nextElementSibling;
+        expect(explanation?.querySelector('[lang="de"]')?.textContent)
+            .toBe('Das müssen wir erst mit der Hausverwaltung klären.');
+        expect(explanation?.textContent).toContain('still needs to check with the property manager');
+    });
+
+    it('keeps both Berlin housing and court links consistent from the text to the source list', () => {
+        renderPage(<PetFriendlyApartments />);
+        const links = screen.getAllByRole('link').map(a => a.getAttribute('href') || '');
+        expect(links.filter(href => href === 'https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2013/2013047.html')).toHaveLength(2);
+        expect(links.filter(href => href === 'https://www.inberlinwohnen.de/wohnungsfinder').length).toBeGreaterThanOrEqual(2);
+        expect(links.some(href => href.includes('juris.bundesgerichtshof.de'))).toBe(false);
+        const faq = screen.getByRole('region', { name: /frequently asked questions/i });
+        expect(faq.querySelectorAll('details.guide-faq')).toHaveLength(5);
+        expect(faq.querySelector('h2')?.id).toBe('faq');
     });
 
     it('keeps the housing discovery card aligned with the verified guide', () => {
