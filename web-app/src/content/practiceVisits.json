@@ -1109,5 +1109,517 @@
     "source": "https://www.tier-zahnmedizin.de/",
     "sourceLabel": "Dr. Hodeau’s practice details",
     "title": "English-speaking vet for dentistry in Weissach"
+  },
+  "neuss-kaarster-strasse": {
+    "updated": "2026-12-31",
+    "advice": "Book by phone or online. Allow an extra 10 minutes for registration, or fill in the new client form online before you arrive. Ask for Anton Bohse when choosing a time.",
+    "city": "Neuss",
+    "de": "Ich komme zum ersten Mal. Kann ich bei Herrn Bohse einen Termin auf Englisch bekommen?",
+    "en": "It’s my first visit. Could I book an appointment in English with Mr Bohse?",
+    "heading": "Registering for your first visit",
+    "source": "https://www.kleintierpraxisneuss.de/erster-besuch",
+    "sourceLabel": "First visits on Kaarster Straße"
+  },
+  "pressath-baur-schmelcher": {
+    "updated": "2026-12-31",
+    "advice": "The Pressath team asks you to ring ahead and says short-notice appointments may be possible. Mention that it’s your first visit and ask who can see your pet in English.",
+    "city": "Pressath",
+    "de": "Wir sind neu bei Ihnen. Haben Sie kurzfristig einen Termin für meine Katze auf Englisch frei?",
+    "en": "We’re new to the practice. Do you have a short-notice appointment for my cat in English?",
+    "heading": "Calling about a first appointment",
+    "source": "https://www.tierarztpraxis-pressath.de/sprechzeiten/",
+    "sourceLabel": "Booking by phone in Pressath"
+  },
+  "krummesse-bauer": {
+    "updated": "2026-12-31",
+    "advice": "Use the appointment request form to give the animal’s location and a preferred time. Ask for Ester Kornblum in the message. Wait for the team to confirm when and where to meet.",
+    "city": "Krummesse",
+    "de": "Ist bei Frau Kornblum ein Termin auf Englisch möglich? Müssen wir vor dem ersten Besuch noch anrufen?",
+    "en": "Can we have an appointment in English with Ms Kornblum? Do we need to call before our first visit?",
+    "heading": "Requesting a time with the Bauer team",
+    "source": "https://www.tierarzt-bauer.de/kontakt.htm",
+    "sourceLabel": "Bauer appointment request"
+  },
+  "oranienbaum-woerlitz-rehsen": {
+    "updated": "2026-12-31",
+    "advice": "Book online or by phone and say which animal you’re bringing. The practice sees dogs, cats and small pets. For directions, enter Rehsener Straße 37 in Rehsen.",
+    "city": "Oranienbaum-Wörlitz",
+    "de": "Ich möchte mit meinem Kaninchen nach Rehsen kommen. Wann ist ein Termin auf Englisch möglich?",
+    "en": "I’d like to bring my rabbit to Rehsen. When could we have an appointment in English?",
+    "heading": "Finding the practice in Rehsen",
+    "source": "https://kleintierpraxis-rehsen.de/",
+    "sourceLabel": "Rehsen bookings and directions",
+    "alternative": "If neither local option has a slot, try a wider search. For a rabbit or another small pet, check that the next practice treats that species before you travel."
+  },
+  "detmold-livania": {
+    "updated": "2026-12-31",
+    "advice": "LIVANIA sees pets by appointment. You can book online or by phone. Courtyard parking is limited, and the practice lists Gymnasium Leopoldinum and Lippischer Hof as nearby stops.",
+    "city": "Detmold",
+    "de": "Ich komme mit dem Bus. Welche Haltestelle empfehlen Sie? Ist der Termin auf Englisch möglich?",
+    "en": "I’m coming by bus. Which stop do you recommend? Could we have the appointment in English?",
+    "heading": "Getting to LIVANIA for an appointment",
+    "source": "https://www.detmold-tierarzt.de/kontakt",
+    "sourceLabel": "LIVANIA bookings, parking and bus stops"
+  },
+  "kenn-tierarztpraxis": {
+    "updated": "2026-12-31",
+    "advice": "The Kenn practice asks you to call if you can’t find a slot online. Ask whether Sophie Nägele is available before choosing another time.",
+    "city": "Kenn",
+    "de": "Online finde ich keinen freien Termin. Wann könnte Frau Nägele mein Tier auf Englisch untersuchen?",
+    "en": "I can’t find a free slot online. When could Ms Nägele see my pet in English?",
+    "heading": "When the online calendar is full",
+    "source": "https://www.tierarzt-kenn.de/terminbuchung",
+    "sourceLabel": "Kenn appointment calendar"
+  },
+  "bayreuth-fachzentrum": {
+    "updated": "2026-12-31",
+    "advice": "For a routine visit to the Fachzentrum on Spitzwegstraße, arrange a time by phone. Describe the problem and ask which records to send ahead.",
+    "city": "Bayreuth",
+    "de": "Ich möchte einen Termin im Fachzentrum auf Englisch vereinbaren. Welche Befunde brauchen Sie vorab?",
+    "en": "I’d like to book an appointment in English at the specialist centre. Which records do you need in advance?",
+    "heading": "Calling the specialist centre",
+    "source": "https://www.xn--tierrztliches-fachzentrum-oec.de/kontakt/",
+    "sourceLabel": "Fachzentrum reception and appointments"
+  },
+  "wuestenrot-kocsis": {
+    "updated": "2026-12-31",
+    "advice": "If the published hours don’t work for you, call the Finsterrot practice. The team can arrange other times by phone. Agree on a time before you travel.",
+    "city": "Wüstenrot",
+    "de": "Wäre ein Termin außerhalb der Sprechzeiten in Finsterrot möglich? Können wir Englisch sprechen?",
+    "en": "Could I have an appointment outside the usual hours in Finsterrot? Can we speak English?",
+    "heading": "Arranging a visit in Finsterrot",
+    "source": "https://tierarzt-kocsis.de/kontakt/",
+    "sourceLabel": "Dr Kocsis’s contact and booking details"
+  },
+  "dietzenbach-schoeppenthau": {
+    "updated": "2026-12-31",
+    "advice": "The practice plans appointments so cats and dogs can wait separately. It also has quiet rooms for cats and rabbits. Mention a nervous pet when you book.",
+    "city": "Dietzenbach",
+    "de": "Meine Katze hat Angst vor Hunden. Können wir getrennt warten und die Untersuchung auf Englisch besprechen?",
+    "en": "My cat is afraid of dogs. Could we wait separately and discuss the examination in English?",
+    "heading": "A quieter wait for a cat or rabbit",
+    "source": "https://www.tierarztdietzenbach.de/",
+    "sourceLabel": "How the Dietzenbach team plans visits"
+  },
+  "Herford-DeineHaustierpraxis": {
+    "updated": "2026-12-31",
+    "advice": "Prefer to write in English? The Oststraße practice takes appointment requests by email as well as by phone. Include your pet’s species and the reason for the visit, then wait for a reply.",
+    "city": "Herford",
+    "de": "Kann ich den ersten Termin per E-Mail vereinbaren? Ich würde gerne auf Englisch schreiben.",
+    "en": "Can I arrange the first appointment by email? I’d like to write in English.",
+    "heading": "Booking in writing in Herford",
+    "source": "https://deine-haustierpraxis.de/en/",
+    "sourceLabel": "Herford practice information in English"
+  },
+  "neustadt-weinstrasse-perkhofer": {
+    "updated": "2026-12-31",
+    "advice": "Book before you travel. The practice address is on Maximilianstraße, but drivers should turn from Martin-Luther-Straße into Mönchsgartenstraße to reach the parking spaces.",
+    "city": "Neustadt an der Weinstraße",
+    "de": "Ich komme mit dem Auto. Wie finde ich die Einfahrt zum Parkplatz? Können Sie mir das auf Englisch erklären?",
+    "en": "I’m coming by car. How do I find the entrance to the car park? Could you explain in English?",
+    "heading": "Reaching the car park on Mönchsgartenstraße",
+    "source": "https://www.tierarztpraxis-neustadt.de/",
+    "sourceLabel": "Practice directions and appointment times"
+  },
+  "saarwellingen-waschbuesch": {
+    "updated": "2026-12-31",
+    "advice": "Call the Schloßstraße practice to ask for Dr Waschbüsch. There’s a customer car park beside the building. If your dog has trouble walking, ask where you can stop near the entrance.",
+    "city": "Saarwellingen",
+    "de": "Wir sind neu bei Ihnen. Falls Herr Dr. Waschbüsch nicht da ist, wer könnte unseren Hund auf Englisch untersuchen?",
+    "en": "We’re new here. If Dr Waschbüsch is away, who could examine our dog in English?",
+    "heading": "Arriving with a pet that struggles to walk",
+    "source": "https://tierarzt-waschbuesch.de/",
+    "sourceLabel": "Saarwellingen practice parking"
+  },
+  "salzgitter-bruchmachtersen": {
+    "updated": "2026-12-31",
+    "advice": "Bruchmachtersen reserves Saturday consultations for emergencies. For a planned check-up, use Petleo or call to ask for a weekday appointment in English.",
+    "city": "Salzgitter",
+    "de": "Ich brauche einen Kontrolltermin unter der Woche. An welchem Tag ist das auf Englisch möglich?",
+    "en": "I need a weekday follow-up. Which day could we have it in English?",
+    "heading": "Choosing a weekday for a routine check",
+    "source": "https://www.tierarztpraxis-bruchmachtersen.de/termine/",
+    "sourceLabel": "Bruchmachtersen appointment rules"
+  },
+  "salzkotten-hederauen": {
+    "updated": "2026-12-31",
+    "advice": "The Hederauen practice lets new clients email the completed registration form or bring it along. Allow about 10 extra minutes on your first visit. Ask for Dr Rögels if you need English.",
+    "city": "Salzkotten",
+    "de": "Ich bin neu bei Ihnen. Kann ich das Formular vorab schicken und einen Termin auf Englisch bei Frau Dr. Rögels buchen?",
+    "en": "I’m a new client. Can I send the form ahead and book an appointment in English with Dr Rögels?",
+    "heading": "Sending the registration form ahead",
+    "source": "https://tierarzt-salzkotten.de/erster-besuch",
+    "sourceLabel": "Hederauen first visit form"
+  },
+  "schweinfurt-schwaab": {
+    "updated": "2026-12-31",
+    "advice": "The Schwaab team asks owners who want a consultation in English to arrange it by phone in advance. If you already have a time, call with the date and ask the team to check the booking.",
+    "city": "Schweinfurt",
+    "de": "Ich habe schon einen Termin. Können Sie bitte prüfen, ob die Behandlung auf Englisch möglich ist?",
+    "en": "I already have an appointment. Could you check whether the consultation can be in English?",
+    "heading": "Requesting English when you call",
+    "source": "https://www.tieraerzte-schwaab.de/",
+    "sourceLabel": "Schwaab language arrangements"
+  },
+  "timmendorfer-strand-kurpark": {
+    "updated": "2026-12-31",
+    "advice": "If your pet needs a visit during your stay, call the Kurpark reception team first. They may be able to fit visitors in between appointments. Ask how long you might have to wait.",
+    "city": "Timmendorfer Strand",
+    "de": "Wir sind hier im Urlaub. Wann könnten wir mit unserem Hund kommen? Ist eine Beratung auf Englisch möglich?",
+    "en": "We’re here on holiday. When could we bring our dog in? Could we have the consultation in English?",
+    "heading": "Seeing a vet while on holiday",
+    "source": "https://tiermedizin-kurpark.de/",
+    "sourceLabel": "Kurpark advice for holiday visitors"
+  },
+  "aschheim-kleintierpraxis": {
+    "updated": "2026-12-31",
+    "advice": "The English practice page lists a later finish on Wednesdays than on other weekdays. Call the Erdinger Straße team to check an evening slot and who can see your pet in English.",
+    "city": "Aschheim",
+    "de": "Gibt es am Mittwochabend noch einen freien Termin auf Englisch in der Erdinger Straße?",
+    "en": "Is there an appointment in English available on Wednesday evening on Erdinger Straße?",
+    "heading": "Asking about an evening appointment",
+    "source": "https://www.kleintierpraxis-aschheim.de/en-gb",
+    "sourceLabel": "Aschheim hours in English"
+  },
+  "burgwedel-kleinburgwedel": {
+    "updated": "2026-12-31",
+    "advice": "Kleinburgwedel lists Saturday morning hours separately from its evening emergency session. For a routine visit, call to ask whether your pet can be seen in the morning.",
+    "city": "Burgwedel",
+    "de": "Kann ich am Samstagvormittag für eine normale Untersuchung kommen? Ist sie auf Englisch möglich?",
+    "en": "Could I come on Saturday morning for a routine examination? Could we have it in English?",
+    "heading": "Checking which Saturday session you need",
+    "source": "https://tierarztpraxis-kleinburgwedel.de/",
+    "sourceLabel": "Kleinburgwedel opening hours"
+  },
+  "dahlenburg-kleintierzentrum": {
+    "updated": "2026-12-31",
+    "advice": "Call the Kleintierzentrum to book your first appointment. The digital new client form saves time at reception, but you still need an agreed appointment time.",
+    "city": "Dahlenburg",
+    "de": "Ich habe das Neukundenformular ausgefüllt. Wann kann ich mit meinem Tier zu einem Termin auf Englisch kommen?",
+    "en": "I’ve filled in the new client form. When can I bring my pet for an appointment in English?",
+    "heading": "Registering a pet in Dahlenburg",
+    "source": "https://kleintierzentrum-dahlenburg.de/erster-besuch",
+    "sourceLabel": "Dahlenburg first visit instructions"
+  },
+  "donauwoerth-schellenberg": {
+    "updated": "2026-12-31",
+    "advice": "Make the first booking online or by phone. You can register for the Tierarzt+ app after that visit to find invoices and diagnoses. Bring details of any previous conditions.",
+    "city": "Donauwörth",
+    "de": "Kann ich den ersten Termin auf Englisch buchen und mich danach für die App anmelden?",
+    "en": "Can I book my first visit in English and sign up for the app afterwards?",
+    "heading": "Getting set up at the Schellenberg practice",
+    "source": "https://tierarztpraxis-am-schellenberg.de/erster-besuch",
+    "sourceLabel": "Schellenberg first appointment and app"
+  },
+  "dudeldorf-mattern": {
+    "updated": "2026-12-31",
+    "advice": "Dr Mattern’s team offers microchipping and issues EU pet passports. If you need both, phone the Dudeldorf practice to ask what to bring and whether one visit will be enough.",
+    "city": "Dudeldorf",
+    "de": "Kann ich mein Tier in einem Termin chippen lassen und einen EU-Heimtierausweis bekommen? Geht das auf Englisch?",
+    "en": "Can my pet get a microchip and an EU pet passport in one visit? Could we do that in English?",
+    "heading": "Booking a microchip or pet passport visit",
+    "source": "https://www.tierarztpraxis-mattern.de/",
+    "sourceLabel": "Dr Mattern’s services and contact details"
+  },
+  "eggenstein-oppermann": {
+    "updated": "2026-12-31",
+    "advice": "Eggenstein offers open consultations and PetsXL appointments. For a first visit in English, check by phone whether Dr Oppermann will be there.",
+    "city": "Eggenstein-Leopoldshafen",
+    "de": "Ist Herr Dr. Oppermann in der offenen Sprechstunde da? Falls nicht, wann kann ich einen Termin auf Englisch buchen?",
+    "en": "Will Dr Oppermann be at the open session? If not, when could I book an appointment in English?",
+    "heading": "Choosing between open hours and a booked time",
+    "source": "https://www.kleintierpraxis-eggenstein.de/kontakt",
+    "sourceLabel": "Eggenstein open sessions and PetsXL"
+  },
+  "esslingen-zell": {
+    "updated": "2026-12-31",
+    "advice": "Check the holiday notice above the booking link before travelling to Zell. The practice prefers cash and accepts cards for bills of €40 or more.",
+    "city": "Esslingen am Neckar",
+    "de": "Ist die Praxis an dem Tag geöffnet? Kann ich einen Termin auf Englisch buchen und mit Karte zahlen?",
+    "en": "Are you open that day? Can I book a consultation in English and pay by card?",
+    "heading": "Checking the Zell practice before you travel",
+    "source": "https://tierarzt-zell-neckar.de/",
+    "sourceLabel": "Zell practice notices and payment options"
+  },
+  "haimhausen-hellmeier": {
+    "updated": "2026-12-31",
+    "advice": "Arrange a time by phone. The practice beside the Sparkasse says its published hours depend on bookings. If you need to cancel, call at least 12 hours ahead where possible.",
+    "city": "Haimhausen",
+    "de": "Ich muss meinen Termin verschieben. Wann wäre der nächste freie Termin auf Englisch?",
+    "en": "I need to move my appointment. When is the next available one in English?",
+    "heading": "Booking or moving a visit in Haimhausen",
+    "source": "https://tierarzt-hellmeier.de/index.php/kontakt",
+    "sourceLabel": "Dr Hellmeier’s appointment and cancellation guidance"
+  },
+  "herzogenaurach-wingess": {
+    "updated": "2026-12-31",
+    "advice": "Use the online calendar for a planned examination. For a complex problem or a treatment you can’t find on the list, contact the team directly.",
+    "city": "Herzogenaurach",
+    "de": "Online finde ich keinen passenden Termin bei Herrn Dr. Wingeß. Wer könnte uns auf Englisch beraten?",
+    "en": "I can’t find a suitable time with Dr Wingeß online. Who could see us in English?",
+    "heading": "When the appointment type is missing online",
+    "source": "https://www.tierarztpraxis-herzogenaurach.de/",
+    "sourceLabel": "Herzogenaurach booking options"
+  },
+  "hilden-schroeder": {
+    "updated": "2026-12-31",
+    "advice": "Call before going to Kalstert 64. Dr Schröder’s practice lists a later session on Thursday than on other afternoons.",
+    "city": "Hilden",
+    "de": "Hätte Frau Dr. Schröder am Donnerstagabend Zeit? Wann wäre sonst ein Termin auf Englisch möglich?",
+    "en": "Could Dr Schröder see us on Thursday evening? When else could we have an appointment in English?",
+    "heading": "Finding a later appointment in Hilden",
+    "source": "https://www.tierarzt-akupunktur.de/kontakt/",
+    "sourceLabel": "Dr Schröder’s consultation hours"
+  },
+  "hohendubrau-hiller": {
+    "updated": "2026-12-31",
+    "advice": "For veterinary care in Gebelzig, use the main practice number on the card. The site gives a different number for visiting services such as grooming.",
+    "city": "Hohendubrau",
+    "de": "Kann Frau Hiller mein Tier untersuchen? Falls sie nicht da ist, wer spricht noch Englisch?",
+    "en": "Could Ms Hiller examine my pet? If she’s away, who else speaks English?",
+    "heading": "Reaching the vet in Gebelzig",
+    "source": "https://kleintierpraxis-am-schloss.de/",
+    "sourceLabel": "Am Schloß practice contact details"
+  },
+  "kevelaer-klahold": {
+    "updated": "2026-12-31",
+    "advice": "The practice keeps some urgent slots off its online calendar. If you need a time soon and the calendar looks full, call and explain what’s happening.",
+    "city": "Kevelaer",
+    "de": "Hat Frau Klahold noch einen Termin frei? Falls nicht, kann ich jemand anderem auf Englisch erklären, was meinem Tier fehlt?",
+    "en": "Does Ms Klahold have a slot left? If not, can I explain in English to someone else what’s wrong with my pet?",
+    "heading": "If you need a time at short notice",
+    "source": "https://www.tierarztpraxis-klahold.de/kontakt",
+    "sourceLabel": "Klahold’s advice on short-notice bookings"
+  },
+  "kolbermoor-koehler": {
+    "updated": "2026-12-31",
+    "advice": "Heinz Köhler’s Jameda profile for Sepp-Straßberger-Straße has no online booking option. Use the practice phone number here to ask for a time and confirm who can see your pet in English.",
+    "city": "Kolbermoor",
+    "de": "Wann ist Herr Köhler für eine Untersuchung auf Englisch da? Gibt es einen anderen Termin, falls er ausgebucht ist?",
+    "en": "When is Mr Köhler available for an examination in English? Is there another time if he’s fully booked?",
+    "heading": "Arranging a time with Heinz Köhler",
+    "source": "https://www.jameda.de/profil/heinz-koehler",
+    "sourceLabel": "Heinz Köhler’s Jameda booking information"
+  },
+  "laatzen-zuckerhaus": {
+    "updated": "2026-12-31",
+    "advice": "The Zuckerhaus practice is on the ground floor with step-free access. Accessible parking spaces are next to the entrance. Ask about the route from the car if your pet needs help getting inside.",
+    "city": "Laatzen",
+    "de": "Kann ich direkt am barrierefreien Eingang parken? Ist die Beratung auf Englisch möglich?",
+    "en": "Can I park next to the accessible entrance? Could we have the consultation in English?",
+    "heading": "Step-free access in Rethen",
+    "source": "https://www.tierarztpraxis-zuckerhaus.de/anfahrt-und-oeffnungszeiten",
+    "sourceLabel": "Zuckerhaus parking and access"
+  },
+  "laichingen-schmid": {
+    "updated": "2026-12-31",
+    "advice": "Dr Schmid’s Jameda profile says visits are by appointment. You can’t book through that page. Call and say whether you need an examination or just want to collect medication.",
+    "city": "Laichingen",
+    "de": "Ich brauche einen Untersuchungstermin bei Frau Dr. Schmid. Wann ist das auf Englisch möglich?",
+    "en": "I need an examination with Dr Schmid. When would that be possible in English?",
+    "heading": "Arranging treatment with Dr Schmid",
+    "source": "https://www.jameda.de/profil/edith-schmid",
+    "sourceLabel": "Dr Schmid’s appointment information on Jameda"
+  },
+  "leverkusen-tierarztpraxis-vogelsfeldchen": {
+    "updated": "2026-12-31",
+    "advice": "For a routine booking, use the practice’s message form. Put the reason for the visit in the subject field and ask for an English consultation in the message. Wait for a reply with a time.",
+    "city": "Leverkusen",
+    "de": "Ich möchte einen Termin für eine Vorsorgeuntersuchung auf Englisch. Können Sie mir einen Termin per E-Mail bestätigen?",
+    "en": "I’d like a routine check-up in English. Could you confirm an appointment by email?",
+    "heading": "Writing to the Vogelsfeldchen practice",
+    "source": "https://tierarztpraxisamvogelsfeldchen.de/",
+    "sourceLabel": "Vogelsfeldchen appointment enquiry form"
+  },
+  "loerrach-anicura-kleintierzentrum": {
+    "updated": "2026-12-31",
+    "advice": "On AniCura Lörrach’s page, choose “Für Tierbesitzer:innen” and then “Jetzt buchen”. The separate referral form is for vets. Call the centre to check who can see your pet in English.",
+    "city": "Lörrach",
+    "de": "Ich möchte selbst einen Termin für mein Tier buchen. Wer kann die Untersuchung auf Englisch machen?",
+    "en": "I’d like to book my pet’s appointment myself. Who can do the examination in English?",
+    "heading": "Choosing the pet owner booking link",
+    "source": "https://www.anicura.de/standorte/loerrach/",
+    "sourceLabel": "AniCura Lörrach owner bookings"
+  },
+  "rheda-wiedenbrueck-emssee": {
+    "updated": "2026-12-31",
+    "advice": "You can send your pet’s details through the PetsXL digital intake form or bring the completed PDF to reception. If you’ve already booked, have your appointment date handy when you call.",
+    "city": "Rheda-Wiedenbrück",
+    "de": "Ich habe schon einen Termin. Reicht das ausgefüllte PDF für die Anmeldung? Können wir Englisch sprechen?",
+    "en": "I’ve already booked. Is the completed PDF enough for registration? Can we speak English?",
+    "heading": "Registering at the Emssee practice",
+    "source": "https://www.tierarztpraxis-emssee.de/kontakt",
+    "sourceLabel": "Emssee registration forms"
+  },
+  "rheinberg-lacey": {
+    "updated": "2026-12-31",
+    "advice": "The Rheinberg practice takes calls from 9 am, before morning consultations start. Friday consultations end at noon, so phone in the morning if you need a time before the weekend.",
+    "city": "Rheinberg",
+    "de": "Kann ich am Freitagvormittag mit meinem Tier kommen? Wer kann mich auf Englisch beraten?",
+    "en": "Can I bring my pet on Friday morning? Who can advise me in English?",
+    "heading": "Calling before the doors open",
+    "source": "https://www.tierarzt-rheinberg.de/oeffnungszeiten/",
+    "sourceLabel": "Rheinberg phone and consultation hours"
+  },
+  "schladen-werla-schweer": {
+    "updated": "2026-12-31",
+    "advice": "The team takes bookings by phone on weekday mornings from 8.30 am to 12.30 pm. Call during that window even if you want an afternoon visit.",
+    "city": "Schladen-Werla",
+    "de": "Ich rufe wegen eines Nachmittagstermins bei Frau Schweer an. Können wir den Termin auf Englisch machen?",
+    "en": "I’m calling about an afternoon appointment with Ms Schweer. Could we have it in English?",
+    "heading": "Calling in the morning for an afternoon visit",
+    "source": "https://www.tierarztpraxis-schweer.de/index.php/leistungen/sprechzeiten/",
+    "sourceLabel": "Schweer practice phone hours"
+  },
+  "schwerin-zogall": {
+    "updated": "2026-12-31",
+    "advice": "Facing number 115 on Mecklenburgstraße, take the gateway on the right. The practice has two free parking spaces in the rear courtyard.",
+    "city": "Schwerin",
+    "de": "Ist die Einfahrt zum Hof rechts am Gebäude? Können Sie mir den Weg auf Englisch erklären?",
+    "en": "Is the courtyard entrance on the right of the building? Could you give me directions in English?",
+    "heading": "Finding the courtyard on Mecklenburgstraße",
+    "source": "https://www.tierarztpraxis-schwerin.de/kontakt",
+    "sourceLabel": "Schwerin courtyard directions",
+    "alternative": "If Parchim is too far for you to drive, look for a practice in a town you can reach by train or bus. Call to check whether the team can see you in English."
+  },
+  "schoemberg-feser": {
+    "updated": "2026-12-31",
+    "advice": "Dr Feser’s practice takes appointment requests by phone or email. For a routine visit, you can write with the reason and a few suitable times. Ask the team to confirm a slot in English.",
+    "city": "Schömberg",
+    "de": "Kann ich per E-Mail einen Termin auf Englisch bei Frau Dr. Feser vereinbaren? Vormittags passt es mir gut.",
+    "en": "Can I arrange an appointment in English with Dr Feser by email? Mornings suit me.",
+    "heading": "Requesting a time by email",
+    "source": "https://www.docfeser.de/",
+    "sourceLabel": "Dr Feser’s appointment contacts"
+  },
+  "stein-lindgens": {
+    "updated": "2026-12-31",
+    "advice": "Book by phone or through Petleo. For a first visit, you can print the new client and privacy forms from the practice’s contact page and bring them completed.",
+    "city": "Stein",
+    "de": "Ich habe über Petleo gebucht. Kann ich die Formulare mitbringen und mit Frau Lindgens Englisch sprechen?",
+    "en": "I booked through Petleo. Can I bring the forms with me and speak English with Ms Lindgens?",
+    "heading": "Getting the paperwork ready in Stein",
+    "source": "https://www.tierarzt-stein.de/kontakt/",
+    "sourceLabel": "Stein booking and new client forms"
+  },
+  "soegel-hofer": {
+    "updated": "2026-12-31",
+    "advice": "If you booked online, the centre asks you to check the date and time in the confirmation email in case either has changed. If you need an appointment with Nina Hofer, call with those details.",
+    "city": "Sögel",
+    "de": "Ich habe die Bestätigung bekommen. Ist der Termin bei Frau Hofer und können wir Englisch sprechen?",
+    "en": "I’ve received the confirmation. Is the appointment with Ms Hofer, and can we speak English?",
+    "heading": "Checking your Sögel confirmation email",
+    "source": "https://www.kleintier-gesundheitszentrum.de/",
+    "sourceLabel": "Sögel booking and confirmation instructions"
+  },
+  "trossingen-huber": {
+    "updated": "2026-12-31",
+    "advice": "The Trossingen practice lists Monday to Friday visits by arrangement. Ring the appointment line before heading to Heinz-Mecherlein-Straße and ask which day Ewa Huber can see you.",
+    "city": "Trossingen",
+    "de": "An welchem Wochentag kann Frau Huber mein Tier untersuchen? Ich würde gerne Englisch sprechen.",
+    "en": "Which weekday could Ms Huber examine my pet? I’d like to speak English.",
+    "heading": "Arranging a weekday visit with Ewa Huber",
+    "source": "https://www.tierarztpraxis-trossingen.de/",
+    "sourceLabel": "Ewa Huber’s appointment line"
+  },
+  "viernheim-straub-holz": {
+    "updated": "2026-12-31",
+    "advice": "The Viernheim team asks you to ring before the open session, even though you don’t need an appointment. Cats and dogs have separate waiting areas.",
+    "city": "Viernheim",
+    "de": "Ist Frau Straub-Holz in der offenen Sprechstunde? Wer könnte meine Katze sonst auf Englisch untersuchen?",
+    "en": "Will Ms Straub-Holz be at the open session? Who else could examine my cat in English?",
+    "heading": "Calling ahead for the open session",
+    "source": "https://www.tierarztpraxis-straub-holz.de/neue-seite-2",
+    "sourceLabel": "Viernheim open sessions and waiting areas"
+  },
+  "vlotho-roseneck": {
+    "updated": "2026-12-31",
+    "advice": "Allow about 10 extra minutes to register at the practice. To save time, you can complete the form at home and bring it or email it ahead. Check when Sina Sarikouch is available.",
+    "city": "Vlotho",
+    "de": "Kann ich das Anmeldeformular vorab schicken? Wann hat Frau Sarikouch einen Termin auf Englisch frei?",
+    "en": "Can I send the registration form in advance? When does Ms Sarikouch have an appointment in English available?",
+    "heading": "Your first appointment at Roseneck",
+    "source": "https://www.tierarztpraxis-vlotho.de/erster-besuch",
+    "sourceLabel": "Roseneck registration guidance"
+  },
+  "weinheim-mueller": {
+    "updated": "2026-12-31",
+    "advice": "Tierarzt-Liste gives a direct phone number for Corinna Müller’s appointment sessions at Institutstraße 1. Tell the team if this is your first visit and ask which times are available in English.",
+    "city": "Weinheim",
+    "de": "Ich komme zum ersten Mal. Wann könnte Frau Müller mein Tier in der Institutstraße auf Englisch untersuchen?",
+    "en": "This is my first visit. When could Ms Müller examine my pet in English on Institutstraße?",
+    "heading": "Confirming a visit on Institutstraße",
+    "source": "https://tierarzt-liste.de/tierarztpraxis/kleintierpraxis-corinna-mueller",
+    "sourceLabel": "Corinna Müller’s contact details on Tierarzt-Liste"
+  },
+  "wenzenbach-knue": {
+    "updated": "2026-12-31",
+    "advice": "The Wenzenbach practice asks you to make an appointment even at short notice. Call before setting off for Bahnhofstraße and ask when Dr Knue can see your pet in English.",
+    "city": "Wenzenbach",
+    "de": "Ich würde gerne kurzfristig mit meinem Hund kommen. Hat Frau Dr. Knue einen Termin auf Englisch frei?",
+    "en": "I’d like to bring my dog at short notice. Does Dr Knue have an appointment in English available?",
+    "heading": "Arranging a last-minute visit",
+    "source": "https://www.kleintierpraxis-wenzenbach.de/WordPress/",
+    "sourceLabel": "Wenzenbach appointment policy"
+  },
+  "werder-havel-werderpark": {
+    "updated": "2026-12-31",
+    "advice": "Werderpark particularly recommends booking ahead for birds, reptiles and small pets, and for consultations in English. When booking online or by phone, say which species you’re bringing.",
+    "city": "Werder (Havel)",
+    "de": "Ich möchte mit meinem Vogel kommen. Wann haben Sie Zeit für eine Untersuchung auf Englisch?",
+    "en": "I’d like to bring my bird in. When would you have time for an examination in English?",
+    "heading": "Allowing time for a bird or reptile",
+    "source": "https://xn--tierrzte-am-werderpark-34b.de/homepage/",
+    "sourceLabel": "Werderpark booking advice in English"
+  },
+  "wermelskirchen-sieg": {
+    "updated": "2026-12-31",
+    "advice": "Ring the Stockhauser Straße practice or use the contact form. Leave a number for the reply and ask when Dr Sieg is available for a consultation in English.",
+    "city": "Wermelskirchen",
+    "de": "Könnten Sie mich wegen eines Termins auf Englisch bei Frau Dr. Sieg zurückrufen?",
+    "en": "Could you call me back about an appointment in English with Dr Sieg?",
+    "heading": "Requesting a callback from the practice",
+    "source": "https://tierarzt-wk.de/kontakt/",
+    "sourceLabel": "Dr Sieg’s contact form and phone number"
+  },
+  "wesseln-lavendelhof": {
+    "updated": "2026-12-31",
+    "advice": "Spatz lists Lavendelhof under Heide and gives the address as Hochfeld 1 in Wesseln. When calling for an appointment, confirm where to bring your pet.",
+    "city": "Wesseln",
+    "de": "Soll ich mit meinem Tier zur Adresse Hochfeld 1 in Wesseln kommen? Ist die Untersuchung auf Englisch möglich?",
+    "en": "Should I bring my pet to Hochfeld 1 in Wesseln? Could we have the examination in English?",
+    "heading": "Checking the address near Heide",
+    "source": "https://www.spatz.vet/de/tierarzt/tierarztpraxis-lavendelhof",
+    "sourceLabel": "Lavendelhof address and appointments on Spatz"
+  },
+  "worms-hengst": {
+    "updated": "2026-12-31",
+    "advice": "Friday visits are by appointment only. Use the Petleo link or call to agree a time with Dr Hengst. For a bird, choose another practice as this one doesn’t treat birds.",
+    "city": "Worms",
+    "de": "Kann ich für Freitag einen Termin auf Englisch bei Frau Dr. Hengst vereinbaren?",
+    "en": "Can I book a Friday appointment in English with Dr Hengst?",
+    "heading": "Planning a Friday visit in Worms",
+    "source": "https://www.tierarzt-hengst.de/",
+    "sourceLabel": "Dr Hengst’s bookings and species information"
+  },
+  "wuppertal-kim": {
+    "updated": "2026-12-31",
+    "advice": "Phone Dr Kim’s team to check holiday hours and the wait for an open session. Book ahead for blood tests, surgery or examinations under anaesthesia. The practice handles enquiries by phone only.",
+    "city": "Wuppertal",
+    "de": "Mein Tier braucht eine Blutabnahme. Wann kann ich dafür einen Termin auf Englisch bekommen?",
+    "en": "My pet needs a blood test. When can I book an appointment for that in English?",
+    "heading": "Open consultations and blood tests",
+    "source": "https://www.kleintierpraxis-kim.de/kontakt/",
+    "sourceLabel": "Dr Kim’s open sessions and booked procedures"
+  },
+  "wuerselen-schaefer": {
+    "updated": "2026-12-31",
+    "advice": "The practice at Langau 7 offers online booking. If the listed hours don’t work for you, phone to ask whether Dr Schäfer can arrange another time.",
+    "city": "Würselen",
+    "de": "Wäre ein Termin auf Englisch außerhalb der angegebenen Zeiten in Pley möglich?",
+    "en": "Would an appointment in English be possible outside the listed hours in Pley?",
+    "heading": "Asking for a different time in Würselen-Pley",
+    "source": "https://www.tierarzt-bardenberg.de/",
+    "sourceLabel": "Dr Schäfer’s booking options"
   }
 }

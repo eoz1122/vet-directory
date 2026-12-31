@@ -482,10 +482,20 @@ describe('one local practice', () => {
 });
 
 it('includes the local phone and English booking request in ordinary one-practice descriptions', async () => {
-    renderCity('/vets/aschheim');
+    renderCity('/vets/bad-homburg');
     await waitFor(() => {
         expect(document.head.querySelector('meta[name=description]')?.getAttribute('content'))
-            .toMatch(/Kleintierpraxis Aschheim.*\+49 89 9033583.*in English/);
+            .toMatch(/VetPetCare.*Bad Homburg.*\+49 6172 1388044.*in English/);
+    });
+});
+
+it('uses the Aschheim evening information in search while keeping the practice phone on its card', async () => {
+    renderCity('/vets/aschheim');
+    const call = screen.getByRole('link', { name: /call Kleintierpraxis Aschheim/i });
+    expect(call.getAttribute('href')?.replace(/\s/g, '')).toBe('tel:+49899033583');
+    await waitFor(() => {
+        expect(document.head.querySelector('meta[name=description]')?.getAttribute('content'))
+            .toMatch(/Kleintierpraxis Aschheim.*Wednesday.*in English/);
     });
 });
 
@@ -593,4 +603,39 @@ it('lets the browser load the static city index through both city links', () => 
         fireEvent.click(link);
         expect(intercepted).toBe(false);
     }
+});
+
+describe('booking a first visit with a named vet', () => {
+    it('shows the local registration advice and an English request without adding an English guarantee', () => {
+        renderCity('/vets/neuss');
+        const visit = document.querySelector('article .local-visit');
+        expect(visit?.textContent).toContain('10 minutes');
+        expect(visit?.querySelector('a')?.href).toBe('https://www.kleintierpraxisneuss.de/erster-besuch');
+        expect(document.querySelector('.local-call-help [lang=de]')?.textContent).toMatch(/Bohse.*Englisch/);
+        expect(document.querySelector('.local-call-help')?.textContent).toContain('English');
+    });
+
+    it('shows the source of the telephone advice for a practice with no website', () => {
+        renderCity('/vets/kolbermoor');
+        const source = document.querySelector<HTMLAnchorElement>('article .local-visit a');
+        expect(source?.href).toBe('https://www.jameda.de/profil/heinz-koehler');
+        expect(source?.textContent).toContain('Jameda');
+        expect(document.querySelector('article .local-visit p')?.textContent).toContain('phone');
+        expect(document.querySelector('.local-call-help [lang=de]')?.textContent).toContain('Köhler');
+    });
+});
+
+describe('one local alternative for a first appointment', () => {
+    it.each([
+        ['oranienbaum-wörlitz', 'Sandersdorf-Brehna', /rabbit|small pet/i],
+        ['schwerin', 'Parchim', /travel|drive|journey/i],
+    ] as const)('offers a wider search when %s has only one nearby option', (city, nearby, reason) => {
+        renderCity('/vets/' + city);
+        const choices = screen.getByRole('navigation', { name: 'Nearby English-speaking vets' });
+        expect(within(choices).getAllByRole('link')).toHaveLength(1);
+        expect(choices.textContent).toContain(nearby);
+        const fallback = document.querySelector('.local-alternative');
+        expect(fallback?.textContent).toMatch(reason);
+        expect(fallback?.querySelector('a')?.getAttribute('href')).toBe('/cities');
+    });
 });

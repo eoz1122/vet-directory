@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import records from '../data/vets.json';
+import visits from '../content/practiceVisits.json';
 import type { Vet } from '../types/vet';
 import { filterDisplayableVets } from './activeVets';
 import { buildCityPages } from './cityPageData';
 
 describe('local visit details', () => {
-    it('pairs each of the 132 local notes with one eligible practice and its own bilingual question', () => {
+    it('pairs every published local note with one eligible practice and its own bilingual question', () => {
         const pages = [...buildCityPages(records as Vet[]).values()].filter(page => page.summary.visit);
-        expect(pages).toHaveLength(132);
+        expect(pages).toHaveLength(Object.keys(visits).length);
+        expect(pages.length).toBeGreaterThanOrEqual(183);
+        expect(new Set(pages.map(page => page.summary.visit!.en)).size).toBe(pages.length);
         expect(new Set(pages.map(page => page.summary.visit!.advice)).size).toBe(pages.length);
         expect(new Set(pages.map(page => page.summary.visit!.de)).size).toBe(pages.length);
         for (const { cityVets, summary: { visit, content } } of pages) {
@@ -45,4 +48,17 @@ it('keeps the home visit instructions specific to the mobile service', () => {
     const mobile = (records as Vet[]).find(v => v.id === 'gladenbach-heidrich')!;
     expect(buildCityPages([mobile]).get('gladenbach')?.summary.visit?.de).toContain('Hausbesuch');
     expect(buildCityPages([{ ...mobile, home_visits_only: false }]).get('gladenbach')?.summary.visit).toBeUndefined();
+});
+
+it('keeps phone, online and walk-in advice distinct for different local booking policies', () => {
+    const pages = buildCityPages(records as Vet[]);
+    const check = (slug: string) => pages.get(slug)?.summary.visit;
+    expect(check('neuss')?.advice).toMatch(/10 minutes/);
+    expect(check('krummesse')?.advice).toMatch(/request.*confirm/i);
+    expect(check('dahlenburg')?.advice).toMatch(/phone|call/i);
+    expect(check('eggenstein-leopoldshafen')?.advice).toMatch(/open|walk-in/i);
+    expect(check('laichingen')?.advice).toMatch(/collection|collect|pick.up/i);
+    expect(check('wuppertal')?.advice).toMatch(/blood/i);
+    expect(check('wesseln')?.advice).toContain('Hochfeld 1');
+    expect(check('weinheim')?.source).toBe('https://tierarzt-liste.de/tierarztpraxis/kleintierpraxis-corinna-mueller');
 });
