@@ -9,6 +9,7 @@
     "order": 6
 }
 */
+import { useSyncExternalStore } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 
@@ -54,6 +55,64 @@ const OVERNIGHT_CLINICS = [
         sourceUrl: 'https://www.anicura.de/standorte/recklinghausen-tieraerztliche-klinik-fuer-kleintiere/kontakt/',
     },
 ];
+
+const MARL_SHIFTS = [
+    ['2027-01-02T14:00:00+01:00', '2027-01-02T17:00:00+01:00'],
+    ['2027-01-03T11:00:00+01:00', '2027-01-03T14:00:00+01:00'],
+].map(([start, end]) => ({ start: Date.parse(start), end: Date.parse(end) }));
+
+function marlStatus() {
+    const now = Date.now();
+    if (window.__ESV_PRERENDER__ || now < Date.parse('2026-12-31T00:00:00+01:00')) return 'hidden';
+    if (MARL_SHIFTS.some(({ start, end }) => start <= now && now < end)) return 'on-duty';
+    return MARL_SHIFTS.some(({ start }) => start > now) ? 'scheduled' : 'hidden';
+}
+
+function subscribeToMarlShifts(refresh: () => void) {
+    if (marlStatus() === 'hidden') return () => {};
+    const now = Date.now();
+    const timers = MARL_SHIFTS.flatMap(({ start, end }) => [start, end])
+        .filter(time => time > now)
+        .map(time => window.setTimeout(refresh, time - now));
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+        timers.forEach(timer => window.clearTimeout(timer));
+        window.removeEventListener('pageshow', refresh);
+        document.removeEventListener('visibilitychange', refresh);
+    };
+}
+
+function RecklinghausenWeekendDuty() {
+    const status = useSyncExternalStore(subscribeToMarlShifts, marlStatus, () => 'hidden');
+    const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Europe/Berlin' });
+    const time = new Intl.DateTimeFormat('en-GB', { timeStyle: 'short', timeZone: 'Europe/Berlin' });
+
+    return (
+        <section className="guide-entry">
+            <h3 className="text-xl font-bold text-primary">Extra weekend cover in the Recklinghausen district</h3>
+            <p className="mt-3">Local practices take turns providing extra care. AniCura’s 24-hour emergency team remains on site.</p>
+            {status !== 'hidden' && (
+                <>
+                    <p>Tierarztpraxis Christiana Brathe in Marl covers these two shifts (German time).</p>
+                    <ul>
+                        {MARL_SHIFTS.map(({ start, end }) => (
+                            <li key={start}>{date.format(start)}, {time.format(start)} to {time.format(end)}</li>
+                        ))}
+                    </ul>
+                    {status === 'on-duty' && (
+                        <a className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold" href="tel:+491722867688">
+                            Call the Marl duty practice 0172 28 67 688
+                        </a>
+                    )}
+                </>
+            )}
+            <a className="mt-3 flex min-h-11 items-center font-bold underline" href="https://www.anicura.de/standorte/recklinghausen-tieraerztliche-klinik-fuer-kleintiere/informationen/ringnotdienst-der-niedergelassenen-tierarzte-im-kreis-re/" target="_blank" rel="noopener noreferrer">
+                Check the district rota and phone numbers
+            </a>
+        </section>
+    );
+}
 
 const ARTICLE_SCHEMA = {
     ...generateArticleSchema(
@@ -265,6 +324,7 @@ export default function EmergencyVetRuhrGuide() {
                                         </a>
                                     </section>
                                 ))}
+                                <RecklinghausenWeekendDuty />
                             </div>
 
                             <h2 id="warning-signs" className="mt-16 scroll-mt-24 text-3xl font-bold text-primary">

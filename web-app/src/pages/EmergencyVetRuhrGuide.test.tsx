@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -43,6 +43,46 @@ describe('EmergencyVetRuhrGuide', () => {
             .toBe('https://www.tiernotdienst-dortmund.de/');
         expect(document.body.textContent).toMatch(/call the practice.*before travelling/i);
         expect(document.body.textContent).not.toMatch(/0231 533|Tina Brahm/);
+    });
+
+    it('keeps the dated Marl duty service separate from the Recklinghausen clinic', () => {
+        vi.useFakeTimers();
+        try {
+            vi.setSystemTime(new Date('2027-01-02T13:59:59+01:00'));
+            const { container, unmount } = renderGuide();
+            const marl = () => container.querySelector('a[href="tel:+491722867688"]');
+            const changeTime = (iso: string) => act(() => vi.advanceTimersByTime(Date.parse(iso) - Date.now()));
+            expect(container.textContent).toMatch(/Christiana Brathe.*2 January 2027.*14:00.*17:00.*3 January 2027.*11:00.*14:00/);
+            expect(marl()).toBeNull();
+            changeTime('2027-01-02T14:00:00+01:00');
+            expect(marl()?.textContent).toContain('0172 28 67 688');
+            expect(container.querySelector('#recklinghausen a[href^="tel:"]')).toBeNull();
+            changeTime('2027-01-02T17:00:00+01:00');
+            expect(marl()).toBeNull();
+            changeTime('2027-01-03T11:00:00+01:00');
+            expect(marl()?.textContent).toContain('0172 28 67 688');
+            changeTime('2027-01-03T14:00:00+01:00');
+            expect(container.textContent).not.toMatch(/Christiana Brathe|0172 28 67 688/);
+            expect(container.querySelector('a[href$="/ringnotdienst-der-niedergelassenen-tierarzte-im-kreis-re/"]')).toBeTruthy();
+            unmount();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('never bakes temporary duty advice into the static fallback', () => {
+        vi.useFakeTimers();
+        vi.stubGlobal('__ESV_PRERENDER__', true);
+        try {
+            vi.setSystemTime(new Date('2027-01-03T11:30:00+01:00'));
+            const { container, unmount } = renderGuide();
+            expect(container.querySelector('a[href$="/ringnotdienst-der-niedergelassenen-tierarzte-im-kreis-re/"]')).toBeTruthy();
+            expect(container.textContent).not.toMatch(/Christiana Brathe|0172 28 67 688/);
+            unmount();
+        } finally {
+            vi.unstubAllGlobals();
+            vi.useRealTimers();
+        }
     });
 
     it('pairs each overnight admission rule and route with the right clinic', () => {
