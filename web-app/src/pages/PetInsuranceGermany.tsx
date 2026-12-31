@@ -1,16 +1,17 @@
 /* @guide
 {
     "url": "/blog/pet-insurance-germany",
-    "title": "Pet Insurance in Germany: Dog & Cat Guide",
+    "title": "Pet health insurance in Germany",
     "emoji": "💰",
     "category": "Bureaucracy",
-    "desc": "Compare dog liability, cat and dog health cover, surgery policies, exclusions, GOT reimbursement and policy limits.",
+    "desc": "Compare surgery-only and broader cover for dogs and cats. See how exclusions and reimbursement limits affect a vet bill.",
     "topics": ["insurance", "costs", "health", "dog", "cat"],
     "order": 42
 }
 */
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import GuideFaq from '../components/GuideFaq';
 import ArticleCover from '../components/ArticleCover';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
@@ -20,8 +21,8 @@ import { trackAffiliateClick } from '../utils/analytics';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'Pet Insurance in Germany (2026): Dog, Cat, GOT and Liability Guide';
-const DESCRIPTION = 'Is pet insurance worth it in Germany? Compare dog liability, OP-only and health cover, GOT limits, exclusions and deductibles.';
+const TITLE = 'Pet Health Insurance in Germany: Vet Bills and Surgery';
+const DESCRIPTION = 'Compare pet health and surgery insurance for dogs and cats in Germany. See how GOT limits, exclusions and deductibles affect what you pay at the vet.';
 const URL = 'https://englishspeakinggermany.online/blog/pet-insurance-germany';
 
 const ARTICLE_SCHEMA = generateArticleSchema(
@@ -29,7 +30,7 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2025-01-01',
-    '2026-11-29',
+    '2026-12-31',
 );
 
 const BREADCRUMB_SCHEMA = {
@@ -38,18 +39,18 @@ const BREADCRUMB_SCHEMA = {
     itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://englishspeakinggermany.online/' },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://englishspeakinggermany.online/blog' },
-        { '@type': 'ListItem', position: 3, name: 'Pet Insurance in Germany', item: URL },
+        { '@type': 'ListItem', position: 3, name: 'Pet health insurance in Germany', item: URL },
     ],
 };
 
 const FAQ_ITEMS = [
     {
-        question: 'Is pet insurance mandatory in Germany?',
-        answer: 'Pet health insurance is optional. Dog liability requirements vary by federal state, dog classification, and sometimes the permit involved. Check the current rules where the dog is kept and where it will be handled. Berlin and Hamburg require liability insurance for all dogs. Health cover and liability cover are separate policies.',
+        question: 'Do I have to buy health insurance for a dog or cat in Germany?',
+        answer: 'Pet health insurance is optional. If you choose to pay for care yourself, ask the practice when payment is due and plan for a bill you may have to settle on the day.',
     },
     {
-        question: 'Does private liability insurance cover a dog or cat?',
-        answer: 'Cats are usually covered by private personal liability insurance, but owners should confirm their own wording. Dogs usually require separate dog-owner liability cover. Never assume a household policy covers a dog.',
+        question: 'Can I claim for a scan if my pet does not need surgery?',
+        answer: 'Look for diagnostic tests in the policy. A surgery-only policy may require a covered operation before it pays for related tests. Ask whether the scan is eligible on its own and whether you need approval first.',
     },
     {
         question: 'What is the difference between OP-only and full pet health insurance?',
@@ -61,28 +62,15 @@ const FAQ_ITEMS = [
     },
 ];
 
-const FAQ_SCHEMA = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-        },
-    })),
-};
-
 const TABLE_OF_CONTENTS = [
-    { id: 'quick-answer', label: 'The quick answer' },
-    { id: 'liability', label: 'Dog liability insurance' },
-    { id: 'health', label: 'Dog and cat health insurance' },
+    { id: 'quick-answer', label: 'Check a sample vet bill' },
+    { id: 'health', label: 'Surgery or broader cover?' },
     { id: 'got', label: 'GOT reimbursement' },
     { id: 'compare', label: 'Policy comparison checklist' },
     { id: 'decision', label: 'Insurance or emergency fund?' },
+    { id: 'liability', label: 'Damage to someone else' },
     { id: 'commercial-links', label: 'Commercial links' },
-    { id: 'sources', label: 'Official sources' },
+    { id: 'sources', label: 'Sources and next steps' },
     { id: 'faq', label: 'Frequently asked questions' },
 ];
 
@@ -121,7 +109,7 @@ export default function PetInsuranceGermany() {
                 <meta name="description" content={DESCRIPTION} />
                 <meta
                     name="keywords"
-                    content="pet insurance Germany, dog insurance Germany, cat insurance Germany, dog liability insurance, Hundehaftpflicht, Tierkrankenversicherung, OP insurance, GOT reimbursement"
+                    content="pet insurance Germany, dog insurance Germany, cat insurance Germany, surgery insurance, Tierkrankenversicherung, OP insurance, GOT reimbursement"
                 />
                 <meta property="og:title" content={TITLE} />
                 <meta property="og:description" content={DESCRIPTION} />
@@ -133,9 +121,6 @@ export default function PetInsuranceGermany() {
                     {JSON.stringify(ARTICLE_SCHEMA)}
                 </script>
                 <script type="application/ld+json">
-                    {JSON.stringify(FAQ_SCHEMA)}
-                </script>
-                <script type="application/ld+json">
                     {JSON.stringify(BREADCRUMB_SCHEMA)}
                 </script>
             </Helmet>
@@ -143,15 +128,12 @@ export default function PetInsuranceGermany() {
             <div className="article-content">
                         <ArticleHeader
                             eyebrow="Insurance guide"
-                            title="Pet Insurance in Germany (2026): Dog, Cat, GOT and Liability Guide"
-                            review="Published 1 January 2025 · Content reviewed periodically 10 September 2026 · Affiliate links updated 29 November 2026"
+                            title={TITLE}
+                            lead="Your cat needs a scan. Would the insurer still pay if the vet decides against surgery? Check whether tests are covered on their own before you compare premiums."
+                            review="Published 1 January 2025 · Updated 31 December 2026 · Affiliate links updated 29 November 2026"
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
-                            <p className="text-xl leading-relaxed text-primary mb-8">
-                                <strong>Is pet insurance worth it in Germany?</strong> There is no universal best policy. Dog liability and health cover solve different risks: liability can be required by state rules, while health or OP cover is optional and only reimburses eligible treatment under its GOT limits, deductibles, exclusions, and waiting periods.
-                            </p>
-
                             <ArticleCover
                                 image="pet-insurance-cat-umbrella"
                                 alt="A ginger cat sits beneath a sage-green umbrella."
@@ -159,124 +141,26 @@ export default function PetInsuranceGermany() {
 
                             <TableOfContents items={TABLE_OF_CONTENTS} />
 
-                            <p className="guide-note text-xl mb-8">
-                                Dog liability insurance is separate from pet health insurance. Liability pays eligible claims when a dog harms another person or their property. Health insurance helps with eligible veterinary treatment for your own dog or cat.
-                            </p>
-
-                            <aside className="guide-entry my-8 not-prose">
-                                <p className="font-bold text-primary mb-2">Important</p>
-                                <p className="text-sm leading-relaxed text-primary/70">
-                                    This independent guide explains common policy features. It is not legal, financial, or insurance advice. Laws and product terms change, so verify the current state rule and the insurer&apos;s full policy wording before buying.
-                                </p>
-                            </aside>
-
                             <h2 id="quick-answer" className="text-3xl font-bold text-primary mt-12 mb-6 scroll-mt-24">
-                                The quick answer
-                            </h2>
-
-                            <div className="grid md:grid-cols-3 gap-4 my-8 not-prose">
-                                <section className="guide-entry">
-                                    <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Dogs</p>
-                                    <h3 className="text-lg font-bold text-primary mb-3">Liability first</h3>
-                                    <p className="text-sm leading-relaxed text-primary/70">
-                                        The requirement varies by federal state, dog classification, and local permit rules. Check before registering or moving with a dog.
-                                    </p>
-                                </section>
-                                <section className="guide-entry">
-                                    <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Dogs and cats</p>
-                                    <h3 className="text-lg font-bold text-primary mb-3">Health cover is optional</h3>
-                                    <p className="text-sm leading-relaxed text-primary/70">
-                                        Choose between narrower OP-only cover and fuller health cover, or fund eligible and ineligible treatment yourself.
-                                    </p>
-                                </section>
-                                <section className="guide-entry">
-                                    <p className="text-xs font-black uppercase tracking-widest text-accent-ink mb-2">Cats</p>
-                                    <h3 className="text-lg font-bold text-primary mb-3">Check household liability</h3>
-                                    <p className="text-sm leading-relaxed text-primary/70">
-                                        Cats are usually covered by private liability, according to Verbraucherzentrale, but your own contract controls.
-                                    </p>
-                                </section>
-                            </div>
-
-                            <h2 id="liability" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Dog liability insurance in Germany
+                                How much of the bill would you get back?
                             </h2>
                             <p>
-                                Dog-owner liability is commonly called <strong>Hundehalterhaftpflicht</strong>, <strong>Hundehaftpflicht</strong>, or <strong>Tierhalterhaftpflicht</strong>. It covers eligible third-party bodily injury, property damage, and financial loss under the contract. It does not pay your own dog&apos;s veterinary bill.
+                                Ask the insurer which items on an estimate qualify for reimbursement. Check the percentage payable on those items and how any deductible or annual limit changes the result.
+                            </p>
+                            <p className="guide-note">
+                                <strong>Example.</strong> Suppose a €500 bill includes €400 of eligible treatment.
+                                At 80% reimbursement the insurer pays €320. You pay €180, made up of €100 in excluded costs and €80 as your share of the treatment.
+                                This example assumes no further deductible or cap.
                             </p>
                             <p>
-                                Use the dedicated{' '}
-                                <Link
-                                    to="/blog/dog-liability-insurance-germany"
-                                    className="text-accent-ink font-bold hover:underline"
-                                >
-                                    Dog liability insurance guide
-                                </Link>{' '}
-                                for the current state-by-state requirements and a focused policy checklist.
+                                Check whether you have to pay the whole bill at the practice and claim later. This guide gives general information. Check the full terms for your pet with the insurer.
                             </p>
-                            <p>
-                                <a
-                                    href="https://www.gesetze-im-internet.de/bgb/__833.html"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-accent-ink font-bold hover:underline"
-                                >
-                                    German Civil Code section 833
-                                </a>{' '}
-                                sets out animal-keeper liability. The statute also contains an exception for certain domestic animals serving an occupation, gainful activity, or maintenance when the keeper proves the required care or that the damage would have occurred anyway. Liability therefore depends on the law and facts, not a slogan.
-                            </p>
-
-                            <div className="guide-emphasis text-secondary my-8 not-prose">
-                                <h3 className="text-xl font-bold text-accent mb-3">Is it mandatory?</h3>
-                                <p className="text-sm leading-relaxed text-secondary/85 mb-4">
-                                    There is no single nationwide rule for every dog. State laws can distinguish between all dogs, specified breeds, dogs assessed as dangerous, and permit situations.
-                                </p>
-                                <ul className="space-y-3 text-sm text-secondary/85">
-                                    <li>
-                                        <strong className="text-white">Berlin:</strong> the official state page confirms chip and insurance duties for dogs.{' '}
-                                        <a
-                                            href="https://www.berlin.de/sen/verbraucherschutz/aufgaben/hundehaltung/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-accent font-bold hover:underline"
-                                        >
-                                            Official Berlin dog insurance rules
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <strong className="text-white">Hamburg:</strong> the official city page says all dog keepers must obtain liability insurance.{' '}
-                                        <a
-                                            href="https://www.hamburg.de/politik-und-verwaltung/behoerden/bjv/themen/verbraucherschutz/tiere/hundegesetz/hundegesetz-53038"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-accent font-bold hover:underline"
-                                        >
-                                            Official Hamburg dog insurance rules
-                                        </a>
-                                    </li>
-                                </ul>
-                                <p className="text-xs text-secondary/65 mt-5">
-                                    These examples are not an exhaustive state list. Check your state and municipality for the current rule.
-                                </p>
-                            </div>
-
-                            <h3 className="text-2xl font-bold text-primary mt-10 mb-4">
-                                What to compare in dog liability cover
-                            </h3>
-                            <ul>
-                                <li>Required minimum cover and maximum deductible under the applicable state rule.</li>
-                                <li>Bodily injury, property damage, and consequential financial loss limits.</li>
-                                <li>Damage to rented property and rented holiday accommodation.</li>
-                                <li>Handlers, dog sitters, puppies, off-leash incidents, training, and travel abroad.</li>
-                                <li>Breed exclusions, dangerous-dog classifications, and any contractual leash or muzzle conditions.</li>
-                                <li>Whether the insurer defends against unfounded claims as part of liability handling.</li>
-                            </ul>
 
                             <h2 id="health" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Pet health insurance for dogs and cats
+                                Surgery-only or broader health cover?
                             </h2>
                             <p>
-                                Pet health insurance is optional in Germany. A policy can reduce some large, eligible treatment costs, but it does not make all veterinary care free. Premiums and coverage depend on factors such as species, breed, age, health, location, deductible, and benefit limits.
+                                Pet health insurance is optional in Germany. On a German quote, look for <em lang="de">OP-Versicherung</em> for surgery and <em lang="de">Tierkrankenversicherung</em> for broader treatment. Ask about the same visit under each policy.
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-5 my-8 not-prose">
@@ -328,41 +212,33 @@ export default function PetInsuranceGermany() {
                             />
 
                             <h2 id="got" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                GOT reimbursement: the number that matters
+                                How the GOT fee rate affects reimbursement
                             </h2>
                             <p>
                                 German veterinarians calculate professional fees under the <strong>Gebührenordnung für Tierärztinnen und Tierärzte</strong>, usually shortened to GOT. The fee schedule lists base fees, but the final invoice can also include medication, materials, laboratory work, imaging, travel, and VAT.
                             </p>
 
-                            <div
-                                className="guide-table overflow-x-auto my-8 not-prose"
-                                role="region"
-                                aria-label="GOT reimbursement comparison"
-                                tabIndex={0}
-                            >
-                                <table className="min-w-[520px] w-full text-left border-collapse text-sm">
-                                    <thead className="bg-primary text-secondary">
+                            <div className="guide-table not-prose" role="region" aria-label="GOT reimbursement comparison">
+                                <table>
+                                    <caption>Compare the fee on the invoice with the maximum rate your policy covers.</caption>
+                                    <thead>
                                         <tr>
-                                            <th className="p-4 font-bold text-sm">Situation</th>
-                                            <th className="p-4 font-bold text-sm">Statutory range</th>
-                                            <th className="p-4 font-bold text-sm">What to check in a policy</th>
+                                            <th scope="col">Visit</th>
+                                            <th scope="col">Fee and cover to check</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="bg-white divide-y divide-primary/10">
+                                    <tbody>
                                         <tr>
-                                            <td className="p-4 font-bold text-primary">Ordinary treatment</td>
-                                            <td className="p-4 text-primary/70">Generally 1 to 3 times the GOT base rate</td>
-                                            <td className="p-4 text-primary/70">The maximum reimbursed multiple and any percentage limit</td>
+                                            <th scope="row">Ordinary treatment</th>
+                                            <td>Generally 1 to 3 times the GOT base rate. Check the maximum multiple as well as the percentage paid.</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 font-bold text-primary">Qualifying emergency service</td>
-                                            <td className="p-4 text-primary/70">Generally 2 to 4 times the rate, plus a €50 fee before VAT</td>
-                                            <td className="p-4 text-primary/70">Emergency cover, emergency-service fee, annual cap, and deductible</td>
+                                            <th scope="row">Emergency service</th>
+                                            <td>Generally 2 to 4 times the rate, plus a €50 fee before VAT for qualifying emergency service. Ask if the separate fee is covered.</td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 font-bold text-primary">Special written agreement</td>
-                                            <td className="p-4 text-primary/70">A justified deviation can be agreed before treatment under GOT rules</td>
-                                            <td className="p-4 text-primary/70">Whether reimbursement stops at the policy&apos;s stated GOT multiple</td>
+                                            <th scope="row">Written agreement</th>
+                                            <td>Where a different fee is agreed in advance under GOT rules, check whether the insurer still caps payment at its stated multiple.</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -419,35 +295,19 @@ export default function PetInsuranceGermany() {
                                 Insurance or an emergency fund?
                             </h2>
                             <p>
-                                There is no universal best policy and no answer that fits every household. Liability and health risks should be considered separately.
+                                There is no universal best policy. Could you pay the full estimate today if the practice required it? Compare that amount with your available savings and with what you would still owe after a claim.
+                                Some owners combine surgery cover with savings for routine visits, deductibles and excluded care.
                             </p>
 
-                            <div className="guide-emphasis text-secondary my-8 not-prose">
-                                <ol className="space-y-5">
-                                    <li>
-                                        <p className="font-bold text-white">1. Resolve dog liability first</p>
-                                        <p className="text-sm text-secondary/75 mt-1">
-                                            Meet the applicable legal requirement and decide how much third-party risk you can carry.
-                                        </p>
-                                    </li>
-                                    <li>
-                                        <p className="font-bold text-white">2. Model health cover honestly</p>
-                                        <p className="text-sm text-secondary/75 mt-1">
-                                            Compare the premium, deductible, limits, exclusions, and likely out-of-pocket costs with a ring-fenced emergency reserve.
-                                        </p>
-                                    </li>
-                                    <li>
-                                        <p className="font-bold text-white">3. Consider mixed protection</p>
-                                        <p className="text-sm text-secondary/75 mt-1">
-                                            Some owners combine OP-only cover with savings for routine and excluded care. Others choose fuller cover or self-fund all treatment.
-                                        </p>
-                                    </li>
-                                </ol>
-                            </div>
-
-                            <p>
-                                Insurance is a risk-transfer contract, not a savings account. A policy can be valuable even if claims never exceed premiums, while self-funding can be reasonable only if the reserve is genuinely available when treatment is needed.
-                            </p>
+                            <aside id="liability" className="guide-note my-8 scroll-mt-24">
+                                <strong>Did your dog hurt someone or damage their property?</strong> Dog liability insurance is separate from pet health insurance. Check the rules for your state in our{' '}
+                                <Link to="/blog/dog-liability-insurance-germany" className="text-accent-ink font-bold hover:underline">
+                                    Dog liability insurance guide
+                                </Link>. Cats are usually covered by{' '}
+                                <a href="https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/haftpflichtversicherung-fuer-haustiere-33442" target="_blank" rel="noopener noreferrer">
+                                    private liability insurance
+                                </a>. Check your own contract.
+                            </aside>
 
                             <h2 id="commercial-links" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
                                 Commercial links
@@ -526,15 +386,6 @@ export default function PetInsuranceGermany() {
                             <ul>
                                 <li>
                                     <a
-                                        href="https://www.gesetze-im-internet.de/bgb/__833.html"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        German Civil Code section 833
-                                    </a>
-                                </li>
-                                <li>
-                                    <a
                                         href="https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/krankenversicherungen-fuer-haustiere-sinnvoll-oder-ueberfluessig-10781"
                                         target="_blank"
                                         rel="noopener noreferrer"
@@ -567,20 +418,7 @@ export default function PetInsuranceGermany() {
                             </div>
                         </div>
 
-                        <h2 id="faq" className="text-2xl font-bold text-primary mt-16 mb-6">
-                            Frequently asked questions
-                        </h2>
-                        <div className="space-y-4 my-8 not-prose">
-                            {FAQ_ITEMS.map((item) => (
-                                <details key={item.question} className="guide-faq group">
-                                    <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                        {item.question}
-                                        <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
-                                    </summary>
-                                    <p className="text-primary/70 text-sm mt-3 leading-relaxed">{item.answer}</p>
-                                </details>
-                            ))}
-                        </div>
+                        <GuideFaq items={FAQ_ITEMS} />
             </div>
         </ArticleLayout>
     );

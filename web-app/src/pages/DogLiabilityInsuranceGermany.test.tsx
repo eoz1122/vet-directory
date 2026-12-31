@@ -44,7 +44,7 @@ describe('Dog liability insurance guide', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-07-24');
-        expect(schema.dateModified).toBe('2026-09-10');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('uses primary legal sources and distinguishes state requirements', () => {
@@ -56,14 +56,16 @@ describe('Dog liability insurance guide', () => {
         })).toBeTruthy();
         expect(screen.getAllByRole('link', { name: 'German Civil Code section 833' })[0].getAttribute('href'))
             .toBe('https://www.gesetze-im-internet.de/bgb/__833.html');
-        expect(screen.getByRole('link', { name: 'Official Berlin dog rules' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Official Hamburg dog rules' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Official Berlin dog rules' }).getAttribute('href'))
+            .toBe('https://www.berlin.de/ba-spandau/politik-und-verwaltung/aemter/ordnungsamt/veterinaer-und-lebensmittelueberwachung/hundg.pdf?ts=1689679220#page=8');
+        expect(screen.getByRole('link', { name: 'Official Hamburg dog rules' }).getAttribute('href'))
+            .toBe('https://www.hamburg.de/politik-und-verwaltung/behoerden/bjv/themen/verbraucherschutz/tiere/hundegesetz/anmeldung-89208');
         expect(screen.getByRole('link', { name: 'Official Lower Saxony dog-law guidance' })).toBeTruthy();
         expect(screen.getAllByRole('link', { name: 'North Rhine-Westphalia dog law' })[0]).toBeTruthy();
         expect(screen.getAllByRole('link', { name: 'Bavarian dangerous-dog law' })[0]).toBeTruthy();
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/Berlin, Hamburg and Lower Saxony require liability cover/i);
+        expect(articleText).toMatch(/Berlin and Hamburg require liability cover for all dogs.*Lower Saxony.*older than six months/i);
         expect(articleText).toMatch(/North Rhine-Westphalia requires it for large dogs/i);
         expect(articleText).toMatch(/Bavaria does not impose one general statewide insurance rule for every dog/i);
         expect(articleText).toMatch(/not individualized legal or insurance advice/i);
@@ -73,7 +75,7 @@ describe('Dog liability insurance guide', () => {
     it('puts the opening explanation before the responsive cover and the liability section after it', () => {
         renderPage();
 
-        const introduction = screen.getByText(/It protects against eligible third-party claims/i);
+        const introduction = screen.getByText(/can cover the cyclist’s claim/i);
         const cover = screen.getByRole('img', { name: 'A Dalmatian sitting beside a broken terracotta vase.' });
         const liability = screen.getByRole('heading', { name: 'Why a dog owner can be liable' });
 

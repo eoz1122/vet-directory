@@ -1350,12 +1350,12 @@ describe('traffic-focused search metadata', () => {
     it('keeps the insurance summary ahead of the responsive cover', () => {
         renderPage(<PetInsuranceGermany />);
 
-        const summary = screen.getByText(/There is no universal best policy/i, { selector: 'p.text-xl' });
+        const summary = screen.getByText(/Your cat needs a scan/i, { selector: 'p.cost-lead' });
         const cover = screen.getByRole('img', { name: 'A ginger cat sits beneath a sage-green umbrella.' });
-        const liability = screen.getByRole('heading', { name: 'Dog liability insurance in Germany', exact: true });
+        const example = screen.getByRole('heading', { name: 'How much of the bill would you get back?', exact: true });
 
         expect(summary.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(cover.compareDocumentPosition(liability) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(cover.compareDocumentPosition(example) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(cover.getAttribute('srcset')).toContain('pet-insurance-cat-umbrella-480.webp 480w');
         expect(cover.getAttribute('loading')).toBe('lazy');
         expect(Number(cover.getAttribute('width')) / Number(cover.getAttribute('height'))).toBeCloseTo(16 / 9);
@@ -1366,49 +1366,45 @@ describe('traffic-focused search metadata', () => {
 
         await waitFor(() => {
             expect(document.title).toBe(
-                'Pet Insurance in Germany (2026): Dog, Cat, GOT and Liability Guide',
+                'Pet Health Insurance in Germany: Vet Bills and Surgery',
             );
         });
 
         expect(getMetaContent('description')).toBe(
-            'Is pet insurance worth it in Germany? Compare dog liability, OP-only and health cover, GOT limits, exclusions and deductibles.',
+            'Compare pet health and surgery insurance for dogs and cats in Germany. See how GOT limits, exclusions and deductibles affect what you pay at the vet.',
         );
         expect(screen.getByRole('heading', {
             level: 1,
-            name: 'Pet Insurance in Germany (2026): Dog, Cat, GOT and Liability Guide',
+            name: 'Pet Health Insurance in Germany: Vet Bills and Surgery',
         })).toBeTruthy();
-        expect(screen.getByText(/Content reviewed periodically 10 September 2026/i)).toBeTruthy();
+        expect(screen.getByText(/Updated 31 December 2026/i)).toBeTruthy();
 
         const articleText = document.body.textContent || '';
-        expect(articleText).toMatch(/Is pet insurance worth it in Germany\?.*no universal best policy.*liability.*health cover/i);
-        const answer = screen.getByText(/Is pet insurance worth it in Germany\?/i);
+        expect(articleText).toMatch(/Your cat needs a scan.*surgery.*premium/i);
+        const answer = screen.getByText(/Your cat needs a scan/i);
         const tableOfContents = screen.getByRole('navigation', { name: 'Table of Contents' });
         expect(answer.compareDocumentPosition(tableOfContents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(articleText).toMatch(/dog liability insurance.*separate.*pet health insurance/i);
-        expect(articleText).toMatch(/requirement.*varies by federal state.*dog classification/i);
+        expect(articleText).toMatch(/check the rules for your state.*Dog liability insurance guide/i);
         expect(articleText).toMatch(/health insurance.*optional/i);
         expect(articleText).toMatch(/cats.*usually covered.*private liability/i);
         expect(articleText).toMatch(/OP-only.*fuller health/i);
         expect(articleText).toMatch(/pre-existing conditions.*waiting periods.*age limits/i);
-        expect(articleText).toMatch(/GOT reimbursement.*emergency/i);
+        expect(articleText).toMatch(/GOT fee rate affects reimbursement.*[eE]mergency/i);
         expect(articleText).toMatch(/annual limit.*deductible/i);
         expect(articleText).toMatch(/insurer.*cancel.*after a claim/i);
         expect(articleText).toMatch(/no universal best policy/i);
         expect(articleText).toMatch(/not independently audited.*policy wording.*claim outcomes/i);
 
-        expect(screen.getAllByRole('link', { name: 'German Civil Code section 833' })
-            .some((link) => link.getAttribute('href') === 'https://www.gesetze-im-internet.de/bgb/__833.html'))
-            .toBe(true);
+        expect(screen.queryByRole('link', { name: 'German Civil Code section 833' })).toBeNull();
         expect(screen.getAllByRole('link', { name: 'Verbraucherzentrale pet health insurance guide' })
             .some((link) => link.getAttribute('href') === 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/krankenversicherungen-fuer-haustiere-sinnvoll-oder-ueberfluessig-10781'))
             .toBe(true);
         expect(screen.getAllByRole('link', { name: 'Official German veterinary fee regulation' })
             .some((link) => link.getAttribute('href') === 'https://www.gesetze-im-internet.de/got_2022/'))
             .toBe(true);
-        expect(screen.getByRole('link', { name: 'Official Berlin dog insurance rules' }).getAttribute('href'))
-            .toBe('https://www.berlin.de/sen/verbraucherschutz/aufgaben/hundehaltung/');
-        expect(screen.getByRole('link', { name: 'Official Hamburg dog insurance rules' }).getAttribute('href'))
-            .toBe('https://www.hamburg.de/politik-und-verwaltung/behoerden/bjv/themen/verbraucherschutz/tiere/hundegesetz/hundegesetz-53038');
+        expect(screen.getByRole('link', { name: 'Dog liability insurance guide' }).getAttribute('href'))
+            .toBe('/blog/dog-liability-insurance-germany');
         expect(screen.getByRole('link', { name: 'German vet costs and GOT guide' }).getAttribute('href'))
             .toBe('/blog/vet-costs-germany');
         expect(screen.getByRole('link', { name: 'Read the vet-cost guide' }).getAttribute('href'))
@@ -1426,7 +1422,7 @@ describe('traffic-focused search metadata', () => {
         expect(breadcrumb.itemListElement).toEqual([
             { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://englishspeakinggermany.online/' },
             { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://englishspeakinggermany.online/blog' },
-            { '@type': 'ListItem', position: 3, name: 'Pet Insurance in Germany', item: 'https://englishspeakinggermany.online/blog/pet-insurance-germany' },
+            { '@type': 'ListItem', position: 3, name: 'Pet health insurance in Germany', item: 'https://englishspeakinggermany.online/blog/pet-insurance-germany' },
         ]);
 
         const midArticleCallout = screen.getByRole('region', {
@@ -1439,7 +1435,7 @@ describe('traffic-focused search metadata', () => {
         expectAwinPlacement(midArticleFigo, '13775', 'pet_insurance_mid_article');
         expect(
             (midArticleCallout.compareDocumentPosition(
-                screen.getByRole('heading', { level: 2, name: 'GOT reimbursement: the number that matters' }),
+                screen.getByRole('heading', { level: 2, name: 'How the GOT fee rate affects reimbursement' }),
             )) & Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
 
@@ -1465,16 +1461,16 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-11-29');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('keeps the pet-insurance discovery card aligned with the comparison guide', () => {
         renderPage(<Blog />);
 
-        const guideLink = screen.getByRole('link', { name: /Pet Insurance in Germany/i });
+        const guideLink = screen.getByRole('link', { name: /Pet health insurance in Germany/i });
         expect(guideLink.getAttribute('href')).toBe('/blog/pet-insurance-germany');
         expect(screen.getByText(
-            'Compare dog liability, cat and dog health cover, surgery policies, exclusions, GOT reimbursement and policy limits.',
+            'Compare surgery-only and broader cover for dogs and cats. See how exclusions and reimbursement limits affect a vet bill.',
         )).toBeTruthy();
         expect(guideLink.textContent).not.toMatch(/Do you really need it/i);
     });
