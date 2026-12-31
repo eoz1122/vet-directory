@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import GuideFaq from '../components/GuideFaq';
 import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import AffiliateCallout from '../components/AffiliateCallout';
@@ -95,24 +96,24 @@ const FORMAT_COMPARISON = [
 
 const FAQS = [
     {
-        q: 'What is the best dog food in Germany?',
-        a: 'There is no universal best food. Start with a complete food appropriate for your dog\'s species and life stage, then compare the manufacturer\'s nutrition expertise, quality controls, calorie information and your dog\'s individual medical needs.',
+        question: 'What is the best dog food in Germany?',
+        answer: 'Choose a complete food that suits your dog’s life stage and medical needs. Check who formulates and tests it, then use the feeding instructions and calorie information to compare the cost of a day’s food for your dog.',
     },
     {
-        q: 'What do Alleinfuttermittel and Ergänzungsfuttermittel mean?',
-        a: 'Alleinfuttermittel is complete food that can provide the daily ration by itself when fed as directed. Ergänzungsfuttermittel is complementary food that is sufficient only when combined with other feed, so it should not automatically replace the main diet.',
+        question: 'What do Alleinfuttermittel and Ergänzungsfuttermittel mean?',
+        answer: 'Alleinfuttermittel is complete food that can provide the daily ration by itself when fed as directed. Ergänzungsfuttermittel is complementary food that is sufficient only when combined with other feed, so it should not automatically replace the main diet.',
     },
     {
-        q: 'Is dry or wet food better?',
-        a: 'Either format can be complete and appropriate. Format alone does not establish nutritional quality. Compare the complete-food statement, life stage, calories, feeding instructions, manufacturer standards, storage needs and what your dog can safely eat.',
+        question: 'Is dry or wet food better?',
+        answer: 'Either format can be complete and appropriate. Format alone does not establish nutritional quality. Compare the complete-food statement, life stage, calories, feeding instructions, manufacturer standards, storage needs and what your dog can safely eat.',
     },
     {
-        q: 'Is grain-free dog food healthier?',
-        a: 'A grain-free label does not prove that a food is nutritionally better. Choose it only when it suits a documented need, and ask a veterinarian before using diet changes to investigate itching, digestive signs or another possible medical problem.',
+        question: 'Is grain-free dog food healthier?',
+        answer: 'A grain-free label does not prove that a food is nutritionally better. Choose it only when it suits a documented need, and ask a veterinarian before using diet changes to investigate itching, digestive signs or another possible medical problem.',
     },
     {
-        q: 'Is a raw or BARF diet healthier?',
-        a: 'WSAVA reports no evidence of health benefits over commercial or balanced cooked diets and identifies contamination, parasites, bone injury and nutrient imbalance as risks. A veterinary nutrition professional should formulate any raw or homemade diet.',
+        question: 'Is a raw or BARF diet healthier?',
+        answer: 'WSAVA reports no evidence of health benefits over commercial or balanced cooked diets and identifies contamination, parasites, bone injury and nutrient imbalance as risks. A veterinary nutrition professional should formulate any raw or homemade diet.',
     },
 ];
 
@@ -121,21 +122,8 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2025-01-01',
-    '2026-09-12',
+    '2026-12-31',
 );
-
-const FAQ_SCHEMA = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.q,
-        acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.a,
-        },
-    })),
-};
 
 const ExternalSourceLink = ({
     href,
@@ -168,24 +156,18 @@ export default function PetFoodGermany() {
                 <meta property="og:url" content={URL} />
                 <link rel="canonical" href={URL} />
                 <script type="application/ld+json">{JSON.stringify(ARTICLE_SCHEMA)}</script>
-                <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
             </Helmet>
 
             <div className="article-content">
                         <ArticleHeader
                             eyebrow="Evidence-Based Nutrition Guide"
                             title={TITLE}
-                            review={(
-                                <>
-                                    Reviewed periodically. Last checked September 12, 2026
-                                </>
-                            )}
+                            review="Food labels and shopping examples checked 31 December 2026"
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
-                                There is no single best dog food or best format for every dog. A useful comparison starts with whether the food is complete, whether it matches the dog&apos;s life stage and health needs, and whether the manufacturer can explain how the diet is formulated and tested.
-                            </p>
+                                There is no single best dog food or best format for every dog. Start with two complete foods that suit your dog’s age and health. Which costs less per day? A €30 bag can work out cheaper than a €24 bag. <a href="#daily-cost">Compare two bags</a>.</p>
 
                             <p className="mt-6">
                                 This guide uses the EU feed-labelling regulation, the 2025 FEDIAF nutritional guidelines and WSAVA&apos;s veterinary nutrition tools. It does not rank brands or replace individual veterinary advice.
@@ -333,11 +315,18 @@ export default function PetFoodGermany() {
                                 Value check: compare daily feeding cost
                             </h3>
                             <p>
-                                A larger or more expensive pack can still cost less per day if the appropriate daily portion is smaller. As a starting estimate, divide the <strong>pack price by the number of days the pack lasts</strong> for your dog. Use the feeding amount for the same body weight and life stage, and compare calorie information when the manufacturer provides it.
+                                Divide the <strong>pack price by the number of days the pack lasts</strong>. To estimate the days, divide the weight of the bag in grams by the grams your dog eats per day. Use the appropriate portion for each food, since the same weight can provide different amounts of energy.
                             </p>
+                            <section aria-labelledby="example-prices" className="guide-note my-8">
+                                <h4 id="example-prices">Two bags at example prices</h4>
+                                <ul>
+                                    <li>€24 ÷ 20 days = <strong>€1.20 per day</strong></li>
+                                    <li>€30 ÷ 30 days = <strong>€1.00 per day</strong></li>
+                                </ul>
+                                <p>At those portions, the first food costs €36 for 30 days. The second costs €30, or <strong>€6 less over 30 days</strong>.</p>
+                            </section>
                             <p>
-                                Price per kilogram alone can be misleading because foods differ in calorie density and recommended portions. Recalculate with the amount your dog actually needs after monitoring weight and body condition. Ask a veterinarian before adjusting a medical diet or feeding a dog with poor growth, unintended weight change or another health concern.
-                            </p>
+                                Recheck the estimate when you finish the first bag. Monitor your dog’s weight and body condition. Ask a vet before adjusting a medical diet or changing how you feed a dog with poor growth, unexpected weight changes or other health concerns.</p>
 
                             <div className="guide-note my-10 not-prose">
                                 <h3 className="text-xl font-bold text-primary">Germany shopping checklist</h3>
@@ -360,10 +349,9 @@ export default function PetFoodGermany() {
                                 3. Ask Who Formulates and Tests the Food
                             </h2>
                             <p>
-                                WSAVA recommends looking beyond the front of the bag. A manufacturer should be able to answer practical questions about its people, process and finished food.
-                            </p>
+                                If you can’t find the energy value on the bag, give the maker the exact recipe name and ask <span lang="de">Wie viele Kilokalorien hat dieses Futter pro 100 Gramm?</span> (How many calories does this food have per 100 grams?)</p>
                             <ul className="space-y-3 my-6">
-                                <li>Does the company employ a qualified nutritionist, and who formulates the diet?</li>
+                                <li>Who formulates the recipe, and what nutrition qualifications do they have?</li>
                                 <li>What quality-control checks cover ingredients, the production site and the finished product?</li>
                                 <li>Does the company analyse the finished food and conduct or publish relevant nutrition research?</li>
                                 <li>Can it confirm that the food is complete for the stated life stage and provide calorie information?</li>
@@ -408,8 +396,7 @@ export default function PetFoodGermany() {
                                 7. Where to Buy Dog Food in Germany
                             </h2>
                             <p>
-                                Supermarkets, drugstores, pet shops, online retailers and veterinary clinics all sell dog food. Veterinary clinics are the appropriate source for diets tied to a diagnosed condition. Wherever you shop, compare the exact product label and manufacturer rather than treating the retailer or price as proof of quality.
-                            </p>
+                                If you buy a small bag at a pet shop and reorder online, check that the recipe and life stage match. Use the delivered price of the larger bag in your daily cost calculation. For a prescribed diet, check with your veterinary clinic before switching products.</p>
 
                             <div
                                 role="region"
@@ -491,20 +478,7 @@ export default function PetFoodGermany() {
                                 </li>
                             </ul>
 
-                            <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Frequently Asked Questions
-                            </h2>
-                            <div className="space-y-4 not-prose">
-                                {FAQS.map((faq) => (
-                                    <details key={faq.q} className="guide-faq group">
-                                        <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                            <span>{faq.q}</span>
-                                            <span className="text-accent text-xl transition-transform group-open:rotate-45 shrink-0">+</span>
-                                        </summary>
-                                        <p className="mt-3 text-primary/70 leading-relaxed">{faq.a}</p>
-                                    </details>
-                                ))}
-                            </div>
+                            <GuideFaq items={FAQS} />
                         </div>
             </div>
         </ArticleLayout>

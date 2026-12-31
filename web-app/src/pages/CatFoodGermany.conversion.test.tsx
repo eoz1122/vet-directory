@@ -30,7 +30,7 @@ describe('CatFoodGermany conversion structure', () => {
         expect(screen.getByText(/Complete food for the correct life stage/i)).toBeTruthy();
         expect(screen.getByRole('table', { name: 'Cat food format comparison' })).toBeTruthy();
         expect(screen.getByRole('columnheader', { name: 'Best for' })).toBeTruthy();
-        expect(screen.getByText('Reviewed periodically. Last checked September 15, 2026', { exact: false })).toBeTruthy();
+        expect(screen.getByText('Food labels and shopping examples checked 31 December 2026', { exact: false })).toBeTruthy();
     });
 
     it('adds a compact internal guide path near the top of the article', () => {
@@ -52,5 +52,29 @@ describe('CatFoodGermany conversion structure', () => {
         expect(disclosure.className).toContain('guide-note');
         expect(within(disclosure).getByText(/not independently laboratory-tested/i)).toBeTruthy();
         expect(within(disclosure).getByRole('link', { name: 'Zooplus cat-food affiliate link' })).toBeTruthy();
+    });
+
+    it('decodes an adult pouch, a topper and a kitten label separately', () => {
+        renderPage();
+        const examples = screen.getByRole('region', { name: 'Three labels you might see' });
+        for (const [label, meaning] of [
+            ['Alleinfuttermittel für ausgewachsene Katzen', 'Complete food for adult cats'],
+            ['Ergänzungsfuttermittel für Katzen', 'Complementary food for cats'],
+            ['Alleinfuttermittel für Kätzchen', 'Complete food for kittens'],
+        ]) {
+            const phrase = within(examples).getByText(label);
+            expect(phrase.lang).toBe('de');
+            expect(phrase.closest('li')?.textContent).toContain(meaning);
+        }
+        expect(examples.textContent).toContain('cannot replace the main diet');
+        expect(screen.getByRole('link', { name: 'Read three example labels' }).getAttribute('href')).toBe('#label');
+        expect(screen.getByText('Wie viele Kilokalorien enthält ein Beutel?').lang).toBe('de');
+    });
+
+    it('groups all five food answers under an accessible FAQ heading', () => {
+        renderPage();
+        const questions = screen.getByRole('region', { name: /frequently asked questions/i });
+        expect(questions.querySelectorAll('details.guide-faq')).toHaveLength(5);
+        expect(questions.querySelector('h2')?.id).toBe('faq');
     });
 });

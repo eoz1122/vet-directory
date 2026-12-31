@@ -14,6 +14,7 @@ import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
 import ArticleLayout from '../components/ArticleLayout';
 import ArticleHeader from '../components/ArticleHeader';
+import GuideFaq from '../components/GuideFaq';
 import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import AffiliateCallout from '../components/AffiliateCallout';
@@ -86,24 +87,24 @@ const CAT_FORMAT_COMPARISON = [
 
 const FAQS = [
     {
-        q: 'What is the best cat food in Germany?',
-        a: 'There is no universal best food. Start with a complete food for your cat\'s life stage, then compare the manufacturer\'s nutrition expertise and quality controls, calorie information, feeding instructions, and your cat\'s individual health needs.',
+        question: 'What is the best cat food in Germany?',
+        answer: 'Check that the label says the food is complete for your cat’s life stage. Then compare calories, moisture and what your cat will reliably eat. Ask your vet about any medical needs before you switch.',
     },
     {
-        q: 'Is wet or dry cat food better?',
-        a: 'Both wet and dry foods can be nutritionally complete. Wet food contributes more water, while dry food is compact and often more calorie dense. The right format or combination depends on the individual cat, total calorie intake, water intake, medical needs, and what the cat will reliably eat.',
+        question: 'Is wet or dry cat food better?',
+        answer: 'Both wet and dry foods can be nutritionally complete. Wet food contributes more water, while dry food is compact and often more calorie dense. The right format or combination depends on the individual cat, total calorie intake, water intake, medical needs, and what the cat will reliably eat.',
     },
     {
-        q: 'Why do cats need taurine?',
-        a: 'Taurine is an essential nutrient for cats. Complete diets must provide enough taurine as part of the full formulation. Do not use one ingredient or additive line as a substitute for checking that the entire food is complete for cats and appropriate for the stated life stage.',
+        question: 'Why do cats need taurine?',
+        answer: 'Taurine is an essential nutrient for cats. Complete diets must provide enough taurine as part of the full formulation. Do not use one ingredient or additive line as a substitute for checking that the entire food is complete for cats and appropriate for the stated life stage.',
     },
     {
-        q: 'What food should a kitten eat?',
-        a: 'Choose food labelled as complete for growth, kittens, or the relevant life stage. Kittens have different energy and nutrient requirements from adult cats, so an adult maintenance food is not automatically appropriate for growth.',
+        question: 'What food should a kitten eat?',
+        answer: 'Choose food labelled as complete for growth, kittens, or the relevant life stage. Kittens have different energy and nutrient requirements from adult cats, so an adult maintenance food is not automatically appropriate for growth.',
     },
     {
-        q: 'Is grain-free cat food healthier?',
-        a: 'A grain-free label does not establish nutritional quality. Ingredient categories and marketing claims should not replace the complete-food statement, life-stage suitability, manufacturer standards, portion control, and veterinary advice when symptoms or a diagnosed condition are involved.',
+        question: 'Is grain-free cat food healthier?',
+        answer: 'A grain-free label does not establish nutritional quality. Ingredient categories and marketing claims should not replace the complete-food statement, life-stage suitability, manufacturer standards, portion control, and veterinary advice when symptoms or a diagnosed condition are involved.',
     },
 ];
 
@@ -112,21 +113,8 @@ const ARTICLE_SCHEMA = generateArticleSchema(
     DESCRIPTION,
     URL,
     '2026-06-23',
-    '2026-09-15',
+    '2026-12-31',
 );
-
-const FAQ_SCHEMA = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.q,
-        acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.a,
-        },
-    })),
-};
 
 const ExternalSourceLink = ({
     href,
@@ -159,24 +147,18 @@ export default function CatFoodGermany() {
                 <meta property="og:url" content={URL} />
                 <link rel="canonical" href={URL} />
                 <script type="application/ld+json">{JSON.stringify(ARTICLE_SCHEMA)}</script>
-                <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
             </Helmet>
 
             <div className="article-content">
                         <ArticleHeader
                             eyebrow="Evidence-Based Cat Nutrition Guide"
                             title="Best Cat Food in Germany: How to Choose (2026)"
-                            review={(
-                                <>
-                                    Reviewed periodically. Last checked September 15, 2026
-                                </>
-                            )}
+                            review="Food labels and shopping examples checked 31 December 2026"
                         />
 
                         <div className="prose prose-lg text-primary/80 max-w-none">
                             <p className="guide-note text-xl">
-                                There is no single best brand or format for every cat. Start with a complete food for the correct life stage, then assess the manufacturer, calories, feeding plan, water intake, and your cat&apos;s individual health.
-                            </p>
+                                A pouch of cat food can look like a full meal and still be a topper. For the main diet, choose a complete food for the correct life stage. <a href="#label">Read three example labels</a> to tell an adult meal from a supplement or kitten food.</p>
                             <p className="mt-6">
                                 This guide uses EU feed law, FEDIAF&apos;s 2025 nutritional reference, WSAVA&apos;s food-selection checklist, and Cornell Feline Health Center guidance. It does not rank brands or replace veterinary advice.
                             </p>
@@ -234,11 +216,18 @@ export default function CatFoodGermany() {
                             </section>
 
                             <h2 id="label" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                1. Start With the German Label
+                                1. Can this pouch be a whole meal?
                             </h2>
-                            <p>
-                                Under EU feed law, <strong>Alleinfuttermittel means complete food</strong>: it is sufficient for the daily ration when fed as directed. <strong>Ergänzungsfuttermittel means complementary food</strong>: it is sufficient only when combined with other feed. Complementary pouches, toppers, treats, and supplements should not automatically replace the main diet.
-                            </p>
+                            <p>Turn the pouch over and look for the type of food near the feeding instructions. Check the age wording on the same pack.</p>
+                            <section aria-labelledby="pouch-labels" className="guide-note my-8">
+                                <h3 id="pouch-labels">Three labels you might see</h3>
+                                <ul>
+                                    <li><strong lang="de">Alleinfuttermittel für ausgewachsene Katzen</strong><br />Complete food for adult cats. It can provide the full daily ration when fed as directed.</li>
+                                    <li><strong lang="de">Ergänzungsfuttermittel für Katzen</strong><br />Complementary food for cats. Feed it alongside other food. On its own it cannot replace the main diet.</li>
+                                    <li><strong lang="de">Alleinfuttermittel für Kätzchen</strong><br />Complete food for kittens. Look for an explicit statement that the food is suitable for growth.</li>
+                                </ul>
+                            </section>
+                            <p>“Complete” describes the food. It doesn’t tell you how many pouches your cat needs in a day.</p>
                             <p>For a cat&apos;s main food, check:</p>
                             <ul className="space-y-3 my-6">
                                 <li><strong>Species and life stage:</strong> cat food for growth, adult maintenance, reproduction, or another stated purpose.</li>
@@ -333,8 +322,7 @@ export default function CatFoodGermany() {
                                 5. Check Who Formulates and Tests the Food
                             </h2>
                             <p>
-                                WSAVA recommends looking beyond ingredient lists and marketing terms. A manufacturer should be able to answer practical questions about the people, process, and finished diet.
-                            </p>
+                                If you feed both wet and dry food, ask the maker about the exact pouch size you buy. <span lang="de">Wie viele Kilokalorien enthält ein Beutel?</span> means “How many calories are in one pouch?” Check whether the feeding chart already includes dry food.</p>
                             <ul className="space-y-3 my-6">
                                 <li>Does the company employ a qualified nutritionist, and who formulates the diet?</li>
                                 <li>What quality-control checks cover ingredients, production, and the finished food?</li>
@@ -369,8 +357,7 @@ export default function CatFoodGermany() {
                                 7. Where to Buy Cat Food in Germany
                             </h2>
                             <p>
-                                Supermarkets, drugstores, pet shops, online retailers, and veterinary clinics all sell cat food. Veterinary clinics are the appropriate source for diets connected to a diagnosed condition. Wherever you shop, compare the exact product label and manufacturer rather than treating price or retailer as a quality guarantee.
-                            </p>
+                                Before you buy a multipack online or in a pet shop, check each variety in the box. If the shop shows only the front of the pack, ask for a photo of the back so you can check the food type, age range and pouch size. Ask your vet before substituting a different food for a prescribed diet.</p>
                             <div
                                 role="region"
                                 aria-label="Commercial disclosure"
@@ -434,20 +421,7 @@ export default function CatFoodGermany() {
                                 </li>
                             </ul>
 
-                            <h2 id="faq" className="text-3xl font-bold text-primary mt-16 mb-6 scroll-mt-24">
-                                Frequently Asked Questions
-                            </h2>
-                            <div className="space-y-4 not-prose">
-                                {FAQS.map((faq) => (
-                                    <details key={faq.q} className="guide-faq group">
-                                        <summary className="font-bold text-primary cursor-pointer list-none flex justify-between items-center gap-4">
-                                            <span>{faq.q}</span>
-                                            <span className="text-accent text-xl transition-transform group-open:rotate-45 shrink-0">+</span>
-                                        </summary>
-                                        <p className="mt-3 text-primary/70 leading-relaxed">{faq.a}</p>
-                                    </details>
-                                ))}
-                            </div>
+                            <GuideFaq items={FAQS} />
                         </div>
             </div>
         </ArticleLayout>

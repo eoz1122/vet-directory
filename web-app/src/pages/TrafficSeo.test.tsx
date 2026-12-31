@@ -1037,7 +1037,7 @@ describe('traffic-focused search metadata', () => {
             level: 1,
             name: 'Best Dog Food in Germany (2026): How to Choose, Labels & Prices',
         })).toBeTruthy();
-        expect(screen.getByText('Reviewed periodically. Last checked September 12, 2026', { exact: false })).toBeTruthy();
+        expect(screen.getByText('Food labels and shopping examples checked 31 December 2026', { exact: false })).toBeTruthy();
         expect(screen.getByRole('heading', {
             level: 2,
             name: 'Choose Dog Food in 60 Seconds',
@@ -1119,7 +1119,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2025-01-01');
-        expect(schema.dateModified).toBe('2026-09-12');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('keeps the dog-food discovery card aligned with the refreshed guide', () => {
@@ -1146,7 +1146,7 @@ describe('traffic-focused search metadata', () => {
             level: 1,
             name: 'Best Cat Food in Germany: How to Choose (2026)',
         })).toBeTruthy();
-        expect(screen.getByText('Reviewed periodically. Last checked September 15, 2026', { exact: false })).toBeTruthy();
+        expect(screen.getByText('Food labels and shopping examples checked 31 December 2026', { exact: false })).toBeTruthy();
         const catNewsletter = screen.getByRole('heading', { name: 'Practical pet updates for Germany' });
         const catContents = screen.getByRole('navigation', { name: /table of contents/i });
         expect(catNewsletter).toBeTruthy();
@@ -1199,7 +1199,7 @@ describe('traffic-focused search metadata', () => {
 
         const schema = getArticleSchema();
         expect(schema.datePublished).toBe('2026-06-23');
-        expect(schema.dateModified).toBe('2026-09-15');
+        expect(schema.dateModified).toBe('2026-12-31');
     });
 
     it('keeps the cat-food discovery card aligned with the refreshed guide', () => {

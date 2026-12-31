@@ -30,7 +30,7 @@ describe('PetFoodGermany conversion structure', () => {
         expect(getMetaContent('description')).toBe(
             'Find the best dog food in Germany for your dog: compare complete-food labels, dry and wet formats, prices, manufacturer checks and raw-diet risks.',
         );
-        expect(screen.getByText('Reviewed periodically. Last checked September 12, 2026', { exact: false })).toBeTruthy();
+        expect(screen.getByText('Food labels and shopping examples checked 31 December 2026', { exact: false })).toBeTruthy();
         expect(screen.getByRole('table', { name: 'Dog food format comparison' })).toBeTruthy();
         expect(screen.getByRole('columnheader', { name: 'Best for' })).toBeTruthy();
     });
@@ -62,5 +62,22 @@ describe('PetFoodGermany conversion structure', () => {
         expect(url.searchParams.get('clickref')).toBe('hund_unterwegs_dog_food_guide');
         expect(url.searchParams.get('ued')).toBe('https://hund-unterwegs.de/');
         expect(link.getAttribute('rel')).toContain('sponsored');
+    });
+
+    it('compares two illustrative pack prices over the same period', () => {
+        renderPage();
+        const example = screen.getByRole('region', { name: 'Two bags at example prices' });
+        expect(example.textContent).toContain('€24 ÷ 20 days = €1.20 per day');
+        expect(example.textContent).toContain('€30 ÷ 30 days = €1.00 per day');
+        expect(example.textContent).toContain('€6 less over 30 days');
+        expect(screen.getByText('Wie viele Kilokalorien hat dieses Futter pro 100 Gramm?').lang).toBe('de');
+        expect(screen.getByRole('link', { name: 'Compare two bags' }).getAttribute('href')).toBe('#daily-cost');
+    });
+
+    it('groups all five food answers under an accessible FAQ heading', () => {
+        renderPage();
+        const questions = screen.getByRole('region', { name: /frequently asked questions/i });
+        expect(questions.querySelectorAll('details.guide-faq')).toHaveLength(5);
+        expect(questions.querySelector('h2')?.id).toBe('faq');
     });
 });
