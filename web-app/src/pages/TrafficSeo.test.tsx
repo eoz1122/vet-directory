@@ -829,6 +829,8 @@ describe('traffic-focused search metadata', () => {
             );
         });
 
+        expect(screen.getByText('Pet Entry Guide')).toBeTruthy();
+        expect(screen.getByText('Entry documents and travel rules checked 31 December 2026')).toBeTruthy();
         expect(getMetaContent('description')).toBe(
             'Bringing a dog or cat to Germany? Check microchip and rabies timing, EU passport or health certificate, blood-test rules, owner travel and breed restrictions.',
         );

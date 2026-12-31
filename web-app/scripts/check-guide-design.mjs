@@ -11,6 +11,7 @@ function readPageTitle(html) {
     const titles = [
         doc.title,
         doc.querySelector('main h1')?.textContent,
+        doc.querySelector('article h1')?.previousElementSibling?.textContent,
         doc.querySelector('meta[property="og:title"]')?.content,
         doc.querySelector('meta[name="twitter:title"]')?.content,
         ...Array.from(doc.querySelectorAll('[data-guide-url] h3'), heading => heading.textContent),

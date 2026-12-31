@@ -132,7 +132,7 @@ export default function MovingWithPetChecklist() {
 
                     <div className="article-content">
                         <ArticleHeader
-                            eyebrow="2026 Pet Entry Guide"
+                            eyebrow="Pet Entry Guide"
                             title={ARTICLE_TITLE}
                             review="Entry documents and travel rules checked 31 December 2026"
                         />
