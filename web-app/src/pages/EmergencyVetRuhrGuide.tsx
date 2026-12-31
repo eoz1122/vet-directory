@@ -101,8 +101,8 @@ function RecklinghausenWeekendDuty() {
                         ))}
                     </ul>
                     {status === 'on-duty' && (
-                        <a className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 font-bold" href="tel:+491722867688">
-                            Call the Marl duty practice 0172 28 67 688
+                        <a className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold" href="tel:+491722867688">
+                            <span>Call the Marl duty practice <span className="whitespace-nowrap">0172 28 67 688</span></span>
                         </a>
                     )}
                 </>
@@ -195,7 +195,7 @@ export default function EmergencyVetRuhrGuide() {
                                     href={ESSEN_CLINIC.phoneHref}
                                     className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-black transition-colors"
                                 >
-                                    Call the Essen clinic {ESSEN_CLINIC.phone}
+                                    <span>Call the Essen clinic <span className="whitespace-nowrap">{ESSEN_CLINIC.phone}</span></span>
                                 </a>
                                 <a
                                     href={DORTMUND_DUTY_URL}
@@ -307,7 +307,7 @@ export default function EmergencyVetRuhrGuide() {
                                                     href={clinic.phoneHref}
                                                     className="guide-action inline-flex min-h-11 items-center justify-center px-5 py-3 text-center font-bold"
                                                 >
-                                                    Call Dr Apelt {clinic.phone}
+                                                    <span>Call Dr Apelt <span className="whitespace-nowrap">{clinic.phone}</span></span>
                                                 </a>
                                             )}
                                             <a
