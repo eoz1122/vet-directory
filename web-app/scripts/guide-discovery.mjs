@@ -9,6 +9,12 @@ export function isPageFile(file) {
     return file.endsWith('.tsx') && !/\.(test|spec)\.tsx$/.test(file);
 }
 
+function validateTopics(names, key, file) {
+    if (!Array.isArray(names) || !names.length || !names.every(isText)) {
+        throw new Error(file + ': ' + key + ' must be a nonempty list of names.');
+    }
+}
+
 function readMetadata(source, file) {
     const header = /^\s*\/\*\s*@guide\b([\s\S]*?)\*\//.exec(source);
     if (!header) {
@@ -25,17 +31,22 @@ function readMetadata(source, file) {
         throw new Error(file + ': invalid JSON in article metadata.', { cause });
     }
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error(file + ': expected a metadata object.');
-    const { url, title, desc, category, topics, emoji = '', order } = data;
+    const { url, title, desc, category, topics, relatedTopics, emoji = '', order } = data;
     const validPath = /^\/(blog|guides)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
     if (!isText(url) || (!validPath.test(url) && url !== '/english-speaking-vet-access-germany')) {
         throw new Error(file + ': invalid canonical guide URL.');
     }
     if (!isText(title) || !isText(desc)) throw new Error(file + ': title and desc are required.');
     if (!categories.has(category)) throw new Error(file + ': unknown guide category ' + category);
-    if (!Array.isArray(topics) || !topics.length || !topics.every(isText)) throw new Error(file + ': topics must be a nonempty list of names.');
+    const metadata = { url, title, desc, category, topics, emoji };
+    validateTopics(topics, 'topics', file);
+    if (relatedTopics !== undefined) {
+        validateTopics(relatedTopics, 'relatedTopics', file);
+        metadata.relatedTopics = relatedTopics;
+    }
     if (typeof emoji !== 'string') throw new Error(file + ': emoji must be a string.');
     if (order !== undefined && (!Number.isSafeInteger(order) || order < 1)) throw new Error(file + ': order must be a positive integer.');
-    return { metadata: { url, title, desc, category, topics, emoji }, order: order ?? Infinity };
+    return { metadata, order: order ?? Infinity };
 }
 
 export function discoverGuides(directory) {

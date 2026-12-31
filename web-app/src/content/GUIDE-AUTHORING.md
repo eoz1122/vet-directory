@@ -14,6 +14,8 @@ Create one TSX file in `src/pages/` named, for example, `MyArticle.guide.tsx`. S
 */
 ```
 
+Use `topics` to describe the article. More Guides uses those topics automatically. If the reader’s next step needs a different focus, add an optional `relatedTopics` list of topic names. It affects recommendations shown on this article only. See the Berlin booking guide for an example.
+
 Choose a category from `guideSections.json` and a unique canonical URL under `/blog/` or `/guides/`. Existing redirect URLs are reserved. Use that same canonical URL in the page’s canonical tag and include the article’s real `dateModified` in its structured data for the sitemap. The development server and build discover the file. Its listing, route, related-guide eligibility, static page and sitemap entry follow automatically. New articles follow the existing editorial picks within their topic in URL order. An optional positive integer `order` sets an editorial position.
 
 Use `ArticleLayout` for the reading column, masthead and sources rail. The layout automatically adds “More guides for expats” after the article body and selects up to four recommendations from the catalogue using the current route. Use `ArticleHeader` for the title and review information and `TableOfContents` for longer articles.

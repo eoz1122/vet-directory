@@ -29,6 +29,16 @@ describe('guide discovery', () => {
         expect(discoverGuides(dir)).toEqual([{ file: 'Example.guide.tsx', metadata: { ...entry, emoji: '' } }]);
     });
 
+    it('keeps optional reading topics separate from the article topics', () => {
+        article('Booking.guide.tsx', { ...entry, relatedTopics: ['language'] });
+        expect(discoverGuides(dir)[0].metadata).toMatchObject({ topics: ['cat'], relatedTopics: ['language'] });
+    });
+
+    it.each([[], [''], [1], null, 'dog'].map(value => [value]))('rejects invalid relatedTopics %j', value => {
+        article('Booking.guide.tsx', { ...entry, relatedTopics: value });
+        expect(() => discoverGuides(dir)).toThrow(/relatedTopics/);
+    });
+
     it('preserves editorial order and gives new articles a stable order without a rank', () => {
         article('B.guide.tsx', { ...entry, url: '/guides/b' });
         article('A.guide.tsx', { ...entry, url: '/guides/a' });

@@ -5,7 +5,8 @@
     "emoji": "🩺",
     "category": "Vet Care",
     "desc": "Call a Hamburg practice in St. Pauli, ask for a vet who speaks English and find out whether they can take your dog as a new patient.",
-    "topics": ["vet-care", "booking", "language", "hamburg"],
+    "topics": ["vet-care", "emergency", "hamburg", "dog", "cat", "booking"],
+    "relatedTopics": ["vet-care", "booking", "language", "hamburg"],
     "order": 20
 }
 */

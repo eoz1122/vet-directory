@@ -32,3 +32,13 @@ describe('pickRelated', () => {
         expect(pickRelated(posts.slice(0, 3), '/blog/post-0', 4)).toHaveLength(2);
     });
 });
+
+it('uses reading suggestions only for outgoing recommendations', () => {
+    const articles = [
+        { url: '/blog/appointment', topics: ['clinic', 'appointment'], relatedTopics: ['phone', 'language'] },
+        { url: '/blog/clinic', topics: ['clinic', 'appointment'] },
+        { url: '/blog/phrases', topics: ['phone', 'language'] },
+    ];
+    expect(pickRelated(articles, '/blog/appointment', 1)).toEqual([articles[2]]);
+    expect(pickRelated(articles, '/blog/clinic', 1)).toEqual([articles[0]]);
+});

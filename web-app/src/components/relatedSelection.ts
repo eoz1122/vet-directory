@@ -1,6 +1,7 @@
 interface LinkablePost {
     url: string;
     topics?: string[];
+    relatedTopics?: string[];
 }
 
 function stablePathHash(value: string): number {
@@ -24,9 +25,8 @@ export function pickRelated<T extends LinkablePost>(
     const pool = posts.filter((p) => p.url !== currentPath);
     if (pool.length <= count) return pool;
 
-    const currentTopics = new Set(
-        posts.find((post) => post.url === currentPath)?.topics ?? [],
-    );
+    const current = posts.find(post => post.url === currentPath);
+    const currentTopics = new Set(current?.relatedTopics ?? current?.topics ?? []);
 
     if (currentTopics.size === 0) {
         const start = stablePathHash(currentPath) % pool.length;

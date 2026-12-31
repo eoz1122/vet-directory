@@ -31,3 +31,10 @@ it.each([
     ]));
     expect(related.filter(url => url.includes('emergency'))).toEqual([localHelp]);
 });
+
+it.each([
+    ['/guides/emergency-vets-berlin', '/blog/english-speaking-vet-berlin'],
+    ['/english-speaking-vet-access-germany', '/blog/english-speaking-vet-hamburg'],
+])('preserves the booking link on %s when adjusting the booking guide’s own recommendations', (from, to) => {
+    expect(pickRelated(GUIDE_CATALOG, from, 4).map(guide => guide.url)).toContain(to);
+});

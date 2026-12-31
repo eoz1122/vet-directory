@@ -5,7 +5,8 @@
     "emoji": "🩺",
     "category": "Vet Care",
     "desc": "Booking online in Berlin? See how to use Petleo in Weißensee, confirm your vet speaks English and change the time if you need to.",
-    "topics": ["vet-care", "booking", "language", "berlin"],
+    "topics": ["vet-care", "emergency", "berlin", "dog", "cat", "booking"],
+    "relatedTopics": ["vet-care", "booking", "language", "berlin"],
     "order": 19
 }
 */
