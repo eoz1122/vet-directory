@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { GUIDE_CATALOG } from './guideCatalog';
+import { GUIDE_CATALOG, guideTitleFor } from './guideCatalog';
 import { pickRelated } from '../components/relatedSelection';
 
 describe('guide catalogue', () => {
+    it('fails clearly when an article requests a title for a missing route', () => {
+        expect(() => guideTitleFor('https://englishspeakinggermany.online/blog/unlisted')).toThrow(/Missing guide title for \/blog\/unlisted/);
+    });
+
     it('contains unique routes and the dog liability guide', () => {
         const urls = GUIDE_CATALOG.map((guide) => guide.url);
 

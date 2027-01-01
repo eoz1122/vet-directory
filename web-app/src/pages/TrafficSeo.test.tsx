@@ -87,11 +87,17 @@ describe('traffic-focused search metadata', () => {
         { Page: PetGpsTrackerGermany, title: 'What does a pet GPS tracker cost in Germany?' },
         { Page: GermanVetPhrases, title: 'German vet phrases for a phone call' },
     ])('names the guide topic consistently for $title', async ({ Page, title }) => {
-        renderPage(<Page />);
+        const article = renderPage(<Page />);
         await waitFor(() => expect(document.title).toBe(title + ' | EnglishSpeakingVets'));
         expect(document.head.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(title);
         expect(getArticleSchema()?.headline).toBe(title);
         expect(screen.getByRole('heading', { level: 1, name: title })).toBeTruthy();
+
+        const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')!;
+        const path = new URL(canonical.href).pathname;
+        article.unmount();
+        renderPage(<Blog />);
+        expect(document.querySelector(`a[data-guide-url="${path}"] h3`)?.textContent?.trim()).toBe(title);
     });
 
     it('describes every visible blog guide in display order', async () => {

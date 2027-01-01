@@ -1,7 +1,7 @@
 /* @guide
 {
     "url": "/blog/best-dog-parks-berlin",
-    "title": "Where can my dog run off the lead in Berlin?",
+    "title": "Berlin dog parks, forest walks and a dog beach",
     "emoji": "🌳",
     "category": "City Living",
     "desc": "Find a fenced dog run, follow the Grunewald boundary and choose a lake where your dog can swim.",
@@ -9,6 +9,7 @@
     "order": 52
 }
 */
+import { guideTitleFor } from '../content/guideCatalog';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleLayout from '../components/ArticleLayout';
@@ -16,9 +17,9 @@ import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const title = 'Berlin dog parks, forest walks and a dog beach';
 const description = 'Berlin dog parks by location, with official maps for fenced runs, forest boundaries, the Grunewaldsee dog beach and the shoreline paths at Schlachtensee and Krumme Lanke.';
 const url = 'https://englishspeakinggermany.online/blog/best-dog-parks-berlin';
+const title = guideTitleFor(url);
 const sections = [
     { id: 'parks', label: 'Find a dog run by neighbourhood' },
     { id: 'forests', label: 'Follow the forest boundary' },

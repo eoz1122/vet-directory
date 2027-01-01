@@ -1,7 +1,7 @@
 /* @guide
 {
     "url": "/blog/pet-gps-tracker-germany",
-    "title": "GPS Trackers for Pets in Germany",
+    "title": "What does a pet GPS tracker cost in Germany?",
     "emoji": "📡",
     "category": "Safety",
     "desc": "What a collar tracker adds to a registered chip, what the plans cost in Germany and when the map can lose your pet.",
@@ -10,6 +10,7 @@
     "order": 34
 }
 */
+import { guideTitleFor } from '../content/guideCatalog';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleCover from '../components/ArticleCover';
@@ -20,9 +21,9 @@ import AffiliateCallout from '../components/AffiliateCallout';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'What does a pet GPS tracker cost in Germany?';
 const DESCRIPTION = 'What a collar tracker adds to a microchip, how Tractive and Kippy charge for mobile service, and how an AirTag finds lost items.';
 const URL = 'https://englishspeakinggermany.online/blog/pet-gps-tracker-germany';
+const TITLE = guideTitleFor(URL);
 const tractiveDog = 'https://tractive.com/de/pd/gps-tracker-dog?shopCountry=DE';
 const tractivePlans = 'https://tractive.com/de/c/plans?shopCountry=DE';
 const tractiveCat = 'https://tractive.com/de/pd/gps-tracker-cat?shopCountry=DE';

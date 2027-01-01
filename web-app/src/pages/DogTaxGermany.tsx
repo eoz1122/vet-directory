@@ -1,7 +1,7 @@
 /* @guide
 {
     "url": "/blog/hundesteuer-dog-tax-germany",
-    "title": "Dog tax in Germany: where and when to register",
+    "title": "How to register for dog tax (Hundesteuer) in Germany",
     "emoji": "💶",
     "category": "Bureaucracy",
     "desc": "Find the registration form, deadline and annual dog tax for Berlin, Hamburg, Munich, Frankfurt or Cologne.",
@@ -10,6 +10,7 @@
     "order": 26
 }
 */
+import { guideTitleFor } from '../content/guideCatalog';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { trackAffiliateClick } from '../utils/analytics';
@@ -19,9 +20,9 @@ import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const title = 'How to register for dog tax (Hundesteuer) in Germany';
 const description = 'Find your city’s dog tax form, deadline and annual rate. Check when a Hunderegister entry covers the tax and when you need a separate permit.';
 const url = 'https://englishspeakinggermany.online/blog/hundesteuer-dog-tax-germany';
+const title = guideTitleFor(url);
 const berlinTax = 'https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.8848.php';
 
 export default function DogTaxGermany() {

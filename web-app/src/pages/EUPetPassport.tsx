@@ -1,7 +1,7 @@
 /* @guide
 {
     "url": "/blog/eu-pet-passport-germany",
-    "title": "EU pet passports and entry certificates",
+    "title": "EU pet passport or health certificate for your next trip?",
     "emoji": "🛂",
     "category": "Bureaucracy",
     "desc": "Check whether your entry certificate covers your next trip, when to ask a German vet for a passport and what changes when you leave the EU.",
@@ -9,6 +9,7 @@
     "order": 25
 }
 */
+import { guideTitleFor } from '../content/guideCatalog';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ArticleCover from '../components/ArticleCover';
@@ -17,9 +18,9 @@ import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const title = 'EU pet passport or health certificate for your next trip?';
 const description = 'Travelling from Germany with a dog, cat or ferret? Check the entry date, rabies expiry and destination to see when your EU animal health certificate covers onward travel.';
 const url = 'https://englishspeakinggermany.online/blog/eu-pet-passport-germany';
+const title = guideTitleFor(url);
 const entryRules = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en';
 const onwardRules = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/travelling-pet-within-eu_en';
 const passportFaq = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/faqs_en';

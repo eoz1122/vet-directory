@@ -1,7 +1,7 @@
 /* @guide
 {
     "url": "/blog/german-vet-survival-kit-phrases",
-    "title": "German phrases for calling the vet",
+    "title": "German vet phrases for a phone call",
     "emoji": "🩺",
     "category": "Safety",
     "desc": "A call you can read aloud, with German and English phrases for describing symptoms, asking for help and checking instructions.",
@@ -10,6 +10,7 @@
     "order": 33
 }
 */
+import { guideTitleFor } from '../content/guideCatalog';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import ArticleCover from '../components/ArticleCover';
@@ -19,9 +20,9 @@ import PhraseList from '../components/PhraseList';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const title = 'German vet phrases for a phone call';
 const description = 'Read a short call aloud in German, describe what changed for your dog or cat and check the vet’s instructions. Each phrase has an English translation.';
 const url = 'https://englishspeakinggermany.online/blog/german-vet-survival-kit-phrases';
+const title = guideTitleFor(url);
 
 export default function GermanVetPhrases() {
     return (
