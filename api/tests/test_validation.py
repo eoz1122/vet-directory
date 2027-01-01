@@ -472,6 +472,29 @@ def test_nginx_rate_limits_write_endpoints_by_binary_client_ip():
     assert api_config.count("limit_req_status 429;") == 4
 
 
+@pytest.mark.parametrize("old, new", [
+    ("/vets/frankfurt/sachsenhausen-nord", "/vets/frankfurt/sachsenhausen"),
+    ("/vets/hamburg/st.-pauli", "/vets/hamburg/st-pauli"),
+])
+def test_nginx_replaced_districts_keep_query_and_go_directly_to_indexable_pages(old, new):
+    web_app = Path(__file__).resolve().parents[2] / "web-app"
+    config = (web_app / "nginx_site.conf").read_text(encoding="utf-8")
+    sitemap = (web_app / "public" / "sitemap.xml").read_text(encoding="utf-8")
+    base = "https://englishspeakinggermany.online"
+    for suffix in ("", "/"):
+        assert f"location = {old}{suffix} {{ return 301 {base}{new}$is_args$args; }}" in config
+        assert f"<loc>{base}{old}{suffix}</loc>" not in sitemap
+    assert f"<loc>{base}{new}</loc>" in sitemap
+
+
+@pytest.mark.parametrize("slug", ["dr.-jan-kullen-/-dr.-elena-panova", "dr-jan-kullen-dr-elena-panova"])
+def test_nginx_withheld_frankfurt_practice_has_no_replacement(slug):
+    web_app = Path(__file__).resolve().parents[2] / "web-app"
+    config = (web_app / "nginx_site.conf").read_text(encoding="utf-8")
+    for suffix in ("", "/"):
+        assert f"location = /vets/frankfurt/{slug}{suffix} {{ return 404; }}" in config
+
+
 def test_nginx_redirects_legacy_district_urls_to_canonical_slugs():
     repository_root = Path(__file__).resolve().parents[2]
     site_config = (repository_root / "web-app" / "nginx_site.conf").read_text(encoding="utf-8")
@@ -482,7 +505,6 @@ def test_nginx_redirects_legacy_district_urls_to_canonical_slugs():
         "/vets/berlin/düppel/zehlendorf": "/vets/berlin/düppel-zehlendorf",
         "/vets/berlin/friedrichshain-/-others": "/vets/berlin/friedrichshain",
         "/vets/berlin/friedrichshain-others": "/vets/berlin/friedrichshain",
-        "/vets/frankfurt/dr.-jan-kullen-/-dr.-elena-panova": "/vets/frankfurt/sachsenhausen-nord",
         "/vets/frankfurt/gallus/city-west": "/vets/frankfurt/gallus-city-west",
         "/vets/frankfurt/am-nordpark-10,-60437-frankfurt-am-main": "/vets/frankfurt/kalbach-riedberg",
         "/vets/hamburg/bahrenfeld/altona": "/vets/hamburg/bahrenfeld-altona",

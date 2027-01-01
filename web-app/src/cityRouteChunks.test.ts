@@ -9,6 +9,18 @@ import { generateCitySummary } from './utils/citySummary';
 import { slugify } from './utils/url';
 
 describe('city route payloads', () => {
+    it('keeps withheld practice URLs on the 404 page after the app starts', async () => {
+        const { default: NotFound } = await import('./pages/NotFound');
+        for (const slug of ['dr-jan-kullen-dr-elena-panova', 'dr.-jan-kullen-/-dr.-elena-panova']) {
+            for (const suffix of ['', '/']) {
+                const match = matchRoutes(appRoutes, '/vets/frankfurt/' + slug + suffix)?.at(-1);
+                expect(await match?.route.prepare()).toMatchObject({ default: NotFound });
+            }
+        }
+        expect(matchRoutes(appRoutes, '/vets/frankfurt/sachsenhausen')?.at(-1)?.params.district)
+            .toBe('sachsenhausen');
+    });
+
     it('prepares a district from its parent city payload on a direct visit', () => {
         const match = matchRoutes(appRoutes, '/vets/stuttgart/stuttgart-west')?.at(-1);
         expect(match?.route.path).toBe('/vets/stuttgart/:district');

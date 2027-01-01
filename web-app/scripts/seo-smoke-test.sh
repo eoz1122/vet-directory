@@ -20,6 +20,8 @@ PATHS=(
   "/"
   "/vets/berlin"
   "/vets/berlin/prenzlauer-berg"
+  "/vets/frankfurt/sachsenhausen"
+  "/vets/hamburg/st-pauli"
   "/blog"
   "/blog/best-dog-parks-berlin"
   "/blog/moving-to-germany-with-pet"
@@ -60,6 +62,8 @@ REDIRECTS=(
   "/vets/nuremberg/schweinau|/vets/nuremberg"
   "/vets/berlin/friedrichshain-others|/vets/berlin/friedrichshain"
   "/vets/frankfurt/am-nordpark-10,-60437-frankfurt-am-main|/vets/frankfurt/kalbach-riedberg"
+  "/vets/frankfurt/sachsenhausen-nord|/vets/frankfurt/sachsenhausen"
+  "/vets/hamburg/st.-pauli|/vets/hamburg/st-pauli"
 )
 
 # Literal placeholders discovered from the retired SearchAction schema.
@@ -102,6 +106,21 @@ for pair in "${REDIRECTS[@]}"; do
       printf "  PASS  301  %s\n" "$request_path"
     else
       printf "  FAIL  %-3s  %s  -> %s (want 301 -> %s)\n" "$code" "$request_path" "${redirect:-<none>}" "$new"
+      fail=1
+    fi
+  done
+done
+
+echo ""
+echo "Withheld practice URLs must return 404 directly:"
+for slug in "dr.-jan-kullen-/-dr.-elena-panova" "dr-jan-kullen-dr-elena-panova"; do
+  for suffix in "" "/"; do
+    request_path="/vets/frankfurt/${slug}${suffix}"
+    code=$(curl -s -o /dev/null -A "$UA" -w "%{http_code}" "${BASE_URL}${request_path}")
+    if [ "$code" = "404" ]; then
+      printf "  PASS  404  %s\n" "$request_path"
+    else
+      printf "  FAIL  %-3s  %s (want 404)\n" "$code" "$request_path"
       fail=1
     fi
   done
