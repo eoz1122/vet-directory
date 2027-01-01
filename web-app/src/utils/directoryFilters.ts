@@ -12,9 +12,13 @@ export function isOnlineOnly(vet: Vet): boolean {
     return Boolean(vet.verification.english_signals?.some(signal => /^digital-only service\b/i.test(signal.trim())));
 }
 
-export function isMobileService(vet: Vet): boolean {
-    return Boolean(vet.home_visits_only || vet.address?.includes('Mobile Service') ||
-        vet.address?.includes('Home Visits') || vet.address === 'Unknown');
+// Legacy records put the service label in the address instead of a street.
+export function isMobileAddress(address: string): boolean {
+    return /\b(?:Mobile Service|Home Visits)\b/i.test(address);
+}
+
+export function isMobileService(vet: Pick<Vet, 'home_visits_only' | 'home_visit_source' | 'address'>): boolean {
+    return Boolean(vet.home_visits_only || vet.home_visit_source?.url || isMobileAddress(vet.address));
 }
 
 export function resolveDirectoryCity(value: string, cities: readonly string[]): string | null {
@@ -23,16 +27,12 @@ export function resolveDirectoryCity(value: string, cities: readonly string[]): 
     return cities.find(city => fold(city) === fold(canonical)) ?? null;
 }
 
-export function isDirectoryOnlyEvidence(value: string | null) {
+function isDirectoryOnlyEvidence(value: string | null) {
     return value === 'unspecified' || value === 'directory_research';
 }
 
 export function cityFilterPatch(city: string): DirectoryPatch {
     return { city: city === 'All' ? null : city, lat: null, lng: null, radius: null, where: null };
-}
-
-export function evidenceFilterPatch(evidence: string): DirectoryPatch {
-    return { evidence: evidence === 'all' ? null : evidence, ...(isDirectoryOnlyEvidence(evidence) ? { verified: null } : {}) };
 }
 
 export function readDirectoryFilters(params: URLSearchParams, cities: readonly string[]) {
@@ -66,6 +66,14 @@ export function patchDirectoryParams(params: URLSearchParams, patch: DirectoryPa
         if (value === null || value === '') next.delete(key);
         else next.set(key, ['s', 'q', 'where'].includes(key) ? String(value).slice(0, 200) : String(value));
     });
+    // A saved link can contain a suppressed Verified flag. Never reactivate it
+    // when the visitor changes evidence, including before React has loaded.
+    if (patch.verified === '1' && isDirectoryOnlyEvidence(next.get('evidence'))) {
+        next.delete('evidence');
+    } else if (isDirectoryOnlyEvidence(next.get('evidence')) ||
+        (Object.hasOwn(patch, 'evidence') && isDirectoryOnlyEvidence(params.get('evidence')))) {
+        next.delete('verified');
+    }
     return next;
 }
 

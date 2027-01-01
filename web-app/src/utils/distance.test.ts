@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { calculateDistance } from './distance';
 
 describe('calculateDistance', () => {
+    it('keeps a practice 46 metres beyond the Berlin 10 km boundary outside it', () => {
+        expect(calculateDistance(52.52, 13.405, 52.5804781, 13.2946262)).toBeCloseTo(10.045743, 5);
+    });
+
     it('calculates the exact distance between two identical points as 0', () => {
         expect(calculateDistance(52.5200, 13.4050, 52.5200, 13.4050)).toBe(0);
     });

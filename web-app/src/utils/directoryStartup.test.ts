@@ -99,3 +99,22 @@ it('leaves the URL and readable controls intact on a failed download', async () 
     expect(document.querySelector('select')?.value).toBe('Berlin');
     expect(document.querySelector('[role="alert"]')?.textContent).toContain('Reload');
 });
+
+it('keeps early district checkbox changes including an explicit uncheck and a legacy query', async () => {
+    snapshot('/vets/berlin/tegel?q=Kiez&verified=1&page=2&ref=guide');
+    const root = document.getElementById('root')!;
+    root.innerHTML = '<input type="checkbox" data-directory-field="mobile">' +
+        '<input type="checkbox" data-directory-field="verified" checked>';
+    const [mobile, verified] = root.querySelectorAll('input');
+    mobile.click();
+    verified.click();
+    await startClient(async () => {}, vi.fn());
+    expect(location.search).toBe('?q=Kiez&ref=guide&mobile=1');
+});
+
+it('does not reapply a suppressed Verified filter during an early evidence edit', async () => {
+    snapshot('/?verified=1&evidence=directory_research&city=Berlin');
+    edit('evidence', '');
+    await startClient(async () => {}, vi.fn());
+    expect(location.search).toBe('?city=Berlin');
+});

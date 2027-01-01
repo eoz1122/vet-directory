@@ -1,11 +1,11 @@
-import { useParams } from 'react-router-dom';
+import { DirectorySearchInput } from '../components/vet/DirectorySearchInput';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { useState } from 'react';
 import { DirectoryMasthead } from '../components/DirectoryMasthead';
 import { DistrictDirectory } from '../components/vet/DistrictDirectory';
 import Footer from '../components/Footer';
 import { slugify, titleCaseSlug } from '../utils/url';
-import { isMobileService } from '../utils/directoryFilters';
+import { isMobileAddress, isMobileService, patchDirectoryParams, readDirectoryFilters, type DirectoryPatch } from '../utils/directoryFilters';
 import { isVetVerified } from '../utils/verifiedLabel';
 import { generateDistrictContent } from '../utils/districtContent';
 import type { CityPageData } from '../utils/cityPageData';
@@ -37,7 +37,7 @@ function generateDistrictCollectionSchema(
                 item: {
                     '@type': 'VeterinaryCare',
                     name: vet.practice_name,
-                    ...(vet.home_visits_only ? { areaServed: vet.city } : vet.address && !isMobileService(vet) ? {
+                    ...(vet.home_visits_only ? { areaServed: vet.city } : vet.address && vet.address !== 'Unknown' && !isMobileAddress(vet.address) ? {
                         address: {
                             '@type': 'PostalAddress',
                             streetAddress: vet.address,
@@ -65,9 +65,10 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
     const districtRaw = sampleVet?.district || titleCaseSlug(districtSlug);
     const districtDisplay = districtRaw.charAt(0).toUpperCase() + districtRaw.slice(1);
 
-    const [showVerifiedOnly, setShowVerifiedOnly] = useState(false);
-    const [showMobileOnly, setShowMobileOnly] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
+    const [params, setParams] = useSearchParams();
+    const { verified: showVerifiedOnly, mobile: showMobileOnly, search: searchTerm } = readDirectoryFilters(params, [cityDisplay]);
+    const update = (patch: DirectoryPatch, replace = false) =>
+        setParams(patchDirectoryParams(params, patch), { replace, preventScrollReset: true });
 
     const districtVets = cityVetsAll.filter(vet =>
         slugify(vet.district) === districtSlug &&
@@ -142,13 +143,13 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
     const filters = (
         <div className="local-district-filter">
             <div className="relative flex-1 group/filter">
-                <input
+                <DirectorySearchInput
                     type="text"
                     aria-label={'Search ' + districtDisplay + ' listings'}
                     placeholder="Practice name or address"
                     className="w-full pl-11 pr-4 py-3 bg-white border border-primary/5 rounded-2xl focus:outline-none focus:ring-4 focus:ring-accent/10 focus:border-accent/30 text-sm font-medium transition-all shadow-sm"
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={e => update({ s: e.target.value }, true)}
                 />
                 <svg className="w-4.5 h-4.5 text-primary/20 absolute left-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within/filter:text-accent/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
             </div>
@@ -156,8 +157,9 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
                 <label className="flex items-center gap-2 px-3 bg-white border border-primary/5 rounded-2xl cursor-pointer hover:bg-white/80 transition-all shadow-sm group">
                     <input
                         type="checkbox"
+                        data-directory-field="mobile"
                         checked={showMobileOnly}
-                        onChange={(e) => setShowMobileOnly(e.target.checked)}
+                        onChange={e => update({ mobile: e.target.checked ? '1' : null })}
                         className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
                     />
                     <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em] whitespace-nowrap">
@@ -167,8 +169,9 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
                 <label className="flex items-center gap-2 px-3 bg-white border border-primary/5 rounded-2xl cursor-pointer hover:bg-white/80 transition-all shadow-sm group">
                     <input
                         type="checkbox"
+                        data-directory-field="verified"
                         checked={showVerifiedOnly}
-                        onChange={(e) => setShowVerifiedOnly(e.target.checked)}
+                        onChange={e => update({ verified: e.target.checked ? '1' : null })}
                         className="w-4 h-4 rounded-lg border-primary/20 text-accent focus:ring-accent accent-accent transition-all cursor-pointer"
                     />
                     <span className="text-[10px] font-black text-primary/40 group-hover:text-primary/70 transition-colors uppercase tracking-[0.1em]">
@@ -221,7 +224,8 @@ export default function DistrictVets({ data }: { data?: CityPageData }) {
             <DistrictDirectory
                 city={cityDisplay} district={districtDisplay} title={content.title}
                 vets={districtVets} total={count} cityTotal={cityVetsAll.length} filters={filters}
-                onReset={() => { setSearchTerm(''); setShowMobileOnly(false); setShowVerifiedOnly(false); }}
+                filtersActive={Boolean(searchTerm || showMobileOnly || showVerifiedOnly)}
+                onReset={() => setParams(patchDirectoryParams(params, {}, true), { preventScrollReset: true })}
             >
                 <details className="local-disclosure">
                     <summary>About vet care in {districtDisplay}</summary>

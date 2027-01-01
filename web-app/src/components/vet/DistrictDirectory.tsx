@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { directoryEmergencyGuide, nationalEmergencyGuide } from '../../content/directoryEmergencyGuide';
@@ -15,15 +15,24 @@ interface DistrictDirectoryProps {
     total: number;
     cityTotal: number;
     filters: ReactNode;
+    filtersActive: boolean;
     onReset: () => void;
     children: ReactNode;
 }
 
-export function DistrictDirectory({ city, district, title, vets, total, cityTotal, filters, onReset, children }: DistrictDirectoryProps) {
+export function DistrictDirectory({ city, district, title, vets, total, cityTotal, filters, filtersActive, onReset, children }: DistrictDirectoryProps) {
     const citySlug = slugify(city);
     const cityPath = '/vets/' + citySlug;
     const emergencyGuide = directoryEmergencyGuide(citySlug);
-    const filterDisclosure = <details className="local-disclosure"><summary>Filter listings</summary>{filters}</details>;
+    const disclosure = useRef<HTMLDetailsElement>(null);
+    // Reveal restored filters, but let the visitor close the panel. Clearing a
+    // search should leave focus in the field for the next search.
+    useLayoutEffect(() => {
+        if (filtersActive && disclosure.current) disclosure.current.open = true;
+    }, [filtersActive]);
+    const filterDisclosure = <details className="local-disclosure" ref={disclosure}>
+        <summary>Filter listings</summary>{filters}
+    </details>;
 
     return <main className="local-frame">
         <LocalDirectoryHeading title={title} city={city} district={district} cityPath={cityPath}>
@@ -32,14 +41,16 @@ export function DistrictDirectory({ city, district, title, vets, total, cityTota
                 : `Start with the ${city} directory for nearby practices.`}
         </LocalDirectoryHeading>
         <div className="local-columns">
-            <section className="local-listings" aria-labelledby="district-results-heading">
+            <section className="local-listings" aria-labelledby="district-results-heading" data-directory-shell>
                 <h2 id="district-results-heading">{total === 1 ? 'Practice' : 'Practices'} in {district}</h2>
                 {total > 1 && filterDisclosure}
-                {vets.map(vet => <VetCard key={vet.id} vet={vet} localDirectory headingLevel={3} analyticsLocation="DistrictVets_Page" />)}
-                {vets.length === 0 && <p role="status">
-                    {total ? 'No practices match these filters.' : 'There are currently no listings in ' + district + '.'}
-                    {total > 0 && <> <button type="button" className="local-text-action" onClick={onReset}>Reset filters</button></>}
-                </p>}
+                <div data-directory-results>
+                    {vets.map(vet => <VetCard key={vet.id} vet={vet} localDirectory headingLevel={3} analyticsLocation="DistrictVets_Page" />)}
+                    {vets.length === 0 && <p role="status">
+                        {total ? 'No practices match these filters.' : 'There are currently no listings in ' + district + '.'}
+                        {total > 0 && <> <button type="button" className="local-text-action" onClick={onReset}>Reset filters</button></>}
+                    </p>}
+                </div>
                 {total === 1 && filterDisclosure}
             </section>
             <aside className="local-rail" aria-labelledby="district-booking-heading">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity } from './directoryFilters';
+import { isMobileService, readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity } from './directoryFilters';
 
 describe('directory URL filters', () => {
     it('reads legacy search links and every active homepage filter', () => {
@@ -44,4 +44,21 @@ describe('directory URL filters', () => {
         expect(params.get('s')).toHaveLength(200);
         expect(params.get('where')).toHaveLength(200);
     });
+});
+
+it('keeps deliberate verification, but drops incompatible evidence when verified is selected', () => {
+    const conflicting = new URLSearchParams('evidence=directory_research&mobile=1');
+    const verified = patchDirectoryParams(conflicting, { verified: '1' });
+    expect(verified.toString()).toBe('mobile=1&verified=1');
+    expect(patchDirectoryParams(verified, { evidence: 'official_website' }).get('verified')).toBe('1');
+});
+
+it('distinguishes known home visits from missing addresses and ordinary streets', () => {
+    expect(isMobileService({ address: 'Unknown' })).toBe(false);
+    expect(isMobileService({ address: 'Mobile-Straße 1' })).toBe(false);
+    expect(isMobileService({ address: 'Online appointments', home_visits_only: true })).toBe(true);
+    expect(isMobileService({ address: 'home visits in Town' })).toBe(true);
+    expect(isMobileService({ address: 'Main Street 1', home_visit_source: {
+        url: 'https://example.test/visits', checked_on: '2027-01-01',
+    } })).toBe(true);
 });

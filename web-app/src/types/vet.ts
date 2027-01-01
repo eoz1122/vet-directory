@@ -30,6 +30,7 @@ export interface Vet {
         source_url: string;
     };
     home_visits_only?: boolean;
+    home_visit_source?: { url: string; checked_on: string };
     coordinates: {
         lat: number;
         lng: number;

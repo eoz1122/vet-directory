@@ -86,8 +86,8 @@ describe('home visits without public premises', () => {
     it('lists home services with public phone links and no premises', () => {
         const services = (records as Vet[]).filter(v => v.home_visits_only);
         expect(services.map(v => v.id).sort()).toEqual([
-            'Frankfurt-68', 'berlin-urbanvet', 'gladenbach-heidrich', 'grevenbroich-graefenstedt',
-            'potsdam-pampa', 'sinsheim-ambrosi',
+            'Berlin-108', 'Frankfurt-68', 'Hamburg-94', 'Munich-133', 'Stuttgart-138',
+            'berlin-urbanvet', 'gladenbach-heidrich', 'grevenbroich-graefenstedt', 'potsdam-pampa', 'sinsheim-ambrosi',
         ]);
         for (const vet of services) {
             expect(vet.coordinates).toBeNull();
@@ -97,9 +97,21 @@ describe('home visits without public premises', () => {
                 expect(vet.contact.phone).toBe('+496462926090');
                 expect(vet.verification.directory_review?.source_url).toBe('https://www.spatz.vet/de/tierarzt/tierarzt-mobil');
                 expect(vet.verification.evidence_type).toBeUndefined();
-            } else if (vet.id === 'Frankfurt-68') {
-                expect(vet.contact.phone).toBe('+49 69 96759124');
-                expect(vet.contact.website).toBe('https://felmo.de/tierarzt/frankfurt-am-main');
+            } else if (vet.practice_name.startsWith('Felmo ')) {
+                const phones: Record<string, string> = {
+                    'Berlin-108': '0800 0010347', 'Frankfurt-68': '+49 69 96759124',
+                    'Hamburg-94': '+49 40 306988508', 'Munich-133': '+49 89 21093270',
+                    'Stuttgart-138': '+49 711 21843183',
+                };
+                expect(vet.contact.phone).toBe(phones[vet.id]);
+                const url = new URL(vet.contact.website!);
+                const page = url.origin + url.pathname.replace(/\/$/, '');
+                if (vet.id === 'Frankfurt-68') {
+                    expect(vet.contact.website).toBe('https://felmo.de/tierarzt/frankfurt-am-main');
+                } else {
+                    expect(vet.home_visit_source?.url).toBe(page);
+                    expect(vet.home_visit_source?.checked_on).toBe('2027-01-01');
+                }
                 expect(vet.verification.evidence_type).toBeUndefined();
                 expect(vet.verification.directory_review?.attested_on).toBe('2026-12-05');
             } else {

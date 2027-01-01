@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import vetsData from '../data/vets.json';
 import type { Vet } from '../types/vet';
 import { filterDisplayableVets } from './activeVets';
+import { isMobileService } from './directoryFilters';
+import { hasPracticeLocation } from './mapCamera';
 import { buildCityPages } from './cityPageData';
 import { slugify } from './url';
 
@@ -125,4 +127,41 @@ it('never offers an administrative pin for a mobile or online service as a place
     expect(getNearbyCities('Origin', records)).toMatchObject([
         { city: 'Town', practiceCount: 3, distanceKm: 11.1, nearestPractice: 'Walk-in practice' },
     ]);
+});
+
+it('applies the 50 km boundary and closest pair before rounding for display', () => {
+    const records = [
+        makeVet('a', 'Origin', 50, 8),
+        makeVet('alpha', 'Alpha', 50.1002, 8),
+        makeVet('beta1', 'Beta', 50.1003, 8),
+        makeVet('beta2', 'Beta', 50.1, 8, {
+            practice_name: 'Clinic with home visits',
+            home_visit_source: { url: 'https://example.test/visits', checked_on: '2027-01-01' },
+        }),
+        makeVet('beyond', 'Beyond', 50.45, 8),
+    ];
+    expect(getNearbyCities('Origin', records)).toMatchObject([
+        { city: 'Beta', distanceKm: 11.1, nearestPractice: 'Clinic with home visits' },
+        { city: 'Alpha', distanceKm: 11.1 },
+    ]);
+});
+
+it('keeps the four felmo home-visit listings off the map and Kiezfidel visitable', () => {
+    const active = filterDisplayableVets(vetsData as Vet[]);
+    for (const [id, slug] of [
+        ['Berlin-108', 'berlin'], ['Hamburg-94', 'hamburg'], ['Munich-133', 'muenchen'], ['Stuttgart-138', 'stuttgart'],
+    ]) {
+        const vet = active.find(record => record.id === id)!;
+        expect(isMobileService(vet)).toBe(true);
+        expect(vet.home_visit_source?.url).toBe('https://felmo.de/tierarzt/' + slug);
+        expect(vet.home_visits_only).toBe(true);
+        expect(vet.coordinates).toBeNull();
+        expect(vet.contact.google_maps).toBeNull();
+        expect(hasPracticeLocation(vet)).toBe(false);
+    }
+    const clinic = active.find(record => record.id === 'berlin-tierarztpraxis-kiezfidel')!;
+    expect(isMobileService(clinic)).toBe(true);
+    expect(hasPracticeLocation(clinic)).toBe(true);
+    expect(clinic.home_visit_source?.url).toBe('https://www.tierarztpraxis-kiezfidel.de/');
+    expect(buildCityPages(active).get('hamburg')?.summary.content).toContain('Felmo Mobiler Tierarzt');
 });

@@ -262,15 +262,17 @@
     "practice_name": "Felmo Mobiler Tierarzt Berlin",
     "city": "Berlin",
     "district": "Berlin",
-    "address": "Alt-Moabit 73/73a, 10555 Berlin",
-    "coordinates": {
-      "lat": 52.524102,
-      "lng": 13.332714
+    "address": "Home visits in Berlin",
+    "home_visits_only": true,
+    "home_visit_source": {
+      "url": "https://felmo.de/tierarzt/berlin",
+      "checked_on": "2027-01-01"
     },
+    "coordinates": null,
     "contact": {
       "phone": "0800 0010347",
       "website": "https://felmo.de/tierarzt/berlin/?utm_medium=referral&utm_source=google_my_business&utm_term=berlin",
-      "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+Berlin/data=!4m7!3m6!1s0x47a851daf8337149:0x6726eb1d6104038b!8m2!3d52.524102!4d13.332714!16s%2Fg%2F11hds6bxzr!19sChIJSXEz-NpRqEcRiwMEYR3rJmc?authuser=0&hl=en&rclk=1"
+      "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
@@ -3442,15 +3444,17 @@
     "practice_name": "Felmo Mobiler Tierarzt (Hamburg)",
     "city": "Hamburg",
     "district": "Hamburg",
-    "address": "Borsteler Chaussee 85-99",
-    "coordinates": {
-      "lat": 53.6050408,
-      "lng": 9.9792363
+    "address": "Home visits in Hamburg",
+    "home_visits_only": true,
+    "home_visit_source": {
+      "url": "https://felmo.de/tierarzt/hamburg",
+      "checked_on": "2027-01-01"
     },
+    "coordinates": null,
     "contact": {
       "phone": "+49 40 306988508",
       "website": "https://felmo.de/tierarzt/hamburg",
-      "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+Hamburg/data=!4m7!3m6!1s0x47b189458b2e857f:0x29e930c39b522a8e!8m2!3d53.6050408!4d9.9792362!16s%2Fg%2F11ny2glch0!19sChIJf4Uui0WJsUcRjipSm8Mw6Sk?authuser=0&hl=en&rclk=1"
+      "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
@@ -3945,15 +3949,17 @@
     "practice_name": "Felmo Mobiler Tierarzt München",
     "city": "Munich",
     "district": "Unknown",
-    "address": "Am Moosfeld 13 81829 München",
-    "coordinates": {
-      "lat": 48.134753,
-      "lng": 11.658236
+    "address": "Home visits in Munich",
+    "home_visits_only": true,
+    "home_visit_source": {
+      "url": "https://felmo.de/tierarzt/muenchen",
+      "checked_on": "2027-01-01"
     },
+    "coordinates": null,
     "contact": {
       "phone": "+49 89 21093270",
       "website": "https://felmo.de/tierarzt/muenchen?utm_medium=referral&utm_source=google_my_business&utm_term=muenchen",
-      "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+M%C3%BCnchen/data=!4m7!3m6!1s0x479e0ba12bc5db59:0x59666aa80228880f!8m2!3d48.134753!4d11.658236!16s%2Fg%2F11qnbrsvqd!19sChIJWdvFK6ELnkcRD4goAqhqZlk?authuser=0&hl=en&rclk=1"
+      "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
@@ -4352,15 +4358,17 @@
     "practice_name": "Felmo Mobiler Tierarzt Stuttgart",
     "city": "Stuttgart",
     "district": "Unknown",
-    "address": "Agnesstraße 17",
-    "coordinates": {
-      "lat": 48.7520867,
-      "lng": 9.1751811
+    "address": "Home visits in Stuttgart",
+    "home_visits_only": true,
+    "home_visit_source": {
+      "url": "https://felmo.de/tierarzt/stuttgart",
+      "checked_on": "2027-01-01"
     },
+    "coordinates": null,
     "contact": {
       "phone": "+49 711 21843183",
       "website": "https://felmo.de/tierarzt/stuttgart/?utm_medium=referral&utm_source=google_my_business&utm_term=stuttgart",
-      "google_maps": "https://www.google.com/maps/place/felmo+Mobiler+Tierarzt+Stuttgart/data=!4m7!3m6!1s0x4799db0d1df75241:0xe4615968680cec2b!8m2!3d48.7520867!4d9.1751811!16s%2Fg%2F11r3s60j5q!19sChIJQVL3HQ3bmUcRK-wMaGhZYeQ?authuser=0&hl=en&rclk=1"
+      "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
@@ -7927,6 +7935,10 @@
     "city": "Berlin",
     "district": "Tegel",
     "address": "Brunowstraße 39, 13507 Berlin",
+    "home_visit_source": {
+      "url": "https://www.tierarztpraxis-kiezfidel.de/",
+      "checked_on": "2027-01-01"
+    },
     "coordinates": {
       "lat": 52.5870846,
       "lng": 13.2811455

@@ -1,3 +1,4 @@
+import { DirectorySearchInput } from './DirectorySearchInput';
 import React, { lazy, Suspense, useId, useState } from 'react';
 import { MoreCitiesDropdown } from './MoreCitiesDropdown';
 import type { Vet } from '../../types/vet';
@@ -105,7 +106,7 @@ export const VetFilters: React.FC<VetFiltersProps> = ({
             <div className="directory-fields">
                 <div>
                     <label id={refineLabelId} htmlFor={refineInputId}>Practice or place</label>
-                    <input data-directory-field="s" id={refineInputId} aria-labelledby={refineLabelId} type="text" maxLength={200}
+                    <DirectorySearchInput id={refineInputId} aria-labelledby={refineLabelId} type="text"
                         placeholder="Name, district or postcode" value={searchTerm}
                         onChange={event => handleSearchChange(event.target.value)} />
                 </div>

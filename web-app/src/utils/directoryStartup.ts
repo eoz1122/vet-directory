@@ -1,5 +1,5 @@
 import { flushSync } from 'react-dom';
-import { cityFilterPatch, evidenceFilterPatch, patchDirectoryParams, type DirectoryPatch } from './directoryFilters';
+import { cityFilterPatch, patchDirectoryParams, type DirectoryPatch } from './directoryFilters';
 
 type Control = HTMLInputElement | HTMLSelectElement;
 
@@ -11,7 +11,11 @@ function readEdits(fields: Control[]) {
         switch (field.dataset.directoryField) {
             case 'city': Object.assign(patch, cityFilterPatch(field.value)); break;
             case 'district': patch.district = field.value === 'all' ? null : field.value; break;
-            case 'evidence': Object.assign(patch, evidenceFilterPatch(field.value)); break;
+            case 'evidence': patch.evidence = field.value === 'all' ? null : field.value; break;
+            case 'mobile':
+            case 'verified':
+                if (field instanceof HTMLInputElement) patch[field.dataset.directoryField] = field.checked ? '1' : null;
+                break;
             case 's': patch.s = field.value; break;
         }
     }

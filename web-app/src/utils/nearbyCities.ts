@@ -1,5 +1,5 @@
 import type { Vet } from '../types/vet';
-import { isMobileService, isOnlineOnly } from './directoryFilters';
+import { isMobileAddress, isOnlineOnly } from './directoryFilters';
 import { directoryEvidence } from './directoryEvidence';
 import { calculateDistance } from './distance';
 import { hasPracticeLocation } from './mapCamera';
@@ -19,7 +19,7 @@ const MAX_DISTANCE_KM = 50;
 
 // Some older mobile listings have an office address and coordinates.
 function remoteService(vet: Vet) {
-    return isMobileService(vet) || isOnlineOnly(vet) || /\bmobil(?:e|er)?\b/i.test(vet.practice_name);
+    return vet.home_visits_only || isMobileAddress(vet.address) || isOnlineOnly(vet) || /\bmobil(?:e|er)?\b/i.test(vet.practice_name);
 }
 
 export function buildNearbyCityMap(groups: ReadonlyMap<string, Vet[]>, limit = 4) {
@@ -55,7 +55,10 @@ export function buildNearbyCityMap(groups: ReadonlyMap<string, Vet[]>, limit = 4
             if (closest) choices.push(closest);
         }
         choices.sort((a, b) => a.distanceKm - b.distanceKm || a.city.localeCompare(b.city, 'en'));
-        nearby.set(origin.city, choices.slice(0, Math.max(0, limit)));
+        // Round only the final display values, after selecting and ranking the closest pairs.
+        nearby.set(origin.city, choices.slice(0, Math.max(0, limit)).map(choice => ({
+            ...choice, distanceKm: Number(choice.distanceKm.toFixed(1)),
+        })));
     }
     return nearby;
 }

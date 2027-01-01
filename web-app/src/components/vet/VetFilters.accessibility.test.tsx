@@ -81,3 +81,21 @@ describe('directory filter label and panel relationships', () => {
         expect(screen.getByRole('button', { name: 'Any Distance' }).getAttribute('aria-pressed')).toBe('true');
     });
 });
+
+it('keeps rapid input while a URL update is pending and follows subsequent history and reset', () => {
+    const { rerender } = render(<VetFilters {...props} />);
+    const field = screen.getByLabelText('Practice or place') as HTMLInputElement;
+    for (const letter of 'brunow') {
+        fireEvent.input(field, { target: { value: field.value + letter } });
+    }
+    expect(props.setSearchTerm).toHaveBeenLastCalledWith('brunow');
+    expect(field.value).toBe('brunow');
+    // A previous route render can finish after the next keypress.
+    rerender(<VetFilters {...props} searchTerm="bru" />);
+    expect(field.value).toBe('brunow');
+    rerender(<VetFilters {...props} searchTerm="brunow" />);
+    rerender(<VetFilters {...props} searchTerm="Tegel" />);
+    expect(field.value).toBe('Tegel');
+    rerender(<VetFilters {...props} />);
+    expect(field.value).toBe('');
+});

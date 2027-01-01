@@ -30,7 +30,7 @@ import {
     trackDirectoryNoResults,
     trackGuideDiscoveryClick,
 } from '../utils/analytics';
-import { cityFilterPatch, evidenceFilterPatch, isMobileService, isDirectoryOnlyEvidence, readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity, type DirectoryPatch } from '../utils/directoryFilters';
+import { cityFilterPatch, isMobileService, readDirectoryFilters, patchDirectoryParams, matchDirectoryLocation, resolveDirectoryCity, type DirectoryPatch } from '../utils/directoryFilters';
 
 // Lazy load the Map component to reduce initial bundle size causing TBT
 const AppMap = lazy(() => import('../components/Map'));
@@ -119,10 +119,7 @@ const Home: React.FC = () => {
     };
     const setSelectedCity = (city: string) => updateFilters(cityFilterPatch(city));
     const setSearchTerm = (text: string) => updateFilters({ s: text }, true);
-    const setShowVerifiedOnly = (value: boolean) => updateFilters({
-        verified: value ? '1' : null,
-        ...(value && isDirectoryOnlyEvidence(filters.evidence) ? { evidence: null } : {}),
-    });
+    const setShowVerifiedOnly = (value: boolean) => updateFilters({ verified: value ? '1' : null });
     const setShowMobileOnly = (value: boolean) => updateFilters({ mobile: value ? '1' : null });
     const setShowEmergencyOnly = (value: boolean) => updateFilters({ emergency: value ? '1' : null });
     const setSearchRadius = (radius: number | null) => updateFilters({ radius });
@@ -246,6 +243,24 @@ const Home: React.FC = () => {
         }
     }, [selection, selectedVet, scrollContainer, currentPage, compactMapOnly]);
 
+    // The lazy Maps provider replaces the initial directory on desktop.
+    // Carry the selection over only if the visitor was still typing there.
+    const searchSelection = useRef<[number, number] | null>(null);
+    const keepSearchFocus = useCallback((main: HTMLElement | null) => {
+        const input = main?.querySelector<HTMLInputElement>('[data-directory-field="s"]');
+        if (!input) return;
+        if (searchSelection.current) {
+            input.focus({ preventScroll: true });
+            input.setSelectionRange(...searchSelection.current);
+            searchSelection.current = null;
+        }
+        return () => {
+            if (document.activeElement === input) {
+                searchSelection.current = [input.selectionStart ?? 0, input.selectionEnd ?? 0];
+            }
+        };
+    }, []);
+
     const renderPage = (mapFeaturesEnabled: boolean) => (
         <>
             <Helmet>
@@ -267,7 +282,7 @@ const Home: React.FC = () => {
 
             <div className="directory-page min-h-dvh bg-white text-primary">
                 <DirectoryMasthead />
-                <main aria-labelledby="directory-title" className="directory-frame min-w-0">
+                <main ref={keepSearchFocus} aria-labelledby="directory-title" className="directory-frame min-w-0">
                     <header className="directory-intro">
                         <p className="directory-kicker">Veterinary directory</p>
                         <h1 id="directory-title">Find an English-Speaking Vet in Germany</h1>
@@ -277,7 +292,7 @@ const Home: React.FC = () => {
                         <VetFilters
                             vets={vets}
                             evidence={filters.evidence}
-                            onEvidenceChange={evidence => updateFilters(evidenceFilterPatch(evidence))}
+                            onEvidenceChange={evidence => updateFilters({ evidence })}
                             selectedCity={selectedCity}
                             setSelectedCity={(city) => {
                                 trackDirectoryFilterChange('city', city);

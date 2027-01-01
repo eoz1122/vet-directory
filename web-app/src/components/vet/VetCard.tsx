@@ -6,7 +6,7 @@ import type { Vet, VetWithDistance } from '../../types/vet';
 import { trackVetPhoneClick, trackVetWebsiteClick } from '../../utils/analytics';
 import { appendUTM, slugify } from '../../utils/url';
 import { englishEvidenceFragments, DIRECTORY_LAST_CHECKED_YEAR, isVetVerified, reviewedCommunityReport } from '../../utils/verifiedLabel';
-import { isMobileService, isOnlineOnly } from '../../utils/directoryFilters';
+import { isMobileAddress, isOnlineOnly } from '../../utils/directoryFilters';
 import { directoryEvidence, evidenceLabels } from '../../utils/directoryEvidence';
 import { ConfirmEnglish } from './ConfirmEnglish';
 import { EmergencyAccess } from './EmergencyAccess';
@@ -76,7 +76,7 @@ export const VetCard: React.FC<VetCardProps> = ({
         : report?.source_url ?? (isVetVerified(vet) ? vet.verification.source_urls?.find(url => /^https?:\/\//i.test(url)) : undefined);
     const evidenceSource = candidateSource && /^https?:\/\//i.test(candidateSource) ? candidateSource : undefined;
     const Heading = headingLevel === 3 ? 'h3' : 'h2';
-    const mobileAddress = isMobileService(vet);
+    const mobileAddress = isMobileAddress(vet.address);
     const onSelect = vet.home_visits_only ? undefined : selectLocation;
     const hasWebsite = Boolean(vet.contact?.website);
     const hasPhone = Boolean(vet.contact?.phone);
@@ -157,6 +157,9 @@ export const VetCard: React.FC<VetCardProps> = ({
                 </a>
             )}
 
+            {vet.home_visit_source && !vet.home_visits_only && (
+                <p className="local-service-format text-sm font-semibold">Home visits available</p>
+            )}
             <PracticeFocus practiceFocus={vet.practice_focus} />
 
             {isEmergency24h && (

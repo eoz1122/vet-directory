@@ -1,5 +1,6 @@
 import practiceVisits from '../content/practiceVisits.json';
 import type { Vet } from '../types/vet';
+import { isMobileService } from './directoryFilters';
 import { hasEmergencyCare } from './emergency';
 import { countDirectoryEvidence, describeDirectoryEvidence } from './directoryEvidence';
 
@@ -61,7 +62,7 @@ export function generateCitySummary(city: string, cityVets: Vet[]): CitySummary 
     const withSite = cityVets.filter((v) => v.contact?.website).length;
     const emergency = cityVets.filter((v) => hasEmergencyCare(v.verification.emergency_services));
     const districts = [...new Set(cityVets.map((v) => v.district).filter((d) => d && d !== 'Unknown' && d !== city))];
-    const mobile = cityVets.filter(vet => vet.home_visits_only || /mobile|home visit/i.test(vet.address || ''));
+    const mobile = cityVets.filter(isMobileService);
     const paragraphs = [
         `Before you book in ${city}, ask whether the practice can see your pet and who can speak English at your appointment.`,
     ];

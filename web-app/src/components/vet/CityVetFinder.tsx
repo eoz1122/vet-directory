@@ -1,3 +1,4 @@
+import { DirectorySearchInput } from './DirectorySearchInput';
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { patchDirectoryParams, type DirectoryPatch } from '../../utils/directoryFilters';
@@ -104,10 +105,8 @@ export function CityVetFinder({ city, vets, visit }: CityVetFinderProps) {
                         <span className="block text-xs font-bold uppercase tracking-widest text-primary/80">
                             Search
                         </span>
-                        <input
-                            data-directory-field="s"
+                        <DirectorySearchInput
                             type="search"
-                            maxLength={200}
                             aria-label={`Search ${city} vets`}
                             value={searchTerm}
                             onChange={(event) => setSearchTerm(event.target.value)}

@@ -20,6 +20,16 @@ Choose a category from `guideSections.json` and a unique canonical URL under `/b
 
 Use `ArticleLayout` for the reading column, masthead and sources rail. The layout automatically adds “More guides for expats” after the article body and selects up to four recommendations from the catalogue using the current route. Use `ArticleHeader` for the title and review information and `TableOfContents` for longer articles.
 
+## Editorial checks
+
+- Read the opening on a phone. Give the reader the answer and the exception that might change their next step. For transport, name the service and the fare that applies to the pet. For emergencies, place each clinic’s arrival instructions beside its own phone number.
+- Check time-sensitive facts with the organisation responsible. Use the clinic for access, the operator for fares and the relevant professional or statutory source for medical, legal and fee claims. Put a descriptive source link beside the claim. Explain any uncertainty.
+- Explain a German term the first time a reader needs it on a sign, bill or form. Keep useful local differences and the author’s own observations. Remove generic introductions and unsupported rankings. Only use personal anecdotes the author has supplied.
+- Compare the headline, opening, catalogue card, search description and structured data. Keep the publication date, stable links, anchors and commercial disclosures. Change the review date only after checking the facts.
+- At both widths, follow the key links and verify the phone and directions targets against the correct practice. Confirm that the opening still makes sense before the reader scrolls.
+
+## Article layout and checks
+
 Write headings, paragraphs and real lists in document order. Give a new subject a new paragraph. Most sections only need a heading and text. For sections that need more structure, use the classes in `src/components/guide-patterns.css`.
 
 | Content | Pattern |

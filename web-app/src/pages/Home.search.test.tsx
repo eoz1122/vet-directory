@@ -59,6 +59,13 @@ describe('homepage URL and search recovery', () => {
             history.replaceState(null, '', '/');
         }
     });
+    it.each(['unspecified', 'directory_research'])('clears stale Verified when leaving a saved %s link', (source) => {
+        show('/?city=Berlin&verified=1&evidence=' + source + '&utm_source=test');
+        fireEvent.change(screen.getByRole('combobox', { name: 'English evidence' }), { target: { value: '' } });
+        expect(screen.getByLabelText('Current query').textContent).toBe('?city=Berlin&utm_source=test');
+        expect(screen.getAllByRole('article')).toHaveLength(2);
+    });
+
     it('shows the full city and narrows it only when the visitor selects Verified', () => {
         show('/');
         const selectedCity = screen.getByRole('combobox', { name: 'City', exact: true });

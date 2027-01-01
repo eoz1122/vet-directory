@@ -3327,3 +3327,11 @@ This copy pass keeps listing records, map coordinates, filter settings and index
 The About page credits Ali Emre Ozen and links to the interactive portfolio example showing how practice listings are organised and verified. Keep the link in the About page body, using the existing section navigation. The directory data, funding links and booking flow stay unchanged.
 
 The release baseline is 91f35b0. Revert this commit and rebuild through the normal deployment process to restore the previous About page.
+
+## 2027-01-01T16:07:31+01:00 Directory filters and visit locations in the local Kelkheim build
+
+The directory, city and district search inputs keep keystrokes as the router catches up. The URL is the source of truth for saved filters and history. Apply incompatible evidence and verification rules in patchDirectoryParams, including edits made before React mounts. Compare full distances before applying any radius or choosing and ordering nearby practices. Round only for display.
+
+A dated home_visit_source records that a practice offers house calls. Only home_visits_only removes a visit location from an otherwise mappable listing. The four felmo mobile listings for Berlin, Hamburg, Munich and Stuttgart follow the existing Frankfurt service-area treatment. The provider's clinic list at https://felmo.de/tierarztpraxis did not match those four street addresses. Kiezfidel offers appointments at its practice and at home, so its public address and pin remain. English evidence and practice IDs are unchanged.
+
+The guide checklist belongs in web-app/src/content/GUIDE-AUTHORING.md. The changes are local to the Kelkheim checkout based on ac99385. Keep the existing branch and build available for Ali's review. No deployment, import or indexing request is part of this work.
