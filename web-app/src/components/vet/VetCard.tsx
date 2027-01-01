@@ -15,6 +15,13 @@ import ReportIssueLink from './ReportIssueLink';
 import { VerificationBadge } from './VerificationBadge';
 import { is24HourEmergency } from '../../utils/emergency';
 
+const bookingLabels = {
+    clinic: 'Book online',
+    request: 'Request an appointment',
+    registration: 'Register as a new patient',
+    home: 'Book a home visit',
+};
+
 interface VetCardProps {
     vet: VetWithDistance;
     isSelected?: boolean;
@@ -67,6 +74,8 @@ export const VetCard: React.FC<VetCardProps> = ({
     visit,
 }) => {
     const directoryRow = directoryLayout || localDirectory;
+    const booking = directoryRow ? vet.booking : undefined;
+    const action = booking?.action;
     const onlineOnly = localDirectory && isOnlineOnly(vet);
     const Contributions = directoryRow ? 'details' : 'div';
     const evidenceType = directoryEvidence(vet);
@@ -93,6 +102,18 @@ export const VetCard: React.FC<VetCardProps> = ({
         ? formatEvidenceSignal(vet.verification.english_signals)
         : null);
     const shortSource = visit && evidenceSource && evidenceSignal && localLanguageSource(evidenceSignal);
+    const firstVisit = booking && (
+        <div className="directory-booking">
+            <p><strong>First visit</strong>{booking.first_visit}</p>
+            {action && (
+                <a href={action.url} target="_blank" rel="noopener noreferrer"
+                    aria-label={bookingLabels[action.kind] + ' at ' + vet.practice_name}
+                    onClick={event => event.stopPropagation()}>
+                    {bookingLabels[action.kind]}<span aria-hidden="true">↗</span>
+                </a>
+            )}
+        </div>
+    );
     const districtPath = `/vets/${slugify(vet.city)}/${slugify(vet.district)}`;
 
     return (
@@ -201,6 +222,8 @@ export const VetCard: React.FC<VetCardProps> = ({
                 </section>
             )}
 
+            {!isEmergency24h && firstVisit}
+
             {!hasDirectContact && (
                 <p className="mb-2 text-[11px] font-semibold text-primary/80">
                     No direct website or phone listed
@@ -279,6 +302,8 @@ export const VetCard: React.FC<VetCardProps> = ({
                     </button>
                 )}
             </div>
+
+            {isEmergency24h && firstVisit}
 
             <Contributions className={directoryRow ? 'directory-contribute' : undefined} onClick={directoryRow ? event => event.stopPropagation() : undefined}>
             {directoryRow && <summary>Report or contribute</summary>}

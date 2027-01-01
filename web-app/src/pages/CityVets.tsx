@@ -143,6 +143,7 @@ export default function CityVets({ data }: { data?: CityPageData }) {
     const summary = data?.summary;
     const capitalizedCity = cityVets[0]?.city || titleCaseSlug(cityKey);
     const counts = countDirectoryEvidence(cityVets);
+    const clinicBookings = cityVets.filter(vet => vet.booking?.action?.kind === 'clinic').length;
     const evidenceSummary = describeDirectoryEvidence(counts);
     const emergencyVets = cityVets.filter(
         vet => hasEmergencyCare(vet.verification?.emergency_services),
@@ -340,7 +341,9 @@ export default function CityVets({ data }: { data?: CityPageData }) {
             <DirectoryMasthead directoryArea />
             <main className="local-frame">
                 <LocalDirectoryHeading title={cityData.title} city={capitalizedCity}>
-                    {!single && 'Find a practice near you and check where its English information comes from.'}
+                    {!single && (clinicBookings > 0
+                        ? `You can book a clinic visit online at ${clinicBookings} ${clinicBookings === 1 ? 'practice' : 'practices'}. Check the first-visit notes and ask for an English-speaking vet.`
+                        : 'Find a practice near you and check where its English information comes from.')}
                 </LocalDirectoryHeading>
                 <nav className="local-jumps" aria-label={capitalizedCity + ' page sections'}>
                     {districtDirectory && <a href={'#' + cityKey + '-districts'}>Districts</a>}

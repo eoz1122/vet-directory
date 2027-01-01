@@ -48,7 +48,8 @@
 .directory-fields label { display:block; font-size:.875rem; font-weight:600; }
 .directory-fields :is(input,select) { display:block; width:100%; min-height:44px; margin-top:.25rem; padding:.5rem .65rem; border:1px solid #647969; border-radius:4px; background:white; font-size:1rem; font-weight:400; }
 /* WebKit paints native selects below min-height unless height is explicit. */
-.directory-fields select { height:44px; }
+.directory-fields select,
+select[data-directory-field="evidence"] { height:44px; }
 .directory-shortcuts { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .75rem; padding-block:.35rem; }
 .directory-city-options { grid-column:1 / -1; }
 .directory-city-options button { min-height:44px; }
@@ -72,6 +73,33 @@
 .directory-evidence strong::before { content:""; display:inline-block; width:.55rem; height:.55rem; margin-right:.4rem; border:1px solid #4d6b57; border-radius:50%; }
 .directory-evidence a { display:inline-flex; align-items:center; min-height:44px; margin-left:.6rem; text-decoration:underline; }
 .directory-evidence p + p { font-size:.85rem; color:#4d6b57; }
+.directory-booking {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:.15rem 1.25rem;
+    margin:.75rem 0;
+    padding:.75rem 1rem;
+    border-left:3px solid #99b59b;
+    background:var(--local-paper, #f3f5ef);
+    color:var(--color-primary);
+    font-size:.95rem;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+.directory-booking p { flex:1 1 24rem; min-width:0; }
+.directory-booking strong { display:block; font-weight:680; margin-bottom:.15rem; }
+.directory-booking a {
+    display:inline-flex;
+    align-items:center;
+    gap:.35rem;
+    min-height:44px;
+    font-weight:650;
+    text-decoration:underline;
+    text-underline-offset:.2em;
+    color:var(--color-accent-ink);
+}
+.directory-booking a:hover { text-decoration-thickness:2px; }
 .directory-page [data-directory-row] > div.flex a, .directory-page [data-directory-row] > div.flex button { flex:none; padding:.45rem .7rem; border-radius:4px; font-size:.85rem; letter-spacing:0; text-transform:none; box-shadow:none; }
 .directory-contribute summary { min-height:44px; width:fit-content; align-content:center; font-size:.875rem; font-weight:550; color:#4d6b57; cursor:pointer; }
 @media (max-width:650px) {

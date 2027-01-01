@@ -25,6 +25,13 @@ function renderCity(path: string) {
 describe('CityVets search and trust contract', () => {
     beforeEach(() => { window.scrollTo = vi.fn(); });
 
+    it('counts clinic calendars separately from home visits, requests and registration', () => {
+        renderCity('/vets/frankfurt');
+        expect(screen.getByText(/book a clinic visit online at 7 practices/i)).toBeTruthy();
+        expect(screen.getAllByRole('link', { name: /^Book online at / })).toHaveLength(7);
+        expect(screen.getAllByText('First visit')).toHaveLength(14);
+    });
+
     it('shows the canonical Düsseldorf emergency clinic and its arrival instructions in the 24-hour filter', () => {
         renderCity('/vets/d%C3%BCsseldorf?emergency=1');
 

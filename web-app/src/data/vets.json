@@ -1917,6 +1917,15 @@
       "lat": 50.1265373,
       "lng": 8.6865236
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.filu.vet/en/standorte/frankfurt",
+      "first_visit": "The calendar opens at Nordend on Weberstraße. Choose “Routine & Vorsorge” for a check-up or vaccination.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://my.filu.vet/book/?lang=de&clinic_id=11"
+      }
+    },
     "contact": {
       "phone": "+49 69 34879730",
       "website": "https://www.filu.vet/en/standorte/frankfurt",
@@ -1945,6 +1954,15 @@
     "coordinates": {
       "lat": 50.119189,
       "lng": 8.7031839
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://rex.app/clinics/frankfurt-ostend",
+      "first_visit": "Start with your pet's name and species on the English form. Returning clients can sign in to save time.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://my.rex.app/en?clinic_id=b450b5da-0bf4-4ab6-945a-96fcaebbb095"
+      }
     },
     "contact": {
       "phone": "+49 69 96757004",
@@ -1976,6 +1994,15 @@
       "lat": 50.1237711,
       "lng": 8.5766749
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://tierarzt-kraemer.de/termin-buchung/",
+      "first_visit": "Select “Inhalt laden” to open the form, then “Neukunde” for a new client. Wait for confirmation before travelling.",
+      "action": {
+        "kind": "request",
+        "url": "https://tierarzt-kraemer.de/termin-buchung/"
+      }
+    },
     "contact": {
       "phone": "069 341951",
       "website": "https://www.tierarzt-kraemer.de/en/",
@@ -2004,6 +2031,15 @@
     "coordinates": {
       "lat": 50.1488729,
       "lng": 8.6813374
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.dr-hoech.de/onlinetermine",
+      "first_visit": "Choose “Ich bin ein neuer Kunde” for a routine visit. Call for urgent care, scans or surgery.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://www.dr-hoech.de/onlinetermine"
+      }
     },
     "contact": {
       "phone": "+49 69 90548010",
@@ -2068,6 +2104,15 @@
     "coordinates": {
       "lat": 50.1234958,
       "lng": 8.6448043
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.anicura.de/standorte/tierklinik-frankfurt/",
+      "first_visit": "Choose “I am new here” in petsXL if you have no account. You can book up to three pets of the same species together.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com//#/signin/appointment-registration-start/82d9621f-0aed-4659-8ce3-e33d12d67d3a"
+      }
     },
     "contact": {
       "phone": "+49 69 97074955",
@@ -2135,6 +2180,15 @@
       "lat": 50.1149422,
       "lng": 8.649158
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.tierarzt-firle.de/kontakt",
+      "first_visit": "Choose “Hundesprechstunde” for a dog or “Katzensprechstunde” for a cat. For another species, call first.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://www.eTermin.net/tierarzt-firle"
+      }
+    },
     "contact": {
       "phone": "+49 69 46090400",
       "website": "https://www.tierarzt-firle.de/kontakt",
@@ -2200,6 +2254,15 @@
       "lat": 50.1919,
       "lng": 8.6449
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.tierklinik-kalbach.de/",
+      "first_visit": "Call to arrange a visit. Online registration saves your details but does not reserve a time. Bring any previous test results.",
+      "action": {
+        "kind": "registration",
+        "url": "https://app.petsxl.com/#/signin/online-check-in-start/bc06af8e-197f-40fe-af33-4c8790c661d1"
+      }
+    },
     "contact": {
       "phone_label": "Call before you travel",
       "phone": "+49 69 300651550",
@@ -2235,6 +2298,11 @@
     "coordinates": {
       "lat": 50.1019831,
       "lng": 8.6906204
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://tierarztpraxis-berger.com/index.php/de/kontakt",
+      "first_visit": "Visits are by appointment. Call the Sachsenhausen practice to ask if Melanie Berger can see your pet as a new patient."
     },
     "contact": {
       "phone": "+49 69 618451",
@@ -2298,13 +2366,18 @@
   },
   {
     "id": "Frankfurt-63",
-    "practice_name": "Kleintierpraxis Frankfurt (Dr. Moudrianakis)",
+    "practice_name": "Kleintierpraxis Frankfurt (Iosif Moundrianakis)",
     "city": "Frankfurt",
     "district": "Frankfurt",
     "address": "Leerbachstraße 122, 60322 Frankfurt",
     "coordinates": {
       "lat": 50.1243152,
       "lng": 8.6719379
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "http://www.kleintierpraxis-frankfurt.de/startseite.htm",
+      "first_visit": "Call to arrange a time at Leerbachstraße 122. Ask whether the practice is taking new patients before you travel."
     },
     "contact": {
       "phone": "+49 69 59796241",
@@ -2334,9 +2407,18 @@
       "lat": 50.1433522,
       "lng": 8.7626709
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.tierarzt-bergen-enkheim.de/",
+      "first_visit": "Book before you go. Without a petsXL account, choose “I am new here” to start your appointment at Leuchte 47.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/ce1b7a45-3bc1-4b0a-9541-4ac551916127"
+      }
+    },
     "contact": {
       "phone": "+49 6109 701790",
-      "website": "http://www.tierarzt-bergen-enkheim.de",
+      "website": "https://www.tierarzt-bergen-enkheim.de/",
       "google_maps": null
     },
     "verification": {
@@ -2457,6 +2539,15 @@
     "district": "Unknown",
     "address": "Home visits in Frankfurt",
     "coordinates": null,
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://felmo.de/tierarzt/frankfurt-am-main",
+      "first_visit": "Enter your dog’s or cat’s details and your home address to see visit times. The Frankfurt pharmacy does not see patients.",
+      "action": {
+        "kind": "home",
+        "url": "https://felmo.de/termin/buchen?step=animals"
+      }
+    },
     "contact": {
       "phone": "+49 69 96759124",
       "website": "https://felmo.de/tierarzt/frankfurt-am-main",
@@ -2514,9 +2605,14 @@
       "lat": 50.0968403,
       "lng": 8.6835219
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.docvet.de/english/contact/",
+      "first_visit": "Call for a first appointment. The practice lists weekday phone hours from 8.30 am to 6 pm. Ask for a consultation in English."
+    },
     "contact": {
       "phone": "069 60607887",
-      "website": "https://www.google.com/maps/place/Dr.+med.+vet.+Otto+Doermer/data=!4m7!3m6!1s0x47bd0c19f177f047:0x7b30cef7f62abbd!8m2!3d50.0968403!4d8.6835219!16s%2Fg%2F1tg396hk!19sChIJR_B38RkMvUcRvatif-8Mswc?authuser=0&hl=en&rclk=1",
+      "website": "https://www.docvet.de/english/",
       "google_maps": "https://www.google.com/maps/place/Dr.+med.+vet.+Otto+Doermer/data=!4m7!3m6!1s0x47bd0c19f177f047:0x7b30cef7f62abbd!8m2!3d50.0968403!4d8.6835219!16s%2Fg%2F1tg396hk!19sChIJR_B38RkMvUcRvatif-8Mswc?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -2656,7 +2752,7 @@
   },
   {
     "id": "Frankfurt-93",
-    "practice_name": "Dr. Gabriele Schoenert-Wißfeld",
+    "practice_name": "Tierärzte im Holzhausenviertel",
     "city": "Frankfurt",
     "district": "Nordend",
     "address": "Schlosserstraße 21",
@@ -2664,9 +2760,18 @@
       "lat": 50.13127,
       "lng": 8.6817896
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.tierarzt-ffm.de/",
+      "first_visit": "Choose “Health Check” for a routine visit at the practice. House calls are for existing patients only.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://www.termin.vet/ffm/termin_buchen"
+      }
+    },
     "contact": {
       "phone": "069 553366",
-      "website": "https://www.google.com/maps/place/Dr.+Gabriele+Schoenert-Wi%C3%9Ffeld/data=!4m7!3m6!1s0x47bd0ec9443198e9:0x3181802f48b397cc!8m2!3d50.13127!4d8.6817896!16s%2Fg%2F1tlnck70!19sChIJ6ZgxRMkOvUcRzJezSC-AgTE?authuser=0&hl=en&rclk=1",
+      "website": "https://www.tierarzt-ffm.de/",
       "google_maps": "https://www.google.com/maps/place/Dr.+Gabriele+Schoenert-Wi%C3%9Ffeld/data=!4m7!3m6!1s0x47bd0ec9443198e9:0x3181802f48b397cc!8m2!3d50.13127!4d8.6817896!16s%2Fg%2F1tlnck70!19sChIJ6ZgxRMkOvUcRzJezSC-AgTE?authuser=0&hl=en&rclk=1"
     },
     "verification": {
@@ -2694,9 +2799,14 @@
       "lat": 50.09535409999999,
       "lng": 8.6702789
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://kleintierpraxis-sachsenhausen.de/",
+      "first_visit": "Call to book with Sonja Klaus and ask about new patients. The practice asks you to phone ahead even in an emergency."
+    },
     "contact": {
       "phone": "069 69866933",
-      "website": "https://www.google.com/maps/place/Kleintierpraxis+Sachsenhausen/data=!4m7!3m6!1s0x417314846fee36c7:0x164af41d129b875a!8m2!3d50.0953541!4d8.6702789!16s%2Fg%2F1v2gcw9q!19sChIJxzbub4QUc0ERWoebEh30ShY?authuser=0&hl=en&rclk=1",
+      "website": "https://kleintierpraxis-sachsenhausen.de/",
       "google_maps": "https://www.google.com/maps/place/Kleintierpraxis+Sachsenhausen/data=!4m7!3m6!1s0x417314846fee36c7:0x164af41d129b875a!8m2!3d50.0953541!4d8.6702789!16s%2Fg%2F1v2gcw9q!19sChIJxzbub4QUc0ERWoebEh30ShY?authuser=0&hl=en&rclk=1"
     },
     "verification": {

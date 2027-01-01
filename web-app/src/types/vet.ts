@@ -35,6 +35,15 @@ export interface Vet {
         lat: number;
         lng: number;
     } | null;
+    booking?: {
+        checked_on: string;
+        source_url: string;
+        first_visit: string;
+        action?: {
+            kind: 'clinic' | 'request' | 'registration' | 'home';
+            url: string;
+        };
+    };
     contact: {
         phone_label?: string;
         routine_phone_only?: boolean;

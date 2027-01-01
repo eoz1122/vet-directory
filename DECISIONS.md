@@ -3341,3 +3341,9 @@ The guide checklist belongs in web-app/src/content/GUIDE-AUTHORING.md. The chang
 The former Frankfurt Sachsenhausen-Nord district now points to Sachsenhausen and Hamburg’s dotted St. Pauli slug points to St. Pauli. Both redirects preserve the query string. The withheld Frankfurt practice has no confirmed successor. Both known spellings receive the site’s 404 page. The city route plugin reads explicit directory 404 paths from the Nginx configuration at build time so the browser cannot turn a retired practice name into a district after loading.
 
 Local baseline `34e6f9d`. No listing, publication hold or sitemap changes. A future release needs both the client build and a separately validated Nginx site change. Preserve the active site configuration and prior release together for rollback. No live change is authorized by this decision.
+
+## 2027-01-01T19:07:37+01:00 First visits and appointments in Frankfurt
+
+The optional `booking` field belongs to the active practice ID in `web-app/src/data/vets.json`. Store the source, check date and first-visit guidance separately from English evidence. The shared card uses the same information for the directory, city and district. Only clinic calendars count towards online clinic booking. Label requests, home visits and registration separately. Keep the emergency number ahead of registration. A booking form cannot establish current intake, availability or the language of the next appointment.
+
+Local Kelkheim preview based on `6064ee9`. The 14 active records retain their IDs, coordinates, aliases and emergency status. The current Schlosserstraße 21 team is identified by its [practice imprint](https://www.tierarzt-ffm.de/impressum). The [Leerbachstraße imprint](http://www.kleintierpraxis-frankfurt.de/impressum.htm) gives the spelling Moundrianakis. The latter site uses HTTP and is only a reference for telephone booking. Publication remains pending.
