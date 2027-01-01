@@ -1,3 +1,5 @@
+import type { MouseEvent } from 'react';
+
 interface TocItem {
     id: string;
     label: string;
@@ -8,8 +10,16 @@ interface TableOfContentsProps {
     className?: string;
 }
 
+function closeSectionsOnJump(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    // Let the browser jump with the same menu height it will see on reload.
+    const more = event.currentTarget.closest('nav')?.querySelector('details');
+    if (more) more.open = false;
+}
+
 function sectionLink(item: TocItem) {
-    return <li key={item.id}><a href={'#' + encodeURIComponent(item.id)}>{item.label}</a></li>;
+    return <li key={item.id}><a href={'#' + encodeURIComponent(item.id)} onClick={closeSectionsOnJump}>{item.label}</a></li>;
 }
 
 export default function TableOfContents({ items, className = '' }: TableOfContentsProps) {

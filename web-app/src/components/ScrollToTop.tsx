@@ -32,6 +32,27 @@ function scrollToTarget(targetId: string) {
     return true;
 }
 
+function deferGuideReload(targetId: string) {
+    if (document.readyState === 'complete' || !document.getElementById(targetId)?.closest('article.guide-article')) return;
+    const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (navigation?.type !== 'reload') return;
+
+    // Native restoration can overwrite a fragment jump just after pageshow.
+    // Wait one frame and yield to readers who have already started navigating.
+    const pending = new AbortController();
+    const cancel = () => pending.abort();
+    for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+        window.addEventListener(type, cancel, { signal: pending.signal, passive: true });
+    }
+    window.addEventListener('pageshow', () => {
+        window.requestAnimationFrame(() => {
+            if (!pending.signal.aborted) scrollToTarget(targetId);
+            cancel();
+        });
+    }, { signal: pending.signal, once: true });
+    return cancel;
+}
+
 export default function ScrollToTop() {
     const { pathname, hash } = useLocation();
     const navigationType = useNavigationType();
@@ -50,6 +71,9 @@ export default function ScrollToTop() {
         }
 
         const targetId = getTargetId(hash);
+        const cancelReload = deferGuideReload(targetId);
+        if (cancelReload) return cancelReload;
+
         let observer: MutationObserver | undefined;
         let timeoutId: number | undefined;
 

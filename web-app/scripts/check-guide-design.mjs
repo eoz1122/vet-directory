@@ -131,6 +131,32 @@ function interactiveExamples() {
     });
 }
 
+async function checkSectionReload(page, errors) {
+    // The layout checks open all disclosures before exercising the first hidden link.
+    const link = '.guide-sections details a[href^="#"]';
+    const hash = await page.evaluate(selector => document.querySelector(selector)?.hash, link);
+    if (!hash) return;
+
+    await page.click(link);
+    if (await page.$('.guide-sections details[open]')) {
+        errors.add('section jump left More sections open, changing the layout on refresh');
+        return;
+    }
+    await page.waitForFunction(expected => location.hash === expected, { timeout: 5000 }, hash);
+    await page.reload();
+    await page.waitForFunction(() => !document.querySelector('[data-prerender-route]') && document.querySelector('.guide-sections'));
+    await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const inView = await page.evaluate(expected => {
+        const target = document.getElementById(decodeURIComponent(expected.slice(1)));
+        const bounds = target?.getBoundingClientRect();
+        return location.hash === expected && bounds?.top >= 0 && bounds.top < innerHeight;
+    }, hash);
+    if (!inView) errors.add('selected section moved out of view on reload: ' + hash);
+}
+
 const host = '127.0.0.1';
 const server = await preview({ configFile: false, logLevel: 'error', preview: { host, port: 0 } });
 let browser;
@@ -215,6 +241,7 @@ try {
             }
             await Promise.all(controls.map(handle => handle.dispose()));
             if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) errors.add('page overflows viewport');
+            await checkSectionReload(page, errors);
             if (errors.size) {
                 failedPages++;
                 console.error(width, path, [...errors].slice(0, 8).join('\n  '));

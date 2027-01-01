@@ -28,6 +28,34 @@ describe('TableOfContents native anchor navigation', () => {
         expect(screen.getByRole('link', { name: 'four' }).getAttribute('href')).toBe('#four');
     });
 
+    it.each(['two', 'four'])('returns to the reload layout before the native jump to %s', id => {
+        const items = ['one', 'two', 'three', 'four'].map(id => ({ id, label: id }));
+        render(<TableOfContents items={items} />);
+        const summary = screen.getByText('More sections');
+        fireEvent.click(summary);
+        const link = screen.getByRole('link', { name: id });
+        expect(link.getAttribute('href')).toBe('#' + id);
+        expect(fireEvent.click(link)).toBe(true);
+        expect(summary.closest('details')?.open).toBe(false);
+        fireEvent.click(summary);
+        expect(screen.getByRole('link', { name: 'four' })).toBeTruthy();
+    });
+
+    it('keeps the original contents open when the click is modified, secondary or cancelled', () => {
+        const items = ['one', 'two', 'three', 'four'].map(id => ({ id, label: id }));
+        render(<TableOfContents items={items} />);
+        const summary = screen.getByText('More sections');
+        fireEvent.click(summary);
+        const link = screen.getByRole('link', { name: 'four' });
+        for (const options of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { shiftKey: true }, { button: 1 }]) {
+            expect(fireEvent.click(link, options)).toBe(true);
+            expect(summary.closest('details')?.open).toBe(true);
+        }
+        link.addEventListener('click', event => event.preventDefault(), { once: true });
+        expect(fireEvent.click(link)).toBe(false);
+        expect(summary.closest('details')?.open).toBe(true);
+    });
+
     it('encodes a fragment ID without changing its visible label', () => {
         render(<TableOfContents items={[{ id: 'fees & costs', label: 'Fees and costs' }]} />);
         expect(screen.getByRole('link', { name: /Fees and costs/ }).getAttribute('href')).toBe('#fees%20%26%20costs');

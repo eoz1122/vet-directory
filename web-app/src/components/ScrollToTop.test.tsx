@@ -23,6 +23,58 @@ describe('ScrollToTop', () => {
         vi.restoreAllMocks();
     });
 
+    describe('guide fragments on reload', () => {
+        beforeEach(() => {
+            vi.spyOn(document, 'readyState', 'get').mockReturnValue('interactive');
+            vi.stubGlobal('performance', { now: () => 0, getEntriesByType: () => [{ type: 'reload' }] });
+        });
+
+        afterEach(() => vi.unstubAllGlobals());
+
+        function loadFragment(guide = true) {
+            return render(<MemoryRouter initialEntries={['/guide#fares']}>
+                <ScrollToTop />
+                <article className={guide ? 'guide-article' : 'directory'}>
+                    <h2 id="fares">Fares</h2>
+                </article>
+            </MemoryRouter>);
+        }
+
+        it('measures a guide heading after the browser restores the previous offset', () => {
+            loadFragment();
+            const heading = screen.getByRole('heading', { name: 'Fares' });
+            vi.spyOn(heading, 'getBoundingClientRect').mockReturnValue({ top: -116 } as DOMRect);
+            fireEvent(window, new Event('pageshow'));
+            expect(window.scrollTo).toHaveBeenLastCalledWith({ behavior: 'auto', top: 68 });
+            vi.mocked(window.scrollTo).mockClear();
+            fireEvent(window, new Event('pageshow'));
+            expect(window.scrollTo).not.toHaveBeenCalled();
+        });
+
+        it.each(['wheel', 'touchstart', 'pointerdown', 'keydown'])('respects %s before the page finishes loading', type => {
+            loadFragment();
+            vi.mocked(window.scrollTo).mockClear();
+            fireEvent(window, new Event(type));
+            fireEvent(window, new Event('pageshow'));
+            expect(window.scrollTo).not.toHaveBeenCalled();
+        });
+
+        it('removes pending reload work on unmount', () => {
+            const { unmount } = loadFragment();
+            unmount();
+            vi.mocked(window.scrollTo).mockClear();
+            fireEvent(window, new Event('pageshow'));
+            expect(window.scrollTo).not.toHaveBeenCalled();
+        });
+
+        it('retains the existing behaviour outside guide articles', () => {
+            loadFragment(false);
+            expect(window.scrollTo).toHaveBeenCalledTimes(1);
+            fireEvent(window, new Event('pageshow'));
+            expect(window.scrollTo).toHaveBeenCalledTimes(1);
+        });
+    });
+
     it('scrolls ordinary route changes to the top', async () => {
         render(
             <MemoryRouter initialEntries={['/guide']}>
