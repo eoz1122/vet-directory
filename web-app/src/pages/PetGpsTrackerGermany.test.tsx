@@ -23,6 +23,17 @@ it('explains scanning versus locating before the contents and keeps missing-pet 
     expect(screen.getByRole('article').textContent).not.toMatch(/expat pets get lost more|statistically when/i);
 });
 
+it('links to device and plan costs without pushing the urgent missing-pet link below the cover', () => {
+    const guide = openGuide();
+    const link = guide.getByRole('link', { name: /compare device prices and subscriptions/i });
+    expect(link.getAttribute('href')).toBe('#comparison');
+    expect(document.getElementById('comparison')?.textContent).toMatch(/device and the plan/i);
+    const help = guide.getByRole('link', { name: /report a missing dog or cat/i });
+    const cover = guide.getByRole('img', { name: /Shiba Inu/i });
+    expect(help.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(link.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
 it('puts missing-pet help before the responsive cover and tracker details after it', () => {
     const guide = openGuide();
     const help = guide.getByRole('link', { name: /report a missing dog or cat/i });

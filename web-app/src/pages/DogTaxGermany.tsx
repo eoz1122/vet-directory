@@ -19,7 +19,7 @@ import ArticleCover from '../components/ArticleCover';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const title = 'Where and when do I register my dog for Hundesteuer?';
+const title = 'How to register for dog tax (Hundesteuer) in Germany';
 const description = 'Find your city’s dog tax form, deadline and annual rate. Check when a Hunderegister entry covers the tax and when you need a separate permit.';
 const url = 'https://englishspeakinggermany.online/blog/hundesteuer-dog-tax-germany';
 const berlinTax = 'https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.8848.php';
@@ -39,7 +39,7 @@ export default function DogTaxGermany() {
                 <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-06'))}</script>
             </Helmet>
             <ArticleLayout sourcesId="sources">
-                <ArticleHeader eyebrow="Dog tax in Germany" title={title}
+                <ArticleHeader eyebrow="City forms and deadlines" title={title}
                     lead="If you’ve moved with your dog or just brought one home, start with the city where you keep the dog. In Berlin, enter your dog in the city register immediately. Hamburg also uses a dog register and gives most owners two weeks. In Munich and Frankfurt, go to the city tax office within two weeks. Cologne gives you four weeks. For a puppy, check the age rule under your city below."
                     review="City registration rules and annual rates checked 6 December 2026" />
                 <div id="costs">

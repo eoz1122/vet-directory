@@ -21,6 +21,17 @@ it('answers onward travel before the contents and ties the limit to entry checks
     expect(guide.getByText(/ten days/i, {selector: 'li'}).textContent).toMatch(/issue.*endorsement/i);
 });
 
+it('directs first arrivals to the entry guide before the cover without losing the onward travel answer', () => {
+    const guide = openGuide();
+    const lead = guide.getByText(/up to six months/i, { selector: 'p' });
+    expect(lead.textContent).toMatch(/certificate.*within the EU/i);
+    const link = guide.getByRole('link', { name: /bringing your pet to Germany/i });
+    expect(link.getAttribute('href')).toBe('/blog/moving-to-germany-with-pet');
+    const cover = guide.getByRole('img', { name: /terrier/i });
+    expect(lead.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(link.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
 it('shows the responsive passport cover after the opening travel advice', () => {
     const guide = openGuide();
     const travelAdvice = guide.getByText(/^Driving from Berlin to Prague/);

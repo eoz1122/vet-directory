@@ -5,6 +5,11 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import BreedRestrictionsGermany from './BreedRestrictionsGermany';
+import BestDogParksBerlin from './BestDogParksBerlin';
+import DogTaxGermany from './DogTaxGermany';
+import EUPetPassport from './EUPetPassport';
+import GermanVetPhrases from './GermanVetPhrases';
+import PetGpsTrackerGermany from './PetGpsTrackerGermany';
 import Blog from './Blog';
 import CatFoodGermany from './CatFoodGermany';
 import CatRegistrationGermany from './CatRegistrationGermany';
@@ -73,6 +78,20 @@ const expectAwinPlacement = (
 describe('traffic-focused search metadata', () => {
     beforeEach(() => {
         document.title = '';
+    });
+
+    it.each([
+        { Page: EUPetPassport, title: 'EU pet passport or health certificate for your next trip?' },
+        { Page: BestDogParksBerlin, title: 'Berlin dog parks, forest walks and a dog beach' },
+        { Page: DogTaxGermany, title: 'How to register for dog tax (Hundesteuer) in Germany' },
+        { Page: PetGpsTrackerGermany, title: 'What does a pet GPS tracker cost in Germany?' },
+        { Page: GermanVetPhrases, title: 'German vet phrases for a phone call' },
+    ])('names the guide topic consistently for $title', async ({ Page, title }) => {
+        renderPage(<Page />);
+        await waitFor(() => expect(document.title).toBe(title + ' | EnglishSpeakingVets'));
+        expect(document.head.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(title);
+        expect(getArticleSchema()?.headline).toBe(title);
+        expect(screen.getByRole('heading', { level: 1, name: title })).toBeTruthy();
     });
 
     it('describes every visible blog guide in display order', async () => {

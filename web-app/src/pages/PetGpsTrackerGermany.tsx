@@ -20,7 +20,7 @@ import AffiliateCallout from '../components/AffiliateCallout';
 import { AFFILIATE_LINKS } from '../utils/affiliateLinks';
 import { generateArticleSchema } from '../utils/schema';
 
-const TITLE = 'GPS trackers for pets in Germany';
+const TITLE = 'What does a pet GPS tracker cost in Germany?';
 const DESCRIPTION = 'What a collar tracker adds to a microchip, how Tractive and Kippy charge for mobile service, and how an AirTag finds lost items.';
 const URL = 'https://englishspeakinggermany.online/blog/pet-gps-tracker-germany';
 const tractiveDog = 'https://tractive.com/de/pd/gps-tracker-dog?shopCountry=DE';
@@ -60,12 +60,13 @@ export default function PetGpsTrackerGermany() {
             </Helmet>
             <ArticleLayout>
                 <ArticleHeader
-                    eyebrow="Safety guide"
+                    eyebrow="Devices and subscriptions"
                     title={TITLE}
                     lead="If your pet is microchipped, a vet or shelter can scan the chip after someone finds them. A collar tracker gives you somewhere to look while they’re still missing. Open the app and check where, and when, the collar last appeared on the map."
                     review="German prices, plans and coverage checked 6 December 2026"
                 />
                 <p className="guide-note">Is your pet missing now? <Link to="/blog/lost-dog-cat-germany">Report a missing dog or cat in Germany</Link>. The checklist includes both registries’ phone numbers.</p>
+                <p>For Tractive and Kippy, add the cost of the plan to the price of the collar tracker. <a href="#comparison">Compare device prices and subscriptions</a>.</p>
                 <ArticleCover
                     image="pet-gps-shiba-tracker"
                     alt="A Shiba Inu beside a pet tracker with a coral location pin."

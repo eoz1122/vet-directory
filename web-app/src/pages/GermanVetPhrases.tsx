@@ -19,7 +19,7 @@ import PhraseList from '../components/PhraseList';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const title = 'Calling the vet in German';
+const title = 'German vet phrases for a phone call';
 const description = 'Read a short call aloud in German, describe what changed for your dog or cat and check the vet’s instructions. Each phrase has an English translation.';
 const url = 'https://englishspeakinggermany.online/blog/german-vet-survival-kit-phrases';
 
@@ -38,7 +38,7 @@ export default function GermanVetPhrases() {
                 <script type="application/ld+json">{JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-08'))}</script>
             </Helmet>
             <ArticleLayout>
-                <ArticleHeader eyebrow="German vet phrases" title={title}
+                <ArticleHeader eyebrow="With English translations" title={title}
                     lead={<>
                         <strong id="survival-kit" lang="de" className="block">Guten Tag. Meine Katze frisst seit gestern nicht mehr. Wann können wir vorbeikommen?</strong>
                         <span className="mt-2 block">Hello. My cat hasn’t eaten since yesterday. When can we come in?</span>

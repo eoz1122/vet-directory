@@ -17,7 +17,7 @@ import ArticleHeader from '../components/ArticleHeader';
 import TableOfContents from '../components/TableOfContents';
 import { generateArticleSchema } from '../utils/schema';
 
-const title = 'Does my pet’s entry health certificate cover our next trip?';
+const title = 'EU pet passport or health certificate for your next trip?';
 const description = 'Travelling from Germany with a dog, cat or ferret? Check the entry date, rabies expiry and destination to see when your EU animal health certificate covers onward travel.';
 const url = 'https://englishspeakinggermany.online/blog/eu-pet-passport-germany';
 const entryRules = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en';
@@ -43,10 +43,11 @@ export default function EUPetPassport() {
                 <ArticleHeader
                     eyebrow="Pet travel"
                     title={title}
-                    lead="Yes, if you entered the EU with your dog, cat or ferret on the current EU animal health certificate and your next trip stays inside the EU. For private travel with you, the document can cover up to six months from the first EU entry check. If the recorded rabies vaccination expires sooner, use that earlier date."
+                    lead="If you entered the EU with your dog, cat or ferret on the current EU animal health certificate, you can use it again for private trips together within the EU. It can cover up to six months from the first EU entry check. If the recorded rabies vaccination expires sooner, use that earlier date."
                     review="EU travel rules and German passport guidance checked 6 December 2026"
                 />
                 <p className="guide-note">Driving from Berlin to Prague? Take the checked certificate and its accompanying paperwork. If it covers your travel dates, crossing that border alone does not mean another certificate or vet appointment. <a href={onwardRules}>European Commission guidance on onward travel</a></p>
+                <p>Still planning your move? Start with <Link to="/blog/moving-to-germany-with-pet">bringing your pet to Germany</Link>.</p>
                 <ArticleCover
                     image="pet-passport-terrier"
                     alt="A terrier peeks out of a teal carrier with a pet passport in its pocket."
@@ -81,7 +82,7 @@ export default function EUPetPassport() {
                     <p>The onward-travel period covers movement within the EU. Check both borders before leaving the EU. For a pet normally living with you in Germany, an EU passport can cover return from a short stay abroad if it already documents the required rabies vaccination and, where required, a rabies antibody test before departure. If you are relying on an entry certificate, check the paperwork for a fresh EU entry before setting off. <a href={passportFaq}>EU rules for returning after a short stay</a></p>
                     <p>For England, Scotland or Wales, follow the <a href="https://www.gov.uk/bring-pet-to-great-britain">Great Britain pet entry checklist</a>. For the United States, check the requirements for your species and destination state. The CDC has <a href="https://www.cdc.gov/importation/dogs/index.html">separate entry rules for dogs</a> and <a href="https://www.cdc.gov/importation/bringing-an-animal-into-the-us/index.html">guidance for other pets</a>.</p>
                     <h2 id="sources">Travel documents to check before booking</h2>
-                    <p>Use the <a href={entryRules}>EU entry checklist</a> for the border crossing from outside the EU and the <a href={onwardRules}>within-EU checklist</a> for your next leg. If you are still planning the move itself, start with <Link to="/blog/moving-to-germany-with-pet">bringing your pet to Germany</Link>.</p>
+                    <p>Use the <a href={entryRules}>EU entry checklist</a> for the border crossing from outside the EU and the <a href={onwardRules}>within-EU checklist</a> for your next leg.</p>
                 </div>
             </ArticleLayout>
         </div>

@@ -20,7 +20,7 @@ describe('legacy guide headers', () => {
     it.each([
         [MovingWithPetChecklist, /Moving to Germany With a Dog or Cat/i, 'Entry documents and travel rules checked 31 December 2026'],
         [PetFriendlyApartments, /Pet-Friendly Apartments in Berlin/i, 'Berlin housing links and rental examples checked 31 December 2026'],
-        [PetGpsTrackerGermany, /GPS trackers for pets in Germany/i, 'German prices, plans and coverage checked 6 December 2026'],
+        [PetGpsTrackerGermany, /What does a pet GPS tracker cost in Germany\?/i, 'German prices, plans and coverage checked 6 December 2026'],
         [RestrictedDogLawsByCountry, /Restricted Dog Laws by Country/i, 'Country guidance checked 31 December 2026'],
     ])('uses the shared review marker for %s', (Page, title, review) => {
         render(
