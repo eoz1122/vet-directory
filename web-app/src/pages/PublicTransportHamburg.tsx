@@ -22,6 +22,7 @@ const description = 'Dogs travel free on Hamburg’s HVV. Check the leash and mu
 const url = 'https://englishspeakinggermany.online/blog/public-transport-with-dogs-hamburg';
 const sections = [
     { id: 'ticket-rules', label: 'Tickets' },
+    { id: 'hvv-hop', label: 'hvv hop in Harburg' },
     { id: 'leash-muzzle', label: 'Leashes and muzzles' },
     { id: 'dangerous-breeds', label: 'Breed restrictions' },
     { id: 'ferries', label: 'Harbour ferries' },
@@ -42,11 +43,11 @@ export default function PublicTransportHamburg() {
                 <meta property="og:url" content={url} />
                 <link rel="canonical" href={url} />
                 <script type="application/ld+json">
-                    {JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2026-12-04'))}
+                    {JSON.stringify(generateArticleSchema(title, description, url, '2025-01-01', '2027-01-01'))}
                 </script>
             </Helmet>
-            <ArticleHeader eyebrow="Hamburg transport" title={title} review="Sources checked 4 December 2026"
-                lead="Your dog travels free on Hamburg’s HVV buses, trains and harbour ferries. You need your own ticket. Keep your dog on a leash and check the breed restrictions before you board." />
+            <ArticleHeader eyebrow="Hamburg transport" title={title} review="Sources checked 1 January 2027"
+                lead="Your dog travels free on Hamburg’s HVV buses, trains and harbour ferries. You need your own ticket. In Harburg, the hvv hop shuttle charges passengers an extra €2 for a single ride. The usual dog rules still apply." />
             <ArticleCover
                 image="hamburg-dog-transport-spaniel-ferry"
                 alt="A golden spaniel beside a harbour ferry."
@@ -56,6 +57,11 @@ export default function PublicTransportHamburg() {
             <div className="prose">
                 <h2 id="ticket-rules">Which ticket should I buy?</h2>
                 <p>Buy the HVV ticket you need for your journey. If you already have a valid Deutschlandticket, you can board local HVV services with your dog. For a trip beyond the HVV area, check the dog fare for the next part of your journey. <a href="https://www.hvv.de/de/deutschlandticket-faq">HVV’s ticket FAQ (in German)</a></p>
+
+                <h2 id="hvv-hop">What does hvv hop cost in Harburg?</h2>
+                <p>For a single ride, add <strong>€2 per passenger</strong> to the usual HVV fare. If you have a Deutschlandticket, you pay just the €2 supplement. Your dog travels free under the same dog rules as on the bus, including the leash, muzzle and breed restrictions below.</p>
+                <p>When you book in the app, choose <strong>Harburg Stadt/Ost</strong> or <strong>Harburg West</strong>. Check which area covers your stops on the <a href="https://vhh-mobility.de/hop/on-demand-shuttle-harburg/">Harburg map and fare page</a>.</p>
+                <p><a href="https://vhh-mobility.de/hop/">hvv hop ticket and animal rules</a></p>
 
                 <h2 id="leash-muzzle">When does my dog need a muzzle?</h2>
                 <p>Keep the leash short enough for other passengers to get past. HVV requires a muzzle if your dog could endanger another passenger or falls under section 2(3) of Hamburg’s dog law. Keep your dog off the seats.</p>
@@ -70,7 +76,7 @@ export default function PublicTransportHamburg() {
                 <p>Bring your cat, rabbit or other small pet in a suitable carrier. Keep it off the passenger seats and clear of the aisle.</p>
 
                 <h2 id="navigation">Planning a trip to the vet</h2>
-                <p>If stairs are difficult for your dog or you have a heavy carrier, check step-free access at both stops before you set off. <a href="https://www.hvv.de/en/service/out-and-about-barrier-free">HVV’s accessibility information</a></p>
+                <p>Once you’ve chosen a <Link to="/vets/hamburg">vet in Hamburg</Link>, check step-free access at both stops if stairs are difficult for your dog or you have a heavy carrier. <a href="https://www.hvv.de/en/service/out-and-about-barrier-free">HVV’s accessibility information</a></p>
                 <p>Travelling on to Berlin? Read the <Link to="/blog/public-transport-with-dogs-berlin">Berlin dog transport guide</Link> before you buy tickets there. If a Hamburg rule has changed, <Link to="/contact?topic=tips">send us the updated source</Link>.</p>
             </div>
         </ArticleLayout>
