@@ -657,6 +657,20 @@ describe('upgrade-only Frankfurt evidence audit', () => {
         expect(practice?.coordinates?.lng).toBeCloseTo(lng, 6);
     });
 
+    it('keeps the Zauberberg entrance and both Kelkheim map targets together', () => {
+        const practice = vetsData.find(vet => vet.id === 'Frankfurt-67');
+        expect(practice).toMatchObject({
+            city: 'Kelkheim',
+            district: 'Ruppertshain',
+            address: 'Robert-Koch-Straße 116 I, 65779 Kelkheim-Ruppertshain',
+            coordinates: { lat: 50.1773429, lng: 8.404821 },
+        });
+        expect(practice?.verification.source_urls).toContain('https://tiermedizinzentrum-taunus.de/kontakt/');
+        const map = new URL(practice!.contact.google_maps!);
+        expect(map.searchParams.get('query_place_id')).toBe('ChIJuQPFrTylvUcRvH04IgjbI4E');
+        expect(map.searchParams.get('query')).toContain(practice!.address);
+    });
+
     it('matches the Firlé map marker to the practice Maps link', () => {
         const practice = vetsData.find(vet => vet.id === 'Frankfurt-54');
 

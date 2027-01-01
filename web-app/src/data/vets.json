@@ -2417,8 +2417,8 @@
     "id": "Frankfurt-67",
     "practice_name": "Kleintierpraxis am Zauberberg (Dr. Katja Feuerbacher)",
     "city": "Kelkheim",
-    "district": "Taunus",
-    "address": "Robert-Koch-Str. 116, 65779 Kelkheim (Taunus)",
+    "district": "Ruppertshain",
+    "address": "Robert-Koch-Straße 116 I, 65779 Kelkheim-Ruppertshain",
     "coordinates": {
       "lat": 50.1773429,
       "lng": 8.404821
@@ -2426,11 +2426,11 @@
     "contact": {
       "phone": "+49 6174 23443",
       "website": "https://www.kleintierpraxis-kelkheim.de/",
-      "google_maps": null
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tiermedizinzentrum%20am%20Zauberberg%20Robert-Koch-Stra%C3%9Fe%20116%20I%2C%2065779%20Kelkheim-Ruppertshain&query_place_id=ChIJuQPFrTylvUcRvH04IgjbI4E"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2026-12-31",
+      "last_scanned": "2027-01-01",
       "english_signals": [
         "Jameda lists English for Dr. Katja Feuerbacher. Ask for her when booking at the Zauberberg practice."
       ],
@@ -2442,7 +2442,8 @@
       },
       "source_urls": [
         "https://www.jameda.de/profil/katja-feuerbacher",
-        "https://www.kleintierpraxis-kelkheim.de/"
+        "https://www.kleintierpraxis-kelkheim.de/",
+        "https://tiermedizinzentrum-taunus.de/kontakt/"
       ]
     },
     "community_status": "Community Sourced"
