@@ -6523,7 +6523,7 @@
   },
   {
     "id": "Duesseldorf-Beyer",
-    "practice_name": "Kleintierpraxis Dr. med. vet. Katja Beyer",
+    "practice_name": "Katzenpraxis Dr. med. vet. Katja Beyer",
     "city": "Düsseldorf",
     "district": "Unterbilk",
     "address": "Lorettostraße 33, 40219 Düsseldorf",
@@ -6531,10 +6531,19 @@
       "lat": 51.2134835,
       "lng": 6.7650829
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://katzenpraxis-duesseldorf.de/kontakt/",
+      "first_visit": "Call before bringing your cat, even for a same-day problem. The entrance is in the courtyard at Lorettostraße 33.",
+      "preparation": {
+        "label": "Cat intake form (PDF)",
+        "url": "https://katzenpraxis-duesseldorf.de/wp-content/uploads/2022/09/Aufnahmebogen-Katze.pdf"
+      }
+    },
     "contact": {
       "phone": "+49 211 3033343",
       "website": "https://katzenpraxis-duesseldorf.de/kontakt/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierpraxis%20Dr.%20med.%20vet.%20Katja%20Beyer%20Lorettostra%C3%9Fe%2033%2C%2040219%20D%C3%BCsseldorf"
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Katzenpraxis%20Dr.%20med.%20vet.%20Katja%20Beyer%20Lorettostra%C3%9Fe%2033%2C%2040219%20D%C3%BCsseldorf"
     },
     "verification": {
       "status": "Community Sourced",
@@ -6566,10 +6575,19 @@
       "lat": 51.2332422,
       "lng": 6.7492723
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tierdoc.org/de/terminvereinbarung",
+      "first_visit": "Ask for English when you book so the practice can plan for you. For an urgent problem, call the practice directly.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/booking?branch=457"
+      }
+    },
     "contact": {
       "phone": "+49 211 578611",
       "website": "https://www.tierdoc.org/de",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierarztpraxis%20Ferdinand%20Nie%C3%9Fen%20Arnulfstra%C3%9Fe%2022%2C%2040545%20D%C3%BCsseldorf"
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Kleintierzentrum%20Oberkassel%20Arnulfstra%C3%9Fe%2022%2C%2040545%20D%C3%BCsseldorf"
     },
     "verification": {
       "status": "Verified",
@@ -6595,6 +6613,15 @@
       "lat": 51.3030191,
       "lng": 6.7401382
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tierarzt-kaiserswerth.de/petsxl-app/",
+      "first_visit": "Call to arrange your first visit. To book through PetsXL, email the practice for an invitation to register.",
+      "preparation": {
+        "label": "PetsXL access instructions",
+        "url": "https://tierarzt-kaiserswerth.de/petsxl-app/"
+      }
+    },
     "contact": {
       "phone": "+49 211 22975516",
       "website": "https://tierarzt-kaiserswerth.de",
@@ -6619,11 +6646,24 @@
     "id": "Duesseldorf-Morys",
     "practice_name": "Morys Kleintierpraxis",
     "city": "Düsseldorf",
-    "district": "Kaiserswerth",
+    "district": "Lohausen",
     "address": "Niederrheinstr. 124, 40474 Düsseldorf",
     "coordinates": {
       "lat": 51.2768995,
       "lng": 6.7418628
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tierarzt-morys.de/praxis/",
+      "first_visit": "Book before your first visit and bring the completed new patient form. For a skin consultation, send the separate questionnaire two days ahead.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/booking?branch=1165"
+      },
+      "preparation": {
+        "label": "New patient form (PDF)",
+        "url": "https://www.tierarzt-morys.de/wp-content/uploads/2026/10/Neuanmeldung-DE-926.pdf"
+      }
     },
     "contact": {
       "phone": "+49 211 4543560",
@@ -6632,7 +6672,7 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2026-06-24",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Recommended on lifeinduesseldorf.com's curated list of English-speaking vets in Düsseldorf (expat community source)"
       ],
@@ -6653,6 +6693,20 @@
     "coordinates": {
       "lat": 51.2385558,
       "lng": 6.8163229
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.xn--tierarztpraxis-dsseltal-rpc.de/",
+      "first_visit": "Call for your first appointment. Use PetsXL for return visits. You can fill in the form at home and sign it at reception.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/4a71116f-9de7-40de-bfa8-38fe027a9449",
+        "label": "Book return visits"
+      },
+      "preparation": {
+        "label": "New patient form",
+        "url": "https://www.xn--tierarztpraxis-dsseltal-rpc.de/#anmeldung"
+      }
     },
     "contact": {
       "phone": "+49 211 22962822",
@@ -6683,6 +6737,19 @@
       "lat": 51.2057191,
       "lng": 6.7607158
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.diekleintieraerzte.de/service-fur-tierhalter",
+      "first_visit": "Arrive about 15 minutes early for registration. You can print and fill in the English form at home and bring it with you.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/booking?branch=715"
+      },
+      "preparation": {
+        "label": "English registration form (PDF)",
+        "url": "https://weuaswebdachcdnep.azureedge.net/mediacontainer/medialibraries/vetzentrumdusseldorf/documents/registrationform_diekleintieraerzteduesseldorf.pdf"
+      }
+    },
     "contact": {
       "phone": "+49 211 3227770",
       "website": "https://www.diekleintieraerzte.de/kontakt",
@@ -6711,6 +6778,16 @@
     "coordinates": {
       "lat": 51.2534945,
       "lng": 6.8028648
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tierklinikduesseldorf.de/kontakt/",
+      "first_visit": "PetsXL only covers vaccinations and physiotherapy. Call the clinic to arrange other routine visits.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/20cf8ce4-f465-424b-9d90-e7c352ba267c",
+        "label": "Book vaccinations or physiotherapy"
+      }
     },
     "contact": {
       "phone": "+49211626868",
@@ -6745,6 +6822,15 @@
     "coordinates": {
       "lat": 51.2360635,
       "lng": 6.7816361
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.filu.vet/en/standorte/dusseldorf",
+      "first_visit": "Choose Düsseldorf, then check that the booking shows Pempelfort, Duisburger Straße 32. Select the reason for your visit or call for help.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://my.filu.vet/book/?lang=de&clinic_id=5"
+      }
     },
     "contact": {
       "phone": "+49 211 41873373",
@@ -8643,6 +8729,11 @@
     "coordinates": {
       "lat": 51.1975107,
       "lng": 6.8124287
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tierarzt-pintar.de/",
+      "first_visit": "You can walk in for routine care. Call to make an appointment for surgery."
     },
     "contact": {
       "phone": "+49 211 787978",
@@ -17483,6 +17574,15 @@
     "coordinates": {
       "lat": 51.2418764,
       "lng": 6.8589699
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.anicura.de/standorte/gerresheim/kontakt/",
+      "first_visit": "Book ahead. If you have no PetsXL account, choose “Ich bin neu hier” (I am new here).",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/f1157da8-33f6-4f50-847e-2ae4be58253a"
+      }
     },
     "contact": {
       "phone": "+492119948549",

@@ -42,6 +42,11 @@ export interface Vet {
         action?: {
             kind: 'clinic' | 'request' | 'registration' | 'home' | 'email';
             url: string;
+            label?: string;
+        };
+        preparation?: {
+            label: string;
+            url: string;
         };
     };
     contact: {

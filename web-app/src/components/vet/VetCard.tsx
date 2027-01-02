@@ -77,6 +77,7 @@ export const VetCard: React.FC<VetCardProps> = ({
     const directoryRow = directoryLayout || localDirectory;
     const booking = directoryRow ? vet.booking : undefined;
     const action = booking?.action;
+    const preparation = booking?.preparation;
     const onlineOnly = localDirectory && isOnlineOnly(vet);
     const Contributions = directoryRow ? 'details' : 'div';
     const evidenceType = directoryEvidence(vet);
@@ -106,12 +107,21 @@ export const VetCard: React.FC<VetCardProps> = ({
     const firstVisit = booking && (
         <div className="directory-booking">
             <p><strong>First visit</strong>{booking.first_visit}</p>
-            {action && (
-                <a href={action.url} target={action.kind === 'email' ? undefined : '_blank'} rel="noopener noreferrer"
-                    aria-label={bookingLabels[action.kind] + ' at ' + vet.practice_name}
-                    onClick={event => event.stopPropagation()}>
-                    {bookingLabels[action.kind]}<span aria-hidden="true">↗</span>
-                </a>
+            {(action || preparation) && (
+                <div className="flex min-w-0 flex-col items-start">
+                    {[action, preparation].map(link => {
+                        if (!link) return null;
+                        const kind = 'kind' in link ? link.kind : undefined;
+                        const label = link.label ?? (kind && bookingLabels[kind]);
+                        return (
+                            <a key={link.url} href={link.url} target={kind === 'email' ? undefined : '_blank'}
+                                rel="noopener noreferrer" aria-label={label + ' at ' + vet.practice_name}
+                                onClick={event => event.stopPropagation()}>
+                                {label}<span aria-hidden="true">↗</span>
+                            </a>
+                        );
+                    })}
+                </div>
             )}
         </div>
     );

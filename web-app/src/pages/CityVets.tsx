@@ -277,22 +277,24 @@ export default function CityVets({ data }: { data?: CityPageData }) {
         return (
             <section className="mb-10">
                 <h2 className="text-xl font-bold text-primary mb-2">Browse {capitalizedCity} by district</h2>
-                <p className="mb-4 text-sm leading-relaxed text-primary/70">
-                    Open a district with two or more practices to see its listings together.
-                </p>
                 {indexableDistricts.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                        {indexableDistricts.map(([dSlug, d]) => (
-                            <Link
-                                key={dSlug}
-                                to={`/vets/${cityKey}/${dSlug}`}
-                                className="px-4 py-2 bg-white border border-primary/10 rounded-2xl text-sm font-bold text-primary hover:border-accent/40 hover:text-accent transition-all"
-                                title={`English-speaking vets in ${d.name}, ${capitalizedCity}`}
-                            >
-                                {d.name} <span className="text-primary/40 font-normal">({d.count})</span>
-                            </Link>
-                        ))}
-                    </div>
+                    <>
+                        <p className="mb-4 text-sm leading-relaxed text-primary/70">
+                            Open a district with two or more practices to see its listings together.
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                            {indexableDistricts.map(([dSlug, d]) => (
+                                <Link
+                                    key={dSlug}
+                                    to={`/vets/${cityKey}/${dSlug}`}
+                                    className="px-4 py-2 bg-white border border-primary/10 rounded-2xl text-sm font-bold text-primary hover:border-accent/40 hover:text-accent transition-all"
+                                    title={`English-speaking vets in ${d.name}, ${capitalizedCity}`}
+                                >
+                                    {d.name} <span className="text-primary/40 font-normal">({d.count})</span>
+                                </Link>
+                            ))}
+                        </div>
+                    </>
                 )}
                 {singlePracticeDistricts.length > 0 && (
                     <div className="mt-5 rounded-2xl border border-primary/10 bg-white/50 p-4">

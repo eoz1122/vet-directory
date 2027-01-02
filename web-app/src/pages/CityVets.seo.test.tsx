@@ -32,6 +32,69 @@ describe('CityVets search and trust contract', () => {
         expect(screen.getAllByText('First visit')).toHaveLength(14);
     });
 
+    it('points to the filter when each Düsseldorf district has one practice', () => {
+        renderCity('/vets/düsseldorf');
+        const section = within(screen.getByRole('heading', { name: 'Browse Düsseldorf by district' }).closest('section')!);
+        expect(section.getByText(/Kaiserswerth \(1\).*Lohausen \(1\)/)).toBeTruthy();
+        expect(section.getByText(/Use the district filter above/)).toBeTruthy();
+        expect(section.queryByText(/Open a district with two or more/)).toBeNull();
+    });
+
+    it('keeps language evidence and first-visit instructions distinct for Fidelios and Pintar', () => {
+        renderCity('/vets/düsseldorf');
+        const cardText = (name: string) => screen.getByRole('heading', { name }).closest('article')!.textContent!;
+        expect(cardText('AniCura Gerresheim Fidelios').match(/Hofmann/g)).toHaveLength(1);
+        expect(cardText('Kleintierpraxis Dr. Pintar').match(/open consultation hours/gi)).toHaveLength(1);
+    });
+
+    it('counts Düsseldorf clinic calendars once, excluding intake forms, invitations and walk-ins', () => {
+        renderCity('/vets/d%C3%BCsseldorf');
+        const results = within(screen.getByRole('region', { name: 'Düsseldorf vet results' }));
+        expect(results.getAllByRole('article')).toHaveLength(10);
+        expect(results.getAllByText('First visit')).toHaveLength(10);
+        expect(screen.getByText(/book a clinic visit online at 7 practices/i)).toBeTruthy();
+        expect(results.getAllByRole('link', { name: /^Book online at / })).toHaveLength(5);
+        expect(results.getAllByRole('link', { name: /^Book (return visits|vaccinations)/ })).toHaveLength(2);
+    });
+
+    it.each([
+        ['Katzenpraxis Dr. med. vet. Katja Beyer', /call.*cat.*courtyard/i, 'Cat intake form (PDF)', 'katzenpraxis-duesseldorf.de/wp-content/uploads/2022/09/Aufnahmebogen-Katze.pdf'],
+        ['Kleintierzentrum Oberkassel', /ask for English.*book/i, 'Book online', 'petleo.app/booking?branch=457'],
+        ['Tierarztpraxis im Gutshof', /call.*invitation/i, 'PetsXL access instructions', 'tierarzt-kaiserswerth.de/petsxl-app/'],
+        ['Morys Kleintierpraxis', /before.*visit.*form/i, 'Book online', 'petleo.app/booking?branch=1165'],
+        ['Tierarztpraxis Düsselpfoten', /call.*first.*PetsXL.*return/i, 'Book return visits', 'app.petsxl.com/#/signin/appointment-registration-start/4a71116f-9de7-40de-bfa8-38fe027a9449'],
+        ['Die Kleintierärzte Düsseldorf', /15 minutes early.*registration/i, 'Book online', 'petleo.app/booking?branch=715'],
+        ['AniCura Tierklinik Düsseldorf', /only.*vaccinations.*physiotherapy.*call/i, 'Book vaccinations or physiotherapy', 'app.petsxl.com/#/signin/appointment-registration-start/20cf8ce4-f465-424b-9d90-e7c352ba267c'],
+        ['filu Veterinary Düsseldorf Pempelfort', /Düsseldorf.*Pempelfort.*Duisburger Straße 32/i, 'Book online', 'my.filu.vet/book/?lang=de&clinic_id=5'],
+        ['AniCura Gerresheim Fidelios', /Ich bin neu hier.*new here/i, 'Book online', 'app.petsxl.com/#/signin/appointment-registration-start/f1157da8-33f6-4f50-847e-2ae4be58253a'],
+    ] as const)('uses the practice-specific first-visit route for %s', (name, advice, label, destination) => {
+        renderCity('/vets/düsseldorf');
+        const card = within(screen.getByRole('heading', { name }).closest('article')!);
+        expect(card.getByText('First visit').parentElement?.textContent).toMatch(advice);
+        const link = card.getByRole('link', { name: label + ' at ' + name });
+        expect(link.getAttribute('href')).toBe('https://' + destination);
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.getAttribute('rel')).toContain('noopener');
+        if (name === 'Morys Kleintierpraxis') {
+            expect(card.getByText('Lohausen')).toBeTruthy();
+            expect(card.getByRole('link', { name: /New patient form/ }).getAttribute('href')).toContain('Neuanmeldung-DE-926.pdf');
+        }
+        if (name === 'Die Kleintierärzte Düsseldorf') {
+            expect(card.getByRole('link', { name: /English registration form/ }).getAttribute('href')).toContain('registrationform_diekleintieraerzteduesseldorf.pdf');
+        }
+        if (name === 'Tierarztpraxis Düsselpfoten') {
+            expect(card.getByRole('link', { name: /New patient form/ }).getAttribute('href')).toContain('/#anmeldung');
+        }
+    });
+
+    it('keeps routine visits at Dr. Pintar walk-in and surgery by appointment', () => {
+        renderCity('/vets/düsseldorf');
+        const card = within(screen.getByRole('heading', { name: 'Kleintierpraxis Dr. Pintar' }).closest('article')!);
+        expect(card.getByText('First visit').parentElement?.textContent).toMatch(/walk in.*surgery/i);
+        expect(card.queryByRole('link', { name: /^Book / })).toBeNull();
+        expect(card.getByRole('link', { name: /^Call / }).getAttribute('href')).toBe('tel:+49 211 787978');
+    });
+
     it('shows the canonical Düsseldorf emergency clinic and its arrival instructions in the 24-hour filter', () => {
         renderCity('/vets/d%C3%BCsseldorf?emergency=1');
 
@@ -44,6 +107,9 @@ describe('CityVets search and trust contract', () => {
             .toBe('https://tierklinikduesseldorf.de/kontakt/');
         expect(within(card).getByRole('link', { name: /for routine appointments/i }).getAttribute('href'))
             .toBe('tel:+49211626868');
+        const routine = within(card).getByRole('link', { name: /Book vaccinations or physiotherapy/ });
+        expect(within(card).getByRole('link', { name: 'Clinic emergency instructions' }).compareDocumentPosition(routine)
+            & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(within(card).getByRole('link', { name: /on Google Maps/i }).getAttribute('href'))
             .toBe('https://www.google.com/maps/dir/?api=1&destination=51.2534945,6.8028648');
     });
@@ -312,6 +378,7 @@ describe('CityVets search and trust contract', () => {
         expect(within(districtSection as HTMLElement).getByRole('link', {
             name: /Charlottenburg \(7\)/i,
         })).toBeTruthy();
+        expect(within(districtSection as HTMLElement).getByText(/Open a district with two or more/)).toBeTruthy();
         expect(within(districtSection as HTMLElement).getByText(/Single-practice areas/i)).toBeTruthy();
         expect(within(districtSection as HTMLElement).getByText(/Weißensee/i)).toBeTruthy();
         expect(within(districtSection as HTMLElement).queryByRole('link', {
