@@ -18,6 +18,7 @@ import { is24HourEmergency } from '../../utils/emergency';
 const bookingLabels = {
     clinic: 'Book online',
     request: 'Request an appointment',
+    email: 'Email for an appointment',
     registration: 'Register as a new patient',
     home: 'Book a home visit',
 };
@@ -106,7 +107,7 @@ export const VetCard: React.FC<VetCardProps> = ({
         <div className="directory-booking">
             <p><strong>First visit</strong>{booking.first_visit}</p>
             {action && (
-                <a href={action.url} target="_blank" rel="noopener noreferrer"
+                <a href={action.url} target={action.kind === 'email' ? undefined : '_blank'} rel="noopener noreferrer"
                     aria-label={bookingLabels[action.kind] + ' at ' + vet.practice_name}
                     onClick={event => event.stopPropagation()}>
                     {bookingLabels[action.kind]}<span aria-hidden="true">↗</span>

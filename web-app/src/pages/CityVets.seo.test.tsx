@@ -186,6 +186,35 @@ describe('CityVets search and trust contract', () => {
         });
     });
 
+    it('separates three Bremen clinic calendars from two email enquiries', () => {
+        renderCity('/vets/bremen');
+        expect(screen.getByText(/book a clinic visit online at 3 practices/i)).toBeTruthy();
+        const results = within(screen.getByRole('region', { name: 'Bremen vet results' }));
+        expect(results.getAllByRole('article')).toHaveLength(5);
+        expect(results.getAllByText('First visit')).toHaveLength(5);
+        expect(results.getAllByRole('link', { name: /^Book online at / })).toHaveLength(3);
+        expect(results.getAllByRole('link', { name: /^Email for an appointment at / })).toHaveLength(2);
+    });
+
+    it.each([
+        ['Kleintierklinik Bremen', '0421 349509', 'mailto:kontakt@kleintierklinik-bremen.de', /call ahead/i],
+        ['Medivet Bremen', '+49 421 6491514', 'https://petleo.app/?iframe=true&group=0&lang=de&redirect_url=/clinic/1d055f2ff0d88b3a8687edb52589417259a2af1d250d11d9a29c4c2be82dfa4d/branch/1/book-appointment/', /Ja, erstes Mal.*dental.*surgery.*emergencies/i],
+        ['Tierarztpraxis Klein Mexiko', '+49 421 4915000', 'mailto:info@exotenpraxis-bremen.de', /species/i],
+        ['Tierarztpraxis Dr. Andreas Seide', '+49 421 470777', 'https://petleo.app/booking?branch=2212', /appointment only.*Ja, erstes Mal.*Yes, first time/i],
+        ['Kleintierpraxis Donner', '+494213808868', 'https://app.petsxl.com/#/signin/appointment-registration-start/7a742a38-3405-4e59-a922-ec70b83256e4', /Ich bin neu hier.*I am new here/i],
+    ] as const)('shows the correct first-visit route for %s', (name, phone, url, advice) => {
+        renderCity('/vets/bremen');
+        const card = within(screen.getByRole('heading', { name }).closest('article')!);
+        const email = url.startsWith('mailto:');
+        const label = email ? 'Email for an appointment' : 'Book online';
+        const link = card.getByRole('link', { name: label + ' at ' + name });
+        expect(link.getAttribute('href')).toBe(url);
+        expect(link.getAttribute('target')).toBe(email ? null : '_blank');
+        expect(card.getByText('First visit').parentElement?.textContent).toMatch(advice);
+        expect(card.getByRole('link', { name: 'Call ' + name + ' on ' + phone }).getAttribute('href')).toBe('tel:' + phone);
+        if (name === 'Kleintierpraxis Donner') expect(card.getByText('Walle')).toBeTruthy();
+    });
+
     it('labels the Bremen exotics listing as a specialist practice', () => {
         renderCity('/vets/bremen');
 

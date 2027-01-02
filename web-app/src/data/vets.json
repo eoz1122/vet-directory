@@ -5994,13 +5994,22 @@
   },
   {
     "id": "Internal-Bremen-1",
-    "practice_name": "Tierklinik Bremen",
+    "practice_name": "Kleintierklinik Bremen",
     "city": "Bremen",
     "district": "Oberneuland",
     "address": "Kaspar-Faber-Straße 4, 28355 Bremen",
     "coordinates": {
       "lat": 53.08425,
       "lng": 8.90686
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://kleintierklinik-bremen.de/",
+      "first_visit": "Call or email to request a first appointment. If you need to come without an appointment, the clinic asks you to call ahead.",
+      "action": {
+        "kind": "email",
+        "url": "mailto:kontakt@kleintierklinik-bremen.de"
+      }
     },
     "contact": {
       "phone": "0421 349509",
@@ -6795,6 +6804,15 @@
       "lat": 53.137275,
       "lng": 8.7412599
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.medivetgroup.com/de-de/tierarzt/bremen/",
+      "first_visit": "Choose your pet in Petleo, then select “Ja, erstes Mal” (first visit). Call the practice directly for dental treatment, surgery or emergencies.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/?iframe=true&group=0&lang=de&redirect_url=/clinic/1d055f2ff0d88b3a8687edb52589417259a2af1d250d11d9a29c4c2be82dfa4d/branch/1/book-appointment/"
+      }
+    },
     "contact": {
       "phone": "+49 421 6491514",
       "website": "https://www.medivetgroup.com/de-de/tierarzt/bremen/",
@@ -7087,6 +7105,15 @@
     "coordinates": {
       "lat": 53.0709186,
       "lng": 8.855964
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://exotenpraxis-bremen.de/",
+      "first_visit": "Tell Dr. Dörnath which species you have and why you need a visit. Wait for the practice to confirm a time before you travel.",
+      "action": {
+        "kind": "email",
+        "url": "mailto:info@exotenpraxis-bremen.de"
+      }
     },
     "contact": {
       "phone": "+49 421 4915000",
@@ -9997,6 +10024,15 @@
       "lat": 53.07396,
       "lng": 8.9262806
     },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.tierarzt-blockdiek.de/",
+      "first_visit": "Visits are by appointment only. Select your pet, then “Ja, erstes Mal” (Yes, first time). Call if the species or service is missing.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/booking?branch=2212"
+      }
+    },
     "contact": {
       "phone": "+49 421 470777",
       "website": "https://www.tierarzt-blockdiek.de/",
@@ -10004,13 +10040,13 @@
     },
     "verification": {
       "status": "Verified",
-      "last_scanned": "2026-12-13",
+      "last_scanned": "2027-01-01",
       "english_signals": [
         "Vet Nina Weber speaks English. Ask for her when booking an appointment."
       ],
       "evidence_type": "official_website",
       "source_urls": [
-        "https://www.tierarzt-blockdiek.de/home/team/",
+        "https://www.tierarzt-blockdiek.de/unser-team",
         "https://www.tierarzt-blockdiek.de/"
       ],
       "emergency_services": ""
@@ -19124,11 +19160,20 @@
     "id": "bremen-donner",
     "practice_name": "Kleintierpraxis Donner",
     "city": "Bremen",
-    "district": "Unknown",
+    "district": "Walle",
     "address": "Waller Heerstraße 88, 28219 Bremen",
     "coordinates": {
       "lat": 53.1006412,
       "lng": 8.7862152
+    },
+    "booking": {
+      "checked_on": "2027-01-01",
+      "source_url": "https://www.kleintierpraxis-donner.de/praxis/",
+      "first_visit": "New to PetsXL? Choose “Ich bin neu hier” (I am new here) to set up an account, or call the practice to arrange a visit.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/7a742a38-3405-4e59-a922-ec70b83256e4"
+      }
     },
     "contact": {
       "phone": "+494213808868",

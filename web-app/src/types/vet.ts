@@ -40,7 +40,7 @@ export interface Vet {
         source_url: string;
         first_visit: string;
         action?: {
-            kind: 'clinic' | 'request' | 'registration' | 'home';
+            kind: 'clinic' | 'request' | 'registration' | 'home' | 'email';
             url: string;
         };
     };

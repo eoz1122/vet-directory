@@ -1428,7 +1428,7 @@ describe('English support advertised by the listed practice', () => {
         ['krummesse-bauer', 'https://www.tierarzt-bauer.de/praxis.htm'],
         ['berlin-wildrosengehoelz', 'https://www.tierarztpraxis-mahlsdorf.de/team-praxis'],
         ['berlin-kaulsdorf', 'https://tierarzt-kaulsdorf.de/team-praxis'],
-        ['bremen-seide', 'https://www.tierarzt-blockdiek.de/home/team/'],
+        ['bremen-seide', 'https://www.tierarzt-blockdiek.de/unser-team'],
         ['cologne-hirschgraben', 'https://www.kleintierpraxis-hirschgraben.de/unser-team'],
         ['hannover-docpox', 'https://docpox.de/team-praxis'],
     ])('preserves the official source for %s', (id, url) => {
