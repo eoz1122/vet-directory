@@ -32,6 +32,41 @@ describe('CityVets search and trust contract', () => {
         expect(screen.getAllByText('First visit')).toHaveLength(14);
     });
 
+    it('separates Hamburg clinic calendars from enquiries, intake and mobile visits', () => {
+        renderCity('/vets/hamburg');
+        const results = within(screen.getByRole('region', { name: 'Hamburg vet results' }));
+        const cards = results.getAllByRole('article');
+        expect(cards).toHaveLength(30);
+        for (const card of cards) {
+            expect(within(card).getByText('First visit')).toBeTruthy();
+        }
+        expect(screen.getByText(/book a clinic visit online at 15 practices/i)).toBeTruthy();
+        expect(results.getAllByRole('link', { name: /^Book (online|eye|return)/ })).toHaveLength(15);
+        const cardFor = (name: RegExp) => results.getByRole('heading', { name }).closest('article')!;
+        const vet = cardFor(/Die Hamburger Tierärzte/);
+        expect(vet.textContent).toMatch(/paused.*new.*routine.*cardiology.*referrals/is);
+        expect(within(vet).getByRole('link', { name: /^Book return/ }).getAttribute('href')).toContain('petleo.app/');
+        expect(cardFor(/Tierarztpraxis Simon/).textContent).toMatch(/walk in.*20 minutes/i);
+        expect(within(cardFor(/Tierarztpraxis Simon/)).getByRole('link', { name: /^Request an appointment/ }).getAttribute('href')).toBe('https://www.simon.hamburg/kontakt');
+        for (const [name, id] of [[/filu Veterinary Hamburg Winterhuder Weg/, '6'], [/filu Veterinary Hamburg Hoheluft/, '10']] as const) {
+            const link = within(cardFor(name)).getByRole('link', { name: /^Book online/ });
+            expect(new URL(link.getAttribute('href')!).searchParams.get('clinic_id')).toBe(id);
+        }
+        expect(cardFor(/Tierarztpraxis St. Pauli/).textContent).toContain('Gebrüder-Wolf-Platz');
+        expect(cardFor(/Kleintierpraxis Billstedt/).textContent).toContain('Dr. Eva Tutlies');
+        expect(cardFor(/Kleintierpraxis Neugraben/).textContent).toContain('Polaszek');
+        expect(cardFor(/Rex Hamburg Winterhude/).textContent).toContain('Winterhuder Marktplatz 1');
+        for (const name of [/Hafencity/i, /von Manteuffel/, /Grünau/]) {
+            expect(cardFor(name).querySelector('.directory-booking a')).toBeNull();
+        }
+        for (const name of [/Millerntor/, /ElbVet/, /Kotzian/]) {
+            expect(within(cardFor(name)).getByRole('link', { name: /^Request an appointment/ })).toBeTruthy();
+        }
+        const mobile = cardFor(/Felmo Mobiler Tierarzt/);
+        expect(within(mobile).getByRole('link', { name: /^Book a home visit/ }).getAttribute('href')).toBe('https://felmo.de/termin/buchen');
+        expect(mobile.querySelector('a[href*="google.com/maps"]')).toBeNull();
+    });
+
     it('points to the filter when each Düsseldorf district has one practice', () => {
         renderCity('/vets/düsseldorf');
         const section = within(screen.getByRole('heading', { name: 'Browse Düsseldorf by district' }).closest('section')!);

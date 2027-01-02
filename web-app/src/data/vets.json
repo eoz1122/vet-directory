@@ -2882,22 +2882,31 @@
   },
   {
     "id": "Hamburg-100",
-    "practice_name": "Veterinarian Dr. Eva Tutlies",
+    "practice_name": "Kleintierpraxis Billstedt",
     "city": "Hamburg",
     "district": "Billstedt",
-    "address": "Schiffbeker Weg 46",
+    "address": "Schiffbeker Weg 46, 22119 Hamburg",
     "coordinates": {
       "lat": 53.5444343,
       "lng": 10.1047443
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.kleintierpraxis-tutlies-billstedt.de/",
+      "first_visit": "The practice sees pets by appointment only. PetsXL still shows Dr. Eva Tutlies, the former vet. Check for Schiffbeker Weg 46.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/340e9dbd-0207-48c3-9194-607d601daf86"
+      }
+    },
     "contact": {
       "phone": "040 7313231",
-      "website": "http://www.kleintierpraxis-tutlies.de/",
-      "google_maps": "https://www.google.com/maps/place/Veterinarian+Dr.+Eva+Tutlies/data=!4m7!3m6!1s0x47b18c5cbe959d51:0xf8ccb18bf1a99393!8m2!3d53.5444343!4d10.1047443!16s%2Fg%2F1vxcvgkk!19sChIJUZ2VvlyMsUcRk5Op8YuxzPg?authuser=0&hl=en&rclk=1"
+      "website": "https://www.kleintierpraxis-tutlies-billstedt.de/",
+      "google_maps": "https://www.google.com/maps/place/Kleintierpraxis+Billstedt/data=!4m7!3m6!1s0x47b18c5cbe959d51:0xf8ccb18bf1a99393!8m2!3d53.5444343!4d10.1047443!16s%2Fg%2F1vxcvgkk!19sChIJUZ2VvlyMsUcRk5Op8YuxzPg?authuser=0&hl=en&rclk=1"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-25",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified by Community",
         "Confirmed via Google Review: \"English was very good which I really appreciated and good value.\""
@@ -2912,22 +2921,31 @@
   },
   {
     "id": "Hamburg-102",
-    "practice_name": "Cats Only veterinary practice for Cats",
+    "practice_name": "Cats Only Hamburg",
     "city": "Hamburg",
-    "district": "Eppendorf",
-    "address": "Eppendorfer Weg 50",
+    "district": "Eimsbüttel",
+    "address": "Eppendorfer Weg 50, 20259 Hamburg",
     "coordinates": {
       "lat": 53.5715083,
       "lng": 9.9588278
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://catsonly-hamburg.de/",
+      "first_visit": "This practice sees cats only, by appointment. Choose “Ich bin neu hier” if you don’t have a PetsXL account.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/66548f0d-2c30-439e-85a0-2d2421c2a4f9"
+      }
+    },
     "contact": {
       "phone": "040 49222468",
-      "website": "http://www.catsonly-hamburg.de/",
-      "google_maps": "https://www.google.com/maps/place/Cats+Only+veterinary+practice+for+Cats/data=!4m7!3m6!1s0x47b18f5a88a725df:0x3b16dec92c1cdaa0!8m2!3d53.5715083!4d9.9588278!16s%2Fg%2F1thx7nvt!19sChIJ3yWniFqPsUcRoNocLMneFjs?authuser=0&hl=en&rclk=1"
+      "website": "https://catsonly-hamburg.de/",
+      "google_maps": "https://www.google.com/maps/place/Cats+Only+Hamburg/data=!4m7!3m6!1s0x47b18f5a88a725df:0x3b16dec92c1cdaa0!8m2!3d53.5715083!4d9.9588278!16s%2Fg%2F1thx7nvt!19sChIJ3yWniFqPsUcRoNocLMneFjs?authuser=0&hl=en&rclk=1"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-25",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Confirmed via Google Review: \"was super kind and spoke\""
       ],
@@ -2941,22 +2959,27 @@
   },
   {
     "id": "Hamburg-103",
-    "practice_name": "Dr. Nicolai Mannstaedt veterinarian",
+    "practice_name": "Kleintierpraxis Neugraben (Katharina Polaszek)",
     "city": "Hamburg",
     "district": "Neugraben",
-    "address": "Neugrabener Bahnhofstraße 5A",
+    "address": "Neugrabener Bahnhofstraße 5a, 21149 Hamburg",
     "coordinates": {
       "lat": 53.4731841,
       "lng": 9.854593099999999
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://kleintierpraxis-neugraben.de/",
+      "first_visit": "Call Katharina Polaszek’s team before you visit. You need an appointment for all treatment, including surgery."
+    },
     "contact": {
       "phone": "040 7017291",
-      "website": "https://www.kleintierpraxis-neugraben.de/",
-      "google_maps": "https://www.google.com/maps/place/Dr.+Nicolai+Mannstaedt+veterinarian/data=!4m7!3m6!1s0x47b19ae2e052bee9:0x2a58942d3b00fae2!8m2!3d53.4731841!4d9.8545931!16s%2Fg%2F1tf7lmg9!19sChIJ6b5S4OKasUcR4voAOy2UWCo?authuser=0&hl=en&rclk=1"
+      "website": "https://kleintierpraxis-neugraben.de/",
+      "google_maps": "https://www.google.com/maps/place/Kleintierpraxis+Neugraben+%28Katharina+Polaszek%29/data=!4m7!3m6!1s0x47b19ae2e052bee9:0x2a58942d3b00fae2!8m2!3d53.4731841!4d9.8545931!16s%2Fg%2F1tf7lmg9!19sChIJ6b5S4OKasUcR4voAOy2UWCo?authuser=0&hl=en&rclk=1"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-25",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Confirmed via Google Review: \"English and German-\"",
         "Verified English Support; Practice now Kleintierpraxis Neugraben"
@@ -3007,6 +3030,15 @@
       "lat": 53.5769749,
       "lng": 10.0196376
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.filu.vet/en/standorte/hamburg",
+      "first_visit": "Check that filu shows Winterhuder Weg 116. For a vaccination or a check-up, choose “Routine & Vorsorge”.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://my.filu.vet/book/?lang=de&clinic_id=6"
+      }
+    },
     "contact": {
       "phone": "+49 40 80805999",
       "website": "https://www.filu.vet/en/standorte/hamburg",
@@ -3036,6 +3068,15 @@
       "lat": 53.5828362,
       "lng": 9.9713694
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.filu.vet/en/standorte/hamburg-hoheluft",
+      "first_visit": "Select Hoheluft at Hoheluftchaussee 76. If you’re bringing your pet for a pre-op check, choose “Routine & Vorsorge”.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://my.filu.vet/book/?lang=de&clinic_id=10"
+      }
+    },
     "contact": {
       "phone": "+49 40 57308931",
       "website": "https://www.filu.vet/en/standorte/hamburg-hoheluft",
@@ -3057,22 +3098,27 @@
   },
   {
     "id": "Hamburg-70",
-    "practice_name": "Rex Tierarztpraxis (Winterhude & Ottensen)",
+    "practice_name": "Rex Hamburg Winterhude",
     "city": "Hamburg",
-    "district": "Winterhude & Ottensen",
-    "address": "Winterhuder Marktplatz 1, 22299 Hamburg / Ottensen",
+    "district": "Winterhude",
+    "address": "Winterhuder Marktplatz 1, 22299 Hamburg",
     "coordinates": {
       "lat": 53.5942753,
       "lng": 9.9987207
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://rex.app/clinics/hamburg-winterhude",
+      "first_visit": "Call for a first appointment at Winterhuder Marktplatz 1. Rex has a separate practice in Ottensen."
+    },
     "contact": {
       "phone": "+49 40 87406883",
-      "website": "https://www.rex.app/en",
+      "website": "https://rex.app/clinics/hamburg-winterhude",
       "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support"
       ],
@@ -3093,14 +3139,19 @@
       "lat": 53.5364937,
       "lng": 10.0169081
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://vetzentrum-hafencity.de/haeufig-gestellte-fragen-faq/",
+      "first_visit": "Call to arrange a visit, including check-ups and vaccinations. You can ask for a cost estimate before treatment."
+    },
     "contact": {
       "phone": "+49 40 44191909",
-      "website": "https://www.vetzentrum-hafencity.de/",
+      "website": "https://vetzentrum-hafencity.de/",
       "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support"
       ],
@@ -3120,6 +3171,15 @@
     "coordinates": {
       "lat": 53.5537665,
       "lng": 9.9648394
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tierarztpraxis-am-millerntor.de/kontakt/",
+      "first_visit": "Call or send a request using “Schreiben Sie uns”. Wait for a reply before visiting. If you need courtyard parking, ask when you book.",
+      "action": {
+        "kind": "request",
+        "url": "https://www.tierarztpraxis-am-millerntor.de/kontakt/#feedback"
+      }
     },
     "contact": {
       "phone": "+49 40 434001",
@@ -3149,6 +3209,15 @@
     "coordinates": {
       "lat": 53.5598548,
       "lng": 9.9106261
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.elbvet-hamburg.de/online-terminvergabe/",
+      "first_visit": "Choose “Neukunde” (new client) on the form and enter your pet’s details. Wait for ElbVet to confirm the appointment.",
+      "action": {
+        "kind": "request",
+        "url": "https://www.elbvet-hamburg.de/online-terminvergabe/"
+      }
     },
     "contact": {
       "phone": "+49 40 85415777",
@@ -3186,6 +3255,15 @@
       "lat": 53.6386928,
       "lng": 9.9699638
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.anicura.de/standorte/hamburg-niendorf/kontakt/",
+      "first_visit": "For a daytime visit, choose AniCura Hamburg Niendorf in PetsXL. If you don’t have an account, choose “Ich bin neu hier”.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/1358cc40-eccc-40fa-a496-066a7e579de9"
+      }
+    },
     "contact": {
       "phone": "040 55204088",
       "website": "https://www.anicura.de/standorte/hamburg-niendorf/kontakt/",
@@ -3215,6 +3293,15 @@
       "lat": 53.5872479,
       "lng": 9.9327793
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.medivetgroup.com/de-de/tierarzt/stellingen/",
+      "first_visit": "Select your pet in Petleo and check the date before you confirm. The Stellingen practice treats an online booking as binding.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/?iframe=true&group=0&lang=de&redirect_url=/clinic/33e6b662bc9ccc6eece954381d064f07375d214f27a255f3e458ef66e870435a/branch/1/book-appointment/"
+      }
+    },
     "contact": {
       "phone": "+49 40 82298571",
       "website": "https://www.medivetgroup.com/de-de/tierarzt/stellingen/",
@@ -3243,6 +3330,11 @@
       "lat": 53.5950623,
       "lng": 10.0650516
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tierdoc.de/kontakt/",
+      "first_visit": "The practice asks everyone to call before visiting. Use the Hülsdornweg practice number for routine appointments."
+    },
     "contact": {
       "phone": "+49 40 6416667",
       "website": "https://tierdoc.de/kontakt/",
@@ -3265,13 +3357,26 @@
   },
   {
     "id": "Hamburg-77",
-    "practice_name": "Dr. med. vet. Michael Gervers",
+    "practice_name": "VETMEDICO – Tierärzte an der Fuhle (Dr. Gervers)",
     "city": "Hamburg",
     "district": "Barmbek-Nord",
     "address": "Fuhlsbüttler Str. 344, 22307 Hamburg (Barmbek-Nord)",
     "coordinates": {
       "lat": 53.6010893,
       "lng": 10.0413859
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tierarzthh.de/termin-buchen/",
+      "first_visit": "Book at least 24 hours ahead online. If you need an earlier visit, call the practice. The intake form is separate from the appointment.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/13871e00-e1a5-48c1-b9da-3d955df55c06"
+      },
+      "preparation": {
+        "label": "Complete patient intake",
+        "url": "https://app.petsxl.com/#/signin/online-check-in-start/13871e00-e1a5-48c1-b9da-3d955df55c06"
+      }
     },
     "contact": {
       "phone": "+49 40 619200",
@@ -3280,7 +3385,7 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support; Jameda Verified"
       ],
@@ -3294,22 +3399,27 @@
   },
   {
     "id": "Hamburg-78",
-    "practice_name": "Tierärztliche Gemeinschaftspraxis St. Pauli (Dr. Svenja Korth)",
+    "practice_name": "Tierarztpraxis St. Pauli",
     "city": "Hamburg",
     "district": "St. Pauli",
-    "address": "Hopfenstraße 11-13, 20359 Hamburg",
+    "address": "Hopfenstraße 11, 20359 Hamburg",
     "coordinates": {
       "lat": 53.5573499,
       "lng": 9.9691309
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tieraerztekammer-hamburg.de/tieraerzte/praxen/tierarztpraxis-st-pauli",
+      "first_visit": "The chamber lists walk-in hours and additional appointments by phone. Call to check the next session. The entrance is on Gebrüder-Wolf-Platz."
+    },
     "contact": {
       "phone": "+49 40 67997100",
-      "website": "https://tierarzt-stpauli.hamburg",
+      "website": "https://tieraerztekammer-hamburg.de/tieraerzte/praxen/tierarztpraxis-st-pauli",
       "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support; Jameda Verified"
       ],
@@ -3330,6 +3440,11 @@
     "coordinates": {
       "lat": 53.5739651,
       "lng": 9.963081
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.kleintierpraxis-eimsbuettel.de/",
+      "first_visit": "Call for an appointment before travelling. The nearest U-Bahn stops listed by the practice are Osterstraße and Christuskirche."
     },
     "contact": {
       "phone": "+49 40 496263",
@@ -3359,6 +3474,20 @@
       "lat": 53.5706531,
       "lng": 10.1050302
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.anicura.de/standorte/tierarztliche-spezialisten-hamburg/",
+      "first_visit": "This specialist centre sees eye and skin cases by appointment only. Register separately if you’re new. Drivers enter the car park via Holstenhofweg 62.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/?iframe=true&group=0&lang=de&redirect_url=/clinic/0c033f48529e31511f40376e595cc2e7fbf11d90f60f8d5831a16f5d9d63fe82/branch/1/book-appointment/",
+        "label": "Book eye or skin care"
+      },
+      "preparation": {
+        "label": "Open customer registration",
+        "url": "https://link.petleo.app/anicura-hamburg"
+      }
+    },
     "contact": {
       "phone": "+49 40 88888540",
       "website": "https://www.anicura.de/standorte/tierarztliche-spezialisten-hamburg/kontakt/",
@@ -3379,13 +3508,23 @@
   },
   {
     "id": "Hamburg-81",
-    "practice_name": "Dr. Martin Bucksch (Tierärzte am Grandweg)",
+    "practice_name": "Die Tierärzte am Grandweg",
     "city": "Hamburg",
     "district": "Lokstedt",
     "address": "Grandweg 68, 22529 Hamburg",
     "coordinates": {
       "lat": 53.5925323,
       "lng": 9.9605474
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tieraerztegmbh-hamburg.de/aktuelles/so-erreichen-sie-uns-einfach-digital-unser-neuer-service-pets-app/",
+      "first_visit": "For a routine visit, create a profile for you and your pet in PetsApp and ask for an appointment. Wait for the team to confirm.",
+      "action": {
+        "kind": "request",
+        "url": "https://app.petsapp.com/?preSelectedClinic=0456bf04-ceeb-4a9f-a01b-de53db3b56c9",
+        "label": "Request a visit in PetsApp"
+      }
     },
     "contact": {
       "phone": "+49 40 56008886",
@@ -3394,7 +3533,7 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-24",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support; Jameda Verified"
       ],
@@ -3408,7 +3547,7 @@
   },
   {
     "id": "Hamburg-83",
-    "practice_name": "Dr. med. vet. Imke Tammena",
+    "practice_name": "Tierarztpraxis Sasel (Dr. Imke Tammena)",
     "city": "Hamburg",
     "district": "Sasel",
     "address": "Waldweg 42, 22393 Hamburg",
@@ -3416,14 +3555,23 @@
       "lat": 53.6552338,
       "lng": 10.1206751
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tierarztpraxis-sasel.de",
+      "first_visit": "Visits are by appointment only. Choose a reason under “Termin-Grund” before picking a time. Call if your reason isn’t listed.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.termine.vet/?PraxisId=0ce18699-ca27-43e7-8697-7363c25e4b01"
+      }
+    },
     "contact": {
       "phone": "+49 40 6016051",
-      "website": "http://tierarztpraxis-sasel.de",
+      "website": "https://tierarztpraxis-sasel.de/",
       "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support; Jameda Verified; Community Verified"
       ],
@@ -3444,6 +3592,11 @@
     "coordinates": {
       "lat": 53.5640583,
       "lng": 9.8125494
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tieraerztekammer-hamburg.de/tieraerzte/praxen/tieraerztliche-praxis-am-blankeneser-bahnhof",
+      "first_visit": "Call before travelling to the practice by Blankenese station. Ask whether the team can take your pet as a new patient and when to arrive."
     },
     "contact": {
       "phone": "+49 40 86642428",
@@ -3474,6 +3627,15 @@
       "lat": 53.6005735,
       "lng": 10.1438955
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.simon.hamburg/",
+      "first_visit": "You can walk in during consultation hours. Arrive at least 20 minutes before closing. For surgery or treatment under anaesthesia, request an appointment and wait for confirmation.",
+      "action": {
+        "kind": "request",
+        "url": "https://www.simon.hamburg/kontakt"
+      }
+    },
     "contact": {
       "phone": "+49 40 64860711",
       "website": "https://simon.hamburg/",
@@ -3502,14 +3664,27 @@
       "lat": 53.5106736,
       "lng": 10.1845589
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tierarztbergedorf.de/",
+      "first_visit": "Choose your pet and the reason for the visit in Petleo. You can enter your details in advance using the separate registration form.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/?iframe=true&group=0&lang=de&redirect_url=/clinic/22cb5971ff1a241095c729a939a02c983e367921df50bce37e64b74d25b2bf24/branch/1/book-appointment/"
+      },
+      "preparation": {
+        "label": "Register before your visit",
+        "url": "https://petleo.app/check-in-iframe?3=1234&99=register&group=0&lang=de&source=null"
+      }
+    },
     "contact": {
       "phone": "+49 40 72104040",
-      "website": "http://tierarztbergedorf.de",
+      "website": "https://tierarztbergedorf.de/",
       "google_maps": null
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Jameda Verified"
       ],
@@ -3525,11 +3700,16 @@
     "id": "Hamburg-91",
     "practice_name": "Tierarztpraxis Dr. von Marnitz",
     "city": "Hamburg",
-    "district": "Schnelsen",
+    "district": "Eidelstedt",
     "address": "Holsteiner Chaussee 38, 22523 Hamburg",
     "coordinates": {
       "lat": 53.6117063,
       "lng": 9.9056719
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://von-marnitz.de/sprechstunde/",
+      "first_visit": "Call to arrange your visit to the Eidelstedt practice on Holsteiner Chaussee. Check the time with the team before setting out."
     },
     "contact": {
       "phone": "+49 40 5709005",
@@ -3538,7 +3718,7 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-26",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support"
       ],
@@ -3561,6 +3741,15 @@
       "checked_on": "2027-01-01"
     },
     "coordinates": null,
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://felmo.de/tierarzt/hamburg",
+      "first_visit": "For a home visit, start with your dog’s or cat’s details, then check availability at your address. There’s no clinic to travel to.",
+      "action": {
+        "kind": "home",
+        "url": "https://felmo.de/termin/buchen"
+      }
+    },
     "contact": {
       "phone": "+49 40 306988508",
       "website": "https://felmo.de/tierarzt/hamburg",
@@ -3583,22 +3772,32 @@
   },
   {
     "id": "Hamburg-95",
-    "practice_name": "Die Hamburger Tierärzte - Dr. med. vet. Ulf Krohn und Florian Grosser - Praxis für kleine Haustiere",
+    "practice_name": "Die Hamburger Tierärzte",
     "city": "Hamburg",
     "district": "Hohenfelde",
-    "address": "Lübecker Str. 128 U-Bahn Wartenau U 1",
+    "address": "Lübecker Straße 128, 22087 Hamburg",
     "coordinates": {
       "lat": 53.5635992,
       "lng": 10.0345325
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://die-hamburger-tieraerzte.de/",
+      "first_visit": "The practice has paused new routine visits. It still accepts new cardiology, eye and dental cases and referrals. Call to arrange specialist care.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/?iframe=true&group=0&lang=de&redirect_url=/clinic/09d2d1d433a397561326f4ba7266af72f7bc59200e3f81c7b31e166a42277d96/branch/1/book-appointment/",
+        "label": "Book return visits"
+      }
+    },
     "contact": {
       "phone": "040 2202331",
-      "website": "http://www.dht.hamburg/",
-      "google_maps": "https://www.google.com/maps/place/Die+Hamburger+Tier%C3%A4rzte+-+Dr.+med.+vet.+Ulf+Krohn+und+Florian+Grosser+-+Praxis+f%C3%BCr+kleine+Haustiere/data=!4m7!3m6!1s0x47b18ec55536f43b:0x1a18fb8effcafde3!8m2!3d53.5635992!4d10.0345325!16s%2Fg%2F1th0lz0k!19sChIJO_Q2VcWOsUcR4_3K_477GBo?authuser=0&hl=en&rclk=1"
+      "website": "https://die-hamburger-tieraerzte.de/",
+      "google_maps": "https://www.google.com/maps/place/Die+Hamburger+Tier%C3%A4rzte/data=!4m7!3m6!1s0x47b18ec55536f43b:0x1a18fb8effcafde3!8m2!3d53.5635992!4d10.0345325!16s%2Fg%2F1th0lz0k!19sChIJO_Q2VcWOsUcR4_3K_477GBo?authuser=0&hl=en&rclk=1"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-25",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Confirmed via Google Review: \"speak English and even Portuguese.\""
       ],
@@ -3615,19 +3814,28 @@
     "practice_name": "Kleintierzentrum Kotzian",
     "city": "Hamburg",
     "district": "Alsterdorf",
-    "address": "Alsterdorfer Str. 255A",
+    "address": "Alsterdorfer Straße 255a, 22297 Hamburg",
     "coordinates": {
       "lat": 53.6082228,
       "lng": 10.0052354
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.kleintierzentrum-kotzian.de/terminvergabe",
+      "first_visit": "No walk-ins. Choose “Nein, ich bin Neukunde” on the form and suggest a time. Wait for a reply without making a second request by phone.",
+      "action": {
+        "kind": "request",
+        "url": "https://www.kleintierzentrum-kotzian.de/terminvergabe"
+      }
+    },
     "contact": {
       "phone": "040 5110707",
-      "website": "http://www.tierklinik-kotzian.de/",
+      "website": "https://www.kleintierzentrum-kotzian.de/",
       "google_maps": "https://www.google.com/maps/place/Kleintierzentrum+Kotzian/data=!4m7!3m6!1s0x47b188e5f500c741:0x3151dc970f32ca0!8m2!3d53.6082228!4d10.0052354!16s%2Fg%2F11g8162s7n!19sChIJQccA9eWIsUcRoCzzcMkdFQM?authuser=0&hl=en&rclk=1"
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support"
       ],
@@ -3643,10 +3851,23 @@
     "practice_name": "Tierklinik Fuhlsbüttel",
     "city": "Hamburg",
     "district": "Fuhlsbüttel",
-    "address": "Farnstraße 41",
+    "address": "Farnstraße 41, 22335 Hamburg",
     "coordinates": {
       "lat": 53.6327356,
       "lng": 10.0210687
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tierarztfuhlsbuettel.de/",
+      "first_visit": "Book your visit in PetsXL. You can download the new-client form separately and bring it with you.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/b0a6cfc5-ab98-4be5-a39d-8ebd846899d5"
+      },
+      "preparation": {
+        "label": "New-client form (PDF)",
+        "url": "https://www.tierarztfuhlsbuettel.de/wp-content/uploads/2021/11/14-Neukunden-tierklinik-fuhlsbuettel.pdf"
+      }
     },
     "contact": {
       "phone": "040 592859",
@@ -3655,7 +3876,7 @@
     },
     "verification": {
       "status": "Community Sourced",
-      "last_scanned": "2025-12-27",
+      "last_scanned": "2027-01-02",
       "english_signals": [
         "Verified English Support"
       ],
@@ -3675,6 +3896,11 @@
     "coordinates": {
       "lat": 53.5836,
       "lng": 10.0071901
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://tieraerztekammer-hamburg.de/tieraerzte/praxen/dr-bergit-gruenau",
+      "first_visit": "Appointments are by phone only. Call before visiting Dorotheenstraße 63 and ask whether the team can take your pet."
     },
     "contact": {
       "phone": "040 482844",
@@ -5803,7 +6029,7 @@
   },
   {
     "id": "Internal-Hamburg-1",
-    "practice_name": "Tierklinik Lademannbogen",
+    "practice_name": "Tiergesundheitszentrum Hummelsbüttel (Lademannbogen)",
     "city": "Hamburg",
     "district": "Hummelsbüttel",
     "address": "Wilhelm-Stein-Weg 2, 22339 Hamburg",
@@ -5811,10 +6037,19 @@
       "lat": 53.6543,
       "lng": 10.0387
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tierklinik-lademannbogen.de/kontakt/",
+      "first_visit": "PetsXL lists this clinic as Tierarzt Plus Hamburg GmbH. Use the entrance on Lademannbogen, around the corner from Wilhelm-Stein-Weg 2.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/4c63255a-cf1e-47f9-b1ef-c250a27cf45b"
+      }
+    },
     "contact": {
       "phone": "040 5209096",
       "website": "https://www.tierklinik-lademannbogen.de/",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tierklinik+Lademannbogen+Wilhelm-Stein-Weg+2%2C+22339+Hamburg"
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tiergesundheitszentrum+Hummelsb%C3%BCttel+%28Lademannbogen%29+Wilhelm-Stein-Weg+2%2C+22339+Hamburg"
     },
     "verification": {
       "status": "Community Sourced",
@@ -7848,6 +8083,15 @@
       "lat": 53.4865042,
       "lng": 10.2063491
     },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.medivetgroup.com/de-de/tierarzt/bergedorf/",
+      "first_visit": "Use Petleo for routine appointments. For dental work, surgery or an emergency, call the Bergedorf team directly.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://petleo.app/?iframe=true&group=0&lang=de&redirect_url=/clinic/8c297f364365ef31f82459d52bb9a19e4028dbba0bdf74d00cd2616613f44869/branch/1/book-appointment/"
+      }
+    },
     "contact": {
       "phone": "+49 40 72542258",
       "website": "https://www.medivetgroup.com/de-de/tierarzt/bergedorf/",
@@ -8764,6 +9008,19 @@
     "coordinates": {
       "lat": 53.5746793,
       "lng": 10.0736197
+    },
+    "booking": {
+      "checked_on": "2027-01-02",
+      "source_url": "https://www.tierarztpraxis-wandsbek.de/de",
+      "first_visit": "Book a time first. For the separate intake form, choose “Weiter als Gast” to continue without an account. Ask for English when you book.",
+      "action": {
+        "kind": "clinic",
+        "url": "https://app.petsxl.com/#/signin/appointment-registration-start/770a950b-67bc-4bbb-ae52-fc4da6038e9b"
+      },
+      "preparation": {
+        "label": "Complete patient intake",
+        "url": "https://app.petsxl.com/#/signin/online-check-in-start/770a950b-67bc-4bbb-ae52-fc4da6038e9b"
+      }
     },
     "contact": {
       "phone": "+49 40 75118040",
